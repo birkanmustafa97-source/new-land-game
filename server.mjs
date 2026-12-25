@@ -3866,7 +3866,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path2 from "node:path";
 import os from "node:os";
-import { spawn as spawn2 } from "node:child_process";
+import { execFileSync as execFileSync2, spawn as spawn2 } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { promisify } from "node:util";
 import { scrypt, randomBytes, timingSafeEqual, createHash } from "node:crypto";
@@ -5484,7 +5484,7 @@ var POWER = {
   armorShare: { chest: 0.25, legs: 0.18, head: 0.14, shoulders: 0.12, feet: 0.1, hands: 0.09, belt: 0.06, back: 0.06, off: 0.3 },
   material: { plate: 1, shield: 1, mail: 0.85, leather: 0.75, cloth: 0.55, back: 1 },
   weight: { chest: 1.2, legs: 1, head: 1, shoulders: 0.8, hands: 0.7, feet: 0.7, belt: 0.6, back: 0.6, neck: 0.8, ring: 0.6, main: 1, off: 0.8, two: 1.8 },
-  worth: { dmg: 1, armor: 0.2, main: 1.5, percent: 4 },
+  worth: { dmg: 1, armor: 0.2, main: 1.5, percent: 4, block: 1 },
   same: 0.03
   // цена на точка при сравнение; под 3% разлика е „почти същото“
 };
@@ -6282,7 +6282,7 @@ var MOBS = {
 };
 Object.assign(MOBS, WILD, LEGEND_MOBS);
 var ELITE = { every: 6, hp: 2.6, dmg: 1.35, xp: 2.5, wait: 0.7, name: { boar: ["Old Razorback", "\u0421\u0442\u0430\u0440\u0438\u044F \u0447\u0435\u0442\u0438\u043D\u0430\u043A"], wolf: ["Grey Fang", "\u0421\u0438\u0432\u0438\u044F \u0437\u044A\u0431"], draugr: ["Barrow Lord", "\u0413\u043E\u0441\u043F\u043E\u0434\u0430\u0440\u044F \u043D\u0430 \u043C\u043E\u0433\u0438\u043B\u0430\u0442\u0430"], bear: ["Scarred Bear", "\u0411\u0435\u043B\u044F\u0437\u0430\u043D\u0430\u0442\u0430 \u043C\u0435\u0447\u043A\u0430"], icewolf: ["Pale Hunter", "\u0411\u043B\u0435\u0434\u0438\u044F \u043B\u043E\u0432\u0435\u0446"], giant: ["Frostbeard", "\u041B\u0435\u0434\u0435\u043D\u0430\u0442\u0430 \u0431\u0440\u0430\u0434\u0430"], wraith: ["Pale Lady", "\u0411\u043B\u0435\u0434\u0430\u0442\u0430 \u0434\u0430\u043C\u0430"], karak: ["Old Karakonjul", "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u043D\u043E\u0449\u0435\u043D \u043A\u0430\u0440\u0430\u043A\u043E\u043D\u0434\u0436\u0443\u043B"], werewolf: ["Bloodfur", "\u041A\u044A\u0440\u0432\u0430\u0432\u0430\u0442\u0430 \u043A\u043E\u0437\u0438\u043D\u0430"], ...WILD_ELITE } };
-var SWING = { wind: 0.4, every: 1.8, reach: 2.3, boss: { wind: 0.5, every: 2, reach: 3.8 } };
+var SWING = { wind: 0.4, every: 1.8, reach: 2.3, boss: { wind: 0.5, every: 2, reach: 3.8 }, legend: { wind: 0.55, every: 2.1, reach: 5 } };
 var PET = { speed: 7.5, every: 1.5, near: 3.5, far: 35, rest: 0.04 };
 var bulk = (l) => {
   const B2 = RULES.bulk, i = B2.findIndex((b2) => b2[0] >= l);
@@ -8398,6 +8398,7 @@ var MOUNTS = {
   wolf: m2("Rime Wolf", "\u0421\u043A\u0440\u0435\u0436\u0435\u043D \u0432\u044A\u043B\u043A", 30, 3e4, 0.85, "wolf-head", "The fastest of all. Nobody tamed him, he simply agreed.", "\u041D\u0430\u0439-\u0431\u044A\u0440\u0437\u0438\u044F\u0442 \u043E\u0442 \u0432\u0441\u0438\u0447\u043A\u0438. \u041D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u043E \u0435 \u043E\u043F\u0438\u0442\u043E\u043C\u0438\u043B, \u0442\u043E\u0439 \u043F\u0440\u043E\u0441\u0442\u043E \u0441\u0435 \u0441\u044A\u0433\u043B\u0430\u0441\u0438.", { hold: 0.1 }),
   bear: m2("Oathbear", "\u041A\u043B\u0435\u0442\u0432\u0435\u043D\u0430 \u043C\u0435\u0447\u043A\u0430", 35, 6e4, 0.7, "bear-head", "Slower than the wolf, but no blow can throw you off his back.", "\u041F\u043E-\u0431\u0430\u0432\u043D\u0430 \u043E\u0442 \u0432\u044A\u043B\u043A\u0430, \u043D\u043E \u043D\u0438\u043A\u0430\u043A\u044A\u0432 \u0443\u0434\u0430\u0440 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0442\u0435 \u0441\u044A\u0431\u043E\u0440\u0438 \u043E\u0442 \u0433\u044A\u0440\u0431\u0430 \u045D.")
 };
+var CALL = 2;
 var STABLE = "eldrun";
 
 // src/data/achievements.js
@@ -9070,6 +9071,7 @@ var Grid = class {
   }
 };
 var kind2 = (type) => PIECES[type]?.k;
+var EYE = 1.5;
 var MapState = class {
   constructor() {
     this.nodes = new Grid();
@@ -9207,6 +9209,54 @@ var MapState = class {
       if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
     });
     return g2;
+  }
+  /** Вижда ли a към b ({ x, y, z } в краката): къщи, стени, скали, хълмове и стените под земята скриват; дървета, огради и ниски неща не. */
+  sees(a2, b) {
+    const ay = (a2.y ?? b.y) + EYE, by = (b.y ?? a2.y) + EYE, dx = b.x - a2.x, dz = b.z - a2.z, len = Math.hypot(dx, dz);
+    if (len < 0.5) return true;
+    const ball = (x, z, r, top2) => {
+      const t = Math.min(1, Math.max(0, ((x - a2.x) * dx + (z - a2.z) * dz) / (len * len)));
+      return Math.hypot(a2.x + dx * t - x, a2.z + dz * t - z) < r - 0.2 && ay + (by - ay) * t < top2;
+    };
+    const q = indoors(a2.x, a2.z), n = Math.ceil(len / (q ? 0.5 : 1.5));
+    if (q) {
+      if (q.pillars.some((p2) => ball(p2.x, p2.z, p2.r, 1e9))) return false;
+      for (let i = 1; i < n; i++) if (wallDist(q, a2.x + dx * i / n, a2.z + dz * i / n) > 0.3) return false;
+      return true;
+    }
+    for (let i = 1; i < n; i++) if (terrainY(a2.x + dx * i / n, a2.z + dz * i / n) > ay + (by - ay) * i / n + 0.2) return false;
+    for (const t of TOWNS) if (ball(t.x, t.z, t.safe + 8, 1e9)) for (const v of t.houses) {
+      const top2 = terrainY(v.x, v.z) + v.h;
+      if (!ball(v.x, v.z, v.r, top2)) continue;
+      if (!v.w) return false;
+      const c = Math.cos(v.rot), s4 = Math.sin(v.rot), ox = a2.x - v.x, oz = a2.z - v.z, o = [ox * c - oz * s4, ox * s4 + oz * c], k = [dx * c - dz * s4, dx * s4 + dz * c];
+      let t0 = 0, t1 = 1;
+      for (const [i, w] of [v.w - 0.2, v.d - 0.2].entries()) {
+        if (Math.abs(k[i]) < 1e-6) {
+          if (Math.abs(o[i]) > w) t1 = -1;
+          continue;
+        }
+        const u = (-w - o[i]) / k[i], e = (w - o[i]) / k[i];
+        t0 = Math.max(t0, Math.min(u, e));
+        t1 = Math.min(t1, Math.max(u, e));
+      }
+      if (t0 < t1 && ay + (by - ay) * (t0 + t1) / 2 < top2) return false;
+    }
+    for (const { mound: m3 } of INSIDE) if (ball(m3.x, m3.z, m3.r, terrainY(m3.x, m3.z) + m3.r)) return false;
+    for (const o of this.rocks) if (ball(o.x, o.z, o.r, terrainY(o.x, o.z) + o.r * 1.5)) return false;
+    let hid = false;
+    this.pieces.near((a2.x + b.x) / 2, (a2.z + b.z) / 2, len / 2 + 2, (p2) => {
+      if (hid) return;
+      if (kind2(p2.type) === "f" && p2.type !== "bridge") {
+        const t2 = (p2.y - ay) / (by - ay);
+        hid = t2 > 0 && t2 < 1 && Math.abs(a2.x + dx * t2 - p2.x) < 1.5 && Math.abs(a2.z + dz * t2 - p2.z) < 1.5;
+        return;
+      }
+      if (!blocks(p2)) return;
+      const v = p2.rot & 1, d = v ? dx : dz, t = (v ? p2.x - a2.x : p2.z - a2.z) / d, y = ay + (by - ay) * t;
+      hid = t > 0 && t < 1 && Math.abs(v ? a2.z + dz * t - p2.z : a2.x + dx * t - p2.x) < 1.5 && y > p2.y && y < p2.y + (PIECES[p2.type].h ?? 3);
+    });
+    return !hid;
   }
   /** Премества тяло в (x,z) и го изтласква от препятствия. */
   collide(x, z, y, r) {
@@ -10183,8 +10233,8 @@ function train(sim2, p2, foe) {
 function subclass(sim2, p2, id = null) {
   const { c } = p2;
   if (id === c.sub || id && !(has(SUBCLASSES, id) && SUBCLASSES[id].cls === c.cls)) return false;
-  const from = spellsOf(c.cls, c.sub), to = spellsOf(c.cls, id), swap = (x) => to[from.indexOf(x)] ?? x, keep = talentsOf({ ...c, sub: id });
-  for (const t of talentsOf(c)) if (c.tal[t.id] && !keep.includes(t)) {
+  const from = spellsOf(c.cls, c.sub), to = spellsOf(c.cls, id), swap = (x) => to[from.indexOf(x)] ?? x, keep2 = talentsOf({ ...c, sub: id });
+  for (const t of talentsOf(c)) if (c.tal[t.id] && !keep2.includes(t)) {
     c.tp += c.tal[t.id];
     delete c.tal[t.id];
   }
@@ -10434,7 +10484,7 @@ function tickMob(sim2, m3, dt) {
     if (now >= m3.cast.until) land(sim2, m3, m3.cast);
     return;
   }
-  const d = dist(m3, foe), W2 = m3.m.boss ? SWING.boss : SWING;
+  const d = dist(m3, foe), W2 = m3.m.legend ? SWING.legend : m3.m.boss ? SWING.boss : SWING;
   if (m3.hit) {
     m3.mv = 0;
     if (now >= m3.hit.at) {
@@ -10450,7 +10500,7 @@ function tickMob(sim2, m3, dt) {
   }
   m3.yaw = Math.atan2(foe.x - m3.x, foe.z - m3.z);
   phase(sim2, m3);
-  for (const s4 of m3.m.skills ?? []) if (now >= (m3.ready[s4.id] ?? 0) && m3.phase >= (s4.phase ?? 0) && d >= s4.min && d <= s4.max && !(m3.mute && s4.kick)) return begin(sim2, m3, s4, foe);
+  for (const s4 of m3.m.skills ?? []) if (now >= (m3.ready[s4.id] ?? 0) && m3.phase >= (s4.phase ?? 0) && d >= s4.min && d <= s4.max && !(m3.mute && s4.kick) && (!(s4.bolt || s4.leap) || !walled(sim2, m3, foe))) return begin(sim2, m3, s4, foe);
   if (d < W2.reach && Math.abs(foe.y - m3.y) < 2.4 && !walled(sim2, m3, foe)) {
     m3.mv = 0;
     m3.stuck = 0;
@@ -10508,7 +10558,8 @@ function land(sim2, m3, c) {
     m3.y = sim2.map.groundAt(m3.x, m3.z, terrainY(m3.x, m3.z) + 1);
     m3.stuck = 0;
   }
-  if (s4.bolt && foe && !foe.dead) {
+  if (s4.bolt && foe && !foe.dead && walled(sim2, m3, foe)) sim2.near(foe, { t: "miss", id: foe.id, by: m3.id, k: "hidden" });
+  else if (s4.bolt && foe && !foe.dead) {
     sim2.near(m3, { t: "fx", k: "bolt", a: m3.id, b: foe.id, school: s4.school });
     if (hurt(sim2, m3, foe, dmg, { school: s4.school })) curse(sim2, m3, foe, s4, dmg);
   }
@@ -10577,17 +10628,7 @@ function tickPet(sim2, m3, dt) {
     else m3.mv = 0;
   }
 }
-function walled(sim2, a2, b) {
-  let hit = false;
-  sim2.map.pieces.near((a2.x + b.x) / 2, (a2.z + b.z) / 2, 4, (p2) => {
-    if (!blocks(p2) || Math.abs(p2.y - a2.y) > 2.5) return;
-    const v = p2.rot & 1, [a1, b1, c1, a22, b2, c2] = v ? [a2.x, b.x, p2.x, a2.z, b.z, p2.z] : [a2.z, b.z, p2.z, a2.x, b.x, p2.x];
-    if ((a1 - c1) * (b1 - c1) >= 0) return;
-    const at3 = a22 + (b2 - a22) * (c1 - a1) / (b1 - a1);
-    if (Math.abs(at3 - c2) < 1.5) hit = true;
-  });
-  return hit;
-}
+var walled = (sim2, a2, b) => !sim2.map.sees(a2, b);
 function step(sim2, m3, tx, tz, speed, dt, ghost) {
   const dx = tx - m3.x, dz = tz - m3.z, d = Math.hypot(dx, dz) || 1, s4 = Math.min(d, speed * dt);
   let x = m3.x + dx / d * s4, z = m3.z + dz / d * s4;
@@ -11067,7 +11108,7 @@ var unit = (sim2, id) => sim2.players.get(id) ?? sim2.mobs.get(id);
 var maxOf = (u) => u.d?.maxHp ?? u.maxHp;
 var lvlOf = (u) => u.c?.lvl ?? u.lvl;
 var nameOf = (u) => u.c ? [u.c.name, u.c.name] : u.m.name;
-var fat = (u) => u.m?.boss ? 1.5 : 0;
+var fat = (u) => u.m?.legend ? 2.8 : u.m?.boss ? 1.5 : 0;
 function rival(sim2, p2, q) {
   const on = (u) => u.c.mad?.until > sim2.t && u.c.mad.armed <= sim2.t;
   return !!p2?.c && !!q?.c && p2 !== q && !p2.dead && !q.dead && (fighting(sim2, p2, q) || (on(p2) || on(q)) && ![p2, q].some((u) => inTown(u) || u.c.lvl < MAD.lvl));
@@ -11396,6 +11437,7 @@ function poor(sim2, p2, a2) {
   sim2.note(p2, [`Not enough ${en.toLowerCase()}`, `\u041D\u044F\u043C\u0430 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E: ${bg.toLowerCase()}`]);
   return true;
 }
+var HIDDEN = ["Target is not in line of sight", "\u041D\u0435 \u0432\u0438\u0436\u0434\u0430\u0448 \u0446\u0435\u043B\u0442\u0430: \u043D\u0435\u0449\u043E \u043F\u0440\u0435\u0447\u0438"];
 function use(sim2, p2, id, at3) {
   const now = sim2.t, { d } = p2;
   if (typeof id !== "string" || !knownOf(p2).includes(id)) return;
@@ -11413,13 +11455,18 @@ function use(sim2, p2, id, at3) {
   let foe = target(sim2, p2);
   if (FOE_KINDS.includes(a2.kind) || a2.behind) {
     const reach2 = a2.range ?? d.range;
-    foe ??= closest(foes(sim2, p2, reach2), p2);
+    foe ??= closest(foes(sim2, p2, reach2).filter((m3) => sim2.map.sees(p2, m3)), p2);
     if (!foe) return sim2.note(p2, ["Pick a target with Tab", "\u0418\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433 \u0441 Tab"]);
     p2.target = foe.id;
     if (a2.kind !== "tame") p2.auto = true;
     const q = dist(p2, foe) - fat(foe);
     if (q > reach2) return sim2.note(p2, ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"]);
     if (a2.min && q < a2.min) return sim2.note(p2, ["Target is too close", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E"]);
+    if (!sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
+  }
+  if (a2.kind === "heal" && !a2.own) {
+    const f = unit(sim2, p2.target);
+    if (f && f !== p2 && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range && !sim2.map.sees(p2, f)) return sim2.note(p2, HIDDEN);
   }
   const no = NO[a2.kind]?.(sim2, p2, foe);
   if (no) return sim2.note(p2, no);
@@ -11449,8 +11496,9 @@ function lay(sim2, p2, a2, x, z, pw) {
   sim2.near(q, { t: "area", id: q.id, by: p2.id, ab: a2.id, school: a2.school, x, z, r: o.r, dur: o.dur });
 }
 function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
-  const now = sim2.t, { c, d } = p2, foe = unit(sim2, want), foes2 = (sim3, o, r) => around(sim3, o, r, p2), ghost = p2.hidden;
+  const now = sim2.t, { c, d } = p2, foe = unit(sim2, want), foes2 = (sim3, o, r) => around(sim3, o, r, p2).filter((m3) => sim3.map.sees(o, m3)), ghost = p2.hidden;
   if (want && (!foe || foe.dead || dist(p2, foe) - fat(foe) > (a2.range ?? d.range) + 6)) return;
+  if (want && !sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
   if (poor(sim2, p2, a2)) return;
   p2.res = Math.min(100, p2.res - price(p2, a2) + (a2.gain ?? 0));
   const cd = p2.free ? RULES.gcd : Math.max(RULES.gcd, a2.cd);
@@ -11839,7 +11887,7 @@ function tickPlayer(sim2, p2, dt) {
     }
     return;
   }
-  if (p2.auto && !m3.owner && !p2.cast && !p2.held && now >= p2.swing && dist(p2, m3) < d.range + fat(m3)) {
+  if (p2.auto && !m3.owner && !p2.cast && !p2.held && now >= p2.swing && dist(p2, m3) < d.range + fat(m3) && sim2.map.sees(p2, m3)) {
     const w = WEAPONS[kindOf(p2)];
     p2.swing = now + d.swing / (1 + d.haste);
     sim2.near(p2, { t: "fx", k: "auto", cls: p2.c.cls, a: p2.id, b: m3.id, school: w.school });
@@ -12420,8 +12468,20 @@ var wet = (sim2, p2) => p2.y < sim2.map.sea - 0.8;
 var OFF = ["ab", "cast", "gather", "skin", "grave", "gadget"];
 var handsOn = (m3) => OFF.includes(m3.t) || m3.t === "tgt" && m3.auto;
 var onFoot = (sim2, p2, m3) => {
-  if (handsOn(m3)) dismount(sim2, p2);
+  if (handsOn(m3)) {
+    dismount(sim2, p2);
+    unwhistle(sim2, p2);
+  }
 };
+var unwhistle = (sim2, p2) => {
+  if (p2.cast?.id === "whistle") stopCast(sim2, p2);
+};
+function mountUp(sim2, p2, id) {
+  const k = MOUNTS[id];
+  p2.auto = false;
+  sim2.buff(p2, { id: "mount", mount: id, name: k.name, icon: k.icon, until: null, bad: false, s: { speed: k.speed } });
+  sim2.emit("used", p2, "mount", id, 1);
+}
 var mounts = {
   name: "mounts",
   join(sim2, p2) {
@@ -12432,6 +12492,7 @@ var mounts = {
     if (riding(p2)) d.mount = riding(p2);
   },
   struck(sim2, p2, n) {
+    unwhistle(sim2, p2);
     const k = MOUNTS[riding(p2)];
     if (k?.hold && n >= p2.d.maxHp * k.hold) {
       dismount(sim2, p2);
@@ -12445,6 +12506,7 @@ var mounts = {
   on: {
     ride(sim2, p2, m3) {
       const { c } = p2, id = m3.id ?? c.mount ?? c.mounts.at(-1), now = riding(p2);
+      if (p2.cast?.id === "whistle") return unwhistle(sim2, p2);
       if (now) {
         dismount(sim2, p2);
         if (id === now || !m3.id) return;
@@ -12455,11 +12517,12 @@ var mounts = {
       if (wet(sim2, p2)) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
       if (indoors(p2.x, p2.z)) return sim2.note(p2, ["Not underground", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430"]);
       if (p2.held || p2.pin || p2.cast || p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["You cannot mount now", "\u0421\u0435\u0433\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0435 \u043A\u0430\u0447\u0438\u0448"]);
-      const k = MOUNTS[id];
+      const k = MOUNTS[id], until = sim2.t + CALL;
       c.mount = id;
       p2.auto = false;
-      sim2.buff(p2, { id: "mount", mount: id, name: k.name, icon: k.icon, until: null, bad: false, s: { speed: k.speed } });
-      sim2.emit("used", p2, "mount", id, 1);
+      p2.next = null;
+      p2.cast = { id: "whistle", a: {}, x: p2.x, z: p2.z, until, next: until, every: CALL, run: () => mountUp(sim2, p2, id) };
+      sim2.near(p2, { t: "castbar", id: p2.id, ability: [`Calling ${k.name[0]}`, `\u0412\u0438\u043A\u0430\u0448: ${k.name[1]}`], mount: id, dur: CALL }, 60);
     },
     buymount(sim2, p2, { id }) {
       if (!has(MOUNTS, id) || p2.c.mounts.includes(id)) return;
@@ -13408,7 +13471,7 @@ var gadgets = {
 // src/sim/sites.js
 var rand = rng(5150);
 var taken = [...BOSSES.map((b) => [b.x, b.z, 60]), ...INSIDE.map((q) => [q.x, q.z, 50])];
-function spot2(zone, road, camp, keep) {
+function spot2(zone, road, camp, keep2) {
   const [cx, cz, rx, rz] = ZONES[zone].at ?? [0, 0, 380, 380];
   let last2 = null;
   for (let i = 0; i < 6e3; i++) {
@@ -13418,7 +13481,7 @@ function spot2(zone, road, camp, keep) {
     last2 = { x, z };
     if (CAMPS.every((c) => Math.hypot(c.x - x, c.z - z) > camp)) break;
   }
-  taken.push([last2.x, last2.z, keep]);
+  taken.push([last2.x, last2.z, keep2]);
   return last2;
 }
 var LAIRS = LEGENDS.filter((l) => l.zone !== void 0).map((l) => ({ id: l.id, ...spot2(l.zone, 45, 26, 90) }));
@@ -15158,6 +15221,7 @@ var KEY = process.env.NL_KEY;
 var ALONE = Number(process.env.NL_ALONE) || 300;
 var state = { t: "on" };
 var seen2 = Date.now();
+var keep = false;
 var stop2 = () => {
   save();
   process.exit(0);
@@ -15229,10 +15293,11 @@ var server = http.createServer((q, r) => {
   const url = q.url.split("?")[0];
   if (url === "/status") {
     r.writeHead(200, { "content-type": "application/json" });
-    r.end(JSON.stringify({ game: "severni-zemi", online: online2.size }));
+    r.end(JSON.stringify({ game: "severni-zemi", online: online2.size, w: sha(world2).slice(0, 12) }));
   } else if (url === "/host" && KEY && q.headers["x-nl-key"] === KEY && !q.headers["cf-connecting-ip"]) {
     seen2 = Date.now();
     r.writeHead(200, { "content-type": "application/json" });
+    keep = q.method === "POST" && q.headers["x-nl-keep"] === "1";
     r.end(JSON.stringify(state), q.method === "POST" ? stop2 : void 0);
   } else if (url === "/bug" && q.method === "POST") bug(q, r);
   else if (url === "/") {
@@ -15311,7 +15376,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "75592f561d") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "007b07b352") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
@@ -15359,20 +15424,49 @@ async function invite() {
   if (win && !fs.existsSync(local)) {
     console.log("\u041F\u044A\u0440\u0432\u043E \u043F\u0443\u0441\u043A\u0430\u043D\u0435: \u0438\u0437\u0442\u0435\u0433\u043B\u044F\u043C cloudflared \u043E\u0442 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u043D\u0430 Cloudflare \u0432 GitHub, \u043E\u043A\u043E\u043B\u043E 55 MB...");
     tell4({ t: "load" });
-    const f = await fetch("https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe");
-    if (!f.ok) throw Error(`HTTP ${f.status}`);
-    fs.writeFileSync(local + ".tmp", Buffer.from(await f.arrayBuffer()));
+    const f2 = await fetch("https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe");
+    if (!f2.ok) throw Error(`HTTP ${f2.status}`);
+    fs.writeFileSync(local + ".tmp", Buffer.from(await f2.arrayBuffer()));
     fs.renameSync(local + ".tmp", local);
   }
   console.log("\u041F\u0440\u0430\u0432\u044F \u043B\u0438\u043D\u043A \u0437\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435...");
   tell4({ t: "link" });
-  const t = spawn2(fs.existsSync(local) ? local : "cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`], { stdio: ["ignore", "ignore", "pipe"], windowsHide: true });
-  let out2 = "", url;
-  t.stderr.on("data", (d) => {
-    if (url) return;
-    out2 += d;
-    url = /https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/.exec(out2)?.[0];
+  const note = path2.join(DATA, "tunnel.json"), log = path2.join(DATA, "tunnel.log"), alive2 = (pid) => {
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  let was;
+  try {
+    was = JSON.parse(fs.readFileSync(note, "utf8"));
+  } catch {
+  }
+  if (KEY && was?.port === PORT && alive2(was.pid)) {
+    for (let i = 0; i < 3; i++) if (await fetch(was.url + "/status", { signal: AbortSignal.timeout(5e3) }).then((r) => r.json()).then((s4) => s4.w === sha(world2).slice(0, 12), () => false)) {
+      tell4({ t: "link", url: was.url });
+      return guard2(was.pid);
+    }
+    if (win && execFileSync2("tasklist", ["/FI", `PID eq ${was.pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8", windowsHide: true }).includes("cloudflared")) try {
+      process.kill(was.pid);
+    } catch {
+    }
+  }
+  const f = fs.openSync(log, "w"), t = spawn2(fs.existsSync(local) ? local : "cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`], { stdio: ["ignore", "ignore", f], windowsHide: true, detached: !!KEY });
+  fs.closeSync(f);
+  t.on("error", (e) => {
+    console.error("cloudflared \u043D\u0435 \u0442\u0440\u044A\u0433\u043D\u0430:", e.message);
+    tell4({ t: "nolink" });
+  });
+  if (!t.pid) return;
+  t.unref();
+  const look = setInterval(() => {
+    const url = /https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/.exec(fs.readFileSync(log, "utf8"))?.[0];
     if (!url) return;
+    clearInterval(look);
+    if (KEY) fs.writeFileSync(note, JSON.stringify({ pid: t.pid, url, port: PORT }));
     tell4({ t: "link", url });
     console.log(`
   \u041B\u0418\u041D\u041A \u0417\u0410 \u041F\u0420\u0418\u042F\u0422\u0415\u041B\u0418\u0422\u0415:  ${url}
@@ -15382,18 +15476,29 @@ async function invite() {
 `);
     if (win) spawn2("clip", { stdio: ["pipe", "ignore", "ignore"], windowsHide: true }).on("error", () => {
     }).stdin.end(url);
-  });
-  t.on("error", (e) => {
-    console.error("cloudflared \u043D\u0435 \u0442\u0440\u044A\u0433\u043D\u0430:", e.message);
-    tell4({ t: "nolink" });
-  });
-  t.on("exit", (c) => {
-    if (c === null) return;
-    tell4({ t: "nolink" });
-    console.log(url ? "\u0412\u0440\u044A\u0437\u043A\u0430\u0442\u0430 \u0437\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u043F\u0440\u0435\u043A\u044A\u0441\u043D\u0430, \u043F\u0440\u0430\u0432\u044F \u043D\u043E\u0432 \u043B\u0438\u043D\u043A..." : `\u041D\u044F\u043C\u0430 \u0432\u0440\u044A\u0437\u043A\u0430 \u0441 Cloudflare, \u043E\u043F\u0438\u0442\u0432\u0430\u043C \u043F\u0430\u043A \u0441\u043B\u0435\u0434 \u043C\u0430\u043B\u043A\u043E.
-${out2.trim().split("\n").at(-1)}`);
-    setTimeout(() => invite().catch(() => {
-    }), 1e4);
-  });
-  process.on("exit", () => t.kill());
+  }, 300);
+  guard2(t.pid, () => clearInterval(look));
+  function guard2(pid, end4) {
+    const off = () => {
+      if (!keep) {
+        try {
+          process.kill(pid);
+        } catch {
+        }
+        fs.rmSync(note, { force: true });
+      }
+    };
+    process.on("exit", off);
+    const beat = setInterval(() => {
+      if (alive2(pid)) return;
+      clearInterval(beat);
+      end4?.();
+      process.off("exit", off);
+      fs.rmSync(note, { force: true });
+      tell4({ t: "nolink" });
+      console.log("\u0412\u0440\u044A\u0437\u043A\u0430\u0442\u0430 \u0437\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u043F\u0440\u0435\u043A\u044A\u0441\u043D\u0430, \u043F\u0440\u0430\u0432\u044F \u043D\u043E\u0432 \u043B\u0438\u043D\u043A...");
+      setTimeout(() => invite().catch(() => {
+      }), 1e4);
+    }, 2e3);
+  }
 }
