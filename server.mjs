@@ -2368,7 +2368,7 @@ var require_websocket = __commonJS({
     var net = __require("net");
     var querystring = __require("querystring");
     var tls = __require("tls");
-    var { randomBytes: randomBytes2, createHash } = __require("crypto");
+    var { randomBytes: randomBytes2, createHash: createHash2 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -3075,7 +3075,7 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest = createHash("sha1").update(key + GUID).digest("base64");
+        const digest = createHash2("sha1").update(key + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -3460,7 +3460,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http2 = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash } = __require("crypto");
+    var { createHash: createHash2 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -3774,7 +3774,7 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest = createHash("sha1").update(key + GUID).digest("base64");
+        const digest = createHash2("sha1").update(key + GUID).digest("base64");
         const headers = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
@@ -3869,7 +3869,7 @@ import os from "node:os";
 import { spawn as spawn2 } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { promisify } from "node:util";
-import { scrypt, randomBytes, timingSafeEqual } from "node:crypto";
+import { scrypt, randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 // node_modules/ws/wrapper.mjs
@@ -12470,6 +12470,20 @@ var party = {
   }
 };
 
+// src/sim/inspect.js
+var SEE = 40;
+var inspect = {
+  name: "inspect",
+  on: {
+    inspect(sim2, p2, { id }) {
+      const q = sim2.players.get(id);
+      if (!q || q === p2) return;
+      if (dist(p2, q) > SEE) return sim2.note(p2, [`${q.c.name} is too far away`, `${q.c.name} \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u0434\u0430\u043B\u0435\u0447`]);
+      p2.send({ t: "inspect", id: q.id, name: q.c.name, cls: q.c.cls, lvl: q.c.lvl, eq: q.c.eq });
+    }
+  }
+};
+
 // src/data/chests.js
 var LOCKED = { key: "raskovnik", loot: "chestGold", range: 3.5, rest: 45 * 6e4, name: ["Locked Chest", "\u0417\u0430\u043A\u043B\u044E\u0447\u0435\u043D \u0441\u0430\u043D\u0434\u044A\u043A"] };
 
@@ -14473,7 +14487,7 @@ var gestures = {
 // src/sim/sim.js
 var VIEW = 95;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, quests, paths, trade, party, duel, places, events, chests, mounts, legends, favor, curses, gadgets, secrets, bank, market, daily, gestures, feats];
+var PARTS2 = [hero, combat, ai, basics, house, items, craft, quests, paths, trade, party, duel, inspect, places, events, chests, mounts, legends, favor, curses, gadgets, secrets, bank, market, daily, gestures, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -14792,11 +14806,13 @@ var kdf = promisify(scrypt);
 var db = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { world: null, users: {} };
 var users = new Map(Object.entries(db.users));
 var admin = db.admin ?? Object.keys(db.users).find((k) => !/^\d+$/.test(k)) ?? Object.keys(db.users)[0];
+var world2 = db.id ?? randomBytes(8).toString("hex");
+var sha = (k) => createHash("sha256").update(k).digest("hex");
 var sim = new Sim(db.world);
 var online = /* @__PURE__ */ new Map();
 function save() {
   for (const p2 of online.values()) sim.store(p2);
-  fs.writeFileSync(FILE + ".tmp", JSON.stringify({ world: sim.save(), admin, users: Object.fromEntries(users) }));
+  fs.writeFileSync(FILE + ".tmp", JSON.stringify({ id: world2, world: sim.save(), admin, users: Object.fromEntries(users) }));
   fs.renameSync(FILE + ".tmp", FILE);
 }
 setInterval(save, 3e4);
@@ -14861,6 +14877,16 @@ setInterval(() => tries.clear(), 6e4);
 async function login(m3, ip, far) {
   const name = String(m3.name ?? "").trim(), pass = String(m3.pass ?? ""), key = name.toLowerCase();
   if (!/^[\p{L}\p{N}_-]{2,16}$/u.test(name)) throw "\u0418\u043C\u0435\u0442\u043E \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043E\u0442 2 \u0434\u043E 16 \u0431\u0443\u043A\u0432\u0438 \u0438\u043B\u0438 \u0446\u0438\u0444\u0440\u0438, \u0431\u0435\u0437 \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0438.";
+  if (typeof m3.key === "string") {
+    if ((tries.get(ip) ?? 0) >= 8) throw "\u0422\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043E\u043F\u0438\u0442\u0438. \u0418\u0437\u0447\u0430\u043A\u0430\u0439 \u0435\u0434\u043D\u0430 \u043C\u0438\u043D\u0443\u0442\u0430.";
+    const u2 = users.get(key);
+    if (!u2?.keys?.includes(sha(m3.key))) {
+      tries.set(ip, (tries.get(ip) ?? 0) + 1);
+      throw ["This server does not recognise the saved login. Check the link or enter the password.", "\u0422\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430 \u0437\u0430\u043F\u0430\u0437\u0435\u043D\u0438\u044F \u0432\u0445\u043E\u0434. \u041F\u0440\u043E\u0432\u0435\u0440\u0438 \u043B\u0438\u043D\u043A\u0430 \u0438\u043B\u0438 \u043D\u0430\u043F\u0438\u0448\u0438 \u043F\u0430\u0440\u043E\u043B\u0430\u0442\u0430."];
+    }
+    online.get(key)?.quit();
+    return [key, u2.char];
+  }
   if (pass.length < 4 || pass.length > 72) throw "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043F\u043E\u043D\u0435 4 \u0437\u043D\u0430\u043A\u0430.";
   if ((tries.get(ip) ?? 0) >= 8) throw "\u0422\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043E\u043F\u0438\u0442\u0438. \u0418\u0437\u0447\u0430\u043A\u0430\u0439 \u0435\u0434\u043D\u0430 \u043C\u0438\u043D\u0443\u0442\u0430.";
   let u = users.get(key);
@@ -14879,7 +14905,10 @@ async function login(m3, ip, far) {
     throw "\u0413\u0440\u0435\u0448\u043D\u0430 \u043F\u0430\u0440\u043E\u043B\u0430 \u0438\u043B\u0438 \u0438\u043C\u0435\u0442\u043E \u0435 \u0437\u0430\u0435\u0442\u043E.";
   }
   online.get(key)?.quit();
-  return [key, u.char];
+  const pin = randomBytes(24).toString("base64url");
+  u.keys = [sha(pin), ...u.keys ?? []].slice(0, 5);
+  save();
+  return [key, u.char, pin];
 }
 wss.on("connection", (ws, req) => {
   let p2 = null, key, busy2 = false, count3 = 0;
@@ -14904,12 +14933,13 @@ wss.on("connection", (ws, req) => {
     if (m3?.t !== "login" || busy2) return;
     busy2 = true;
     try {
-      let char;
-      [key, char] = await login(m3, ip, !!req.headers["cf-connecting-ip"]);
+      let char, pin;
+      [key, char, pin] = await login(m3, ip, !!req.headers["cf-connecting-ip"]);
       if (ws.readyState !== 1) return;
+      send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online.set(key, p2);
-      if (m3.build !== "e2af7b962b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "1befc0a7b7") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online.get(key) !== p2) return;
         online.delete(key);
@@ -14917,8 +14947,9 @@ wss.on("connection", (ws, req) => {
         ws.close(4001);
       };
     } catch (e) {
-      if (typeof e !== "string") console.error(e);
-      send({ t: "refused", text: typeof e === "string" ? e : "\u0413\u0440\u0435\u0448\u043A\u0430 \u0432 \u0441\u044A\u0440\u0432\u044A\u0440\u0430." });
+      const own = typeof e === "string" || Array.isArray(e);
+      if (!own) console.error(e);
+      send({ t: "refused", text: own ? e : "\u0413\u0440\u0435\u0448\u043A\u0430 \u0432 \u0441\u044A\u0440\u0432\u044A\u0440\u0430." });
     }
     busy2 = false;
   });
