@@ -4803,7 +4803,7 @@ var LEGENDS = [
     icon: "wolf-howl",
     relic: "hunter",
     where: ["No lair. He walks only at night and finds you himself.", "\u041D\u044F\u043C\u0430 \u0431\u044A\u0440\u043B\u043E\u0433\u0430. \u0411\u0440\u043E\u0434\u0438 \u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C \u0438 \u0441\u0430\u043C \u0442\u0435 \u043D\u0430\u043C\u0438\u0440\u0430."],
-    hint: ["He hates firelight: near a campfire or a torch he is slow and weak.", "\u041C\u0440\u0430\u0437\u0438 \u043E\u0433\u044A\u043D\u044F: \u0434\u043E \u043E\u0433\u043D\u0438\u0449\u0435 \u0438\u043B\u0438 \u0444\u0430\u043A\u043B\u0430 \u0435 \u0431\u0430\u0432\u0435\u043D \u0438 \u0441\u043B\u0430\u0431."],
+    hint: ["He hates firelight. In the dark nothing hurts him; near a campfire or a torch he is slow and weak.", "\u041C\u0440\u0430\u0437\u0438 \u043E\u0433\u044A\u043D\u044F. \u0412 \u0442\u044A\u043C\u043D\u043E\u0442\u043E \u043D\u0438\u0449\u043E \u043D\u0435 \u0433\u043E \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430, \u0430 \u0434\u043E \u043E\u0433\u043D\u0438\u0449\u0435 \u0438\u043B\u0438 \u0444\u0430\u043A\u043B\u0430 \u0435 \u0431\u0430\u0432\u0435\u043D \u0438 \u0441\u043B\u0430\u0431."],
     tale: ["He gave the Watch his daylight. Since then he has hunted the sun every night and never seen it rise.", "\u0414\u0430\u0434\u0435 \u043D\u0430 \u0421\u0442\u0440\u0430\u0436\u0430\u0442\u0430 \u0434\u043D\u0435\u0432\u043D\u0430\u0442\u0430 \u0441\u0438 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430. \u041E\u0442\u0442\u043E\u0433\u0430\u0432\u0430 \u0432\u0441\u044F\u043A\u0430 \u043D\u043E\u0449 \u0433\u043E\u043D\u0438 \u0441\u043B\u044A\u043D\u0446\u0435\u0442\u043E \u0438 \u043D\u0438\u0442\u043E \u0432\u0435\u0434\u043D\u044A\u0436 \u043D\u0435 \u0435 \u0432\u0438\u0434\u044F\u043B \u0438\u0437\u0433\u0440\u0435\u0432\u0430."]
   },
   {
@@ -4823,7 +4823,7 @@ var LEGENDS = [
     icon: "tornado",
     relic: "hala",
     where: ["White Coast", "\u0411\u0435\u043B\u0438\u044F \u0431\u0440\u044F\u0433"],
-    hint: ["She feeds on empty air. Stand close to her, or she will heal.", "\u0425\u0440\u0430\u043D\u0438 \u0441\u0435 \u0441 \u043F\u0440\u0430\u0437\u043D\u0438\u044F \u0432\u044A\u0437\u0434\u0443\u0445. \u0421\u0442\u043E\u0439 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u043D\u0435\u044F, \u0438\u043D\u0430\u0447\u0435 \u0441\u0435 \u043B\u0435\u043A\u0443\u0432\u0430."],
+    hint: ["She feeds on empty air. When the eye of the storm opens, everyone must stand right beside her. Then she chokes and can be hurt.", "\u0425\u0440\u0430\u043D\u0438 \u0441\u0435 \u0441 \u043F\u0440\u0430\u0437\u043D\u0438\u044F \u0432\u044A\u0437\u0434\u0443\u0445. \u0429\u043E\u043C \u0441\u0435 \u043E\u0442\u0432\u043E\u0440\u0438 \u043E\u043A\u043E\u0442\u043E \u043D\u0430 \u0431\u0443\u0440\u044F\u0442\u0430, \u0432\u0441\u0438\u0447\u043A\u0438 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0430 \u043F\u043B\u044A\u0442\u043D\u043E \u0434\u043E \u043D\u0435\u044F. \u0422\u043E\u0433\u0430\u0432\u0430 \u0441\u0435 \u0437\u0430\u0434\u0430\u0432\u044F \u0438 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0431\u044A\u0434\u0435 \u043D\u0430\u0440\u0430\u043D\u0435\u043D\u0430."],
     tale: ["She gave the Watch the feeling of being full. She has eaten every storm since, and is still hungry.", "\u0414\u0430\u0434\u0435 \u043D\u0430 \u0421\u0442\u0440\u0430\u0436\u0430\u0442\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u043E\u0442\u043E, \u0447\u0435 \u0435 \u0441\u0438\u0442\u0430. \u041E\u0442\u0442\u043E\u0433\u0430\u0432\u0430 \u0438\u0437\u044F\u0436\u0434\u0430 \u0432\u0441\u044F\u043A\u0430 \u0431\u0443\u0440\u044F \u0438 \u043E\u0449\u0435 \u0435 \u0433\u043B\u0430\u0434\u043D\u0430."]
   },
   {
@@ -4833,7 +4833,7 @@ var LEGENDS = [
     icon: "stone-tower",
     relic: "talasum",
     where: ["Misty Swamps", "\u041C\u044A\u0433\u043B\u0438\u0432\u0438\u0442\u0435 \u0431\u043B\u0430\u0442\u0430"],
-    hint: ["His stone opens only after he strikes the ground. Hit him then.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u043C\u0443 \u0441\u0435 \u043E\u0442\u0432\u0430\u0440\u044F \u0441\u0430\u043C\u043E \u0441\u043B\u0435\u0434 \u043A\u0430\u0442\u043E \u0443\u0434\u0430\u0440\u0438 \u0437\u0435\u043C\u044F\u0442\u0430. \u0422\u043E\u0433\u0430\u0432\u0430 \u0433\u043E \u0431\u0438\u0439."],
+    hint: ["His stone opens only when he strikes the ground and hits nobody. Lure the blow, step out of the circle, then strike.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u043C\u0443 \u0441\u0435 \u043E\u0442\u0432\u0430\u0440\u044F \u0441\u0430\u043C\u043E \u0430\u043A\u043E \u0443\u0434\u0430\u0440\u0438 \u0437\u0435\u043C\u044F\u0442\u0430 \u0438 \u043D\u0435 \u0443\u043B\u0443\u0447\u0438 \u043D\u0438\u043A\u043E\u0433\u043E. \u041F\u0440\u0438\u043C\u0430\u043C\u0438 \u0443\u0434\u0430\u0440\u0430, \u0438\u0437\u043B\u0435\u0437 \u043E\u0442 \u043A\u0440\u044A\u0433\u0430 \u0438 \u0442\u043E\u0433\u0430\u0432\u0430 \u0431\u0438\u0439."],
     tale: ["A mason walled his shadow into the first bridge, so that it would hold. He gave the Watch his shape, and holds it still.", "\u0417\u0438\u0434\u0430\u0440 \u0432\u0433\u0440\u0430\u0434\u0438\u043B \u0441\u044F\u043D\u043A\u0430\u0442\u0430 \u043C\u0443 \u0432 \u043F\u044A\u0440\u0432\u0438\u044F \u043C\u043E\u0441\u0442, \u0437\u0430 \u0434\u0430 \u043D\u0435 \u043F\u0430\u0434\u043D\u0435. \u0414\u0430\u0434\u0435 \u043D\u0430 \u0421\u0442\u0440\u0430\u0436\u0430\u0442\u0430 \u043E\u0431\u043B\u0438\u043A\u0430 \u0441\u0438 \u0438 \u043E\u0449\u0435 \u0434\u044A\u0440\u0436\u0438 \u043C\u043E\u0441\u0442\u0430."]
   },
   {
@@ -4843,7 +4843,7 @@ var LEGENDS = [
     icon: "carnival-mask",
     relic: "kuker",
     where: ["Stone Ridge", "\u041A\u0430\u043C\u0435\u043D\u043D\u0438\u044F \u0445\u0440\u0435\u0431\u0435\u0442"],
-    hint: ["Behind the wooden mask magic hurts him. Behind the iron one only steel and arrows do. He changes them as he dances.", "\u0417\u0430\u0434 \u0434\u044A\u0440\u0432\u0435\u043D\u0430\u0442\u0430 \u043C\u0430\u0441\u043A\u0430 \u0433\u043E \u0431\u043E\u043B\u0438 \u043E\u0442 \u043C\u0430\u0433\u0438\u044F. \u0417\u0430\u0434 \u0436\u0435\u043B\u044F\u0437\u043D\u0430\u0442\u0430 \u0441\u0430\u043C\u043E \u043E\u0442 \u0441\u0442\u043E\u043C\u0430\u043D\u0430 \u0438 \u0441\u0442\u0440\u0435\u043B\u0438. \u0421\u043C\u0435\u043D\u044F \u0433\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0438\u0433\u0440\u0430\u0435."],
+    hint: ["Behind the wooden mask only magic hurts him. Behind the iron one only steel and arrows do. The wrong blow heals him, so hold your hand.", "\u0417\u0430\u0434 \u0434\u044A\u0440\u0432\u0435\u043D\u0430\u0442\u0430 \u043C\u0430\u0441\u043A\u0430 \u0433\u043E \u0431\u043E\u043B\u0438 \u0441\u0430\u043C\u043E \u043E\u0442 \u043C\u0430\u0433\u0438\u044F. \u0417\u0430\u0434 \u0436\u0435\u043B\u044F\u0437\u043D\u0430\u0442\u0430 \u0441\u0430\u043C\u043E \u043E\u0442 \u0441\u0442\u043E\u043C\u0430\u043D\u0430 \u0438 \u0441\u0442\u0440\u0435\u043B\u0438. \u0413\u0440\u0435\u0448\u043D\u0438\u044F\u0442 \u0443\u0434\u0430\u0440 \u0433\u043E \u043B\u0435\u043A\u0443\u0432\u0430, \u0437\u0430\u0442\u043E\u0432\u0430 \u0441\u043F\u0440\u0438 \u0440\u044A\u043A\u0430\u0442\u0430 \u0441\u0438."],
     tale: ["He gave the Watch his name. He has worn a thousand faces since and tried each one, in case it was his.", "\u0414\u0430\u0434\u0435 \u043D\u0430 \u0421\u0442\u0440\u0430\u0436\u0430\u0442\u0430 \u0438\u043C\u0435\u0442\u043E \u0441\u0438. \u041E\u0442\u0442\u043E\u0433\u0430\u0432\u0430 \u0435 \u0441\u043C\u0435\u043D\u0438\u043B \u0445\u0438\u043B\u044F\u0434\u0430 \u043B\u0438\u0446\u0430 \u0438 \u0435 \u043F\u0440\u043E\u0431\u0432\u0430\u043B \u0432\u0441\u044F\u043A\u043E, \u0434\u0430 \u043D\u0435 \u0431\u0438 \u0434\u0430 \u0435 \u043D\u0435\u0433\u043E\u0432\u043E\u0442\u043E."]
   },
   {
@@ -4853,7 +4853,7 @@ var LEGENDS = [
     icon: "plague-doctor-profile",
     relic: "chuma",
     where: ["Red Forest", "\u0427\u0435\u0440\u0432\u0435\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430"],
-    hint: ["She finds those who stand still. Keep moving between your blows.", "\u041D\u0430\u043C\u0438\u0440\u0430 \u043E\u043D\u0435\u0437\u0438, \u043A\u043E\u0438\u0442\u043E \u0441\u0442\u043E\u044F\u0442 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u0414\u0432\u0438\u0436\u0438 \u0441\u0435 \u043C\u0435\u0436\u0434\u0443 \u0443\u0434\u0430\u0440\u0438\u0442\u0435."],
+    hint: ["She finds those who stand still, and while she has found someone nothing hurts her. Everyone must keep moving.", "\u041D\u0430\u043C\u0438\u0440\u0430 \u043E\u043D\u0435\u0437\u0438, \u043A\u043E\u0438\u0442\u043E \u0441\u0442\u043E\u044F\u0442 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E, \u0438 \u0434\u043E\u043A\u0430\u0442\u043E \u0435 \u043D\u0430\u043C\u0435\u0440\u0438\u043B\u0430 \u043D\u044F\u043A\u043E\u0433\u043E, \u043D\u0438\u0449\u043E \u043D\u0435 \u044F \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430. \u0412\u0441\u0438\u0447\u043A\u0438 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0435 \u0434\u0432\u0438\u0436\u0430\u0442."],
     tale: ["She gave the Watch her touch. She only wanted to be let in from the cold, and every door she knocked on fell silent.", "\u0414\u0430\u0434\u0435 \u043D\u0430 \u0421\u0442\u0440\u0430\u0436\u0430\u0442\u0430 \u0434\u043E\u043F\u0438\u0440\u0430 \u0441\u0438. \u0418\u0441\u043A\u0430\u043B\u0430 \u0435 \u0441\u0430\u043C\u043E \u0434\u0430 \u044F \u043F\u0443\u0441\u043D\u0430\u0442 \u043D\u0430 \u0442\u043E\u043F\u043B\u043E, \u0430 \u0432\u0441\u044F\u043A\u0430 \u0432\u0440\u0430\u0442\u0430, \u043D\u0430 \u043A\u043E\u044F\u0442\u043E \u0435 \u043F\u043E\u0447\u0443\u043A\u0430\u043B\u0430, \u0435 \u0437\u0430\u043C\u043B\u044A\u043A\u0432\u0430\u043B\u0430."]
   },
   {
@@ -4863,7 +4863,7 @@ var LEGENDS = [
     icon: "dragon-head",
     relic: "zmey",
     where: ["Ashen Lands", "\u041F\u0435\u043F\u0435\u043B\u043D\u0438\u0442\u0435 \u0437\u0435\u043C\u0438"],
-    hint: ["His fire grows without end. Interrupt his breath and it goes out.", "\u041E\u0433\u044A\u043D\u044F\u0442 \u043C\u0443 \u0440\u0430\u0441\u0442\u0435 \u0431\u0435\u0437 \u043A\u0440\u0430\u0439. \u041F\u0440\u0435\u043A\u044A\u0441\u043D\u0438 \u0434\u044A\u0445\u0430 \u043C\u0443 \u0438 \u0449\u0435 \u0443\u0433\u0430\u0441\u043D\u0435."],
+    hint: ["His fire shields him and grows without end. Interrupt his breath and it goes out for a while.", "\u041E\u0433\u044A\u043D\u044F\u0442 \u0433\u043E \u043F\u0430\u0437\u0438 \u0438 \u0440\u0430\u0441\u0442\u0435 \u0431\u0435\u0437 \u043A\u0440\u0430\u0439. \u041F\u0440\u0435\u043A\u044A\u0441\u043D\u0438 \u0434\u044A\u0445\u0430 \u043C\u0443 \u0438 \u0449\u0435 \u0443\u0433\u0430\u0441\u043D\u0435 \u0437\u0430 \u043C\u0430\u043B\u043A\u043E."],
     tale: ["He gave the Watch his heart, and with it a girl from the valley whom he had promised to come back to. He still keeps the fire lit for her.", "\u0414\u0430\u0434\u0435 \u043D\u0430 \u0421\u0442\u0440\u0430\u0436\u0430\u0442\u0430 \u0441\u044A\u0440\u0446\u0435\u0442\u043E \u0441\u0438, \u0430 \u0441 \u043D\u0435\u0433\u043E \u0438 \u043C\u043E\u043C\u0438\u0447\u0435\u0442\u043E \u043E\u0442 \u0434\u043E\u043B\u0438\u043D\u0430\u0442\u0430, \u043F\u0440\u0438 \u043A\u043E\u0435\u0442\u043E \u0435 \u043E\u0431\u0435\u0449\u0430\u043B \u0434\u0430 \u0441\u0435 \u0432\u044A\u0440\u043D\u0435. \u041E\u0449\u0435 \u043F\u0430\u0437\u0438 \u043E\u0433\u044A\u043D\u044F \u0437\u0430\u043F\u0430\u043B\u0435\u043D \u0437\u0430 \u043D\u0435\u044F."]
   }
 ];
@@ -4874,32 +4874,36 @@ var LEGEND = {
   relic: 0.12,
   met: 45,
   // секунди до връщането; шанс за реликва след първата; от колко метра героят я е видял
-  hunter: { lvl: 8, min: 14, over: 5, chance: 0.6, near: [60, 85] },
-  // от кое ниво те търси, най-ниското му ниво, с колко е над теб, шанс на нощ, на какво разстояние идва
+  hunter: { lvl: 8, min: 14, over: 5, chance: 0.6, near: [60, 85], real: { chance: 0.35, min: 20, over: 8, hp: 1.8, dmg: 1.35 } },
+  // от кое ниво те търси, най-ниското му ниво, с колко е над теб, шанс на нощ, на какво разстояние идва; нощем идва само сянката му, а който я е победил, понякога среща истинския (real)
+  guard: { taken: -0.9, dealt: 0.35, heal: 4e-3 },
+  // докато тактиката не е намерена: почти нищо не я наранява, удря по-силно и се лекува с такъв дял от живота в секунда
   fire: { r: 9, speed: -0.35, dealt: -0.3, taken: 0.2 },
-  cubs: { taken: -0.75, every: 40 },
-  hunger: { r: 9, heal: 0.012 },
-  // дял от живота на секунда, ако никой не е близо
-  stone: { taken: -0.65, open: 6, crack: 0.35 },
-  masks: { every: 12, hard: 0.3, soft: 1.2 },
-  plague: { still: 3, move: 1.2, hit: [6, 0.8] },
-  // секунди на място, колко метра се броят за мърдане, отровата
-  heat: { every: 5, step: 0.06, max: 0.6 },
+  cubs: { every: 40 },
+  hunger: { open: 10, taken: 0.15 },
+  // секунди задавена, ако окото на бурята не хване никого, а някой е бил вътре
+  stone: { open: 7, taken: 0.35 },
+  // секунди пукнат, ако ударът по земята не улучи никого
+  masks: { every: 12, hard: -1.2, soft: 1.3 },
+  // под 0: грешният удар лекува
+  plague: { still: 3, move: 1.2, hit: [6, 0.8], found: 6 },
+  // секунди на място, колко метра се броят за мърдане, отровата, колко още е неуязвима, щом намери някого
+  heat: { every: 5, step: 0.06, max: 0.6, open: 9, taken: 0.1 },
   xp: 4,
   coin: 400
   // опит: колкото толкова боса; мед на ниво при първа победа
 };
 var s = (id, en, bg, icon, o) => ({ id, name: [en, bg], icon, mult: 1, min: 0, max: 45, ...o });
-var legend = (o) => ({ boss: 1, legend: 1, speed: 5.4, aggro: 14, phases: [0.66, 0.33], rage: { dealt: 0.2, haste: 0.25 }, hp: 8, dmg: 1.2, ...o });
+var legend = (o) => ({ boss: 1, legend: 1, speed: 5.4, aggro: 14, phases: [0.66, 0.33], rage: { dealt: 0.2, haste: 0.25 }, hp: 12, dmg: 1.3, ...o });
 var LEGEND_MOBS = {
-  leg_hunter: legend({ name: ["Vargash, the Night Hunter", "\u0412\u0430\u0440\u0433\u0430\u0448, \u041D\u043E\u0449\u043D\u0438\u044F\u0442 \u043B\u043E\u0432\u0435\u0446"], lvl: [25, 25], speed: 7, aggro: 0, sight: 110, dodge: 0.08, hp: 7, dmg: 1.45, weak: { fire: 1.3, holy: 1.3 }, loot: { fang: [4, 6, 1], essence: [2, 4, 1] }, skills: [
+  leg_hunter: legend({ name: ["Vargash, the Night Hunter", "\u0412\u0430\u0440\u0433\u0430\u0448, \u041D\u043E\u0449\u043D\u0438\u044F\u0442 \u043B\u043E\u0432\u0435\u0446"], lvl: [25, 25], speed: 7, aggro: 0, sight: 110, dodge: 0.08, hp: 10, dmg: 1.5, weak: { fire: 1.3, holy: 1.3 }, loot: { fang: [4, 6, 1], essence: [2, 4, 1] }, skills: [
     s("hunter_leap", "Out of the Dark", "\u041E\u0442 \u0442\u044A\u043C\u043D\u043E\u0442\u043E", "fangs", { cast: 0.9, at: "foe", r: 3.2, leap: 1, mult: 1.8, every: 7, first: 1, min: 4, max: 30, fx: { bleed: [8, 1.5] } }),
     s("hunter_ring", "Circling Hunt", "\u041E\u0431\u043A\u0440\u044A\u0436\u0430\u0432\u0430\u043D\u0435", "paw-print", { cast: 1.6, at: "self", r: 11, inner: 3.2, mult: 2.2, every: 14, first: 7, max: 11 }),
     s("hunter_howl", "Howl Without a Moon", "\u0412\u043E\u0439 \u0431\u0435\u0437 \u043B\u0443\u043D\u0430", "wolf-howl", { cast: 2.2, at: "self", r: 14, kick: 1, mult: 0.6, every: 24, first: 12, max: 14, phase: 1, fx: { weak: [8, { dealt: -0.2 }], slow: [5, { speed: -0.4 }] } }),
     s("hunter_storm", "A Hundred Fangs", "\u0421\u0442\u043E \u0437\u044A\u0431\u0430", "fangs", { cast: 1.3, at: "many", n: 9, r: 2.6, school: "shadow", mult: 1.5, phase: 2, every: 10, first: 0 })
   ] }),
   leg_bear: legend({ name: ["Grandmother Bear", "\u0411\u0430\u0431\u0430 \u041C\u0435\u0446\u0430"], lvl: [15, 15], weak: { fire: 1.15 }, skin: [6, 9], loot: { meat: [6, 9, 1], heart: [1, 1, 1] }, skills: [
-    s("bearmother_call", "Come, Little Ones", "\u0415\u043B\u0430\u0442\u0435, \u043C\u0430\u043B\u043A\u0438\u0442\u0435", "polar-bear", { cast: 1.4, summon: ["bear", 2], phase: 1, once: 1 }),
+    s("bearmother_call", "Come, Little Ones", "\u0415\u043B\u0430\u0442\u0435, \u043C\u0430\u043B\u043A\u0438\u0442\u0435", "polar-bear", { cast: 1.4, summon: ["bear", 2], once: 1, first: 2 }),
     s("bearmother_swipe", "Paw Like a Millstone", "\u041B\u0430\u043F\u0430 \u043A\u0430\u0442\u043E \u0432\u043E\u0434\u0435\u043D\u0438\u0447\u0435\u043D \u043A\u0430\u043C\u044A\u043A", "claw-slashes", { cast: 1.3, at: "front", r: 5, mult: 2.1, every: 8, first: 3, max: 7 }),
     s("bearmother_fall", "Forest Falls", "\u0413\u043E\u0440\u0430\u0442\u0430 \u043F\u0430\u0434\u0430", "quake-stomp", { cast: 1.7, at: "self", r: 8, mult: 2, every: 14, first: 8, max: 8, fx: { stun: [1] } }),
     s("bearmother_charge", "Charge", "\u0429\u0443\u0440\u043C", "paw-print", { cast: 1.2, at: "foe", r: 3.5, leap: 1, mult: 1.7, every: 10, first: 1, min: 8 })
@@ -4928,7 +4932,7 @@ var LEGEND_MOBS = {
     s("chuma_rats", "Children of the Cellars", "\u0414\u0435\u0446\u0430\u0442\u0430 \u043D\u0430 \u043C\u0430\u0437\u0435\u0442\u0430\u0442\u0430", "shouting", { cast: 1.5, summon: ["cultist", 2], phase: 1, once: 1 }),
     s("chuma_mist", "Black Mist", "\u0427\u0435\u0440\u043D\u0430 \u043C\u044A\u0433\u043B\u0430", "poison", { cast: 1.6, at: "many", n: 10, r: 2.8, school: "nature", mult: 1.4, phase: 2, every: 10, first: 0, fx: { poison: [6, 0.8] } })
   ] }),
-  leg_zmey: legend({ name: ["Goryan, the Last Zmey", "\u0413\u043E\u0440\u044F\u043D, \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F\u0442 \u0437\u043C\u0435\u0439"], lvl: [40, 40], hp: 9, dmg: 1.25, parry: 0.06, weak: { fire: 0.4, frost: 1.2, water: 1.2 }, loot: { crown: [1, 2, 1], gem: [5, 8, 1], essence: [6, 9, 1] }, skills: [
+  leg_zmey: legend({ name: ["Goryan, the Last Zmey", "\u0413\u043E\u0440\u044F\u043D, \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F\u0442 \u0437\u043C\u0435\u0439"], lvl: [40, 40], hp: 13, dmg: 1.35, parry: 0.06, weak: { fire: 0.4, frost: 1.2, water: 1.2 }, loot: { crown: [1, 2, 1], gem: [5, 8, 1], essence: [6, 9, 1] }, skills: [
     s("zmey_breath", "Breath of the Hearth", "\u0414\u044A\u0445\u044A\u0442 \u043D\u0430 \u043E\u0433\u043D\u0438\u0449\u0435\u0442\u043E", "dragon-head", { cast: 2.4, bolt: 1, kick: 1, school: "fire", mult: 1.9, every: 13, first: 5, fx: { burn: [6, 0.6] } }),
     s("zmey_wings", "Beat of Wings", "\u0420\u0430\u0437\u043C\u0430\u0445 \u043D\u0430 \u043A\u0440\u0438\u043B\u0435", "feathered-wing", { cast: 1.6, at: "self", r: 9, school: "fire", mult: 2.2, every: 12, first: 3, max: 10 }),
     s("zmey_ring", "Threshing Floor", "\u0417\u043C\u0435\u0439\u0441\u043A\u043E \u0445\u0430\u0440\u043C\u0430\u043D\u0438\u0449\u0435", "fire-zone", { cast: 1.9, at: "self", r: 16, inner: 5, school: "fire", mult: 2.4, phase: 1, every: 17, first: 0, max: 20 }),
@@ -5004,12 +5008,12 @@ var RABBITS = [
 var stone = (zone, en, bg, about) => ({ zone, text: [en, bg], about });
 var STONES = [
   stone(0, "Before the Jarl there was a winter without an end. Seven came to stop it. We called them the First Watch.", "\u041F\u0440\u0435\u0434\u0438 \u044F\u0440\u043B\u0430 \u0438\u043C\u0430\u0448\u0435 \u0437\u0438\u043C\u0430 \u0431\u0435\u0437 \u043A\u0440\u0430\u0439. \u0421\u0435\u0434\u043C\u0438\u043D\u0430 \u0434\u043E\u0439\u0434\u043E\u0445\u0430 \u0434\u0430 \u044F \u0441\u043F\u0440\u0430\u0442. \u041D\u0430\u0440\u0435\u043A\u043E\u0445\u043C\u0435 \u0433\u0438 \u041F\u044A\u0440\u0432\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u0436\u0430."),
-  stone(0, "I gave away the day, so that yours would come back. If you hear me at night, light a fire. I cannot bear to see it. V.", "\u0414\u0430\u0434\u043E\u0445 \u0434\u0435\u043D\u044F, \u0437\u0430 \u0434\u0430 \u0441\u0435 \u0432\u044A\u0440\u043D\u0435 \u0432\u0430\u0448\u0438\u044F\u0442. \u0427\u0443\u0435\u0448 \u043B\u0438 \u043C\u0435 \u043D\u043E\u0449\u0435\u043C, \u0437\u0430\u043F\u0430\u043B\u0438 \u043E\u0433\u044A\u043D. \u041D\u0435 \u043C\u043E\u0433\u0430 \u0434\u0430 \u0433\u043E \u0433\u043B\u0435\u0434\u0430\u043C. \u0412.", "leg_hunter"),
+  stone(0, "I gave away the day, so that yours would come back. If you hear me at night, light a fire. In the dark no blade finds me. I cannot bear to see the flame. V.", "\u0414\u0430\u0434\u043E\u0445 \u0434\u0435\u043D\u044F, \u0437\u0430 \u0434\u0430 \u0441\u0435 \u0432\u044A\u0440\u043D\u0435 \u0432\u0430\u0448\u0438\u044F\u0442. \u0427\u0443\u0435\u0448 \u043B\u0438 \u043C\u0435 \u043D\u043E\u0449\u0435\u043C, \u0437\u0430\u043F\u0430\u043B\u0438 \u043E\u0433\u044A\u043D. \u0412 \u0442\u044A\u043C\u043D\u043E\u0442\u043E \u043D\u0438\u043A\u043E\u0435 \u043E\u0441\u0442\u0440\u0438\u0435 \u043D\u0435 \u043C\u0435 \u043D\u0430\u043C\u0438\u0440\u0430, \u0430 \u043F\u043B\u0430\u043C\u044A\u043A\u0430 \u043D\u0435 \u043C\u043E\u0433\u0430 \u0434\u0430 \u0433\u043B\u0435\u0434\u0430\u043C. \u0412.", "leg_hunter"),
   stone(1, "Do not touch her while the little ones stand beside her. She does not see what they are. She sees that they are hers.", "\u041D\u0435 \u044F \u0434\u043E\u043A\u043E\u0441\u0432\u0430\u0439, \u0434\u043E\u043A\u0430\u0442\u043E \u043C\u0430\u043B\u043A\u0438\u0442\u0435 \u0441\u0430 \u0434\u043E \u043D\u0435\u044F. \u0422\u044F \u043D\u0435 \u0432\u0438\u0436\u0434\u0430 \u043A\u0430\u043A\u0432\u043E \u0441\u0430. \u0412\u0438\u0436\u0434\u0430, \u0447\u0435 \u0441\u0430 \u043D\u0435\u0439\u043D\u0438.", "leg_bear"),
   stone(2, "They bound Winter with seven gifts. A gift is a knot. Whoever takes one back unties it a little.", "\u0412\u044A\u0440\u0437\u0430\u0445\u0430 \u0417\u0438\u043C\u0430\u0442\u0430 \u0441\u044A\u0441 \u0441\u0435\u0434\u0435\u043C \u0434\u0430\u0440\u0430. \u0412\u0441\u0435\u043A\u0438 \u0434\u0430\u0440 \u0435 \u0432\u044A\u0437\u0435\u043B. \u041A\u043E\u0439\u0442\u043E \u0441\u0438 \u0432\u0437\u0435\u043C\u0435 \u0441\u0432\u043E\u044F, \u0433\u043E \u0440\u0430\u0437\u0445\u043B\u0430\u0431\u0432\u0430."),
-  stone(3, "She eats what is empty. Fishermen who ran from her fed her. Those who held on to her skirt went home.", "\u042F\u0434\u0435 \u043F\u0440\u0430\u0437\u043D\u043E\u0442\u043E. \u0420\u0438\u0431\u0430\u0440\u0438\u0442\u0435, \u043A\u043E\u0438\u0442\u043E \u0431\u044F\u0433\u0430\u0445\u0430 \u043E\u0442 \u043D\u0435\u044F, \u044F \u0445\u0440\u0430\u043D\u0435\u0445\u0430. \u041A\u043E\u0438\u0442\u043E \u0441\u0435 \u0445\u0432\u0430\u043D\u0430\u0445\u0430 \u0437\u0430 \u043F\u043E\u043B\u0430\u0442\u0430 \u045D, \u0441\u0435 \u043F\u0440\u0438\u0431\u0440\u0430\u0445\u0430.", "leg_hala"),
-  stone(4, "We measured his shadow with a string and built the string into the bridge. When he strikes the ground, you can see the crack where we put it.", "\u0418\u0437\u043C\u0435\u0440\u0438\u0445\u043C\u0435 \u0441\u044F\u043D\u043A\u0430\u0442\u0430 \u043C\u0443 \u0441 \u043A\u043E\u043D\u0435\u0446 \u0438 \u0432\u0433\u0440\u0430\u0434\u0438\u0445\u043C\u0435 \u043A\u043E\u043D\u0435\u0446\u0430 \u0432 \u043C\u043E\u0441\u0442\u0430. \u0429\u043E\u043C \u0443\u0434\u0430\u0440\u0438 \u0437\u0435\u043C\u044F\u0442\u0430, \u0441\u0435 \u0432\u0438\u0436\u0434\u0430 \u043F\u0443\u043A\u043D\u0430\u0442\u0438\u043D\u0430\u0442\u0430, \u043A\u044A\u0434\u0435\u0442\u043E \u0433\u043E \u0441\u043B\u043E\u0436\u0438\u0445\u043C\u0435.", "leg_talasum"),
-  stone(5, "Wood keeps out steel. Iron keeps out spells. He has two masks and no face, so look before you strike.", "\u0414\u044A\u0440\u0432\u043E\u0442\u043E \u0441\u043F\u0438\u0440\u0430 \u0441\u0442\u043E\u043C\u0430\u043D\u0430\u0442\u0430. \u0416\u0435\u043B\u044F\u0437\u043E\u0442\u043E \u0441\u043F\u0438\u0440\u0430 \u043C\u0430\u0433\u0438\u0438\u0442\u0435. \u0418\u043C\u0430 \u0434\u0432\u0435 \u043C\u0430\u0441\u043A\u0438 \u0438 \u043D\u0438\u0442\u043E \u0435\u0434\u043D\u043E \u043B\u0438\u0446\u0435, \u0437\u0430\u0442\u043E\u0432\u0430 \u0433\u043B\u0435\u0434\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0443\u0434\u0430\u0440\u0438\u0448.", "leg_kuker"),
+  stone(3, "She eats what is empty. Fishermen who ran from her fed her. Those who held on to her skirt when the eye opened heard her choke, and went home.", "\u042F\u0434\u0435 \u043F\u0440\u0430\u0437\u043D\u043E\u0442\u043E. \u0420\u0438\u0431\u0430\u0440\u0438\u0442\u0435, \u043A\u043E\u0438\u0442\u043E \u0431\u044F\u0433\u0430\u0445\u0430 \u043E\u0442 \u043D\u0435\u044F, \u044F \u0445\u0440\u0430\u043D\u0435\u0445\u0430. \u041A\u043E\u0438\u0442\u043E \u0441\u0435 \u0445\u0432\u0430\u043D\u0430\u0445\u0430 \u0437\u0430 \u043F\u043E\u043B\u0430\u0442\u0430 \u045D, \u0449\u043E\u043C \u0441\u0435 \u043E\u0442\u0432\u043E\u0440\u0438 \u043E\u043A\u043E\u0442\u043E, \u044F \u0447\u0443\u0445\u0430 \u043A\u0430\u043A \u0441\u0435 \u0437\u0430\u0434\u0430\u0432\u044F \u0438 \u0441\u0435 \u043F\u0440\u0438\u0431\u0440\u0430\u0445\u0430.", "leg_hala"),
+  stone(4, "We measured his shadow with a string and built the string into the bridge. When he strikes the ground and finds no one there, you can see the crack where we put it.", "\u0418\u0437\u043C\u0435\u0440\u0438\u0445\u043C\u0435 \u0441\u044F\u043D\u043A\u0430\u0442\u0430 \u043C\u0443 \u0441 \u043A\u043E\u043D\u0435\u0446 \u0438 \u0432\u0433\u0440\u0430\u0434\u0438\u0445\u043C\u0435 \u043A\u043E\u043D\u0435\u0446\u0430 \u0432 \u043C\u043E\u0441\u0442\u0430. \u0429\u043E\u043C \u0443\u0434\u0430\u0440\u0438 \u0437\u0435\u043C\u044F\u0442\u0430 \u0438 \u043D\u0435 \u043D\u0430\u043C\u0435\u0440\u0438 \u043D\u0438\u043A\u043E\u0433\u043E \u0442\u0430\u043C, \u0441\u0435 \u0432\u0438\u0436\u0434\u0430 \u043F\u0443\u043A\u043D\u0430\u0442\u0438\u043D\u0430\u0442\u0430, \u043A\u044A\u0434\u0435\u0442\u043E \u0433\u043E \u0441\u043B\u043E\u0436\u0438\u0445\u043C\u0435.", "leg_talasum"),
+  stone(5, "Wood keeps out steel. Iron keeps out spells. The wrong blow only makes him laugh and grow. He has two masks and no face, so look before you strike.", "\u0414\u044A\u0440\u0432\u043E\u0442\u043E \u0441\u043F\u0438\u0440\u0430 \u0441\u0442\u043E\u043C\u0430\u043D\u0430\u0442\u0430. \u0416\u0435\u043B\u044F\u0437\u043E\u0442\u043E \u0441\u043F\u0438\u0440\u0430 \u043C\u0430\u0433\u0438\u0438\u0442\u0435. \u041E\u0442 \u0433\u0440\u0435\u0448\u043D\u0438\u044F \u0443\u0434\u0430\u0440 \u0441\u0430\u043C\u043E \u0441\u0435 \u0441\u043C\u0435\u0435 \u0438 \u0437\u0430\u044F\u043A\u0432\u0430. \u0418\u043C\u0430 \u0434\u0432\u0435 \u043C\u0430\u0441\u043A\u0438 \u0438 \u043D\u0438\u0442\u043E \u0435\u0434\u043D\u043E \u043B\u0438\u0446\u0435, \u0437\u0430\u0442\u043E\u0432\u0430 \u0433\u043B\u0435\u0434\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0443\u0434\u0430\u0440\u0438\u0448.", "leg_kuker"),
   stone(6, "She knocks three times. If you stand and listen, she has found you. Walk. Keep walking.", "\u0427\u0443\u043A\u0430 \u0442\u0440\u0438 \u043F\u044A\u0442\u0438. \u0410\u043A\u043E \u0441\u0442\u043E\u0438\u0448 \u0438 \u0441\u043B\u0443\u0448\u0430\u0448, \u043D\u0430\u043C\u0435\u0440\u0438\u043B\u0430 \u0442\u0435 \u0435. \u0412\u044A\u0440\u0432\u0438. \u041D\u0435 \u0441\u043F\u0438\u0440\u0430\u0439 \u0434\u0430 \u0432\u044A\u0440\u0432\u0438\u0448.", "leg_chuma"),
   stone(7, "Haldrek read this stone. He understood only that Winter keeps its bargains.", "\u0425\u0430\u043B\u0434\u0440\u0435\u043A \u043F\u0440\u043E\u0447\u0435\u0442\u0435 \u0442\u043E\u0437\u0438 \u043A\u0430\u043C\u044A\u043A. \u0420\u0430\u0437\u0431\u0440\u0430 \u0441\u0430\u043C\u043E, \u0447\u0435 \u0417\u0438\u043C\u0430\u0442\u0430 \u0441\u043F\u0430\u0437\u0432\u0430 \u0441\u0434\u0435\u043B\u043A\u0438\u0442\u0435 \u0441\u0438."),
   stone(8, "Every breath feeds his fire. Break the breath and he is only a man who was late.", "\u0412\u0441\u0435\u043A\u0438 \u0434\u044A\u0445 \u0445\u0440\u0430\u043D\u0438 \u043E\u0433\u044A\u043D\u044F \u043C\u0443. \u041F\u0440\u0435\u043A\u044A\u0441\u043D\u0438 \u0434\u044A\u0445\u0430 \u0438 \u0435 \u0441\u0430\u043C\u043E \u0447\u043E\u0432\u0435\u043A, \u043A\u043E\u0439\u0442\u043E \u0435 \u0437\u0430\u043A\u044A\u0441\u043D\u044F\u043B.", "leg_zmey"),
@@ -7751,6 +7755,7 @@ function sunHour(ms) {
   return Math.abs(x) <= half ? 0.49 + x / half * 0.29 : (0.78 + (x - half + 1) % 1 / (1 - 2 * half) * 0.42) % 1;
 }
 var hourOf = (t) => clock.real ? clock.fix ?? sunHour(Date.now()) : t / DAY_LEN % 1;
+var nightOf = (t) => Math.floor(clock.real ? Date.now() / 864e5 + SUN.lon / 360 - 0.5 : t / DAY_LEN + 0.5);
 var isNight = (t) => {
   const h2 = hourOf(t);
   return h2 > 0.78 || h2 < 0.2;
@@ -9811,7 +9816,17 @@ var items = {
       p2.c.eq[m3.slot] = null;
       changed(sim2, p2);
     },
-    swap(sim2, p2, m3) {
+    arrange(sim2, p2, m3) {
+      const inv = p2.c.inv;
+      if (typeof m3.mat === "string" && typeof m3.to === "string") {
+        if (p2.dead || m3.mat === m3.to || !has2(inv, m3.mat) || !has2(inv, m3.to)) return;
+        const keys = Object.keys(inv), at3 = keys.indexOf(m3.to), all = { ...inv };
+        keys.splice(keys.indexOf(m3.mat), 1);
+        keys.splice(at3, 0, m3.mat);
+        for (const k of keys) delete inv[k];
+        for (const k of keys) inv[k] = all[k];
+        return sim2.me(p2);
+      }
       if (p2.dead || !index(p2.c, m3.a) || !index(p2.c, m3.b) || m3.a === m3.b) return;
       const bag = p2.c.bag;
       [bag[m3.a], bag[m3.b]] = [bag[m3.b], bag[m3.a]];
@@ -10320,7 +10335,9 @@ var ai = {
     for (let i = sim2.zones.length; i--; ) if (sim2.zones[i]?.at <= sim2.t) {
       const [z] = sim2.zones.splice(i, 1);
       if (z.m?.dead) continue;
-      for (const u of friends(sim2, z, z.r)) if (!(dist(u, z) < z.inner) && hurt(sim2, z.m ?? null, u, z.dmg, { zone: 1, heavy: 1, school: z.s?.school })) curse(sim2, z.m, u, z.s, z.dmg);
+      const hit = friends(sim2, z, z.r).filter((u) => !(dist(u, z) < z.inner));
+      if (z.m) sim2.emit("landed", z, hit.length);
+      for (const u of hit) if (hurt(sim2, z.m ?? null, u, z.dmg, { zone: 1, heavy: 1, school: z.s?.school })) curse(sim2, z.m, u, z.s, z.dmg);
     }
   }
 };
@@ -10614,7 +10631,7 @@ var STORMS = {
 };
 var STORM_OF = { spring: "thunder", summer: "thunder", autumn: "ash", winter: "blizzard" };
 var STORM = { hurt: [4e-3, 5e-4, 0.03], r: 7, hit: 0.14, ward: 0.35 };
-var FLOOD = { high: 3, rise: 90, fall: 60, hurt: 0.01 };
+var FLOOD = { high: 4.6, rise: 90, fall: 60, hurt: 0.01 };
 function seaAt(ev, t) {
   if (ev?.kind !== "flood" || t < ev.from || t > ev.until) return 0;
   const k = Math.min(1, (t - ev.from) / FLOOD.rise, (ev.until - t) / FLOOD.fall);
@@ -10738,10 +10755,6 @@ function effect(sim2, p2, id, thing) {
 }
 var short = (c, cost) => Object.entries(cost).find(([k, n]) => (c.inv[k] ?? 0) < n);
 var atShop = (p2) => SHOPS.some((s4) => Math.hypot(p2.x - s4.x, p2.z - s4.z) < s4.range);
-var better = (c, it) => {
-  const k = BASES[it.b].slot === "main" ? "dmg" : "armor";
-  return it.s[k] > (c.eq[slotFor(c, it)]?.s[k] ?? 0);
-};
 var crafted = (c, r) => [...Object.values(c.eq), ...c.bag].some((x) => x && BASES[x.b].old && BASES[x.b].slot === (r.gear === "weapon" ? "main" : "chest") && BASES[x.b].look >= r.tier);
 var craft = {
   name: "craft",
@@ -10875,9 +10888,6 @@ var craft = {
       made.forEach((it, k) => {
         c.bag[free2[k]] = it;
       });
-      if (r.gear) {
-        for (const it of made) if (better(c, it) && !canWear(c, it)) equip(c, c.bag.indexOf(it));
-      }
       if (r.learn) {
         c.recipes.push(r.learn);
         sim2.note(p2, [`Learned: ${BY_ID.get(r.learn).name[0]}`, `\u041D\u0430\u0443\u0447\u0438: ${BY_ID.get(r.learn).name[1]}`], 0);
@@ -11243,6 +11253,13 @@ function hurt(sim2, from, to, n, o = {}) {
     b.left -= a2;
     x -= a2;
     if (b.left <= 0) sim2.unbuff(to, b.id);
+  }
+  if (x < 0 && foe) {
+    const n2 = Math.min(to.maxHp - to.hp, Math.round(-x));
+    to.hp += n2;
+    if (from) addThreat(sim2, to, from, -x);
+    sim2.near(to, { t: "num", id: to.id, n: n2, k: "heal" }, 50);
+    return 1;
   }
   if (x <= 0) {
     sim2.near(to, { t: "miss", id: to.id, by: from?.owner ?? from?.id, k: "block" }, 50);
@@ -13420,37 +13437,49 @@ var mood = (sim2, m3, id, name, icon, s4, until = sim2.t + 1.5) => {
   if (old && JSON.stringify(old.s) === JSON.stringify(s4)) old.until = until;
   else sim2.buff(m3, { id, name, icon, until, bad: false, s: s4 });
 };
+function guard(sim2, m3, dt, name, icon) {
+  const { heal: heal2, ...s4 } = LEGEND.guard;
+  mood(sim2, m3, "guard", name, icon, s4);
+  sim2.unbuff(m3, "open");
+  m3.hp = Math.min(m3.maxHp, m3.hp + Math.round(m3.maxHp * heal2 * dt));
+  if (m3.told || m3.hp > m3.maxHp * 0.97 && sim2.t - (m3.wary ??= sim2.t) < 12) return;
+  const z = ZONES[STONES.find((q) => q.about === m3.type).zone].name;
+  m3.told = 1;
+  sim2.near(m3, { t: "chat", text: [`Your blows leave no mark on ${m3.m.name[0]}. There is a way, and someone carved it in stone: ${z[0]}.`, `\u0423\u0434\u0430\u0440\u0438\u0442\u0435 \u0432\u0438 \u043D\u0435 \u043E\u0441\u0442\u0430\u0432\u044F\u0442 \u0441\u043B\u0435\u0434\u0430 \u043F\u043E ${m3.m.name[1]}. \u0418\u043C\u0430 \u043D\u0430\u0447\u0438\u043D \u0438 \u043D\u044F\u043A\u043E\u0439 \u0433\u043E \u0435 \u0438\u0437\u0434\u044A\u043B\u0431\u0430\u043B \u0432 \u043A\u0430\u043C\u044A\u043A: ${z[1]}.`] }, 60);
+}
+var opened2 = (sim2, m3, name, icon, taken2) => {
+  sim2.unbuff(m3, "guard");
+  mood(sim2, m3, "open", name, icon, { taken: taken2 });
+};
+var crowd = (sim2, o) => [...sim2.players.values()].filter((p2) => !p2.dead && dist(p2, o) < 40);
 var LAWS = {
-  fire(sim2, m3) {
+  fire(sim2, m3, dt) {
     const { r, ...s4 } = LEGEND.fire;
     let lit2 = false;
     sim2.map.pieces.near(m3.x, m3.z, r, (q) => {
       if ((q.type === "fire" || q.type === "torch") && dist(q, m3) < r) lit2 = true;
     });
     for (const p2 of sim2.players.values()) if (!p2.dead && dist(p2, m3) < r * 0.7 && p2.c.eq?.off?.b && /torch/.test(p2.c.eq.off.b)) lit2 = true;
-    if (lit2) mood(sim2, m3, "lit", ["Blinded by firelight", "\u0417\u0430\u0441\u043B\u0435\u043F\u0435\u043D \u043E\u0442 \u043E\u0433\u044A\u043D\u044F"], "torch", s4);
+    if (lit2) {
+      sim2.unbuff(m3, "guard");
+      mood(sim2, m3, "lit", ["Blinded by firelight", "\u0417\u0430\u0441\u043B\u0435\u043F\u0435\u043D \u043E\u0442 \u043E\u0433\u044A\u043D\u044F"], "torch", s4);
+    } else guard(sim2, m3, dt, ["One with the dark", "\u0415\u0434\u043D\u043E \u0441 \u0442\u044A\u043C\u043D\u043E\u0442\u043E"], "wolf-howl");
   },
-  cubs(sim2, m3) {
-    if (m3.phase && sim2.t > (m3.callAt ??= sim2.t + LEGEND.cubs.every)) {
+  cubs(sim2, m3, dt) {
+    if (sim2.t > (m3.callAt ??= sim2.t + LEGEND.cubs.every)) {
       m3.callAt = sim2.t + LEGEND.cubs.every;
       m3.ready[m3.m.skills.find((s4) => s4.summon).id] = 0;
     }
-    if ([...sim2.mobs.values()].some((o) => o.by === m3.id && !o.dead)) mood(sim2, m3, "cubs", ["Her children stand by her", "\u0414\u0435\u0446\u0430\u0442\u0430 \u045D \u0441\u0430 \u0434\u043E \u043D\u0435\u044F"], "paw-print", { taken: LEGEND.cubs.taken });
+    if ([...sim2.mobs.values()].some((o) => o.by === m3.id && !o.dead)) guard(sim2, m3, dt, ["Her children stand by her", "\u0414\u0435\u0446\u0430\u0442\u0430 \u045D \u0441\u0430 \u0434\u043E \u043D\u0435\u044F"], "paw-print");
+    else sim2.unbuff(m3, "guard");
   },
   hunger(sim2, m3, dt) {
-    if ([...sim2.players.values()].some((p2) => !p2.dead && dist(p2, m3) < LEGEND.hunger.r)) return;
-    const n = Math.min(m3.maxHp - m3.hp, Math.round(m3.maxHp * LEGEND.hunger.heal * dt));
-    m3.hp += n;
-    if (n > 0) mood(sim2, m3, "feast", ["Feeding on empty air", "\u0425\u0440\u0430\u043D\u0438 \u0441\u0435 \u0441 \u043F\u0440\u0430\u0437\u043D\u0438\u044F \u0432\u044A\u0437\u0434\u0443\u0445"], "tornado", {});
+    if (m3.open > sim2.t) opened2(sim2, m3, ["Choking", "\u0417\u0430\u0434\u0430\u0432\u0435\u043D\u0430"], "tornado", LEGEND.hunger.taken);
+    else guard(sim2, m3, dt, ["Feeding on empty air", "\u0425\u0440\u0430\u043D\u0438 \u0441\u0435 \u0441 \u043F\u0440\u0430\u0437\u043D\u0438\u044F \u0432\u044A\u0437\u0434\u0443\u0445"], "tornado");
   },
-  stone(sim2, m3) {
-    const slam = m3.m.skills[0].id, cast = m3.cast?.s.id === slam;
-    if (m3.slam && !cast) m3.open = sim2.t + LEGEND.stone.open;
-    m3.slam = cast;
-    if (m3.open > sim2.t) {
-      m3.buffs.delete("stone");
-      mood(sim2, m3, "open", ["Cracked open", "\u041F\u0443\u043A\u043D\u0430\u0442"], "stone-tower", { taken: LEGEND.stone.crack });
-    } else mood(sim2, m3, "stone", ["Closed stone", "\u0417\u0430\u0442\u0432\u043E\u0440\u0435\u043D \u043A\u0430\u043C\u044A\u043A"], "stone-tower", { taken: LEGEND.stone.taken });
+  stone(sim2, m3, dt) {
+    if (m3.open > sim2.t) opened2(sim2, m3, ["Cracked open", "\u041F\u0443\u043A\u043D\u0430\u0442"], "stone-tower", LEGEND.stone.taken);
+    else guard(sim2, m3, dt, ["Closed stone", "\u0417\u0430\u0442\u0432\u043E\u0440\u0435\u043D \u043A\u0430\u043C\u044A\u043A"], "stone-tower");
   },
   masks(sim2, m3) {
     const wood = Math.floor(sim2.t / LEGEND.masks.every) % 2 === 0, { hard, soft } = LEGEND.masks, magic = wood ? soft : hard;
@@ -13458,32 +13487,37 @@ var LAWS = {
     m3.wood = wood;
     m3.m.weak = { phys: wood ? hard : soft, fire: magic, frost: magic, water: magic, storm: magic, air: magic, holy: magic, shadow: magic, nature: magic, arcane: magic };
     m3.buffs.delete("mask");
-    sim2.buff(m3, { id: "mask", name: wood ? ["Wooden mask: use magic", "\u0414\u044A\u0440\u0432\u0435\u043D\u0430 \u043C\u0430\u0441\u043A\u0430: \u0431\u0438\u0439 \u0441 \u043C\u0430\u0433\u0438\u044F"] : ["Iron mask: use weapons", "\u0416\u0435\u043B\u044F\u0437\u043D\u0430 \u043C\u0430\u0441\u043A\u0430: \u0431\u0438\u0439 \u0441 \u043E\u0440\u044A\u0436\u0438\u0435"], icon: "carnival-mask", until: null, bad: false, s: {} });
-    sim2.near(m3, { t: "chat", text: wood ? ["The Kuker puts on a mask of wood. Steel slides off it.", "\u041A\u0443\u043A\u0435\u0440\u044A\u0442 \u0441\u043B\u0430\u0433\u0430 \u0434\u044A\u0440\u0432\u0435\u043D\u0430 \u043C\u0430\u0441\u043A\u0430. \u0421\u0442\u043E\u043C\u0430\u043D\u0430\u0442\u0430 \u0441\u0435 \u043F\u043B\u044A\u0437\u0433\u0430 \u043F\u043E \u043D\u0435\u044F."] : ["The Kuker puts on a mask of iron. Spells slide off it.", "\u041A\u0443\u043A\u0435\u0440\u044A\u0442 \u0441\u043B\u0430\u0433\u0430 \u0436\u0435\u043B\u044F\u0437\u043D\u0430 \u043C\u0430\u0441\u043A\u0430. \u041C\u0430\u0433\u0438\u0438\u0442\u0435 \u0441\u0435 \u043F\u043B\u044A\u0437\u0433\u0430\u0442 \u043F\u043E \u043D\u0435\u044F."] }, 60);
+    sim2.buff(m3, { id: "mask", name: wood ? ["Wooden mask", "\u0414\u044A\u0440\u0432\u0435\u043D\u0430 \u043C\u0430\u0441\u043A\u0430"] : ["Iron mask", "\u0416\u0435\u043B\u044F\u0437\u043D\u0430 \u043C\u0430\u0441\u043A\u0430"], icon: "carnival-mask", until: null, bad: false, s: {} });
+    sim2.near(m3, { t: "chat", text: wood ? ["The Kuker puts on a mask of wood.", "\u041A\u0443\u043A\u0435\u0440\u044A\u0442 \u0441\u043B\u0430\u0433\u0430 \u0434\u044A\u0440\u0432\u0435\u043D\u0430 \u043C\u0430\u0441\u043A\u0430."] : ["The Kuker puts on a mask of iron.", "\u041A\u0443\u043A\u0435\u0440\u044A\u0442 \u0441\u043B\u0430\u0433\u0430 \u0436\u0435\u043B\u044F\u0437\u043D\u0430 \u043C\u0430\u0441\u043A\u0430."] }, 60);
   },
-  plague(sim2, m3) {
-    const { still, move: move2, hit } = LEGEND.plague;
+  plague(sim2, m3, dt) {
+    const { still, move: move2, hit, found: found2 } = LEGEND.plague;
     for (const p2 of sim2.players.values()) {
       if (p2.dead || dist(p2, m3) > 40) continue;
       if (!p2.stood || dist(p2, p2.stood) > move2) p2.stood = { x: p2.x, z: p2.z, at: sim2.t };
       else if (sim2.t - p2.stood.at > still) {
         p2.stood.at = sim2.t;
+        m3.found = sim2.t + found2;
         affect(sim2, m3, p2, "poison", hit, m3.m.skills[0], 20 + m3.lvl * 2);
-        sim2.note(p2, ["She has found you. Move!", "\u041D\u0430\u043C\u0435\u0440\u0438 \u0442\u0435. \u041C\u044A\u0440\u0434\u0430\u0439!"]);
+        sim2.note(p2, ["She has found you", "\u041D\u0430\u043C\u0435\u0440\u0438 \u0442\u0435"]);
       }
     }
+    if (m3.found > sim2.t) guard(sim2, m3, dt, ["She has found someone", "\u041D\u0430\u043C\u0435\u0440\u0438\u043B\u0430 \u0435 \u043D\u044F\u043A\u043E\u0433\u043E"], "plague-doctor-profile");
+    else sim2.unbuff(m3, "guard");
   },
-  heat(sim2, m3) {
-    const { every, step: step2, max } = LEGEND.heat;
-    if (m3.mute) {
-      if (m3.hot) {
-        m3.hot = 0;
-        sim2.unbuff(m3, "heat");
-        sim2.near(m3, { t: "chat", text: ["Goryan's fire goes out for a moment.", "\u041E\u0433\u044A\u043D\u044F\u0442 \u043D\u0430 \u0413\u043E\u0440\u044F\u043D \u0443\u0433\u0430\u0441\u0432\u0430 \u0437\u0430 \u043C\u0438\u0433."] }, 60);
-      }
-      m3.heatT = sim2.t;
-      return;
+  heat(sim2, m3, dt) {
+    const { every, step: step2, max, open, taken: taken2 } = LEGEND.heat;
+    if (m3.mute && !(m3.open > sim2.t)) {
+      m3.open = sim2.t + open;
+      m3.hot = 0;
+      sim2.unbuff(m3, "heat");
+      sim2.near(m3, { t: "chat", text: ["Goryan's fire goes out for a moment.", "\u041E\u0433\u044A\u043D\u044F\u0442 \u043D\u0430 \u0413\u043E\u0440\u044F\u043D \u0443\u0433\u0430\u0441\u0432\u0430 \u0437\u0430 \u043C\u0438\u0433."] }, 60);
     }
+    if (m3.open > sim2.t) {
+      m3.heatT = sim2.t;
+      return opened2(sim2, m3, ["The fire is out", "\u041E\u0433\u044A\u043D\u044F\u0442 \u0435 \u0443\u0433\u0430\u0441\u043D\u0430\u043B"], "dragon-head", taken2);
+    }
+    guard(sim2, m3, dt, ["Wrapped in fire", "\u041E\u0431\u0432\u0438\u0442 \u0432 \u043E\u0433\u044A\u043D"], "fire-zone");
     if (sim2.t - (m3.heatT ??= sim2.t) < every) return;
     m3.heatT = sim2.t;
     m3.hot = Math.min(max, (m3.hot ?? 0) + step2);
@@ -13491,7 +13525,7 @@ var LAWS = {
   }
 };
 function rise(sim2, id, x, z, lvl) {
-  const m3 = sim2.spawn(id, x, z), { hp, dmg, name } = LEGEND.shade, shade = !!sim2.legends[id];
+  const m3 = sim2.spawn(id, x, z), { hp, dmg, name } = LEGEND.shade, shade = id !== "leg_hunter" && !!sim2.legends[id];
   m3.m = { ...m3.m, weak: { ...m3.m.weak } };
   m3.lvl = lvl ?? m3.lvl;
   if (shade) {
@@ -13504,7 +13538,7 @@ function rise(sim2, id, x, z, lvl) {
   return m3;
 }
 function hunt(sim2) {
-  const H2 = LEGEND.hunter, day = Math.floor(sim2.t / DAY_LEN + 0.5), m3 = alive(sim2, "leg_hunter");
+  const H2 = LEGEND.hunter, day = nightOf(sim2.t), m3 = alive(sim2, "leg_hunter");
   if (!isNight(sim2.t)) {
     if (m3 && !m3.forced) {
       sim2.near(m3, { t: "chat", text: ["The sky turns pale. The Hunter is gone before the light touches him.", "\u041D\u0435\u0431\u0435\u0442\u043E \u0431\u043B\u0435\u0434\u043D\u0435\u0435. \u041B\u043E\u0432\u0435\u0446\u044A\u0442 \u0438\u0437\u0447\u0435\u0437\u0432\u0430, \u043F\u0440\u0435\u0434\u0438 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430 \u0434\u0430 \u0433\u043E \u0434\u043E\u043A\u043E\u0441\u043D\u0435."] }, 90);
@@ -13527,13 +13561,24 @@ function hunt(sim2) {
   sim2.huntDay = day;
   if (sim2.rnd() < H2.chance) stalk(sim2, out2[Math.floor(sim2.rnd() * out2.length)]);
 }
-function stalk(sim2, p2) {
+function stalk(sim2, p2, real = !!p2.c.hunt && sim2.rnd() < LEGEND.hunter.real.chance) {
   const H2 = LEGEND.hunter;
   for (let i = 0; i < 40; i++) {
     const a2 = sim2.rnd() * 6.28, r = H2.near[0] + sim2.rnd() * (H2.near[1] - H2.near[0]), x = p2.x + Math.cos(a2) * r, z = p2.z + Math.sin(a2) * r;
     if (terrainY(x, z) < 1 || townAt(x, z, 5)) continue;
-    const m3 = rise(sim2, "leg_hunter", x, z, Math.max(H2.min, p2.c.lvl + H2.over));
-    sim2.near(m3, { t: "legend", k: "howl" }, 140);
+    const m3 = rise(sim2, "leg_hunter", x, z, Math.max(real ? H2.real.min : H2.min, p2.c.lvl + (real ? H2.real : H2).over));
+    if (real) {
+      m3.m.hp *= H2.real.hp;
+      m3.m.dmg *= H2.real.dmg;
+      m3.hp = m3.maxHp = mobHp(m3.m, m3.lvl);
+    } else {
+      m3.echo = 1;
+      if (p2.c.hunt) {
+        m3.shade = 1;
+        m3.m.name = both2((i2) => LEGEND.shade.name[i2] + m3.m.name[i2]);
+      }
+    }
+    sim2.near(m3, { t: "legend", k: "howl", real }, 140);
     return m3;
   }
 }
@@ -13543,6 +13588,7 @@ var markBuff = (sim2, p2) => {
 function brand(sim2, p2) {
   const { c } = p2;
   if (c.mark) return;
+  c.markV = 1;
   const slot2 = c.mark = MARK.slots[Math.floor(sim2.rnd() * MARK.slots.length)], it = c.eq[slot2];
   if (it) {
     const i = c.bag.indexOf(null);
@@ -13556,6 +13602,7 @@ function brand(sim2, p2) {
 }
 function clean(sim2, p2) {
   delete p2.c.mark;
+  delete p2.c.markV;
   sim2.unbuff(p2, "mark");
   p2.v++;
   if (p2.c.scen.mark && !p2.c.scen.mark.done) delete p2.c.scen.mark;
@@ -13607,17 +13654,23 @@ var legends = {
   name: "legends",
   load(sim2, data) {
     sim2.legends = data.legends ?? {};
+    if (!data.echo) delete sim2.legends.leg_hunter;
+    sim2.huntDay = data.huntDay;
     sim2.legendT = 0;
   },
   save(sim2, out2) {
     out2.legends = sim2.legends;
+    out2.huntDay = sim2.huntDay;
+    out2.echo = 1;
   },
   join(sim2, p2) {
     p2.c.scen ??= {};
     p2.c.met ??= [];
     p2.c.lore ??= [];
     p2.c.slain ??= [];
+    if (p2.c.slain.includes("leg_hunter")) p2.c.hunt ??= 1;
     p2.send(fallen(sim2));
+    if (p2.c.mark && !p2.c.markV && p2.c.slain.includes("leg_hunter")) clean(sim2, p2);
     markBuff(sim2, p2);
     recall(p2);
   },
@@ -13626,12 +13679,13 @@ var legends = {
     if (m3?.type === "leg_hunter") brand(sim2, p2);
   },
   killed(sim2, m3, players) {
-    const solo = players.length === 1, L = m3.m.legend && legendOf(m3.type);
+    const solo = players.length === 1, L = m3.m.legend && !m3.echo && legendOf(m3.type);
     for (const p2 of players) {
       if (!L && solo && m3.lvl - p2.c.lvl >= CITY.above && !p2.c.scen.burrow) begin3(sim2, p2, "burrow");
       if (L) {
-        const first = !p2.c.slain.includes(m3.type);
-        if (first) {
+        const fresh2 = !p2.c.slain.includes(m3.type), first = fresh2 || m3.type === "leg_hunter" && p2.c.hunt !== 2;
+        if (m3.type === "leg_hunter") p2.c.hunt = 2;
+        if (fresh2) {
           p2.c.slain.push(m3.type);
           p2.c.coin += LEGEND.coin * m3.lvl;
           p2.send({ t: "legend", k: "truth", id: m3.type });
@@ -13643,6 +13697,17 @@ var legends = {
       }
       advance(sim2, p2, "kill", m3.type, m3, solo);
     }
+    if (m3.type === "leg_hunter") {
+      for (const p2 of sim2.players.values()) if (p2.c.mark && (players.includes(p2) || dist(p2, m3) < 70)) {
+        clean(sim2, p2);
+        sim2.note(p2, ["The Hunter has fallen and his mark is gone", "\u041B\u043E\u0432\u0435\u0446\u044A\u0442 \u043F\u0430\u0434\u043D\u0430 \u0438 \u0431\u0435\u043B\u0435\u0433\u044A\u0442 \u043C\u0443 \u0438\u0437\u0447\u0435\u0437\u043D\u0430"], 0);
+      }
+    }
+    if (m3.echo) for (const p2 of players) {
+      const first = !p2.c.hunt;
+      p2.c.hunt ??= 1;
+      if (first) p2.send({ t: "legend", k: "echo" });
+    }
     if (!L) return;
     const l = sim2.legends[m3.type], by = players.map((p2) => p2.c.name);
     if (!l && by.length) {
@@ -13650,6 +13715,11 @@ var legends = {
       sim2.all(fallen(sim2));
       sim2.all({ t: "legend", k: "fall", id: m3.type, by });
     } else if (l) l.back = sim2.t + LEGEND.back;
+  },
+  /** Предупреден удар по земята е паднал; hits: колко души е улучил. Празният удар отваря Таласъма, а Халата се задавя, ако всички са в окото. */
+  landed(sim2, z, hits) {
+    const law = z.m?.m.legend && !hits && z.s === z.m.m.skills[0] && legendOf(z.m.type).law;
+    if (law === "stone" || law === "hunger" && !crowd(sim2, z).some((p2) => dist(p2, z) >= z.inner) && crowd(sim2, z).length) z.m.open = sim2.t + LEGEND[law].open;
   },
   tick(sim2, dt) {
     if (sim2.t < sim2.legendT) return;
@@ -13659,7 +13729,7 @@ var legends = {
     hunt(sim2);
     for (const m3 of sim2.mobs.values()) if (m3.m.legend && !m3.dead) {
       if (m3.state === "chase") LAWS[legendOf(m3.type).law](sim2, m3, gap);
-      else m3.wood = m3.hot = m3.heatT = void 0;
+      else m3.wood = m3.hot = m3.heatT = m3.open = m3.found = m3.told = m3.wary = m3.callAt = void 0;
       for (const p2 of sim2.players.values()) if (!p2.c.met.includes(m3.type) && dist(p2, m3) < LEGEND.met) {
         p2.c.met.push(m3.type);
         p2.send({ t: "legend", k: "met", id: m3.type });
@@ -15241,7 +15311,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "b92aa5addb") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "75592f561d") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
