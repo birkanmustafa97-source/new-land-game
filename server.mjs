@@ -9004,6 +9004,47 @@ var PARTS = {
   bridgekit: { name: ["Bridge Planks", "\u0414\u044A\u0441\u043A\u0438 \u0437\u0430 \u043C\u043E\u0441\u0442"], desc: ["Used to build a bridge over water (H).", "\u0421 \u0442\u044F\u0445 \u0441\u0435 \u0441\u0442\u0440\u043E\u0438 \u043C\u043E\u0441\u0442 \u043D\u0430\u0434 \u0432\u043E\u0434\u0430 (H)."] }
 };
 
+// src/data/enchant.js
+var SALVAGE = [null, { runedust: 2 }, { runeshard: 1, runedust: 1 }, { runeheart: 1, runeshard: 1 }, { runeheart: 3 }];
+var CRAFTED = { runedust: 1 };
+var OLD = 10;
+var SALVAGE_BACK = 0.5;
+var DUST = { runedust: ["Rune Dust", "\u0420\u0443\u043D\u0435\u043D \u043F\u0440\u0430\u0445"], runeshard: ["Rune Shard", "\u0420\u0443\u043D\u0435\u043D \u043A\u044A\u0441"], runeheart: ["Rune Heart", "\u0420\u0443\u043D\u043D\u043E \u0441\u044A\u0440\u0446\u0435"] };
+var DUST_PRICE = { runedust: 20, runeshard: 100, runeheart: 500 };
+var STEP2 = 0.08;
+var STEPS = [
+  { cost: { runedust: 2 } },
+  { cost: { runedust: 4 } },
+  { cost: { runeshard: 1, runedust: 2 }, skill: 20, scroll: "runescript1" },
+  { cost: { runeshard: 2 }, skill: 20, scroll: "runescript1" },
+  { cost: { runeshard: 2, runeheart: 1 }, skill: 45, scroll: "runescript2" }
+];
+var SCRIPTS = { runescript1: ["Enchanting Scroll", "\u0421\u0432\u0438\u0442\u044A\u043A \u0437\u0430 \u043E\u043C\u0430\u0433\u044C\u043E\u0441\u0432\u0430\u043D\u0435"], runescript2: ["Greater Enchanting Scroll", "\u0413\u043E\u043B\u044F\u043C \u0441\u0432\u0438\u0442\u044A\u043A \u0437\u0430 \u043E\u043C\u0430\u0433\u044C\u043E\u0441\u0432\u0430\u043D\u0435"] };
+var runeSize = (n, e = 0) => Math.round(n * (1 + STEP2 * e) * 10) / 10;
+var GLOW = 3;
+var PCT2 = ["crit", "haste", "dodge"];
+var KIND = {
+  garnet: { name: ["Garnet", "\u0433\u0440\u0430\u043D\u0430\u0442"], stat: "main", v: [2, 4, 6], what: ["your class's main stat", "\u0433\u043B\u0430\u0432\u043D\u043E\u0442\u043E \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u043E \u043D\u0430 \u043A\u043B\u0430\u0441\u0430 \u0442\u0438"] },
+  jade: { name: ["Jade", "\u043D\u0435\u0444\u0440\u0438\u0442"], stat: "vit", v: [2, 4, 6], what: ["Stamina", "\u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"] },
+  amber: { name: ["Amber", "\u043A\u0435\u0445\u043B\u0438\u0431\u0430\u0440"], stat: "crit", v: [1, 1.5, 2], what: ["Critical Strike", "\u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"] },
+  sapphire: { name: ["Sapphire", "\u0441\u0430\u043F\u0444\u0438\u0440"], stat: "haste", v: [1, 1.5, 2], what: ["Haste", "\u0431\u044A\u0440\u0437\u0438\u043D\u0430"] },
+  moonstone: { name: ["Moonstone", "\u043B\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A"], stat: "dodge", v: [1, 1.5, 2], what: ["Dodge", "\u0434\u043E\u0434\u0436"] }
+};
+var CUTS = [
+  { name: ["Small ", "\u041C\u0430\u043B\u044A\u043A "], ilvl: 1, skill: 1, cost: { gem: 1, copper: 2 }, out: 50 },
+  { name: ["", ""], ilvl: 12, skill: 20, cost: { gem: 2, iron: 3 }, out: 200 },
+  { name: ["Large ", "\u0413\u043E\u043B\u044F\u043C "], ilvl: 25, skill: 45, cost: { gem: 4, silver: 4 }, out: 800 }
+];
+var cap = (s4) => s4[0].toUpperCase() + s4.slice(1);
+var GEMS = {};
+for (const [k, g2] of Object.entries(KIND)) CUTS.forEach((t, i) => {
+  const n = `+${g2.v[i]}${PCT2.includes(g2.stat) ? "%" : ""}`;
+  GEMS[k + (i + 1)] = { name: [t.name[0] + g2.name[0], cap(t.name[1] + g2.name[1])], desc: [`${n} ${g2.what[0]}. Goes into an empty socket of an item of level ${t.ilvl} or higher.`, `${n} ${g2.what[1]}. \u0421\u043B\u0430\u0433\u0430 \u0441\u0435 \u0432 \u043F\u0440\u0430\u0437\u043D\u043E \u0433\u043D\u0435\u0437\u0434\u043E \u043D\u0430 \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u043E\u0442 \u043D\u0438\u0432\u043E ${t.ilvl} \u043D\u0430\u0433\u043E\u0440\u0435.`], icon: `gem_${k}`, kind: k, stat: g2.stat, n: g2.v[i], ilvl: t.ilvl, cut: i };
+});
+var GEM_MAX = 5;
+var GEM_SAME = 2;
+var socketsAt = (slot2, q) => slot2 === "bag" || !slot2 ? 0 : q > 3 ? slot2 === "main" ? 2 : 1 : +(["neck", "ring"].includes(slot2) ? q > 1 : ["main", "chest", "head"].includes(slot2) && q > 2);
+
 // src/data/professions.js
 var MATS = {
   wood: ["Wood", "\u0414\u044A\u0440\u0432\u043E"],
@@ -9046,10 +9087,12 @@ var MATS = {
   breathpot: ["Potion of Deep Breath", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u0434\u044A\u043B\u044A\u0433 \u0434\u044A\u0445"],
   elixir: ["Elixir of Vigor", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0441\u0438\u043B\u0430\u0442\u0430"],
   mappiece: ["Treasure Map Piece", "\u041F\u0430\u0440\u0447\u0435 \u043E\u0442 \u043A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0435"],
-  ...RARE_MATS
+  ...RARE_MATS,
+  ...DUST,
+  ...SCRIPTS
 };
 for (const [id, h2] of Object.entries(HERBS)) MATS[id] = UNKNOWN[h2.type];
-for (const [id, p2] of Object.entries({ ...POTIONS, ...RUNES, ...GADGETS, ...PARTS })) MATS[id] = p2.name;
+for (const [id, p2] of Object.entries({ ...POTIONS, ...RUNES, ...GADGETS, ...PARTS, ...GEMS })) MATS[id] = p2.name;
 var FOODS = {
   berry: { heal: 0.18, desc: ["Restores 18% health.", "\u0412\u0440\u044A\u0449\u0430 18% \u0436\u0438\u0432\u043E\u0442."] },
   cooked: { heal: 0.3, hp: 0.15, dur: 480, desc: ["Restores 30% health. +15% health for 8 min.", "\u0412\u0440\u044A\u0449\u0430 30% \u0436\u0438\u0432\u043E\u0442, +15% \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 8 \u043C\u0438\u043D."] },
@@ -9177,6 +9220,9 @@ rec("mossycap", "cooking", 1, "fire", { stonecap: 1, moss: 2 }, give("mossycap")
 RUNE_TIERS.forEach((t, i) => {
   for (const [k, r] of Object.entries(RUNE_KINDS)) rec(`rn_${k}${i + 1}`, "inscription", t.skill, "bench", { ...t.cost, [r.mat]: t.n }, give(`rune_${k}${i + 1}`));
 });
+rec("rn_script1", "inscription", 20, "bench", { runedust: 1, silver: 2, essence: 1 }, give("runescript1"));
+rec("rn_script2", "inscription", 45, "bench", { runeshard: 1, silver: 4, essence: 3 }, give("runescript2"));
+for (const id in GEMS) rec(`jw_${id}`, "jewelcrafting", CUTS[GEMS[id].cut].skill, "bench", CUTS[GEMS[id].cut].cost, give(id));
 rec("en_bridge", "engineering", 1, "bench", { wood: 12, resin: 2, thread: 1 }, give("bridgekit", 4));
 rec("en_snare", "engineering", 5, "forge", { copper: 6, fang: 1, thread: 1 }, give("snare", 2));
 rec("en_hook", "engineering", 12, "forge", { iron: 4, hide: 2, thread: 2 }, give("hook", 3));
@@ -9211,6 +9257,7 @@ rift("x_ring", "jewelcrafting", 55, "bench", { riftshard: 5, silver: 20, gem: 10
 var SCROLL = (id) => `scroll_${id}`;
 var worth = (cost, n = 1) => Math.ceil(Object.entries(cost).reduce((a2, [k, v]) => a2 + priceOf(k) * v, 0) * 1.2 / n);
 PRICE.riftshard = 150;
+Object.assign(PRICE, DUST_PRICE);
 for (const r of RARES) PRICE[r.mat] = 60 + r.lvl * 8;
 for (const s4 of FISH_SPOTS) PRICE[s4.fish] = 15 + s4.lvl * 2;
 for (const id of Object.keys(HERBS)) PRICE[id] = 4;
@@ -11119,6 +11166,122 @@ var favor = {
   }
 };
 
+// src/sim/enchant.js
+var round2 = (n) => Math.round(n * 10) / 10;
+function plus(s4, k, n) {
+  const o = { ...s4, [k]: round2((s4[k] ?? 0) + n) };
+  if (!o[k]) delete o[k];
+  return o;
+}
+var sockets = (it) => socketsAt(BASES[it.b]?.slot, it.q);
+function yields(it, lvl) {
+  const b = BASES[it.b];
+  if (!SALVAGE[it.q] || b.slot === "bag") return null;
+  const out2 = { ...it.worth || it.up || b.old || b.crafted || ["torch", "lantern"].includes(b.kind) ? CRAFTED : SALVAGE[it.q - (it.l < lvl - OLD)] ?? CRAFTED }, paid = {};
+  for (const s4 of STEPS.slice(0, it.e ?? 0)) for (const k in s4.cost) paid[k] = (paid[k] ?? 0) + s4.cost[k];
+  for (const k in paid) {
+    const n = Math.floor(paid[k] * SALVAGE_BACK);
+    if (n) out2[k] = (out2[k] ?? 0) + n;
+  }
+  return out2;
+}
+function enchanted(it) {
+  const e = (it.e ?? 0) + 1, { stat, n } = RUNES[it.r], rn = runeSize(n, e);
+  return { ...it, e, rn, s: plus(it.s, stat, rn - it.rn) };
+}
+function nextStep(c, it, l) {
+  if (!RUNES[it.r]) return { bad: ["Put a rune on it first", "\u041F\u044A\u0440\u0432\u043E \u043C\u0443 \u0441\u043B\u043E\u0436\u0438 \u0440\u0443\u043D\u0430"] };
+  const step2 = STEPS[it.e ?? 0];
+  if (!step2) return { bad: ["It is as strong as it can be", "\u041F\u043E-\u0441\u0438\u043B\u043D\u043E \u043E\u0442 \u0442\u043E\u0432\u0430 \u043D\u0435 \u0441\u0442\u0430\u0432\u0430"] };
+  const scroll = l < (step2.skill ?? 0) ? step2.scroll : null, need = { ...step2.cost, ...scroll && { [scroll]: 1 } }, miss = Object.keys(need).find((k) => !((c.inv[k] ?? 0) >= need[k]));
+  const bad = !miss ? null : miss === scroll ? [`Requires Runescribing ${step2.skill} or: ${SCRIPTS[miss][0]}`, `\u0418\u0441\u043A\u0430 \u0420\u0443\u043D\u043E\u043F\u0438\u0441 ${step2.skill} \u0438\u043B\u0438: ${SCRIPTS[miss][1]}`] : [`Not enough ${DUST[miss][0]}`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${DUST[miss][1]}`];
+  return { step: step2, need, scroll, bad };
+}
+function gemsFit(c, it, out2 = []) {
+  if (!it.g?.length) return null;
+  const all2 = [...it.g, ...Object.keys(c.eq).filter((s4) => !out2.includes(s4) && c.eq[s4]?.u !== it.u).flatMap((s4) => c.eq[s4]?.g ?? [])].map((g2) => GEMS[g2[0]].kind);
+  if (all2.length > GEM_MAX) return [`You can wear only ${GEM_MAX} gems`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_MAX} \u043A\u0430\u043C\u044A\u043A\u0430`];
+  return it.g.some((g2) => all2.filter((k) => k === GEMS[g2[0]].kind).length > GEM_SAME) ? [`You can wear only ${GEM_SAME} gems of one kind`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_SAME} \u043A\u0430\u043C\u044A\u043A\u0430 \u043E\u0442 \u0435\u0434\u0438\u043D \u0432\u0438\u0434`] : null;
+}
+function withGem(c, id, it) {
+  const { stat, n } = GEMS[id], k = stat === "main" ? CLASS_GEAR[c.cls].pool[0] : stat;
+  return { ...it, g: [...it.g ?? [], [id, k, n]], s: plus(it.s, k, n) };
+}
+function gemBad(c, id, it) {
+  if (it.l < GEMS[id].ilvl) return [`The item must be level ${GEMS[id].ilvl}`, `\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044A\u0442 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043D\u0438\u0432\u043E ${GEMS[id].ilvl}`];
+  if ((it.g?.length ?? 0) >= sockets(it)) return ["It has no empty socket", "\u041D\u044F\u043C\u0430 \u043F\u0440\u0430\u0437\u043D\u043E \u0433\u043D\u0435\u0437\u0434\u043E"];
+  return Object.values(c.eq).some((x) => x?.u === it.u) ? gemsFit(c, withGem(c, id, it)) : null;
+}
+var gemOut = (id) => CUTS[GEMS[id].cut].out;
+var find = (c, u) => {
+  if (Number.isInteger(u)) {
+    for (const box of [c.eq, c.bag]) for (const k in box) if (box[k]?.u === u) return [box, k];
+  }
+};
+var atAltar = (sim2, p2) => ALTARS.some((a2) => dist(p2, a2) < a2.range) || void sim2.note(p2, ["Stand by the Rune Altar", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440"]);
+var work = (sim2, p2) => {
+  sim2.near(p2, { t: "work", a: p2.id, k: "craft" }, 50);
+  p2.v++;
+  sim2.me(p2);
+};
+var enchant = {
+  name: "enchant",
+  on: {
+    salvage(sim2, p2, { u }) {
+      const [box, k] = find(p2.c, u) ?? [];
+      if (p2.dead || box !== p2.c.bag) return;
+      const it = box[k], got = yields(it, p2.c.lvl);
+      if (!got) return sim2.note(p2, ["Nothing useful would remain of it", "\u041E\u0442 \u0442\u043E\u0432\u0430 \u043D\u044F\u043C\u0430 \u0434\u0430 \u043E\u0441\u0442\u0430\u043D\u0435 \u043D\u0438\u0449\u043E \u043F\u043E\u043B\u0435\u0437\u043D\u043E"]);
+      for (const [id] of it.g ?? []) got[id] = (got[id] ?? 0) + 1;
+      box[k] = null;
+      sim2.give(p2, got);
+      sim2.emit("used", p2, "salvage", it.b, 1);
+      work(sim2, p2);
+    },
+    enchant(sim2, p2, { u }) {
+      const { c } = p2, [box, k] = find(c, u) ?? [];
+      if (p2.dead || !box || !atAltar(sim2, p2)) return;
+      const { need, bad } = nextStep(c, box[k], c.prof?.inscription?.l ?? 0);
+      if (bad) return sim2.note(p2, bad);
+      for (const m3 in need) c.inv[m3] -= need[m3];
+      box[k] = enchanted(box[k]);
+      const n = BASES[box[k].b].name;
+      sim2.note(p2, [`${n[0]} is now +${box[k].e}`, `${n[1]} \u0432\u0435\u0447\u0435 \u0435 +${box[k].e}`], 0);
+      sim2.emit("used", p2, "enchant", box[k].b, 1);
+      work(sim2, p2);
+    },
+    gem(sim2, p2, { id, u }) {
+      const { c } = p2, [box, k] = find(c, u) ?? [];
+      if (p2.dead || !box || typeof id !== "string" || !has(GEMS, id) || !(c.inv[id] > 0)) return;
+      const bad = gemBad(c, id, box[k]);
+      if (bad) return sim2.note(p2, bad);
+      c.inv[id]--;
+      box[k] = withGem(c, id, box[k]);
+      sim2.emit("used", p2, "gem", id, 1);
+      work(sim2, p2);
+    },
+    ungem(sim2, p2, { u, i }) {
+      const { c } = p2, [box, k] = find(c, u) ?? [], g2 = box && Number.isInteger(i) && box[k].g?.[i];
+      if (p2.dead || !g2 || !atAltar(sim2, p2)) return;
+      const price2 = gemOut(g2[0]);
+      if (c.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
+      const left2 = box[k].g.filter((_2, j) => j !== i), { g: _, ...it } = box[k];
+      c.coin -= price2;
+      box[k] = { ...it, s: plus(it.s, g2[1], -g2[2]), ...left2.length && { g: left2 } };
+      sim2.give(p2, { [g2[0]]: 1 });
+      const t = coinText(price2);
+      sim2.note(p2, [`-${t[0]}`, `-${t[1]}`], 0);
+      work(sim2, p2);
+    }
+  },
+  admin: {
+    "enchanting \u043E\u043C\u0430\u0433\u044C\u043E\u0441\u0432\u0430\u043D\u0435"(sim2, p2) {
+      for (const k of [...Object.keys(DUST), ...Object.keys(SCRIPTS), ...Object.keys(GEMS), ...Object.keys(RUNES)]) p2.c.inv[k] = (p2.c.inv[k] ?? 0) + (has(DUST, k) ? 50 : 5);
+      sim2.me(p2);
+    }
+  }
+};
+
 // src/sim/curses.js
 var served = (p2, shop2) => !p2.d?.hex || hearts(p2.c, shop2) >= HEX.trust;
 var unhexPrice = (c, id) => SHOPS.find((s4) => s4.id === id)?.sells !== "potion" ? void 0 : hearts(c, id) >= HEX.trust ? 0 : cut(c, id, HEX.price(c.lvl));
@@ -11339,7 +11502,7 @@ function seeded2(text2) {
 }
 function match(c, list3, m3) {
   const bases = list3.map((x) => BASES2[x.b]), mats = Object.keys(m3), l = Math.max(...list3.map((x) => x.l));
-  const top2 = list3.find((x) => x.l === l), made = (b, q2) => ({ b, q: q2, l, s: statsFor(seeded2(list3.map((x) => x.u) + b + q2), b, l, q2, c.cls) });
+  const top2 = list3.find((x) => x.l === l), made = (b, q2) => ({ b, q: q2, l, up: 1, s: statsFor(seeded2(list3.map((x) => x.u) + b + q2), b, l, q2, c.cls) });
   const kinds = bases.map((b) => b.kind).sort();
   const secret = !bases.some((b) => b.relic) && SECRETS.find((r) => sameAs([...r.in].sort(), kinds) && sameMats(m3, r.m));
   if (secret) return { item: made(`relic_${secret.id}`, 3), mult: SECRET_PRICE, secret };
@@ -11361,6 +11524,7 @@ function combinePreview(c, a2, m3 = {}) {
   if (!m3 || typeof m3 !== "object" || !Object.keys(m3).every((k) => has2(MATS, k) && count(m3[k]))) return none;
   const list3 = a2.map((i) => c.bag[i]);
   if (list3.some((x) => BASES2[x.b].set || BASES2[x.b].slot === "bag")) return { error: ["Set items and bags cannot be combined", "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u0438 \u043E\u0442 \u0441\u0435\u0442 \u0438 \u0447\u0430\u043D\u0442\u0438 \u043D\u0435 \u0441\u0435 \u043A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0442"] };
+  if (list3.length > 1 && list3.some((x) => x.g?.length || x.e)) return { error: ["Enchanted items and items with gems cannot be combined", "\u041E\u043C\u0430\u0433\u044C\u043E\u0441\u0430\u043D \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0441 \u043A\u0430\u043C\u044A\u043D\u0438 \u043D\u0435 \u0441\u0435 \u043A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0442"] };
   const r = match(c, list3, m3);
   if (!r) return none;
   const price2 = altarPrice(r.item.l, r.mult);
@@ -11371,9 +11535,10 @@ function combinePreview(c, a2, m3 = {}) {
 var DUAL = (c) => CLASS_GEAR[c.cls].dual;
 var bowOut = (c, close) => !close && !!c.eq?.ranged;
 var epicOf = (eq) => Object.fromEntries(Object.entries(eq).filter(([, x]) => x?.q > 2).map(([s4, x]) => [s4, x.q]));
+var glowOf = (eq) => Object.fromEntries(["main", "off", "ranged"].filter((s4) => eq[s4]?.e >= GLOW).map((s4) => [s4, [eq[s4].e, RUNES[eq[s4].r].stat]]));
 function lookOf(c, close) {
   const bow = bowOut(c, close), at3 = (s4) => BASES2[c.eq[s4]?.b], off = at3("off");
-  return { weapon: at3(bow ? "ranged" : "main")?.look ?? 0, armor: at3("chest")?.look ?? 0, ...DUAL(c) && !bow && { hands: [at3("main")?.kind, off?.slot === "main" ? off.kind : null, off?.look ?? 0] }, .../staff$/.test(at3("main")?.kind) && c.cls === "mage" && { staff: at3("main").kind }, ...c.body && { body: c.body }, gear: Object.fromEntries(Object.entries(c.eq).filter(([, x]) => x).map(([s4, x]) => [s4, x.b])), epic: epicOf(c.eq) };
+  return { weapon: at3(bow ? "ranged" : "main")?.look ?? 0, armor: at3("chest")?.look ?? 0, ...DUAL(c) && !bow && { hands: [at3("main")?.kind, off?.slot === "main" ? off.kind : null, off?.look ?? 0] }, .../staff$/.test(at3("main")?.kind) && c.cls === "mage" && { staff: at3("main").kind }, ...c.body && { body: c.body }, gear: Object.fromEntries(Object.entries(c.eq).filter(([, x]) => x).map(([s4, x]) => [s4, x.b])), epic: epicOf(c.eq), ...Object.keys(glowOf(c.eq)).length && { ench: glowOf(c.eq) } };
 }
 var lightOf = (c) => BASES2[c.eq.off?.b]?.kind === "torch" ? 1 : BASES2[c.eq.belt?.b]?.kind === "lantern" ? 2 : 0;
 function setSpells(c) {
@@ -11420,6 +11585,8 @@ function equip(c, i, want) {
   const slot2 = slotFor(c, item, want), out2 = replaced(c, item, slot2);
   if (slot2 === c.mark) return ["The Hunter's mark burns through any armour here", "\u0411\u0435\u043B\u0435\u0433\u044A\u0442 \u043D\u0430 \u043B\u043E\u0432\u0435\u0446\u0430 \u043F\u0440\u043E\u0433\u0430\u0440\u044F \u0432\u0441\u044F\u043A\u0430 \u0431\u0440\u043E\u043D\u044F \u0442\u0443\u043A"];
   if (out2.length - 1 > freeSlots(c)) return NO_ROOM;
+  const gems = gemsFit(c, item, out2);
+  if (gems) return gems;
   const old = out2.map((s4) => c.eq[s4]);
   for (const s4 of out2) c.eq[s4] = null;
   c.eq[slot2] = item;
@@ -11879,17 +12046,17 @@ function base(p2) {
   };
 }
 function finish2(p2, d) {
-  const s4 = { dmg: 0, spell: 0, hp: 0, crit: 0, dodge: 0 }, cap = RULES.cap, raw = d.dmg, own = attrs(p2.c);
+  const s4 = { dmg: 0, spell: 0, hp: 0, crit: 0, dodge: 0 }, cap2 = RULES.cap, raw = d.dmg, own = attrs(p2.c);
   for (const a2 in ATTR) for (const k in ATTR[a2]) s4[k] += ATTR[a2][k] * (k === "crit" || k === "dodge" ? d[a2] : d[a2] - own[a2]);
   d.dmg = Math.max(1, raw * (1 + s4.dmg));
   d.spell = Math.max(1, (raw + d.spell) * (1 + s4.spell));
   d.maxHp = Math.max(1, Math.round(d.maxHp * (1 + s4.hp) * (1 + d.hp)));
   d.armor *= 1 + d.armorPct;
   d.haste = Math.max(-0.5, d.haste);
-  d.crit = Math.min(cap.crit, d.crit + s4.crit);
-  d.dodge = clamp(d.dodge + s4.dodge, 0, cap.dodge);
-  d.parry = clamp(d.parry, 0, cap.parry);
-  d.block = clamp(d.block, 0, cap.block);
+  d.crit = Math.min(cap2.crit, d.crit + s4.crit);
+  d.dodge = clamp(d.dodge + s4.dodge, 0, cap2.dodge);
+  d.parry = clamp(d.parry, 0, cap2.parry);
+  d.block = clamp(d.block, 0, cap2.block);
   d.speed = p2.held || p2.pin ? 0 : clamp(d.speed, 0.2, 2);
   return d;
 }
@@ -12873,11 +13040,11 @@ var turn = (a2, b) => {
 };
 var were = (u) => !!(u.m?.were || u.form && u.c?.sub === "werewolf");
 var power2 = (p2) => Math.max(p2.d.dmg, p2.d.spell);
-var find = (u, eff) => {
+var find2 = (u, eff) => {
   for (const b of u.buffs.values()) if (b.eff === eff) return b;
 };
 var drop = (sim2, u, eff) => {
-  const b = find(u, eff);
+  const b = find2(u, eff);
   if (b) sim2.unbuff(u, b.id);
 };
 var shown = ({ eff, by, hit, hot, next, left: left2, ...b }) => b;
@@ -12917,7 +13084,7 @@ function affect(sim2, from, to, key, [dur, v, chance], a2, pw = 0) {
       if (!dur) return;
     }
     if (dur && to.d?.[WARDS[a2?.school]]) dur *= 1 - WARD.dur;
-    const x = e.un && find(to, e.un);
+    const x = e.un && find2(to, e.un);
     if (x) return sim2.unbuff(to, x.id);
   }
   const id = e.name ? key + (e.dot && to.m ? "_" + from?.id : "") : `${a2.id}_${key}${e.hot || e.ward ? "_" + from?.id : ""}`, old = to.buffs.get(id);
@@ -13016,11 +13183,11 @@ function hurt(sim2, from, to, n, o = {}) {
   if (from && !dot) {
     from.combat = to.combat = now;
     if (me) reveal(sim2, from);
-    const g2 = to.c && !o.plain && find(to, "guard");
+    const g2 = to.c && !o.plain && find2(to, "guard");
     if (g2) return turned(sim2, from, to, g2);
     if (!(x *= lands(sim2, from, to, o))) return 0;
     if (!o.plain) for (const mix of MIXES) {
-      const b = find(to, mix.on);
+      const b = find2(to, mix.on);
       if (!b || (mix.school ? mix.school !== school : !o.heavy)) continue;
       x *= mix.mult ?? 1;
       if (mix.off) sim2.unbuff(to, b.id);
@@ -13032,7 +13199,7 @@ function hurt(sim2, from, to, n, o = {}) {
     }
     if (me?.edge && !o.plain) {
       x *= 1 + me.edge;
-      while (find(from, "edge")) drop(sim2, from, "edge");
+      while (find2(from, "edge")) drop(sim2, from, "edge");
     }
   }
   if (to.dead) return 0;
@@ -13318,7 +13485,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
     p2.send({ t: "cd", id, cd });
   }
   const chain = Object.entries(a2.after ?? {}).filter(([k]) => now - (p2.used[k] ?? -99) <= RULES.chain + d.chain).map(([, m3]) => m3);
-  const pw = power2(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
+  const pw = power2(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find2(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
   p2.used[id] = now;
   if (ends) {
     drop(sim2, p2, "combo");
@@ -13340,13 +13507,13 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
     if (a2.low && m3.hp < maxOf(m3) * a2.low[0]) x *= a2.low[1];
     if (a2.back && (m3.held || ghost || turn(m3, p2) > RULES.behind)) x *= a2.back;
     if (a2.react && sim2.t - p2.react < RULES.react) x *= a2.react;
-    for (const e in a2.versus) if (find(m3, e)) x *= a2.versus[e];
-    if (a2.eat && find(m3, a2.eat[0])) {
+    for (const e in a2.versus) if (find2(m3, e)) x *= a2.versus[e];
+    if (a2.eat && find2(m3, a2.eat[0])) {
       x *= a2.eat[1];
       drop(sim2, m3, a2.eat[0]);
     }
     if (a2.zap) {
-      const b = find(m3, "charged");
+      const b = find2(m3, "charged");
       if (b) {
         x *= 1 + a2.zap * b.n;
         sim2.unbuff(m3, b.id);
@@ -13357,7 +13524,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
       x = (x + pw * a2.ripe * mine2.length) * (mine2.length > 2 ? 1.3 : 1);
       for (const b of mine2) sim2.unbuff(m3, b.id);
     }
-    const n = hurt(sim2, p2, m3, x, { school, heavy: a2.heavy, kick: a2.kick, crit: a2.crit, leech: a2.leech, always: a2.sure?.some((e) => find(m3, e)) });
+    const n = hurt(sim2, p2, m3, x, { school, heavy: a2.heavy, kick: a2.kick, crit: a2.crit, leech: a2.leech, always: a2.sure?.some((e) => find2(m3, e)) });
     if (!n) return;
     landed ||= m3;
     curse2(m3);
@@ -13611,7 +13778,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
   if (c.sub === "hourthief" && !again && a2.kind !== "echo" && a2.cd <= 40 && !a2.channel) p2.echo = { id, at: at3 };
 }
 function points(sim2, p2, n) {
-  n = Math.min(COMBO.max, (find(p2, "combo")?.n ?? 0) + n);
+  n = Math.min(COMBO.max, (find2(p2, "combo")?.n ?? 0) + n);
   sim2.buff(p2, { id: COMBO.id, eff: "combo", name: COMBO.name(n), icon: COMBO.icon, until: sim2.t + COMBO.dur, bad: false, s: {}, n });
 }
 var callPet = (sim2, p2, x, z) => {
@@ -15340,10 +15507,8 @@ function runeFits(id, it) {
   return it.r === id ? ["It already carries this rune", "\u0412\u0435\u0447\u0435 \u043D\u043E\u0441\u0438 \u0442\u0430\u0437\u0438 \u0440\u0443\u043D\u0430"] : null;
 }
 function withRune(id, it) {
-  const s4 = { ...it.s }, { stat, n } = RUNES[id], old = RUNES[it.r]?.stat;
-  if (old && !(s4[old] -= it.rn)) delete s4[old];
-  s4[stat] = (s4[stat] ?? 0) + n;
-  return { ...it, s: s4, r: id, rn: n };
+  const { stat } = RUNES[id], n = runeSize(RUNES[id].n, it.e), old = RUNES[it.r]?.stat;
+  return { ...it, s: plus(old ? plus(it.s, old, -it.rn) : it.s, stat, n), r: id, rn: n };
 }
 function hookSpot(sim2, p2, { range, up }) {
   if (indoors(p2.x, p2.z)) return null;
@@ -15883,7 +16048,7 @@ var show5 = (sim2, p2) => p2.send({ t: "market", list: sim2.market.list, post: s
 var showAll = (sim2) => {
   for (const p2 of sim2.players.values()) if (atKeeper(p2)) show5(sim2, p2);
 };
-var find2 = (sim2, id) => sim2.market.list.findIndex((l) => l.id === id);
+var find3 = (sim2, id) => sim2.market.list.findIndex((l) => l.id === id);
 var named2 = (sim2, name) => [...sim2.players.values()].find((p2) => p2.c.name === name);
 var market = {
   name: "market",
@@ -15934,7 +16099,7 @@ var market = {
       showAll(sim2);
     },
     mbuy(sim2, p2, m3) {
-      const { c } = p2, i = find2(sim2, m3.id), l = sim2.market.list[i];
+      const { c } = p2, i = find3(sim2, m3.id), l = sim2.market.list[i];
       if (!keeperNear(sim2, p2)) return;
       if (!l) {
         sim2.note(p2, ["Someone was faster", "\u041D\u044F\u043A\u043E\u0439 \u0442\u0435 \u0438\u0437\u043F\u0440\u0435\u0432\u0430\u0440\u0438"]);
@@ -15954,7 +16119,7 @@ var market = {
       showAll(sim2);
     },
     mback(sim2, p2, m3) {
-      const i = find2(sim2, m3.id), l = sim2.market.list[i];
+      const i = find3(sim2, m3.id), l = sim2.market.list[i];
       if (l?.by !== p2.c.name || !keeperNear(sim2, p2)) return;
       sim2.market.list.splice(i, 1);
       goods(postOf(sim2, l.by), l);
@@ -16888,7 +17053,7 @@ var gestures = {
 // src/sim/sim.js
 var VIEW = 95;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, inns, secrets, bank, market, daily, gestures, feats];
+var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -17085,7 +17250,7 @@ var Sim = class {
     else if (cmd === "night" || cmd === "\u043D\u043E\u0449") this.sky(0.9);
     else if (cmd === "time" || cmd === "\u0447\u0430\u0441") this.sky(null);
     else if (ADMIN[cmd]) ADMIN[cmd](this, p2, arg);
-    else return this.say(p2, ["Commands: /level 20, /learn, /talents 60, /subclass, /path, /resources, /rich, /items 4, /gadgets, /mounts, /friend, /curse 1, /god, /nocd, /boss 1, /town 2, /cave 1, /dungeon 1, /village, /day, /night, /time, /season winter, /storm, /flood, /invasion, /star, /colossus, /hunt, /solar, /lunar, /calm, /treasure, /treasuremap, /puzzle 1, /trap, /portal 1, /realm 1, /secret 1, /neworders", "\u041A\u043E\u043C\u0430\u043D\u0434\u0438: /\u043D\u0438\u0432\u043E 20, /\u043D\u0430\u0443\u0447\u0438, /\u0442\u0430\u043B\u0430\u043D\u0442\u0438 60, /\u043F\u043E\u0434\u043A\u043B\u0430\u0441, /\u043F\u044A\u0442, /\u0440\u0435\u0441\u0443\u0440\u0441\u0438, /\u0431\u043E\u0433\u0430\u0442, /\u0435\u043A\u0438\u043F 4, /\u0434\u0436\u0430\u0434\u0436\u0438, /\u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435, /\u043F\u0440\u0438\u044F\u0442\u0435\u043B, /\u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u0435 1, /\u0431\u043E\u0433, /\u0431\u0435\u0437\u0447\u0430\u043A\u0430\u043D\u0435, /\u0431\u043E\u0441 1, /\u0433\u0440\u0430\u0434 2, /\u043F\u0435\u0449\u0435\u0440\u0430 1, /\u043F\u043E\u0434\u0437\u0435\u043C\u0438\u0435 1, /\u0441\u0435\u043B\u043E, /\u0434\u0435\u043D, /\u043D\u043E\u0449, /\u0447\u0430\u0441, /\u0441\u0435\u0437\u043E\u043D \u0437\u0438\u043C\u0430, /\u0431\u0443\u0440\u044F, /\u043D\u0430\u0432\u043E\u0434\u043D\u0435\u043D\u0438\u0435, /\u043D\u0430\u0448\u0435\u0441\u0442\u0432\u0438\u0435, /\u0437\u0432\u0435\u0437\u0434\u0430, /\u0438\u0441\u043F\u043E\u043B\u0438\u043D, /\u043B\u043E\u0432, /\u0441\u043B\u044A\u043D\u0447\u0435\u0432\u043E, /\u043B\u0443\u043D\u043D\u043E, /\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u043E, /\u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0435, /\u043A\u0430\u0440\u0442\u0430, /\u043F\u044A\u0437\u0435\u043B 1, /\u043A\u0430\u043F\u0430\u043D, /\u043F\u043E\u0440\u0442\u0430\u043B 1, /\u043C\u044F\u0441\u0442\u043E 1, /\u0442\u0430\u0439\u043D\u0430 1, /\u043F\u043E\u0440\u044A\u0447\u043A\u0438"]);
+    else return this.say(p2, ["Commands: /level 20, /learn, /talents 60, /subclass, /path, /resources, /rich, /items 4, /gadgets, /enchanting, /mounts, /friend, /curse 1, /god, /nocd, /boss 1, /town 2, /cave 1, /dungeon 1, /village, /day, /night, /time, /season winter, /storm, /flood, /invasion, /star, /colossus, /hunt, /solar, /lunar, /calm, /treasure, /treasuremap, /puzzle 1, /trap, /portal 1, /realm 1, /secret 1, /neworders", "\u041A\u043E\u043C\u0430\u043D\u0434\u0438: /\u043D\u0438\u0432\u043E 20, /\u043D\u0430\u0443\u0447\u0438, /\u0442\u0430\u043B\u0430\u043D\u0442\u0438 60, /\u043F\u043E\u0434\u043A\u043B\u0430\u0441, /\u043F\u044A\u0442, /\u0440\u0435\u0441\u0443\u0440\u0441\u0438, /\u0431\u043E\u0433\u0430\u0442, /\u0435\u043A\u0438\u043F 4, /\u0434\u0436\u0430\u0434\u0436\u0438, /\u043E\u043C\u0430\u0433\u044C\u043E\u0441\u0432\u0430\u043D\u0435, /\u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435, /\u043F\u0440\u0438\u044F\u0442\u0435\u043B, /\u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u0435 1, /\u0431\u043E\u0433, /\u0431\u0435\u0437\u0447\u0430\u043A\u0430\u043D\u0435, /\u0431\u043E\u0441 1, /\u0433\u0440\u0430\u0434 2, /\u043F\u0435\u0449\u0435\u0440\u0430 1, /\u043F\u043E\u0434\u0437\u0435\u043C\u0438\u0435 1, /\u0441\u0435\u043B\u043E, /\u0434\u0435\u043D, /\u043D\u043E\u0449, /\u0447\u0430\u0441, /\u0441\u0435\u0437\u043E\u043D \u0437\u0438\u043C\u0430, /\u0431\u0443\u0440\u044F, /\u043D\u0430\u0432\u043E\u0434\u043D\u0435\u043D\u0438\u0435, /\u043D\u0430\u0448\u0435\u0441\u0442\u0432\u0438\u0435, /\u0437\u0432\u0435\u0437\u0434\u0430, /\u0438\u0441\u043F\u043E\u043B\u0438\u043D, /\u043B\u043E\u0432, /\u0441\u043B\u044A\u043D\u0447\u0435\u0432\u043E, /\u043B\u0443\u043D\u043D\u043E, /\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u043E, /\u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0435, /\u043A\u0430\u0440\u0442\u0430, /\u043F\u044A\u0437\u0435\u043B 1, /\u043A\u0430\u043F\u0430\u043D, /\u043F\u043E\u0440\u0442\u0430\u043B 1, /\u043C\u044F\u0441\u0442\u043E 1, /\u0442\u0430\u0439\u043D\u0430 1, /\u043F\u043E\u0440\u044A\u0447\u043A\u0438"]);
     this.me(p2);
     if (!p2.dead) p2.hp = p2.d.maxHp;
   }
@@ -17371,7 +17536,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "bfc888efea") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "2f48a611eb") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
