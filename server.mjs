@@ -2224,51 +2224,51 @@ var require_extension = __commonJS({
       let paramName;
       let start4 = -1;
       let code2 = -1;
-      let end2 = -1;
+      let end3 = -1;
       let i = 0;
       for (; i < header.length; i++) {
         code2 = header.charCodeAt(i);
         if (extensionName === void 0) {
-          if (end2 === -1 && tokenChars[code2] === 1) {
+          if (end3 === -1 && tokenChars[code2] === 1) {
             if (start4 === -1) start4 = i;
           } else if (i !== 0 && (code2 === 32 || code2 === 9)) {
-            if (end2 === -1 && start4 !== -1) end2 = i;
+            if (end3 === -1 && start4 !== -1) end3 = i;
           } else if (code2 === 59 || code2 === 44) {
             if (start4 === -1) {
               throw new SyntaxError(`Unexpected character at index ${i}`);
             }
-            if (end2 === -1) end2 = i;
-            const name = header.slice(start4, end2);
+            if (end3 === -1) end3 = i;
+            const name = header.slice(start4, end3);
             if (code2 === 44) {
               push(offers, name, params);
               params = /* @__PURE__ */ Object.create(null);
             } else {
               extensionName = name;
             }
-            start4 = end2 = -1;
+            start4 = end3 = -1;
           } else {
             throw new SyntaxError(`Unexpected character at index ${i}`);
           }
         } else if (paramName === void 0) {
-          if (end2 === -1 && tokenChars[code2] === 1) {
+          if (end3 === -1 && tokenChars[code2] === 1) {
             if (start4 === -1) start4 = i;
           } else if (code2 === 32 || code2 === 9) {
-            if (end2 === -1 && start4 !== -1) end2 = i;
+            if (end3 === -1 && start4 !== -1) end3 = i;
           } else if (code2 === 59 || code2 === 44) {
             if (start4 === -1) {
               throw new SyntaxError(`Unexpected character at index ${i}`);
             }
-            if (end2 === -1) end2 = i;
-            push(params, header.slice(start4, end2), true);
+            if (end3 === -1) end3 = i;
+            push(params, header.slice(start4, end3), true);
             if (code2 === 44) {
               push(offers, extensionName, params);
               params = /* @__PURE__ */ Object.create(null);
               extensionName = void 0;
             }
-            start4 = end2 = -1;
-          } else if (code2 === 61 && start4 !== -1 && end2 === -1) {
+            start4 = end3 = -1;
+          } else if (code2 === 61 && start4 !== -1 && end3 === -1) {
             paramName = header.slice(start4, i);
-            start4 = end2 = -1;
+            start4 = end3 = -1;
           } else {
             throw new SyntaxError(`Unexpected character at index ${i}`);
           }
@@ -2285,7 +2285,7 @@ var require_extension = __commonJS({
               if (start4 === -1) start4 = i;
             } else if (code2 === 34 && start4 !== -1) {
               inQuotes = false;
-              end2 = i;
+              end3 = i;
             } else if (code2 === 92) {
               isEscaping = true;
             } else {
@@ -2293,16 +2293,16 @@ var require_extension = __commonJS({
             }
           } else if (code2 === 34 && header.charCodeAt(i - 1) === 61) {
             inQuotes = true;
-          } else if (end2 === -1 && tokenChars[code2] === 1) {
+          } else if (end3 === -1 && tokenChars[code2] === 1) {
             if (start4 === -1) start4 = i;
           } else if (start4 !== -1 && (code2 === 32 || code2 === 9)) {
-            if (end2 === -1) end2 = i;
+            if (end3 === -1) end3 = i;
           } else if (code2 === 59 || code2 === 44) {
             if (start4 === -1) {
               throw new SyntaxError(`Unexpected character at index ${i}`);
             }
-            if (end2 === -1) end2 = i;
-            let value = header.slice(start4, end2);
+            if (end3 === -1) end3 = i;
+            let value = header.slice(start4, end3);
             if (mustUnescape) {
               value = value.replace(/\\/g, "");
               mustUnescape = false;
@@ -2314,7 +2314,7 @@ var require_extension = __commonJS({
               extensionName = void 0;
             }
             paramName = void 0;
-            start4 = end2 = -1;
+            start4 = end3 = -1;
           } else {
             throw new SyntaxError(`Unexpected character at index ${i}`);
           }
@@ -2323,8 +2323,8 @@ var require_extension = __commonJS({
       if (start4 === -1 || inQuotes || code2 === 32 || code2 === 9) {
         throw new SyntaxError("Unexpected end of input");
       }
-      if (end2 === -1) end2 = i;
-      const token = header.slice(start4, end2);
+      if (end3 === -1) end3 = i;
+      const token = header.slice(start4, end3);
       if (extensionName === void 0) {
         push(offers, token, params);
       } else {
@@ -3416,30 +3416,30 @@ var require_subprotocol = __commonJS({
     function parse(header) {
       const protocols = /* @__PURE__ */ new Set();
       let start4 = -1;
-      let end2 = -1;
+      let end3 = -1;
       let i = 0;
       for (i; i < header.length; i++) {
         const code2 = header.charCodeAt(i);
-        if (end2 === -1 && tokenChars[code2] === 1) {
+        if (end3 === -1 && tokenChars[code2] === 1) {
           if (start4 === -1) start4 = i;
         } else if (i !== 0 && (code2 === 32 || code2 === 9)) {
-          if (end2 === -1 && start4 !== -1) end2 = i;
+          if (end3 === -1 && start4 !== -1) end3 = i;
         } else if (code2 === 44) {
           if (start4 === -1) {
             throw new SyntaxError(`Unexpected character at index ${i}`);
           }
-          if (end2 === -1) end2 = i;
-          const protocol2 = header.slice(start4, end2);
+          if (end3 === -1) end3 = i;
+          const protocol2 = header.slice(start4, end3);
           if (protocols.has(protocol2)) {
             throw new SyntaxError(`The "${protocol2}" subprotocol is duplicated`);
           }
           protocols.add(protocol2);
-          start4 = end2 = -1;
+          start4 = end3 = -1;
         } else {
           throw new SyntaxError(`Unexpected character at index ${i}`);
         }
       }
-      if (start4 === -1 || end2 !== -1) {
+      if (start4 === -1 || end3 !== -1) {
         throw new SyntaxError("Unexpected end of input");
       }
       const protocol = header.slice(start4, i);
@@ -10358,7 +10358,9 @@ function tickPet(sim2, m3, dt) {
   }
   const ok = (o) => o && !o.dead && !o.owner && o.state === "chase" && dist(o, p2) < PET.far, aim = sim2.mobs.get(p2.target), gap = dist(m3, p2);
   let foe = ok(aim) ? aim : sim2.mobs.get(m3.foe);
-  if (!ok(foe)) foe = foes(sim2, p2, 20).find((o) => o.threat.has(p2.id) || o.threat.has(m3.id));
+  const man = sim2.players.get(p2.target);
+  if (man && p2.auto && rival(sim2, p2, man)) foe = man;
+  else if (!ok(foe)) foe = foes(sim2, p2, 20).find((o) => o.threat.has(p2.id) || o.threat.has(m3.id));
   m3.foe = foe?.id;
   if (gap > PET.far + 5) {
     m3.x = p2.x + 1.5;
@@ -10785,6 +10787,96 @@ var craft = {
 craft.admin.recipes = craft.admin["\u0440\u0435\u0446\u0435\u043F\u0442\u0438"];
 craft.admin.herbs = craft.admin["\u0431\u0438\u043B\u043A\u0438"];
 
+// src/data/duel.js
+var DUEL = { range: 25, ask: 30, count: 3, field: 45 };
+
+// src/sim/duel.js
+var fighting = (sim2, p2, q) => !!p2.duel && p2.duel === q.duel && sim2.t >= p2.duel.at;
+function beaten(sim2, from, to) {
+  const d = to.duel;
+  if (!d || sim2.t < d.at) return false;
+  const by = from?.owner ? sim2.players.get(from.owner) : from;
+  if (by?.duel !== d || by === to) return false;
+  to.hp = 1;
+  end(sim2, d, by);
+  return true;
+}
+function end(sim2, d, won, why) {
+  const [a2, b] = d.who;
+  d.who.forEach((p2, i) => {
+    const q = d.who[1 - i];
+    p2.duel = null;
+    p2.auto = false;
+    p2.next = null;
+    for (const x of [...p2.buffs.values()]) if (x.by === q.id && (x.bad || x.hit)) sim2.unbuff(p2, x.id);
+    if (p2.cast?.foe === q.id) stopCast(sim2, p2);
+    if (!p2.dead) p2.hp = Math.min(p2.d.maxHp, Math.max(p2.hp, d.hp[i]));
+    p2.send({ t: "duel", k: "end", id: q.id, name: q.c.name, won: won ? +(won === p2) : null });
+    if (!p2.dead) sim2.me(p2);
+  });
+  if (won) {
+    const lost = won === a2 ? b : a2;
+    sim2.near(d, { t: "chat", text: why ? [`${lost.c.name} fled from a duel with ${won.c.name}.`, `${lost.c.name} \u0438\u0437\u0431\u044F\u0433\u0430 \u043E\u0442 \u0434\u0443\u0435\u043B \u0441 ${won.c.name}.`] : [`${won.c.name} defeated ${lost.c.name} in a duel.`, `${won.c.name} \u043F\u043E\u0431\u0435\u0434\u0438 ${lost.c.name} \u0432 \u0434\u0443\u0435\u043B.`] });
+  }
+}
+var other = (p2) => p2.duel.who.find((q) => q !== p2);
+var duel = {
+  name: "duel",
+  on: {
+    duel(sim2, p2, { id }) {
+      const q = sim2.players.get(id);
+      if (!q || q === p2 || p2.duel || p2.dead) return;
+      if (q.dead || dist(p2, q) > DUEL.range) return sim2.note(p2, [`${q.c.name} is too far away`, `${q.c.name} \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u0434\u0430\u043B\u0435\u0447`]);
+      if (q.duel) return sim2.note(p2, [`${q.c.name} is already in a duel`, `${q.c.name} \u0432\u0435\u0447\u0435 \u0435 \u0432 \u0434\u0443\u0435\u043B`]);
+      if (p2.trade || q.trade) return sim2.note(p2, ["Finish the trade first", "\u041F\u044A\u0440\u0432\u043E \u0434\u043E\u0432\u044A\u0440\u0448\u0435\u0442\u0435 \u0440\u0430\u0437\u043C\u044F\u043D\u0430\u0442\u0430"]);
+      if (p2.challenge?.id === q.id && p2.challenge.until > sim2.t) {
+        p2.challenge = q.challenge = null;
+        const d = { who: [q, p2], hp: [q.hp, p2.hp], at: sim2.t + DUEL.count, x: (p2.x + q.x) / 2, z: (p2.z + q.z) / 2, room: p2.room };
+        d.who.forEach((a2, i) => {
+          const b = d.who[1 - i];
+          a2.duel = d;
+          a2.target = b.id;
+          a2.auto = false;
+          a2.send({ t: "duel", k: "ready", id: b.id, name: b.c.name, sec: DUEL.count });
+        });
+        return;
+      }
+      if (q.challenge?.until > sim2.t) return sim2.note(p2, [`${q.c.name} has not answered a challenge yet`, `${q.c.name} \u043E\u0449\u0435 \u043D\u0435 \u0435 \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438\u043B \u043D\u0430 \u043F\u0440\u0435\u0434\u0438\u0437\u0432\u0438\u043A\u0430\u0442\u0435\u043B\u0441\u0442\u0432\u043E`]);
+      q.challenge = { id: p2.id, until: sim2.t + DUEL.ask };
+      q.send({ t: "duelask", id: p2.id, name: p2.c.name, dur: DUEL.ask });
+      sim2.note(p2, [`You challenged ${q.c.name} to a duel`, `\u041F\u0440\u0435\u0434\u0438\u0437\u0432\u0438\u043A\u0430 ${q.c.name} \u043D\u0430 \u0434\u0443\u0435\u043B`], 0);
+    },
+    duelno(sim2, p2, { id }) {
+      if (!p2.challenge || p2.challenge.id !== id) return;
+      p2.challenge = null;
+      const q = sim2.players.get(id);
+      if (q) sim2.note(q, [`${p2.c.name} declined the duel`, `${p2.c.name} \u043E\u0442\u043A\u0430\u0437\u0430 \u0434\u0443\u0435\u043B\u0430`]);
+    },
+    duelstop(sim2, p2) {
+      if (p2.duel) end(sim2, p2.duel, other(p2), 1);
+    }
+  },
+  slain(sim2, p2) {
+    if (p2.duel) end(sim2, p2.duel, other(p2));
+  },
+  // убил го е враг или светът
+  tick(sim2) {
+    for (const p2 of sim2.players.values()) {
+      const d = p2.duel;
+      if (!d) continue;
+      const gone = d.who.find((q) => !sim2.players.has(q.id) || q.dead || dist(q, d) > DUEL.field);
+      if (gone) {
+        end(sim2, d, d.who.find((q) => q !== gone), 1);
+        continue;
+      }
+      if (!d.on && sim2.t >= d.at) {
+        d.on = 1;
+        for (const q of d.who) q.send({ t: "duel", k: "go", id: other(q).id, name: other(q).c.name });
+      }
+    }
+  }
+};
+
 // src/sim/combat.js
 var clamp2 = (v, a2, b) => Math.min(b, Math.max(a2, v));
 var scale = (s4, r) => Object.fromEntries(Object.entries(s4).map(([k, v]) => [k, v * r]));
@@ -10795,7 +10887,7 @@ var nameOf = (u) => u.c ? [u.c.name, u.c.name] : u.m.name;
 var fat = (u) => u.m?.boss ? 1.5 : 0;
 function rival(sim2, p2, q) {
   const on = (u) => u.c.mad?.until > sim2.t && u.c.mad.armed <= sim2.t;
-  return !!p2?.c && !!q?.c && p2 !== q && !p2.dead && !q.dead && (on(p2) || on(q)) && ![p2, q].some((u) => inTown(u) || u.c.lvl < MAD.lvl);
+  return !!p2?.c && !!q?.c && p2 !== q && !p2.dead && !q.dead && (fighting(sim2, p2, q) || (on(p2) || on(q)) && ![p2, q].some((u) => inTown(u) || u.c.lvl < MAD.lvl));
 }
 function foes(sim2, o, r, by) {
   const out2 = [];
@@ -10936,6 +11028,8 @@ function lands(sim2, from, to, o) {
 }
 function hurt(sim2, from, to, n, o = {}) {
   if (to.dead || to.god || to.state === "return") return 0;
+  const man = from?.c ? from : sim2.players.get(from?.owner);
+  if (to.c && man && man !== to && !o.dot && !rival(sim2, man, to)) return 0;
   const now = sim2.t, { school = "phys", dot } = o, me = from?.d, foe = to.m && !to.owner;
   let x = n;
   if (from && !dot) {
@@ -11003,6 +11097,7 @@ function hurt(sim2, from, to, n, o = {}) {
     }
   }
   if (o.kick) kick(sim2, to);
+  if (to.hp <= 0 && to.c && beaten(sim2, from, to)) return dmg;
   if (to.hp <= 0) to.c ? killPlayer(sim2, to, from, o.why) : killMob(sim2, to);
   else if (to.c && to.hp < to.d.maxHp * 0.25) proc(sim2, to, "low", from);
   return dmg;
@@ -11279,7 +11374,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
       }
     },
     heal() {
-      const f = unit(sim2, p2.target), all = [!a2.own && f && !f.dead && (f.c || f.owner) && dist(f, p2) < a2.range ? f : p2];
+      const f = unit(sim2, p2.target), all = [!a2.own && f && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range ? f : p2];
       let k = a2.heal;
       say("heal", { b: all[0].id });
       for (let i = 0; i < (a2.chain ?? 0); i++) {
@@ -12011,7 +12106,7 @@ function show3(sim2, d) {
 function tell(d) {
   d.who.forEach((p2, i) => p2.send({ t: "trade", name: d.who[1 - i].c.name, rev: d.rev, mine: d.offer[i], theirs: d.offer[1 - i], ok: [d.ok[i], d.ok[1 - i]] }));
 }
-function end(d, done3, text2) {
+function end2(d, done3, text2) {
   for (const p2 of d.who) {
     p2.trade = null;
     p2.send({ t: "tradeend", done: done3 });
@@ -12058,7 +12153,7 @@ function finish3(sim2, d) {
     p2.c.coin += o.coin;
     sim2.give(p2, o.mats);
   });
-  end(d, true, ["Trade complete", "\u0420\u0430\u0437\u043C\u044F\u043D\u0430\u0442\u0430 \u0435 \u0433\u043E\u0442\u043E\u0432\u0430"]);
+  end2(d, true, ["Trade complete", "\u0420\u0430\u0437\u043C\u044F\u043D\u0430\u0442\u0430 \u0435 \u0433\u043E\u0442\u043E\u0432\u0430"]);
   for (const p2 of d.who) sim2.me(p2);
 }
 function read(c, m3) {
@@ -12104,7 +12199,7 @@ var trade = {
       else tell(d);
     },
     tradeno(sim2, p2, m3) {
-      if (p2.trade) return end(p2.trade, false, CANCELLED);
+      if (p2.trade) return end2(p2.trade, false, CANCELLED);
       const q = sim2.players.get(m3.id);
       if (q?.ask?.id !== p2.id) return;
       q.ask = null;
@@ -12116,8 +12211,8 @@ var trade = {
       const d = p2.trade;
       if (!d || d.who[0] !== p2 && sim2.players.has(d.who[0].id)) continue;
       const [a2, b] = d.who;
-      if (d.who.some((q) => q.dead || !sim2.players.has(q.id))) end(d, false, CANCELLED);
-      else if (dist(a2, b) > TRADE_RANGE + 2) end(d, false, ["You are too far apart, the trade was cancelled", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0434\u0430\u043B\u0435\u0447 \u0441\u0442\u0435, \u0440\u0430\u0437\u043C\u044F\u043D\u0430\u0442\u0430 \u0435 \u043E\u0442\u043A\u0430\u0437\u0430\u043D\u0430"]);
+      if (d.who.some((q) => q.dead || !sim2.players.has(q.id))) end2(d, false, CANCELLED);
+      else if (dist(a2, b) > TRADE_RANGE + 2) end2(d, false, ["You are too far apart, the trade was cancelled", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0434\u0430\u043B\u0435\u0447 \u0441\u0442\u0435, \u0440\u0430\u0437\u043C\u044F\u043D\u0430\u0442\u0430 \u0435 \u043E\u0442\u043A\u0430\u0437\u0430\u043D\u0430"]);
       else if (trim(d)) show3(sim2, d);
     }
   }
@@ -14378,7 +14473,7 @@ var gestures = {
 // src/sim/sim.js
 var VIEW = 95;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, quests, paths, trade, party, places, events, chests, mounts, legends, favor, curses, gadgets, secrets, bank, market, daily, gestures, feats];
+var PARTS2 = [hero, combat, ai, basics, house, items, craft, quests, paths, trade, party, duel, places, events, chests, mounts, legends, favor, curses, gadgets, secrets, bank, market, daily, gestures, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -14714,20 +14809,20 @@ var BUGS = path2.join(DATA, "bugove");
 var bugs = /* @__PURE__ */ new Map();
 setInterval(() => bugs.clear(), 36e5);
 function bug(q, r) {
-  const ip = q.headers["cf-connecting-ip"] ?? q.socket.remoteAddress, end2 = (c) => {
+  const ip = q.headers["cf-connecting-ip"] ?? q.socket.remoteAddress, end3 = (c) => {
     r.writeHead(c);
     r.end();
   };
   let s4 = "", big = false;
   bugs.set(ip, (bugs.get(ip) ?? 0) + 1);
-  if (bugs.get(ip) > 20 || fs.existsSync(BUGS) && fs.readdirSync(BUGS).length > 300) return end2(429);
+  if (bugs.get(ip) > 20 || fs.existsSync(BUGS) && fs.readdirSync(BUGS).length > 300) return end3(429);
   q.setEncoding("utf8");
   q.on("data", (d) => {
     if (big) return;
     s4 += d;
     if (s4.length > 4e6) {
       big = true;
-      end2(413);
+      end3(413);
       q.destroy();
     }
   });
@@ -14737,13 +14832,13 @@ function bug(q, r) {
     try {
       b = JSON.parse(s4);
     } catch {
-      return end2(400);
+      return end3(400);
     }
-    if (typeof b?.text !== "string" || !b.text.trim()) return end2(400);
+    if (typeof b?.text !== "string" || !b.text.trim()) return end3(400);
     fs.mkdirSync(BUGS, { recursive: true });
     fs.writeFileSync(path2.join(BUGS, `new-land-bug-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace(/\D/g, "-")}-${randomBytes(2).toString("hex")}.json`), JSON.stringify(b));
     console.log("\u041D\u043E\u0432 \u0434\u043E\u043A\u043B\u0430\u0434 \u0437\u0430 \u0431\u044A\u0433 \u0432 \u043F\u0430\u043F\u043A\u0430 bugove");
-    end2(204);
+    end3(204);
   });
 }
 var server = http.createServer((q, r) => {
@@ -14814,7 +14909,7 @@ wss.on("connection", (ws, req) => {
       if (ws.readyState !== 1) return;
       p2 = sim.join(char, send, key === admin);
       online.set(key, p2);
-      if (m3.build !== "8ef11c549c") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "187ba2edba") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online.get(key) !== p2) return;
         online.delete(key);
