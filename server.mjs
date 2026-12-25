@@ -3382,7 +3382,7 @@ var require_stream = __commonJS({
           callback();
           if (duplex._readableState.endEmitted) duplex.destroy();
         } else {
-          ws._socket.once("finish", function finish5() {
+          ws._socket.once("finish", function finish6() {
             callback();
           });
           ws.close();
@@ -8898,12 +8898,12 @@ var CAMPS = [];
       if (biome(x, z) !== i || terrainY(x, z) < 0.8 || townAt(x, z, 4) || nearBoss(x, z, 15) || roadDist(x, z, 9) < 4 || nearDoor(x, z, 9)) continue;
       const clump = noise(x / 26 + 90, z / 26);
       let at3 = 0;
-      for (const [type, share, dense] of Z.nodes) {
-        if (k >= at3 && k < at3 + share && (!dense || clump > dense)) {
+      for (const [type, share2, dense] of Z.nodes) {
+        if (k >= at3 && k < at3 + share2 && (!dense || clump > dense)) {
           put(type, x, z, size, rot);
           break;
         }
-        if (!dense) at3 += share;
+        if (!dense) at3 += share2;
       }
     }
     for (let t = 0, n = 0; t < 1200 && n < 46; t++) {
@@ -9302,6 +9302,84 @@ var curses = {
   }
 };
 
+// src/data/party.js
+var PARTY = { max: 5, ask: 30, away: 300 };
+var SHARE = { q: 1, sec: 45, range: 70 };
+
+// src/sim/share.js
+var SHARED = "*";
+var RANK = { need: 2, greed: 1, pass: 0 };
+var online = (sim2, e) => [...sim2.players.values()].filter((p2) => e.who.includes(p2.c.name));
+var tellAll = (sim2, e, m3) => {
+  for (const p2 of online(sim2, e)) p2.send(m3);
+};
+var needs = (p2, item) => BASES[item.b].cls.includes(p2.c.cls);
+var ask = (sim2, p2, e) => p2.send({ t: "roll", id: e.id, item: e.item, sec: Math.ceil(e.roll.until - sim2.t), need: needs(p2, e.item) });
+function sharers(players, p2) {
+  const l = p2.party ? players.filter((q) => q.party === p2.party).map((q) => q.c.name) : [];
+  return l.length > 1 ? l : null;
+}
+function share(sim2, e) {
+  if (e.item?.q >= SHARE.q) e.roll = { until: sim2.t + SHARE.sec, picks: {} };
+  const list3 = ground(sim2, SHARED);
+  list3.push(e);
+  tellAll(sim2, e, { t: "drop", list: [seen(e)] });
+  if (e.roll) for (const p2 of online(sim2, e)) ask(sim2, p2, e);
+  const key = e.who.join(), own = list3.filter((x) => x.who.join() === key);
+  if (own.length > LOOT_MAX) {
+    const worst = own.filter((x) => x.item && !x.roll).sort((a2, b) => a2.item.q - b.item.q)[0];
+    if (worst) {
+      list3.splice(list3.indexOf(worst), 1);
+      tellAll(sim2, worst, { t: "took", id: worst.id, by: null });
+    }
+  }
+  return e;
+}
+function split(sim2, p2, e) {
+  const near3 = online(sim2, e).filter((q) => q === p2 || !q.dead && (q.room ?? null) === (p2.room ?? null) && Math.hypot(q.x - e.x, q.z - e.z) < SHARE.range), part2 = Math.floor(e.coin / near3.length);
+  return near3.map((q) => [q, part2 + (q === p2 ? e.coin - part2 * near3.length : 0)]).filter((x) => x[1]);
+}
+function finish(sim2, e) {
+  const list3 = Object.entries(e.roll.picks).map(([name, [k, n]]) => ({ name, k, n })).sort((a2, b) => RANK[b.k] - RANK[a2.k] || b.n - a2.n), win = list3[0] && list3[0].k !== "pass" ? list3[0].name : null;
+  e.roll = null;
+  tellAll(sim2, e, { t: "rolled", id: e.id, item: e.item, win, list: list3 });
+  if (!win) return tellAll(sim2, e, { t: "drop", list: [seen(e)] });
+  const all = ground(sim2, SHARED), p2 = online(sim2, e).find((q) => q.c.name === win), i = p2 ? p2.c.bag.indexOf(null) : -1;
+  all.splice(all.indexOf(e), 1);
+  tellAll(sim2, e, { t: "took", id: e.id, by: p2?.id ?? null });
+  if (i >= 0) {
+    p2.c.bag[i] = e.item;
+    return sim2.me(p2);
+  }
+  const { who: who2, roll: roll2, ...rest } = e;
+  ground(sim2, win).push(rest);
+  if (p2) {
+    p2.send({ t: "drop", list: [rest] });
+    sim2.note(p2, NO_ROOM);
+  }
+}
+var shared = {
+  name: "shared",
+  join(sim2, p2) {
+    const list3 = ground(sim2, SHARED).filter((e) => e.who.includes(p2.c.name));
+    if (list3.length) p2.send({ t: "drop", list: list3.map(seen) });
+    for (const e of list3) if (e.roll && !Object.hasOwn(e.roll.picks, p2.c.name)) ask(sim2, p2, e);
+  },
+  on: {
+    roll(sim2, p2, { id, k }) {
+      const e = ground(sim2, SHARED).find((e2) => e2.id === id), name = p2.c.name;
+      if (!e?.roll || !has(RANK, k) || !e.who.includes(name) || Object.hasOwn(e.roll.picks, name) || k === "need" && !needs(p2, e.item)) return;
+      let n = k === "pass" ? 0 : sim2.ri(1, 100);
+      while (n && Object.values(e.roll.picks).some((x) => x[0] === k && x[1] === n)) n = n % 100 + 1;
+      e.roll.picks[name] = [k, n];
+      if (e.who.every((w) => Object.hasOwn(e.roll.picks, w))) finish(sim2, e);
+    }
+  },
+  tick(sim2) {
+    for (const e of [...ground(sim2, SHARED)]) if (e.roll && sim2.t >= e.roll.until) finish(sim2, e);
+  }
+};
+
 // src/sim/items.js
 var { BASES: BASES2, SLOTS: SLOTS2, BAG_BASE: BAG_BASE2, BAG_PLACES: BAG_PLACES2, SETS: SETS2, POWER: POWER2 } = items_exports;
 var has2 = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
@@ -9318,8 +9396,8 @@ function rarity(rnd, weights) {
 function statsFor(rnd, b, l, q, cls) {
   const base2 = BASES2[b], s4 = {};
   if (base2.slot === "main") s4.dmg = Math.round(POWER2.dmgPerLvl * l * POWER2.quality[q]);
-  const share = POWER2.armorShare[base2.slot], mat = POWER2.material[base2.slot === "back" ? "back" : base2.kind];
-  if (share && mat) s4.armor = Math.max(1, Math.round(POWER2.armorPerLvl * l * share * mat * POWER2.quality[q]));
+  const share2 = POWER2.armorShare[base2.slot], mat = POWER2.material[base2.slot === "back" ? "back" : base2.kind];
+  if (share2 && mat) s4.armor = Math.max(1, Math.round(POWER2.armorPerLvl * l * share2 * mat * POWER2.quality[q]));
   if (base2.kind === "shield") s4.block = 4 + q * 2;
   const pool = [...CLASS_GEAR[base2.cls.includes(cls) ? cls : base2.cls[0]].pool];
   const lines = Math.min(POWER2.lines[q], pool.length);
@@ -9433,11 +9511,11 @@ function setSpells(c) {
   return Object.keys(n).filter((id) => n[id] >= 4 && SETS2[id].four[c.cls]).map((id) => SETS2[id].four[c.cls]);
 }
 function setCounts(c) {
-  const n = {}, seen = /* @__PURE__ */ new Set();
+  const n = {}, seen2 = /* @__PURE__ */ new Set();
   for (const s4 of SLOTS2) {
     const b = c.eq[s4]?.b, set = BASES2[b]?.set;
-    if (set && !seen.has(b)) {
-      seen.add(b);
+    if (set && !seen2.has(b)) {
+      seen2.add(b);
       n[set] = (n[set] ?? 0) + 1;
     }
   }
@@ -9517,15 +9595,18 @@ function oldGear(sim2, c) {
   delete c.armor;
   c.v ??= 2;
 }
-var bagOf = (sim2, name) => {
+var ground = (sim2, name) => {
   sim2.loot ??= /* @__PURE__ */ new Map();
   let l = sim2.loot.get(name);
   if (!l) sim2.loot.set(name, l = []);
   return l;
 };
-function dropLoot(sim2, p2, x, z, what) {
-  const list3 = bagOf(sim2, p2.c.name), a2 = sim2.rnd() * 6.28, r = 0.4 + sim2.rnd() * 0.8;
+var seen = ({ who: who2, roll: roll2, ...e }) => roll2 ? { ...e, roll: 1 } : e;
+function dropLoot(sim2, p2, x, z, what, who2) {
+  const a2 = sim2.rnd() * 6.28, r = 0.4 + sim2.rnd() * 0.8;
   const e = { id: sim2.nextId++, x: Math.round((x + Math.cos(a2) * r) * 100) / 100, z: Math.round((z + Math.sin(a2) * r) * 100) / 100, at: sim2.t + LOOT_TTL, ...what };
+  if (who2) return share(sim2, Object.assign(e, { who: who2 }));
+  const list3 = ground(sim2, p2.c.name);
   list3.push(e);
   p2.send({ t: "drop", list: [e] });
   if (list3.length > LOOT_MAX) {
@@ -9540,7 +9621,7 @@ function dropLoot(sim2, p2, x, z, what) {
 var OPEN = "";
 function dropOpen(sim2, p2, what) {
   const r2 = (n) => Math.round(n * 100) / 100, e = { id: sim2.nextId++, x: r2(p2.x + Math.sin(p2.yaw ?? 0) * 1.2), z: r2(p2.z + Math.cos(p2.yaw ?? 0) * 1.2), at: sim2.t + LOOT_TTL, by: p2.c.name, ...what };
-  bagOf(sim2, OPEN).push(e);
+  ground(sim2, OPEN).push(e);
   for (const q of sim2.players.values()) q.send({ t: "drop", list: [e] });
 }
 var seasonOf = (sim2) => SEASONS[sim2.season] ?? SEASONS[seasonAt(sim2.t)];
@@ -9551,15 +9632,15 @@ function mobMats(sim2, type) {
   if (sim2.rnd() < season2.chance) got[season2.mat] = 1;
   return got;
 }
-function spill(sim2, p2, table, lvl, x, z, mats = {}) {
+function spill(sim2, p2, table, lvl, x, z, mats = {}, who2) {
   const t = LOOT[table], rnd = () => sim2.rnd();
-  if (rnd() < t.coin[0]) dropLoot(sim2, p2, x, z, { coin: Math.max(1, Math.round(lvl * (t.coin[1] + rnd() * (t.coin[2] - t.coin[1])))) });
-  for (let i = 0; i < t.items; i++) if (rnd() < t.chance) dropLoot(sim2, p2, x, z, { item: roll(sim2, { cls: p2.c.cls, lvl, q: rarity(rnd, t.q) }) });
+  if (rnd() < t.coin[0]) dropLoot(sim2, p2, x, z, { coin: Math.max(1, Math.round(lvl * (t.coin[1] + rnd() * (t.coin[2] - t.coin[1])))) }, who2);
+  for (let i = 0; i < t.items; i++) if (rnd() < t.chance) dropLoot(sim2, p2, x, z, { item: roll(sim2, { cls: p2.c.cls, lvl, q: rarity(rnd, t.q) }) }, who2);
   if (t.set && rnd() < t.set) {
     const item = rollSet(sim2, p2.c.cls, lvl);
-    if (item) dropLoot(sim2, p2, x, z, { item });
+    if (item) dropLoot(sim2, p2, x, z, { item }, who2);
   }
-  if (Object.keys(mats).length) dropLoot(sim2, p2, x, z, { mats });
+  if (Object.keys(mats).length) dropLoot(sim2, p2, x, z, { mats }, who2);
 }
 function bagLoot(sim2, p2, table, lvl, x, z) {
   const bag = BAGS.findLast((b) => b.lvl <= lvl) ?? BAGS[0], first = table !== "normal" && !p2.c.gotBag;
@@ -9663,33 +9744,36 @@ var items = {
     },
     loot(sim2, p2, m3) {
       if (p2.dead) return;
-      const list3 = [p2.c.name, OPEN].map((n) => sim2.loot?.get(n)).find((l) => l?.some((e2) => e2.id === m3.id));
+      const list3 = [p2.c.name, OPEN, SHARED].map((n) => sim2.loot?.get(n)).find((l) => l?.some((e2) => e2.id === m3.id && (!e2.who || e2.who.includes(p2.c.name))));
       if (!list3) return;
       const k = list3.findIndex((e2) => e2.id === m3.id);
       const e = list3[k];
       if (dist2(p2, e) > LOOT_RANGE) return;
+      if (e.roll) return sim2.note(p2, ["The group is still choosing", "\u0413\u0440\u0443\u043F\u0430\u0442\u0430 \u043E\u0449\u0435 \u0438\u0437\u0431\u0438\u0440\u0430"]);
       if (e.item && !p2.c.bag.includes(null)) return sim2.note(p2, NO_ROOM);
       list3.splice(k, 1);
       if (e.item) p2.c.bag[p2.c.bag.indexOf(null)] = e.item;
-      if (e.coin) {
-        p2.c.coin += e.coin;
-        const [en, bg] = coinText(e.coin);
-        p2.send({ t: "gain", text: [`+${en}`, `+${bg}`] });
+      if (e.coin) for (const [q, n] of e.who ? split(sim2, p2, e) : [[p2, e.coin]]) {
+        q.c.coin += n;
+        const [en, bg] = coinText(n);
+        q.send({ t: "gain", text: [`+${en}`, `+${bg}`] });
+        if (q !== p2) sim2.me(q);
       }
       if (e.mats) sim2.give(p2, e.mats);
-      for (const q of e.by ? sim2.players.values() : [p2]) q.send({ t: "took", id: e.id, by: p2.id });
+      if (e.who) tellAll(sim2, e, { t: "took", id: e.id, by: p2.id });
+      else for (const q of e.by ? sim2.players.values() : [p2]) q.send({ t: "took", id: e.id, by: p2.id });
       sim2.near(p2, { t: "work", a: p2.id, k: "loot", x: e.x, z: e.z }, 50);
       sim2.me(p2);
     },
     combine(sim2, p2, m3) {
       if (p2.dead) return;
       if (!ALTARS.some((a2) => dist2(p2, a2) < a2.range)) return sim2.note(p2, ["Stand by the Rune Altar", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440"]);
-      const c = p2.c, mats = m3.m ?? {}, seen = combinePreview(c, m3.a, mats);
-      if (seen.error) return sim2.note(p2, seen.error);
+      const c = p2.c, mats = m3.m ?? {}, seen2 = combinePreview(c, m3.a, mats);
+      if (seen2.error) return sim2.note(p2, seen2.error);
       const r = match(c, m3.a.map((i) => c.bag[i]), mats);
       for (const i of m3.a) c.bag[i] = null;
       for (const k in mats) c.inv[k] -= mats[k];
-      c.coin -= seen.price;
+      c.coin -= seen2.price;
       const item = r.item.u ? r.item : { u: sim2.nextId++, ...r.item };
       c.bag[m3.a[0]] = item;
       sim2.emit("used", p2, "combine", item.b, 1);
@@ -9754,7 +9838,7 @@ var items = {
   killed(sim2, mob, players) {
     const table = mob.m?.boss ? "boss" : mob.elite || mob.m?.elite ? "elite" : "normal";
     for (const p2 of players) {
-      spill(sim2, p2, table, mob.lvl, mob.x, mob.z, mobMats(sim2, mob.type));
+      spill(sim2, p2, table, mob.lvl, mob.x, mob.z, mobMats(sim2, mob.type), sharers(players, p2));
       bagLoot(sim2, p2, table, mob.lvl, mob.x, mob.z);
     }
   },
@@ -9767,7 +9851,7 @@ var items = {
     sim2.lootT = sim2.t + 5;
     for (const [name, list3] of sim2.loot) for (let i = list3.length; i--; ) if (list3[i].at < sim2.t) {
       const [e] = list3.splice(i, 1);
-      for (const p2 of sim2.players.values()) if (name === OPEN || p2.c.name === name) p2.send({ t: "took", id: e.id, by: null });
+      for (const p2 of sim2.players.values()) if (name === OPEN || p2.c.name === name || e.who?.includes(p2.c.name)) p2.send({ t: "took", id: e.id, by: null });
     }
   },
   save(sim2, out2) {
@@ -9914,7 +9998,7 @@ function base(p2) {
     swing: w.swing
   };
 }
-function finish(p2, d) {
+function finish2(p2, d) {
   const s4 = { dmg: 0, spell: 0, hp: 0, crit: 0, dodge: 0 }, cap = RULES.cap, raw = d.dmg, own = attrs(p2.c);
   for (const a2 in ATTR) for (const k in ATTR[a2]) s4[k] += ATTR[a2][k] * (k === "crit" || k === "dodge" ? d[a2] : d[a2] - own[a2]);
   d.dmg = Math.max(1, raw * (1 + s4.dmg));
@@ -11102,9 +11186,9 @@ function hurt(sim2, from, to, n, o = {}) {
   else if (to.c && to.hp < to.d.maxHp * 0.25) proc(sim2, to, "low", from);
   return dmg;
 }
-function heal(sim2, from, to, share, quiet) {
+function heal(sim2, from, to, share2, quiet) {
   if (to.dead) return 0;
-  const n = Math.round(Math.min(maxOf(to) - to.hp, maxOf(to) * share * (1 + (from?.d?.heal ?? 0))));
+  const n = Math.round(Math.min(maxOf(to) - to.hp, maxOf(to) * share2 * (1 + (from?.d?.heal ?? 0))));
   if (from?.c && !quiet) proc(sim2, from, "heal");
   if (n < 1) return 0;
   to.hp += n;
@@ -11315,13 +11399,13 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
         if (!foe.dead && !p2.dead) hit(foe, mult);
       });
       splash(foe);
-      const seen = [foe];
+      const seen2 = [foe];
       let k = mult;
       for (let i = 0; i < (a2.chain ?? 0); i++) {
-        const m3 = closest(foes2(sim2, seen.at(-1), a2.jump).filter((m4) => !seen.includes(m4)), seen.at(-1));
+        const m3 = closest(foes2(sim2, seen2.at(-1), a2.jump).filter((m4) => !seen2.includes(m4)), seen2.at(-1));
         if (!m3) break;
-        say("chain", { b: m3.id, from: seen.at(-1).id });
-        seen.push(m3);
+        say("chain", { b: m3.id, from: seen2.at(-1).id });
+        seen2.push(m3);
         hit(m3, k *= a2.fall);
       }
     },
@@ -12056,7 +12140,7 @@ var paths = {
 // src/sim/quests.js
 var giver = (by) => PEOPLE2.get(by) ?? NPC;
 var ready = (q, on, n) => !!on && q.ev !== "talk" && n >= q.n;
-function finish2(sim2, p2, q) {
+function finish3(sim2, p2, q) {
   const { c } = p2;
   c.quest++;
   c.qn = c.qon = 0;
@@ -12090,7 +12174,7 @@ var quests = {
         else c.qon = 1;
         p2.send({ t: "taken", title: q.title });
       }
-      if (path3 ? ready(q, 1, c.path.n) : c.qn >= q.n) (path3 ? pathDone : finish2)(sim2, p2, q);
+      if (path3 ? ready(q, 1, c.path.n) : c.qn >= q.n) (path3 ? pathDone : finish3)(sim2, p2, q);
       sim2.me(p2);
     }
   }
@@ -12134,7 +12218,7 @@ function trim(d) {
   if (cut2) d.ok = [false, false];
   return cut2;
 }
-function finish3(sim2, d) {
+function finish4(sim2, d) {
   if (trim(d)) return show3(sim2, d);
   for (const i of [0, 1]) if (free(d.who[i].c) + d.offer[i].items.length < d.offer[1 - i].items.length) {
     d.ok = [false, false];
@@ -12195,7 +12279,7 @@ var trade = {
       const d = p2.trade;
       if (!d || m3.rev !== d.rev) return;
       d.ok[d.who.indexOf(p2)] = true;
-      if (d.ok[0] && d.ok[1]) finish3(sim2, d);
+      if (d.ok[0] && d.ok[1]) finish4(sim2, d);
       else tell(d);
     },
     tradeno(sim2, p2, m3) {
@@ -12360,9 +12444,6 @@ var feats = {
 };
 var titleOf = (c) => featOf(c.title)?.title;
 
-// src/data/party.js
-var PARTY = { max: 5, ask: 30, away: 300 };
-
 // src/sim/party.js
 var here = (g2) => g2.who.map((w) => w.p).filter(Boolean);
 var tell2 = (sim2, g2, text2) => {
@@ -12421,6 +12502,7 @@ var party = {
         if (p2.party) return sim2.note(p2, ["Leave your group first", "\u041F\u044A\u0440\u0432\u043E \u0438\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0432\u043E\u044F\u0442\u0430 \u0433\u0440\u0443\u043F\u0430"]);
         if (q.party?.who.length >= PARTY.max) return sim2.note(p2, ["The group is full", "\u0413\u0440\u0443\u043F\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
         p2.invite = null;
+        if (q.party && q.party.lead !== q.c.name) return sim2.note(p2, ["This invitation is no longer valid", "\u041F\u043E\u043A\u0430\u043D\u0430\u0442\u0430 \u0432\u0435\u0447\u0435 \u043D\u0435 \u0432\u0430\u0436\u0438"]);
         const g2 = q.party ?? { id: sim2.nextId++, lead: q.c.name, who: [] };
         if (!q.party) {
           sim2.parties.add(g2);
@@ -12431,6 +12513,7 @@ var party = {
         return show4(g2);
       }
       if (q.party) return sim2.note(p2, q.party === p2.party ? [`${q.c.name} is already in your group`, `${q.c.name} \u0432\u0435\u0447\u0435 \u0435 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430 \u0442\u0438`] : [`${q.c.name} is in another group`, `${q.c.name} \u0435 \u0432 \u0434\u0440\u0443\u0433\u0430 \u0433\u0440\u0443\u043F\u0430`]);
+      if (p2.party && p2.party.lead !== p2.c.name) return sim2.note(p2, ["Only the group leader can invite", "\u0421\u0430\u043C\u043E \u0432\u043E\u0434\u0430\u0447\u044A\u0442 \u043D\u0430 \u0433\u0440\u0443\u043F\u0430\u0442\u0430 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043A\u0430\u043D\u0438"]);
       if (p2.party?.who.length >= PARTY.max) return sim2.note(p2, ["The group is full", "\u0413\u0440\u0443\u043F\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
       if (q.invite?.until > sim2.t) return sim2.note(p2, [`${q.c.name} has not answered an invitation yet`, `${q.c.name} \u043E\u0449\u0435 \u043D\u0435 \u0435 \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438\u043B \u043D\u0430 \u043F\u043E\u043A\u0430\u043D\u0430`]);
       q.invite = { id: p2.id, until: sim2.t + PARTY.ask };
@@ -12553,7 +12636,7 @@ function pick2(sim2) {
   return list3.find(([, w]) => (r -= w) < 0)[0];
 }
 function start2(sim2, kind3, now = false) {
-  if (sim2.ev) finish4(sim2);
+  if (sim2.ev) finish5(sim2);
   const E2 = EVENTS[kind3], t = sim2.t, live = people(sim2).filter((p3) => !p3.dead && !indoors2(p3)), p2 = live[Math.floor(sim2.rnd() * live.length)];
   if (!p2) return false;
   const from = t + (now ? 0 : E2.warn), ev = { id: sim2.nextId++, kind: kind3, name: E2.name, at: t, from, until: from + E2.dur, spots: [], n: 0, need: 0, by: /* @__PURE__ */ new Map(), mobs: [] };
@@ -12626,7 +12709,7 @@ function begin2(sim2) {
   }
   if (E2.warn) omen(sim2, "start", ev.name, E2.hold, ev.kind === "storm" ? "thunder" : "horn");
 }
-function finish4(sim2, won = false) {
+function finish5(sim2, won = false) {
   const ev = sim2.ev, E2 = EVENTS[ev.kind];
   sim2.ev = null;
   sim2.map.sea = 0;
@@ -12665,7 +12748,7 @@ function calendar(sim2) {
   const t = sim2.t, e = eclipseAt(t);
   let ev = sim2.ev;
   if (ev && t >= ev.until) {
-    finish4(sim2);
+    finish5(sim2);
     ev = null;
   }
   if (t >= e.from && ev?.kind !== e.kind && sim2.eclipsed !== e.from) {
@@ -12691,7 +12774,7 @@ function sheltered(sim2, p2) {
   if (!out(p2) || sim2.ev?.spots.some((s4) => dist(s4, p2) < STORM.r)) return true;
   return sim2.map.roofed(p2.x, p2.y, p2.z) && sim2.station(p2, "fire");
 }
-var world = (sim2, p2, share, why, school) => sim2.hurt(null, p2, p2.d.maxHp * share, { dot: 1, school, why });
+var world = (sim2, p2, share2, why, school) => sim2.hurt(null, p2, p2.d.maxHp * share2, { dot: 1, school, why });
 var RUN = {
   storm(sim2, ev) {
     const S2 = STORMS[ev.style], open = [];
@@ -12927,12 +13010,12 @@ var events = {
     if (ev?.on && m3.temp === ev.id) {
       ev.n++;
       for (const p2 of players) ev.by.set(p2.c.name, (ev.by.get(p2.c.name) ?? 0) + 1);
-      if (ev.n >= ev.need) finish4(sim2, true);
+      if (ev.n >= ev.need) finish5(sim2, true);
       else tell3(sim2);
     }
     if (ev?.kind === "lunar") for (const p2 of players) {
       sim2.xp(p2, (14 + m3.lvl * 9) * (m3.elite ? ELITE.xp : 1) * (p2.c.lvl - m3.lvl > 4 ? 0 : 0.2));
-      spill(sim2, p2, m3.elite ? "elite" : "normal", m3.lvl, m3.x, m3.z);
+      spill(sim2, p2, m3.elite ? "elite" : "normal", m3.lvl, m3.x, m3.z, {}, sharers(players, p2));
     }
   },
   on: {
@@ -12984,7 +13067,7 @@ var events = {
       sim2.beat = 0;
     },
     "calm \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u043E"(sim2) {
-      if (sim2.ev) finish4(sim2);
+      if (sim2.ev) finish5(sim2);
     }
   }
 };
@@ -14047,7 +14130,7 @@ function tickTraps(sim2) {
       if (sim2.sprung.get(trapKey(o, p2)) > sim2.t) return;
       p2.trapT = sim2.t + 1;
       spring(sim2, p2, o);
-      const bleed = (eff, share, sec) => affect(sim2, null, p2, eff, [sec, share], { id: "trap", name: T2.why, icon: "trap" }, p2.d.maxHp);
+      const bleed = (eff, share2, sec) => affect(sim2, null, p2, eff, [sec, share2], { id: "trap", name: T2.why, icon: "trap" }, p2.d.maxHp);
       if (o.k === "darts") return bleed("poison", 0.16, 8);
       sim2.hurt(null, p2, p2.d.maxHp * T2.dmg, { dot: 1, school: "phys", why: T2.why });
       if (p2.dead) return;
@@ -14340,11 +14423,11 @@ var secrets = {
     portal(sim2, p2) {
       const o = sim2.portal;
       if (!o || indoors(p2.x, p2.z) || dist(p2, o) > PORTAL.range + 0.5 || p2.held) return;
-      const ask = PORTAL_KINDS[o.kind].ask;
+      const ask2 = PORTAL_KINDS[o.kind].ask;
       if (sim2.t - p2.combat < 5) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
-      if (o.kind === "water" && p2.y > o.y + 3.2 || o.kind === "heat" && !onFloor(sim2, p2) || o.hits) return sim2.note(p2, ask);
+      if (o.kind === "water" && p2.y > o.y + 3.2 || o.kind === "heat" && !onFloor(sim2, p2) || o.hits) return sim2.note(p2, ask2);
       if (o.kind === "cliff" && p2.climbed !== o.id) {
-        if (!(p2.c.inv.hook > 0)) return sim2.note(p2, ask);
+        if (!(p2.c.inv.hook > 0)) return sim2.note(p2, ask2);
         p2.c.inv.hook--;
         p2.climbed = o.id;
       }
@@ -14487,7 +14570,7 @@ var gestures = {
 // src/sim/sim.js
 var VIEW = 95;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, quests, paths, trade, party, duel, inspect, places, events, chests, mounts, legends, favor, curses, gadgets, secrets, bank, market, daily, gestures, feats];
+var PARTS2 = [hero, combat, ai, basics, house, items, craft, quests, paths, trade, party, shared, duel, inspect, places, events, chests, mounts, legends, favor, curses, gadgets, secrets, bank, market, daily, gestures, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -14592,7 +14675,7 @@ var Sim = class {
       p2.look = look;
       p2.v++;
     }
-    p2.d = finish(p2, d);
+    p2.d = finish2(p2, d);
     if (p2.hp > d.maxHp) p2.hp = d.maxHp;
     return d;
   }
@@ -14809,9 +14892,9 @@ var admin = db.admin ?? Object.keys(db.users).find((k) => !/^\d+$/.test(k)) ?? O
 var world2 = db.id ?? randomBytes(8).toString("hex");
 var sha = (k) => createHash("sha256").update(k).digest("hex");
 var sim = new Sim(db.world);
-var online = /* @__PURE__ */ new Map();
+var online2 = /* @__PURE__ */ new Map();
 function save() {
-  for (const p2 of online.values()) sim.store(p2);
+  for (const p2 of online2.values()) sim.store(p2);
   fs.writeFileSync(FILE + ".tmp", JSON.stringify({ id: world2, world: sim.save(), admin, users: Object.fromEntries(users) }));
   fs.renameSync(FILE + ".tmp", FILE);
 }
@@ -14852,8 +14935,8 @@ function bug(q, r) {
     }
     if (typeof b?.text !== "string" || !b.text.trim()) return end3(400);
     fs.mkdirSync(BUGS, { recursive: true });
-    fs.writeFileSync(path2.join(BUGS, `new-land-bug-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace(/\D/g, "-")}-${randomBytes(2).toString("hex")}.json`), JSON.stringify(b));
-    console.log("\u041D\u043E\u0432 \u0434\u043E\u043A\u043B\u0430\u0434 \u0437\u0430 \u0431\u044A\u0433 \u0432 \u043F\u0430\u043F\u043A\u0430 bugove");
+    fs.writeFileSync(path2.join(BUGS, `new-land-${b.kind === "idea" ? "idea" : "bug"}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace(/\D/g, "-")}-${randomBytes(2).toString("hex")}.json`), JSON.stringify(b));
+    console.log("\u041D\u043E\u0432 \u0434\u043E\u043A\u043B\u0430\u0434 \u0438\u043B\u0438 \u0438\u0434\u0435\u044F \u0432 \u043F\u0430\u043F\u043A\u0430 bugove");
     end3(204);
   });
 }
@@ -14861,7 +14944,7 @@ var server = http.createServer((q, r) => {
   const url = q.url.split("?")[0];
   if (url === "/status") {
     r.writeHead(200, { "content-type": "application/json" });
-    r.end(JSON.stringify({ game: "severni-zemi", online: online.size }));
+    r.end(JSON.stringify({ game: "severni-zemi", online: online2.size }));
   } else if (url === "/bug" && q.method === "POST") bug(q, r);
   else if (url === "/") {
     r.writeHead(200, { "content-type": "text/html; charset=utf-8", "content-encoding": "gzip" });
@@ -14884,7 +14967,7 @@ async function login(m3, ip, far) {
       tries.set(ip, (tries.get(ip) ?? 0) + 1);
       throw ["This server does not recognise the saved login. Check the link or enter the password.", "\u0422\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430 \u0437\u0430\u043F\u0430\u0437\u0435\u043D\u0438\u044F \u0432\u0445\u043E\u0434. \u041F\u0440\u043E\u0432\u0435\u0440\u0438 \u043B\u0438\u043D\u043A\u0430 \u0438\u043B\u0438 \u043D\u0430\u043F\u0438\u0448\u0438 \u043F\u0430\u0440\u043E\u043B\u0430\u0442\u0430."];
     }
-    online.get(key)?.quit();
+    online2.get(key)?.quit();
     return [key, u2.char];
   }
   if (pass.length < 4 || pass.length > 72) throw "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043F\u043E\u043D\u0435 4 \u0437\u043D\u0430\u043A\u0430.";
@@ -14904,7 +14987,7 @@ async function login(m3, ip, far) {
     tries.set(ip, (tries.get(ip) ?? 0) + 1);
     throw "\u0413\u0440\u0435\u0448\u043D\u0430 \u043F\u0430\u0440\u043E\u043B\u0430 \u0438\u043B\u0438 \u0438\u043C\u0435\u0442\u043E \u0435 \u0437\u0430\u0435\u0442\u043E.";
   }
-  online.get(key)?.quit();
+  online2.get(key)?.quit();
   const pin = randomBytes(24).toString("base64url");
   u.keys = [sha(pin), ...u.keys ?? []].slice(0, 5);
   save();
@@ -14938,11 +15021,11 @@ wss.on("connection", (ws, req) => {
       if (ws.readyState !== 1) return;
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
-      online.set(key, p2);
-      if (m3.build !== "1befc0a7b7") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      online2.set(key, p2);
+      if (m3.build !== "49a2c07afa") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
-        if (online.get(key) !== p2) return;
-        online.delete(key);
+        if (online2.get(key) !== p2) return;
+        online2.delete(key);
         sim.leave(p2);
         ws.close(4001);
       };
