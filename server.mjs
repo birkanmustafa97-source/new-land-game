@@ -4044,6 +4044,10 @@ var RULES = {
   // тичане на героя (м/с), колко по-бърз е спринтът; pace: дял от скоростта на враговете, за да пасват на героя
   early: { to: 10, hero: 0.48, mob: 1.6, bite: 0.54, xp: 2 },
   // началото, на ниво 1: дял от живота и щетите на героя; за враговете: по колко живот, удар и опит; до ниво to се изравняват
+  bulk: [[2, 1], [5, 1.15], [12, 1.15], [22, 1.1]],
+  // [ниво, по колко живот] на обикновените врагове: с първите истински оръжия падаха за 5 секунди. Босовете не се пипат
+  gap: { grow: 1.6, max: 5 },
+  // всяко ниво отгоре прави обикновения враг толкова пъти по-опасен (живот по удар), еднакво на всяко ниво; над max нивата тежат както преди
   gcd: 0.8,
   crit: 0.05,
   critDmg: 1.8,
@@ -4735,8 +4739,8 @@ function settle(q, i) {
   }
   q.ox = ox;
   q.oz = oz;
-  const e = (o) => (p2) => [p2.x - (p2.w ?? p2.r), p2.x + (p2.w ?? p2.r), p2.z - (p2.d ?? p2.r), p2.z + (p2.d ?? p2.r)][o], edge = (o, f) => f(...q.parts.map(e(o)));
-  q.box = [edge(0, Math.min) - 3, edge(2, Math.min) - 3, edge(1, Math.max) + 3, edge(3, Math.max) + 3];
+  const e = (o) => (p2) => [p2.x - (p2.w ?? p2.r), p2.x + (p2.w ?? p2.r), p2.z - (p2.d ?? p2.r), p2.z + (p2.d ?? p2.r)][o], edge2 = (o, f) => f(...q.parts.map(e(o)));
+  q.box = [edge2(0, Math.min) - 3, edge2(2, Math.min) - 3, edge2(1, Math.max) + 3, edge2(3, Math.max) + 3];
   q.exit = { x: ox, z: oz + (q.kind === "cave" ? 4.6 : 6) };
   q.start = { x: ox, z: oz };
 }
@@ -6209,8 +6213,19 @@ Object.assign(MOBS, WILD, LEGEND_MOBS);
 var ELITE = { every: 6, hp: 2.6, dmg: 1.35, xp: 2.5, wait: 0.7, name: { boar: ["Old Razorback", "\u0421\u0442\u0430\u0440\u0438\u044F \u0447\u0435\u0442\u0438\u043D\u0430\u043A"], wolf: ["Grey Fang", "\u0421\u0438\u0432\u0438\u044F \u0437\u044A\u0431"], draugr: ["Barrow Lord", "\u0413\u043E\u0441\u043F\u043E\u0434\u0430\u0440\u044F \u043D\u0430 \u043C\u043E\u0433\u0438\u043B\u0430\u0442\u0430"], bear: ["Scarred Bear", "\u0411\u0435\u043B\u044F\u0437\u0430\u043D\u0430\u0442\u0430 \u043C\u0435\u0447\u043A\u0430"], icewolf: ["Pale Hunter", "\u0411\u043B\u0435\u0434\u0438\u044F \u043B\u043E\u0432\u0435\u0446"], giant: ["Frostbeard", "\u041B\u0435\u0434\u0435\u043D\u0430\u0442\u0430 \u0431\u0440\u0430\u0434\u0430"], wraith: ["Pale Lady", "\u0411\u043B\u0435\u0434\u0430\u0442\u0430 \u0434\u0430\u043C\u0430"], karak: ["Old Karakonjul", "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u043D\u043E\u0449\u0435\u043D \u043A\u0430\u0440\u0430\u043A\u043E\u043D\u0434\u0436\u0443\u043B"], werewolf: ["Bloodfur", "\u041A\u044A\u0440\u0432\u0430\u0432\u0430\u0442\u0430 \u043A\u043E\u0437\u0438\u043D\u0430"], ...WILD_ELITE } };
 var SWING = { wind: 0.4, every: 1.8, reach: 2.3, boss: { wind: 0.5, every: 2, reach: 3.8 } };
 var PET = { speed: 7.5, every: 1.5, near: 3.5, far: 35, rest: 0.04 };
-var mobHp = (m3, l) => Math.round((34 + l * 17 + l * l * 1.5) * m3.hp * early(RULES.early.mob, l));
+var bulk = (l) => {
+  const B2 = RULES.bulk, i = B2.findIndex((b2) => b2[0] >= l);
+  if (i < 1) return B2[i < 0 ? B2.length - 1 : 0][1];
+  const [a2, x] = B2[i - 1], [b, y] = B2[i];
+  return x + (y - x) * (l - a2) / (b - a2);
+};
+var mobHp = (m3, l) => Math.round((34 + l * 17 + l * l * 1.5) * m3.hp * early(RULES.early.mob, l) * (m3.boss || m3.legend ? 1 : bulk(l)));
 var mobDmg = (m3, l) => (4 + l * 1.8) * m3.dmg * early(RULES.early.bite, l);
+var power = (l) => mobHp({ hp: 1 }, l) * mobDmg({ dmg: 1 }, l);
+var edge = (own, foe) => {
+  const d = Math.min(foe - own, RULES.gap.max);
+  return d > 0 ? Math.sqrt(RULES.gap.grow ** d * power(own) / power(own + d)) : 1;
+};
 var mobXp = (m3, l) => Math.round((14 + l * 9) * early(RULES.early.xp, l) * (m3.boss ? 6 : 1));
 
 // src/data/abilities.js
@@ -10993,7 +11008,7 @@ var turn = (a2, b) => {
   return Math.abs(Math.atan2(Math.sin(q), Math.cos(q)));
 };
 var were = (u) => !!(u.m?.were || u.form && u.c?.sub === "werewolf");
-var power = (p2) => Math.max(p2.d.dmg, p2.d.spell);
+var power2 = (p2) => Math.max(p2.d.dmg, p2.d.spell);
 var find = (u, eff) => {
   for (const b of u.buffs.values()) if (b.eff === eff) return b;
 };
@@ -11083,7 +11098,7 @@ function proc(sim2, p2, on, foe) {
     if (q.res) p2.res = Math.min(100, p2.res + q.res * r);
     if (q.heal) heal(sim2, p2, p2, q.heal * r, 1);
     for (const k in q.self) affect(sim2, p2, p2, k, by(q.self[k]), t);
-    if (foe) for (const k in q.fx) affect(sim2, p2, foe, k, by(q.fx[k]), t, power(p2));
+    if (foe) for (const k in q.fx) affect(sim2, p2, foe, k, by(q.fx[k]), t, power2(p2));
   }
 }
 function avoid(sim2, from, to, { school = "phys", zone }) {
@@ -11139,6 +11154,8 @@ function hurt(sim2, from, to, n, o = {}) {
   if (to.dead) return 0;
   const crit = !!me && !dot && (!!o.always || sim2.rnd() < me.crit + (o.crit ?? 0)), A2 = RULES.armor;
   x *= Math.max(0.1, 1 + (me?.dealt ?? from?.mod.dealt ?? 0)) * Math.max(0.1, 1 + (to.d?.taken ?? to.mod.taken ?? 0)) * (to.m?.weak?.[school] ?? 1) * (crit ? me.critDmg : 1);
+  if (from && foe && !to.m.boss && !to.m.legend && !(from.m && !from.owner)) x /= edge(lvlOf(from), to.lvl);
+  else if (from?.m && !from.owner && !foe && !from.m.boss && !from.m.legend) x *= edge(lvlOf(to), from.lvl);
   if (to.c) {
     const a2 = to.d.armor * (school === "phys" ? 1 : A2.magic);
     x *= 1 - a2 / (a2 + A2.base + A2.lvl * lvlOf(from ?? to));
@@ -11175,7 +11192,7 @@ function hurt(sim2, from, to, n, o = {}) {
     if (back) heal(sim2, from, from, dmg * back / me.maxHp, 1);
     if (!dot) {
       const coat = (me.coat ?? 0) + (me.venom ? VENOM.mult * (were(to) ? VENOM.were : 1) : 0);
-      if (!o.plain && coat && school !== "nature") affect(sim2, from, to, "poison", [RULES.coat, coat], PARRY, power(from));
+      if (!o.plain && coat && school !== "nature") affect(sim2, from, to, "poison", [RULES.coat, coat], PARRY, power2(from));
       if (!o.plain && me.echo) sim2.later(0.25, () => hurt(sim2, from, to, n * me.echo, { school: "shadow", plain: 1 }));
       if (crit) proc(sim2, from, "crit", to);
     }
@@ -11348,7 +11365,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
   p2.cds[id] = now + cd;
   p2.send({ t: "cd", id, cd });
   const chain = Object.entries(a2.after ?? {}).filter(([k]) => now - (p2.used[k] ?? -99) <= RULES.chain + d.chain).map(([, m3]) => m3);
-  const pw = power(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
+  const pw = power2(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
   p2.used[id] = now;
   if (ends) {
     drop(sim2, p2, "combo");
@@ -11644,7 +11661,7 @@ var combat = {
     lay(sim2, p2, a2, p2.x + Math.sin(yaw) * d, p2.z + Math.cos(yaw) * d, 0);
   },
   trap(sim2, p2, a2) {
-    lay(sim2, p2, a2, p2.x + Math.sin(p2.yaw) * 1.2, p2.z + Math.cos(p2.yaw) * 1.2, power(p2));
+    lay(sim2, p2, a2, p2.x + Math.sin(p2.yaw) * 1.2, p2.z + Math.cos(p2.yaw) * 1.2, power2(p2));
   },
   // капан от инженер
   respawn(sim2, p2) {
@@ -11734,7 +11751,7 @@ function tickPlayer(sim2, p2, dt) {
     const w = WEAPONS[kindOf(p2)];
     p2.swing = now + d.swing / (1 + d.haste);
     sim2.near(p2, { t: "fx", k: "auto", cls: p2.c.cls, a: p2.id, b: m3.id, school: w.school });
-    if (hurt(sim2, p2, m3, (w.school === "phys" ? d.dmg : power(p2)) * w.auto, { school: w.school, spread: w.spread })) {
+    if (hurt(sim2, p2, m3, (w.school === "phys" ? d.dmg : power2(p2)) * w.auto, { school: w.school, spread: w.spread })) {
       p2.res = Math.min(100, p2.res + k.onHit * (1 + d.resRegen));
       train(sim2, p2, m3);
     }
@@ -15022,7 +15039,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "49a2c07afa") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "8ca49a1f01") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
