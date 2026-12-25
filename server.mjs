@@ -18,9 +18,9 @@ var __commonJS = (cb, mod) => function __require2() {
     throw mod = 0, e;
   }
 };
-var __export = (target2, all) => {
-  for (var name in all)
-    __defProp(target2, name, { get: all[name], enumerable: true });
+var __export = (target2, all2) => {
+  for (var name in all2)
+    __defProp(target2, name, { get: all2[name], enumerable: true });
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -3901,7 +3901,6 @@ var CLASSES = {
     onHit: 13,
     onHurt: 5,
     threat: 1.6,
-    sub: "knight",
     attr: { str: [12, 1.5], agi: [6, 0.5], int: [3, 0.3], vit: [12, 1.5] },
     dodge: 0.03,
     block: 0.08,
@@ -3924,7 +3923,6 @@ var CLASSES = {
     onHit: 0,
     onHurt: 0,
     threat: 1,
-    sub: "warden",
     attr: { str: [6, 0.5], agi: [12, 1], int: [4, 0.4], vit: [8, 0.9] },
     dodge: 0.05,
     block: 0.03,
@@ -3949,7 +3947,6 @@ var CLASSES = {
     onHit: 0,
     onHurt: 0,
     threat: 1,
-    sub: "blackmage",
     attr: { str: [3, 0.3], agi: [5, 0.5], int: [14, 1.6], vit: [7, 0.7] },
     dodge: 0.03,
     block: 0.02,
@@ -3973,7 +3970,6 @@ var CLASSES = {
     onHurt: 0,
     threat: 0.8,
     combo: 1,
-    sub: "shadow",
     attr: { str: [7, 0.8], agi: [13, 1], int: [4, 0.3], vit: [8, 0.9] },
     dodge: 0.07,
     block: 0.03,
@@ -3996,7 +3992,6 @@ var CLASSES = {
     onHit: 5,
     onHurt: 0,
     threat: 1,
-    sub: "werewolf",
     attr: { str: [8, 0.8], agi: [6, 0.6], int: [10, 1.1], vit: [10, 1.1] },
     dodge: 0.03,
     block: 0.05,
@@ -4004,15 +3999,53 @@ var CLASSES = {
     weapons: ["mace", "stormstaff", "axe"],
     spells: ["healing_waters", "flame_totem", "stone_totem", "call_rain", "chain_heal", "bloodlust", "thunderstorm"],
     bar: ["crushing_blow", "healing_waters", "shockwave", "flame_totem"]
+  },
+  druid: {
+    // sap: сокът расте толкова пъти по-бързо, докато стои, и още толкова до дърво наблизо (до r метра)
+    name: ["Oakspeaker", "\u0414\u044A\u0431\u043E\u0441\u043B\u043E\u0432"],
+    res: ["Sap", "\u0421\u043E\u043A"],
+    color: "#6fae5c",
+    hp: 106,
+    hpLvl: 18,
+    dmg: 9.7,
+    dmgLvl: 2.2,
+    armor: 8,
+    armorLvl: 1,
+    regen: 4.2,
+    onHit: 0,
+    onHurt: 0,
+    threat: 1,
+    sap: { still: 1.5, tree: 1.3, r: 8 },
+    attr: { str: [4, 0.4], agi: [6, 0.6], int: [12, 1.4], vit: [9, 0.9] },
+    dodge: 0.03,
+    block: 0.03,
+    desc: ["Speaks with trees. Sap rises while standing still, faster beside a tree. Seeds heal when they bloom and prick when they grow wild.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0434\u044A\u0440\u0432\u0435\u0442\u0430\u0442\u0430. \u0421\u043E\u043A\u044A\u0442 \u043C\u0443 \u0440\u0430\u0441\u0442\u0435, \u0434\u043E\u043A\u0430\u0442\u043E \u0441\u0442\u043E\u0438, \u0430 \u0434\u043E \u0434\u044A\u0440\u0432\u043E \u043F\u043E-\u0431\u044A\u0440\u0437\u043E. \u0421\u0435\u043C\u0435\u043D\u0430\u0442\u0430 \u043C\u0443 \u043B\u0435\u043A\u0443\u0432\u0430\u0442, \u0449\u043E\u043C \u0440\u0430\u0437\u0446\u044A\u0444\u043D\u0430\u0442, \u0438 \u0431\u043E\u0434\u0430\u0442, \u0449\u043E\u043C \u0438\u0437\u0431\u0443\u044F\u0442."],
+    weapons: ["livestaff", "mace"],
+    spells: ["healing_sap", "plant_seed", "mossbed", "root_walk", "old_oak", "walking_saplings", "whole_forest"],
+    bar: ["thorn_shot", "healing_sap", "plant_seed", "grasping_roots"]
   }
 };
 var SUBCLASSES = {
-  knight: { cls: "warrior", name: ["Knight", "\u0420\u0438\u0446\u0430\u0440"], swap: { 8: "holy_strike", 13: "oath", 19: "consecration", 26: "divine_aegis" }, desc: ["Shield, light and an oath to protect others.", "\u0429\u0438\u0442, \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0438 \u043A\u043B\u0435\u0442\u0432\u0430 \u0434\u0430 \u043F\u0430\u0437\u0438 \u0434\u0440\u0443\u0433\u0438\u0442\u0435."] },
-  warden: { cls: "ranger", name: ["Warden", "\u0423\u043E\u0440\u0434\u0435\u043D"], swap: { 8: "tame_beast", 13: "savage_command", 19: "call_beast", 26: "pack_howl" }, desc: ["Tames wild beasts and calls them to fight at his side.", "\u041E\u043F\u0438\u0442\u043E\u043C\u044F\u0432\u0430 \u0434\u0438\u0432\u0438 \u0437\u0432\u0435\u0440\u043E\u0432\u0435 \u0438 \u0433\u0438 \u0432\u0438\u043A\u0430 \u0434\u0430 \u0441\u0435 \u0431\u0438\u044F\u0442 \u0434\u043E \u043D\u0435\u0433\u043E."] },
-  blackmage: { cls: "mage", name: ["Black Mage", "\u0427\u0435\u0440\u0435\u043D \u043C\u0430\u0433\u044C\u043E\u0441\u043D\u0438\u043A"], swap: { 1: "drain_life", 13: "withering_curse", 19: "shadow_bolt", 26: "void_rift" }, desc: ["Trades healing for shadows and curses.", "\u0421\u043C\u0435\u043D\u044F \u043B\u0435\u0447\u0435\u043D\u0438\u0435\u0442\u043E \u0437\u0430 \u0441\u0435\u043D\u043A\u0438 \u0438 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u044F."] },
-  shadow: { cls: "rogue", name: ["Shadow", "\u0421\u044F\u043D\u043A\u0430"], swap: { 8: "shadowstep", 13: "vanish", 19: "living_shadow", 26: "death_from_dark" }, desc: ["Vanishes, strikes from behind and leaves a double.", "\u0418\u0437\u0447\u0435\u0437\u0432\u0430, \u0443\u0434\u0440\u044F \u0432 \u0433\u0440\u044A\u0431 \u0438 \u043E\u0441\u0442\u0430\u0432\u044F \u0434\u0432\u043E\u0439\u043D\u0438\u043A."] },
-  werewolf: { cls: "shaman", name: ["Werewolf", "\u0412\u044A\u0440\u043A\u043E\u043B\u0430\u043A"], swap: { 8: "wolf_form", 13: "savage_bite", 19: "bear_form", 26: "blood_howl" }, desc: ["Turns into a wolf or a bear.", "\u041F\u0440\u0435\u0432\u0440\u044A\u0449\u0430 \u0441\u0435 \u0432\u044A\u0432 \u0432\u044A\u043B\u043A \u0438\u043B\u0438 \u043C\u0435\u0447\u043A\u0430."] }
+  knight: { cls: "warrior", name: ["Oathbound", "\u041A\u043B\u0435\u0442\u0432\u0435\u043D\u0438\u043A"], swap: { 8: "holy_strike", 13: "oath", 19: "consecration", 26: "divine_aegis" }, desc: ["Shield, light and an oath to protect others.", "\u0429\u0438\u0442, \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0438 \u043A\u043B\u0435\u0442\u0432\u0430 \u0434\u0430 \u043F\u0430\u0437\u0438 \u0434\u0440\u0443\u0433\u0438\u0442\u0435."] },
+  warden: { cls: "ranger", name: ["Packcaller", "\u0413\u043B\u0443\u0442\u043D\u0438\u0447\u0430\u0440"], swap: { 8: "tame_beast", 13: "savage_command", 19: "call_beast", 26: "pack_howl" }, desc: ["Tames wild beasts and calls them to fight at his side.", "\u041E\u043F\u0438\u0442\u043E\u043C\u044F\u0432\u0430 \u0434\u0438\u0432\u0438 \u0437\u0432\u0435\u0440\u043E\u0432\u0435 \u0438 \u0433\u0438 \u0432\u0438\u043A\u0430 \u0434\u0430 \u0441\u0435 \u0431\u0438\u044F\u0442 \u0434\u043E \u043D\u0435\u0433\u043E."] },
+  blackmage: { cls: "mage", name: ["Gloomdrinker", "\u0421\u0435\u043D\u043A\u043E\u043F\u0438\u0435\u0446"], swap: { 1: "drain_life", 13: "withering_curse", 19: "shadow_bolt", 26: "void_rift" }, desc: ["Trades healing for shadows and curses.", "\u0421\u043C\u0435\u043D\u044F \u043B\u0435\u0447\u0435\u043D\u0438\u0435\u0442\u043E \u0437\u0430 \u0441\u0435\u043D\u043A\u0438 \u0438 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u044F."] },
+  shadow: { cls: "rogue", name: ["Duskling", "\u0417\u0434\u0440\u0430\u0447\u043D\u0438\u043A"], swap: { 8: "shadowstep", 13: "vanish", 19: "living_shadow", 26: "death_from_dark" }, desc: ["Vanishes, strikes from behind and leaves a double.", "\u0418\u0437\u0447\u0435\u0437\u0432\u0430, \u0443\u0434\u0440\u044F \u0432 \u0433\u0440\u044A\u0431 \u0438 \u043E\u0441\u0442\u0430\u0432\u044F \u0434\u0432\u043E\u0439\u043D\u0438\u043A."] },
+  werewolf: { cls: "shaman", name: ["Twinpelt", "\u0414\u0432\u0443\u043A\u043E\u0436"], swap: { 8: "wolf_form", 13: "savage_bite", 19: "bear_form", 26: "blood_howl" }, desc: ["Turns into a wolf or a bear.", "\u041F\u0440\u0435\u0432\u0440\u044A\u0449\u0430 \u0441\u0435 \u0432\u044A\u0432 \u0432\u044A\u043B\u043A \u0438\u043B\u0438 \u043C\u0435\u0447\u043A\u0430."] },
+  emberblood: { cls: "warrior", name: ["Emberblood", "\u0416\u0430\u0440\u043E\u043A\u0440\u044A\u0432"], swap: { 8: "twin_rend", 13: "blood_price", 19: "crimson_whirl", 26: "not_yet" }, low: 0.3, desc: ["Pays with his own blood. The less health is left, the harder the blows, up to 30% more.", "\u041F\u043B\u0430\u0449\u0430 \u0441\u044A\u0441 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u0430\u0442\u0430 \u0441\u0438 \u043A\u0440\u044A\u0432. \u041A\u043E\u043B\u043A\u043E\u0442\u043E \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0436\u0438\u0432\u043E\u0442 \u043E\u0441\u0442\u0430\u0432\u0430, \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u043F\u043E-\u0441\u0438\u043B\u043D\u0438 \u0441\u0430 \u0443\u0434\u0430\u0440\u0438\u0442\u0435, \u0434\u043E 30% \u043F\u043E\u0432\u0435\u0447\u0435."] },
+  farglint: { cls: "ranger", name: ["Farglint", "\u0414\u0430\u043B\u0435\u043A\u043E\u043E\u043A"], swap: { 8: "take_aim", 13: "piercing_shot", 19: "in_cover", 26: "one_breath" }, still: { max: 5, s: { dealt: 0.03 }, name: ["Steady Hand", "\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u0430 \u0440\u044A\u043A\u0430"], icon: "eye-target" }, desc: ["The longest shot of all. Every second without moving adds 3% damage, up to 15%.", "\u041D\u0430\u0439-\u0434\u0430\u043B\u0435\u0447\u043D\u0438\u044F\u0442 \u0438\u0437\u0441\u0442\u0440\u0435\u043B. \u0412\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E \u0434\u0430\u0432\u0430 \u043E\u0449\u0435 3% \u0449\u0435\u0442\u0438, \u0434\u043E 15%."] },
+  hourthief: { cls: "mage", name: ["Hourthief", "\u0427\u0430\u0441\u043E\u043A\u0440\u0430\u0434"], swap: { 8: "stolen_moment", 13: "moment_ago", 19: "time_echo", 26: "still_hour" }, s: { dealt: -0.12, heal: 0.1 }, desc: ["Steals time from enemies and gives it to friends. Hits a little weaker, heals better.", "\u041A\u0440\u0430\u0434\u0435 \u0432\u0440\u0435\u043C\u0435 \u043E\u0442 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0438 \u0433\u043E \u0434\u0430\u0432\u0430 \u043D\u0430 \u0441\u0432\u043E\u0438\u0442\u0435. \u0423\u0434\u0440\u044F \u043C\u0430\u043B\u043A\u043E \u043F\u043E-\u0441\u043B\u0430\u0431\u043E, \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u043E-\u0434\u043E\u0431\u0440\u0435."] },
+  sparkedge: { cls: "rogue", name: ["Sparkedge", "\u0418\u0441\u043A\u0440\u043E\u043E\u0441\u0442"], swap: { 8: "deflect", 13: "struck_spark", 19: "come_here", 26: "edge_dance" }, s: { parry: 0.05 }, desc: ["Turns a blow aside at the right moment and gives it back.", "\u041E\u0442\u0431\u0438\u0432\u0430 \u0443\u0434\u0430\u0440\u0430 \u0432 \u0442\u043E\u0447\u043D\u0438\u044F \u043C\u0438\u0433 \u0438 \u0433\u043E \u0432\u0440\u044A\u0449\u0430."] },
+  bannerheart: { cls: "warrior", name: ["Bannerheart", "\u0421\u0442\u044F\u0433\u0430\u0440"], swap: { 8: "war_banner", 13: "stone_banner", 19: "muster", 26: "last_formation" }, crew: { max: 4, r: 14, s: { dealt: 0.04, taken: -0.03 }, name: ["Shoulder to Shoulder", "\u0420\u0430\u043C\u043E \u0434\u043E \u0440\u0430\u043C\u043E"], icon: "meeple-army" }, desc: ["Plants banners that make everyone nearby stronger. Each friend beside him gives 4% damage and 3% less damage taken. Slow when alone.", "\u0417\u0430\u0431\u0438\u0432\u0430 \u0441\u0442\u044F\u0433\u043E\u0432\u0435, \u0434\u043E \u043A\u043E\u0438\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u0438 \u0441\u0430 \u043F\u043E-\u0441\u0438\u043B\u043D\u0438. \u0412\u0441\u0435\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0434\u0430\u0432\u0430 4% \u0449\u0435\u0442\u0438 \u0438 3% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u043F\u043E\u0435\u0442\u0438 \u0449\u0435\u0442\u0438. \u0411\u0430\u0432\u0435\u043D, \u043A\u043E\u0433\u0430\u0442\u043E \u043D\u044F\u043C\u0430 \u043D\u0438\u043A\u043E\u0433\u043E \u0434\u043E \u043D\u0435\u0433\u043E."] },
+  snarewright: { cls: "ranger", name: ["Snarewright", "\u041F\u0440\u0438\u043C\u043A\u043E\u043F\u043B\u0435\u0442"], swap: { 8: "thrown_net", 13: "barbs", 19: "lure", 26: "chain_burst" }, link: 16, desc: ["All his traps are tied together: when one springs, those within 16 m snap shut on the same spot.", "\u041A\u0430\u043F\u0430\u043D\u0438\u0442\u0435 \u0441\u0430 \u0432\u044A\u0440\u0437\u0430\u043D\u0438 \u0435\u0434\u0438\u043D \u0437\u0430 \u0434\u0440\u0443\u0433: \u0449\u0440\u0430\u043A\u043D\u0435 \u043B\u0438 \u0435\u0434\u0438\u043D, \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0434\u043E 16 \u043C \u0449\u0440\u0430\u043A\u0432\u0430\u0442 \u043D\u0430 \u0441\u044A\u0449\u043E\u0442\u043E \u043C\u044F\u0441\u0442\u043E."] },
+  twinrune: { cls: "mage", name: ["Twinrune", "\u0414\u0432\u0443\u0440\u0443\u043D"], swap: { 8: "merge_runes", 13: "steam_veil", 19: "hailfall", 26: "five_runes" }, fuse: 4, desc: ["Two different elements in a row become a third: fire and water are steam, storm and frost are hail. At most once every 4 sec.", "\u0414\u0432\u0435 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0441\u0442\u0438\u0445\u0438\u0438 \u043F\u043E\u0440\u0435\u0434 \u0441\u0442\u0430\u0432\u0430\u0442 \u0442\u0440\u0435\u0442\u0430: \u043E\u0433\u044A\u043D \u0438 \u0432\u043E\u0434\u0430 \u0441\u0430 \u043F\u0430\u0440\u0430, \u0431\u0443\u0440\u044F \u0438 \u043B\u0435\u0434 \u0441\u0430 \u0433\u0440\u0430\u0434\u0443\u0448\u043A\u0430. \u041D\u0430\u0439-\u0447\u0435\u0441\u0442\u043E \u043D\u0430 4 \u0441\u0435\u043A."] },
+  bitterhand: { cls: "rogue", name: ["Bitterhand", "\u0413\u043E\u0440\u0447\u0438\u0432\u043D\u0438\u043A"], swap: { 8: "rot_dart", 13: "plague_cloud", 19: "bitter_sip", 26: "poison_burst" }, desc: ["Gathers three poisons in the enemy, rot, numbness and venom, and sets them off all at once.", "\u0421\u044A\u0431\u0438\u0440\u0430 \u0443 \u0432\u0440\u0430\u0433\u0430 \u0442\u0440\u0438 \u043E\u0442\u0440\u043E\u0432\u0438, \u0433\u043D\u0438\u043B\u043E\u0447, \u0432\u0446\u0435\u043F\u0435\u043D\u044F\u0432\u0430\u043D\u0435 \u0438 \u0437\u043C\u0438\u0439\u0441\u043A\u0430, \u0438 \u0433\u0438 \u0432\u0437\u0440\u0438\u0432\u044F\u0432\u0430 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436."] },
+  thunderherd: { cls: "shaman", name: ["Thunderherd", "\u0413\u0440\u044A\u043C\u043E\u0433\u043E\u043D"], swap: { 8: "static_charge", 13: "leaping_bolt", 19: "storm_eye", 26: "thunder_herd" }, s: { dealt: 0.08, heal: -0.2 }, desc: ["Charges enemies with lightning and lets it leap between them. Heals weakly.", "\u0417\u0430\u0440\u0435\u0436\u0434\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0441 \u043C\u044A\u043B\u043D\u0438\u0438 \u0438 \u0433\u0438 \u043F\u0443\u0441\u043A\u0430 \u0434\u0430 \u0441\u043A\u0430\u0447\u0430\u0442 \u043C\u0435\u0436\u0434\u0443 \u0442\u044F\u0445. \u041B\u0435\u043A\u0443\u0432\u0430 \u0441\u043B\u0430\u0431\u043E."] },
+  seedbearer: { cls: "druid", name: ["Seedbearer", "\u0421\u0435\u043C\u0435\u043D\u043E\u0441\u0435\u0446"], swap: { 8: "golden_acorn", 13: "seed_rain", 19: "green_breath", 26: "from_the_root" }, garden: 1, s: { heal: 0.04, dealt: -0.2 }, desc: ["Heals the whole group. His seeds bloom sooner and never grow wild, and the fallen come back out of a tree. Deals little damage.", "\u041B\u0435\u043A\u0443\u0432\u0430 \u0446\u044F\u043B\u0430\u0442\u0430 \u0433\u0440\u0443\u043F\u0430. \u0421\u0435\u043C\u0435\u043D\u0430\u0442\u0430 \u043C\u0443 \u0446\u044A\u0444\u0442\u044F\u0442 \u043F\u043E-\u0440\u0430\u043D\u043E \u0438 \u043D\u0435 \u0438\u0437\u0431\u0443\u044F\u0432\u0430\u0442, \u0430 \u043F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430\u0442 \u043E\u0442 \u0434\u044A\u0440\u0432\u043E. \u041D\u0430\u043D\u0430\u0441\u044F \u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438."] },
+  thornhide: { cls: "druid", name: ["Thornhide", "\u0422\u0440\u044A\u043D\u0435\u043D\u0438\u043A"], swap: { 8: "bristle", 13: "bramble_lash", 19: "living_hedge", 26: "heartwood" }, s: { armorPct: 0.45, taken: -0.1, dealt: -0.08, thorns: 0.22, threat: 2.2 }, desc: ["Protects the group. Whoever strikes his bark pricks himself.", "\u041F\u0430\u0437\u0438 \u0433\u0440\u0443\u043F\u0430\u0442\u0430. \u041A\u043E\u0439\u0442\u043E \u0443\u0434\u0430\u0440\u0438 \u043A\u043E\u0440\u0430\u0442\u0430 \u043C\u0443, \u0441\u0435 \u0443\u0431\u043E\u0436\u0434\u0430."] },
+  moonbloom: { cls: "druid", name: ["Moonbloom", "\u041B\u0443\u043D\u043E\u0446\u0432\u0435\u0442"], swap: { 8: "moon_petals", 13: "night_pollen", 19: "moonfall", 26: "midnight_bloom" }, moon: 0.15, s: { heal: -0.35 }, desc: ["Damage from moonlight: 15% more at night. Heals weakly.", "\u0429\u0435\u0442\u0438 \u043E\u0442 \u043B\u0443\u043D\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430: \u043D\u043E\u0449\u0435\u043C \u0441 15% \u043F\u043E\u0432\u0435\u0447\u0435. \u041B\u0435\u043A\u0443\u0432\u0430 \u0441\u043B\u0430\u0431\u043E."] },
+  remembrancer: { cls: "shaman", name: ["Remembrancer", "\u041F\u0430\u043C\u0435\u0442\u0430\u0440"], swap: { 8: "memory_keeper", 13: "the_river", 19: "their_cry", 26: "come_back" }, s: { heal: 0.15, dealt: -0.2 }, desc: ["The strongest healer. Remembers the fallen, and they guard the living. Deals little damage.", "\u041D\u0430\u0439-\u0441\u0438\u043B\u043D\u0438\u044F\u0442 \u043B\u0435\u0447\u0438\u0442\u0435\u043B. \u041F\u043E\u043C\u043D\u0438 \u043F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0438 \u0442\u0435 \u043F\u0430\u0437\u044F\u0442 \u0436\u0438\u0432\u0438\u0442\u0435. \u041D\u0430\u043D\u0430\u0441\u044F \u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438."] }
 };
+var subsOf = (cls) => Object.keys(SUBCLASSES).filter((id) => SUBCLASSES[id].cls === cls);
 var SUB_LVL = 20;
 var SUB_PRICE = 5e3;
 var WEAPONS = {
@@ -4025,6 +4058,7 @@ var WEAPONS = {
   froststaff: { range: 23, swing: 2.1, auto: 1, school: "frost" },
   waterstaff: { range: 23, swing: 2, auto: 0.95, school: "water" },
   airstaff: { range: 25, swing: 1.6, auto: 0.77, school: "air" },
+  livestaff: { range: 23, swing: 2, auto: 0.95, school: "nature" },
   stormstaff: { range: 21, swing: 1.9, auto: 0.92, school: "storm" },
   wolf: { range: 3.2, swing: 1.1, auto: 0.72, school: "phys" },
   bear: { range: 3.6, swing: 1.9, auto: 1.15, school: "phys" },
@@ -4117,6 +4151,7 @@ var PRESET = {
   ranger: { f: 0, skin: 1, hair: "long", color: 2, beard: "none" },
   mage: { f: 0, skin: 1, hair: "long", color: 7, beard: "long" },
   rogue: { f: 0, skin: 1, hair: "short", color: 0, beard: "none" },
+  druid: { f: 0, skin: 2, hair: "long", color: 4, beard: "long" },
   shaman: { f: 0, skin: 1, hair: "braids", color: 1, beard: "full" }
 };
 function cleanBody(b, cls) {
@@ -4415,7 +4450,7 @@ var ZONES = [
 var ROLE = {
   // какво продава всеки
   tool: { sells: "tool", kinds: ["torch"], goods: ["axe", "pick", "knife", "sickle", "rod", "thread", "flux", "salt"] },
-  weapon: { sells: "weapon", kinds: ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "tome", "totem"], goods: [] },
+  weapon: { sells: "weapon", kinds: ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "tome", "totem"], goods: [] },
   armor: { sells: "armor", kinds: ["plate", "mail", "leather", "shield", "quiver", "kit"], goods: ["flux"] },
   cloth: { sells: "cloth", kinds: ["cloth", "back", "bag", "neck", "ring"], goods: ["thread"] },
   potion: { sells: "potion", kinds: [], goods: ["cooked", "stew", "fishstew", "healpot", "manapot", "antidote_weak", "antidote_strong", "vial"] }
@@ -4449,7 +4484,7 @@ var HINT = {
 };
 var T = (id, en, bg, x, z, people3) => {
   const plan = LAYOUT[id], SPOT = plan.spot;
-  const all = people3.map(([role, pid, ne, nb, cls, armor, weapon, hello, tale]) => ({
+  const all2 = people3.map(([role, pid, ne, nb, cls, armor, weapon, hello, tale]) => ({
     id: pid,
     name: [ne, nb],
     x: x + SPOT[role][0],
@@ -4457,9 +4492,9 @@ var T = (id, en, bg, x, z, people3) => {
     range: 4,
     look: { cls, armor, weapon, ...SHE[pid] && { f: 1, pal: { 6: SHE[pid][0], 0: SHE[pid][1], 1: SHE[pid][2] } } },
     face: [x, z],
-    ...role === "trainer" ? { lines: [hello, HINT[id]], trains: ["warrior", "ranger", "mage", "rogue", "shaman"], role: ["Trainer of all classes", "\u0423\u0447\u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043A\u043B\u0430\u0441\u043E\u0432\u0435"] } : { hello, tale, ...ROLE[role] }
+    ...role === "trainer" ? { lines: [hello, HINT[id]], trains: Object.keys(CLASSES), role: ["Trainer of all classes", "\u0423\u0447\u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043A\u043B\u0430\u0441\u043E\u0432\u0435"] } : { hello, tale, ...ROLE[role] }
   }));
-  return { id, name: [en, bg], x, z, ...plan, y: 9.5, shops: all.filter((p2) => !p2.trains), trainer: all.find((p2) => p2.trains) };
+  return { id, name: [en, bg], x, z, ...plan, y: 9.5, shops: all2.filter((p2) => !p2.trains), trainer: all2.find((p2) => p2.trains) };
 };
 var NEW_TOWNS = [
   T("gullhaven", "Gullhaven", "\u0427\u0430\u0439\u043A\u0438\u043D \u043F\u0440\u0438\u0441\u0442\u0430\u043D", 650, 40, [
@@ -4733,8 +4768,8 @@ function settle(q, i) {
   q.parts = [];
   q.pillars = [];
   q.kind === "cave" ? carve(q, 900 + i * 31) : build(q, i & 1);
-  const ox = INSIDE_X + 250 + i % 5 * STEP, oz = ((i / 5 | 0) - 2) * STEP, all = /* @__PURE__ */ new Set([...q.parts, ...q.rooms, ...q.pillars, q.deep, q.side]);
-  for (const p2 of all) {
+  const ox = INSIDE_X + 250 + i % 5 * STEP, oz = ((i / 5 | 0) - 2) * STEP, all2 = /* @__PURE__ */ new Set([...q.parts, ...q.rooms, ...q.pillars, q.deep, q.side]);
+  for (const p2 of all2) {
     p2.x += ox;
     p2.z += oz;
     if (p2.x2 !== void 0) {
@@ -4794,6 +4829,80 @@ function keepIn(q, out2, r) {
     out2[1] = q.start.z;
   }
 }
+
+// src/data/rare.js
+var RARE = { hp: 1.5, scale: 1.3, first: [120, 600], again: [1500, 2700], relic: 0.2, far: 130 };
+var rare = (id, zone, mob, en, bg, color, mat, relic3) => ({ id, zone, mob, name: [en, bg], color, mat, relic: relic3, lvl: ZONES[zone].lvl[1] });
+var RARES = [
+  rare("truffler", 0, "boar", "The Truffle King", "\u0426\u0430\u0440\u044F\u0442 \u043D\u0430 \u0442\u0440\u044E\u0444\u0435\u043B\u0438\u0442\u0435", "#e0b050", "royaltruffle", "truffler"),
+  rare("honeygrave", 1, "bear", "Honeygrave", "\u041C\u0435\u0434\u0435\u043D\u0430\u0442\u0430 \u043F\u0430\u0441\u0442", "#f0a020", "wildhoney", "honeygrave"),
+  rare("palestar", 2, "icewolf", "The Pale Star", "\u0411\u043B\u0435\u0434\u0430\u0442\u0430 \u0437\u0432\u0435\u0437\u0434\u0430", "#9fd8ff", "starmarrow", "palestar"),
+  rare("saltbride", 3, "drowned", "The Salt Bride", "\u0421\u043E\u043B\u0435\u043D\u0430\u0442\u0430 \u043D\u0435\u0432\u0435\u0441\u0442\u0430", "#bff0e4", "blacksalt", "saltbride"),
+  rare("lanternback", 4, "mireboar", "Old Lanternback", "\u0421\u0442\u0430\u0440\u0438\u044F \u0444\u0435\u043D\u0435\u0440", "#a8f060", "glowham", "lanternback"),
+  rare("thunderhide", 5, "ridgebear", "Thunderhide", "\u0413\u0440\u044A\u043C\u043E\u043A\u043E\u0436\u0438\u044F", "#a890ff", "thunderhaunch", "thunderhide"),
+  rare("redsap", 6, "leshy", "Mother Redsap", "\u041C\u0430\u0439\u043A\u0430 \u0427\u0435\u0440\u0432\u0435\u043D\u043E\u0441\u043E\u043A", "#ff6a5a", "crimsonsap", "redsap"),
+  rare("dawnless", 7, "rimewolf", "The Dawnless", "\u0411\u0435\u0437\u0437\u043E\u0440\u043D\u0438\u044F", "#c8e8ff", "icemarrow", "dawnless"),
+  rare("everburn", 8, "hellhound", "Everburn", "\u0412\u0435\u0447\u043D\u043E\u0433\u043E\u0440\u044F\u0449\u0438\u044F", "#ff8a3a", "emberheart", "everburn")
+];
+var spot = (id, zone, x, z, lvl, en, bg, fish) => ({ id, zone, x, z, r: 12, lvl, name: [en, bg], fish });
+var FISH_SPOTS = [
+  spot("sunpool", 0, 432, 0, 1, "Sunlit Shallows", "\u0421\u043B\u044A\u043D\u0447\u0435\u0432\u0438\u044F\u0442 \u043F\u043B\u0438\u0442\u0447\u0430\u043A", "goldfin"),
+  spot("elderbank", 1, -408, -12, 8, "Elder Bank", "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0431\u0440\u044F\u0433", "mossback"),
+  spot("icehole", 2, -144, -384, 16, "Blue Ice Hole", "\u0421\u0438\u043D\u044F\u0442\u0430 \u0434\u0443\u043F\u043A\u0430", "glassfish"),
+  spot("wreck", 3, 540, 396, 5, "The Sunken Mast", "\u041F\u043E\u0442\u044A\u043D\u0430\u043B\u0430\u0442\u0430 \u043C\u0430\u0447\u0442\u0430", "moonray"),
+  spot("blackpool", 4, -516, 252, 16, "Black Pool", "\u0427\u0435\u0440\u043D\u0438\u044F\u0442 \u0432\u0438\u0440", "ghosteel"),
+  spot("stonefall", 5, -432, -384, 28, "Stonefall", "\u041A\u0430\u043C\u0435\u043D\u043D\u0438\u044F\u0442 \u043F\u0440\u0430\u0433", "stonecarp"),
+  spot("redbay", 6, 312, -456, 28, "Red Leaf Bay", "\u0417\u0430\u043B\u0438\u0432\u044A\u0442 \u043D\u0430 \u0447\u0435\u0440\u0432\u0435\u043D\u0438\u0442\u0435 \u043B\u0438\u0441\u0442\u0430", "bloodsnapper"),
+  spot("deadfjord", 7, -780, -1200, 45, "The Silent Fjord", "\u041C\u044A\u043B\u0447\u0430\u043B\u0438\u0432\u0438\u044F\u0442 \u0444\u0438\u043E\u0440\u0434", "voidsquid"),
+  spot("steamcove", 8, 816, -1188, 45, "Steaming Cove", "\u0414\u0438\u043C\u044F\u0449\u0438\u044F\u0442 \u0437\u0430\u043B\u0438\u0432", "lavafish")
+];
+var FISH_LUCK = { fish: [0.3, 0.4], sunk: [0.04, 0.08], q: [0, 0, 70, 27, 3], coin: [6, 14], wait: 0.5, window: 1 };
+var MASTERY = { gather: 0.3, make: 0.3, portion: 0.35 };
+var RARE_MATS = {
+  royaltruffle: ["Royal Truffle", "\u0426\u0430\u0440\u0441\u043A\u0438 \u0442\u0440\u044E\u0444\u0435\u043B"],
+  wildhoney: ["Gravewild Honey", "\u0414\u0438\u0432 \u043C\u0435\u0434\u0435\u043D \u0432\u043E\u0441\u044A\u043A"],
+  starmarrow: ["Star Marrow", "\u0417\u0432\u0435\u0437\u0434\u0435\u043D \u043C\u043E\u0437\u044A\u043A"],
+  blacksalt: ["Black Pearl Salt", "\u0421\u043E\u043B \u043E\u0442 \u0447\u0435\u0440\u043D\u0438 \u043F\u0435\u0440\u043B\u0438"],
+  glowham: ["Glowing Ham", "\u0421\u0432\u0435\u0442\u0435\u0449 \u0431\u0443\u0442"],
+  thunderhaunch: ["Thunder Haunch", "\u0413\u0440\u044A\u043C\u043E\u0442\u0435\u0432\u0438\u0447\u043D\u043E \u043C\u0435\u0441\u043E"],
+  crimsonsap: ["Crimson Sap", "\u0410\u043B\u0435\u043D \u0441\u043E\u043A"],
+  icemarrow: ["Everfrost Marrow", "\u0412\u0435\u0447\u043D\u043E\u043B\u0435\u0434\u0435\u043D \u043C\u043E\u0437\u044A\u043A"],
+  emberheart: ["Ember Heart", "\u0421\u044A\u0440\u0446\u0435 \u043E\u0442 \u0436\u0430\u0440"],
+  goldfin: ["Goldfin", "\u0417\u043B\u0430\u0442\u043E\u043F\u0435\u0440\u043A\u0430"],
+  mossback: ["Mossback Trout", "\u041C\u044A\u0445\u0435\u0441\u0442\u0430 \u043F\u044A\u0441\u0442\u044A\u0440\u0432\u0430"],
+  glassfish: ["Glassfish", "\u0421\u0442\u044A\u043A\u043B\u0435\u043D\u0430 \u0440\u0438\u0431\u0430"],
+  moonray: ["Moonray", "\u041B\u0443\u043D\u0435\u043D \u0441\u043A\u0430\u0442"],
+  ghosteel: ["Ghost Eel", "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u043D\u0430 \u0437\u043C\u0438\u043E\u0440\u043A\u0430"],
+  stonecarp: ["Stone Carp", "\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0448\u0430\u0440\u0430\u043D"],
+  bloodsnapper: ["Blood Snapper", "\u041A\u044A\u0440\u0432\u0430\u0432 \u0449\u0440\u0430\u043A\u0430\u0447"],
+  voidsquid: ["Void Squid", "\u041A\u0430\u043B\u043C\u0430\u0440 \u043E\u0442 \u0431\u0435\u0437\u0434\u043D\u0430\u0442\u0430"],
+  lavafish: ["Lavafish", "\u041B\u0430\u0432\u043E\u0432\u0430 \u0440\u0438\u0431\u0430"]
+};
+var all = (n) => ({ str: n, agi: n, int: n });
+var dish = (zone, skill, en, bg, s4, den, dbg) => ({ zone, skill, name: [en, bg], fx: { dur: 1800, group: "dish", s: s4 }, desc: [`${den} for 30 min. One special dish at a time.`, `${dbg} \u0437\u0430 30 \u043C\u0438\u043D. \u0421\u0430\u043C\u043E \u0435\u0434\u043D\u043E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u043E \u044F\u0441\u0442\u0438\u0435 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.`], icon: "hot-meal" });
+var DISHES = {
+  dish_truffle: dish(0, 5, "Truffled Goldfin", "\u0417\u043B\u0430\u0442\u043E\u043F\u0435\u0440\u043A\u0430 \u0441 \u0442\u0440\u044E\u0444\u0435\u043B\u0438", { ...all(3), vit: 2 }, "+3 Strength, Agility and Intellect, +2 Stamina", "+3 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +2 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  dish_honey: dish(1, 12, "Honeyed Trout", "\u041F\u044A\u0441\u0442\u044A\u0440\u0432\u0430 \u0441 \u043C\u0435\u0434", { ...all(4), vit: 5 }, "+4 to all attributes, +5 Stamina", "+4 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +5 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  dish_star: dish(2, 20, "Starlit Broth", "\u0417\u0432\u0435\u0437\u0434\u0435\u043D \u0431\u0443\u043B\u044C\u043E\u043D", { ...all(6), coldWard: 1 }, "+6 to all attributes and 40% less frost damage", "+6 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043B\u0435\u0434"),
+  dish_salt: dish(3, 8, "Black Salt Moonray", "\u041B\u0443\u043D\u0435\u043D \u0441\u043A\u0430\u0442 \u0441 \u0447\u0435\u0440\u043D\u0430 \u0441\u043E\u043B", { ...all(4), speed: 0.06 }, "+4 to all attributes, 6% faster", "+4 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, 6% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435"),
+  dish_glow: dish(4, 20, "Lantern Stew", "\u0421\u0432\u0435\u0442\u0435\u0449\u0430 \u044F\u0445\u043D\u0438\u044F", { ...all(6), nightSight: 1 }, "+6 to all attributes and night sight", "+6 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 \u043D\u043E\u0449\u043D\u043E \u0437\u0440\u0435\u043D\u0438\u0435"),
+  dish_thunder: dish(5, 32, "Thunder Roast", "\u0413\u0440\u044A\u043C\u043E\u0442\u0435\u0432\u0438\u0447\u043D\u043E \u043F\u0435\u0447\u0435\u043D\u043E", { ...all(9), vit: 6 }, "+9 to all attributes, +6 Stamina", "+9 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  dish_red: dish(6, 32, "Crimson Feast", "\u0410\u043B\u0435\u043D\u043E \u043F\u0438\u0440\u0448\u0435\u0441\u0442\u0432\u043E", { ...all(8), vit: 14 }, "+8 to all attributes, +14 Stamina", "+8 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +14 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  dish_frost: dish(7, 50, "Feast of the Long Night", "\u0413\u043E\u0449\u0430\u0432\u043A\u0430 \u043D\u0430 \u0434\u044A\u043B\u0433\u0430\u0442\u0430 \u043D\u043E\u0449", { ...all(12), vit: 8, coldWard: 1 }, "+12 to all attributes, +8 Stamina, 40% less frost damage", "+12 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +8 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442, 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043B\u0435\u0434"),
+  dish_ember: dish(8, 50, "Dragon's Supper", "\u0417\u043C\u0435\u0439\u0441\u043A\u0430 \u0432\u0435\u0447\u0435\u0440\u044F", { ...all(12), vit: 8, heatWard: 1 }, "+12 to all attributes, +8 Stamina, 40% less fire damage", "+12 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +8 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442, 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043E\u0433\u044A\u043D")
+};
+var relic = (en, bg, slot2, icon, s4) => ({ name: [en, bg], slot: slot2, kind: slot2, icon, s: s4 });
+var RARE_RELICS = {
+  truffler: relic("Truffle King's Ring", "\u041F\u0440\u044A\u0441\u0442\u0435\u043D\u044A\u0442 \u043D\u0430 \u0442\u0440\u044E\u0444\u0435\u043B\u0438\u0442\u0435", "ring", "ring", { vit: 3, speed: 2 }),
+  honeygrave: relic("Amber Paw", "\u041A\u0435\u0445\u043B\u0438\u0431\u0430\u0440\u0435\u043D\u0430\u0442\u0430 \u043B\u0430\u043F\u0430", "neck", "gem-pendant", { vit: 6, armor: 30 }),
+  palestar: relic("Pelt of the Pale Star", "\u041A\u043E\u0436\u0430\u0442\u0430 \u043D\u0430 \u0411\u043B\u0435\u0434\u0430\u0442\u0430 \u0437\u0432\u0435\u0437\u0434\u0430", "back", "cape", { crit: 2, dodge: 2 }),
+  saltbride: relic("The Bride's Ring", "\u041F\u0440\u044A\u0441\u0442\u0435\u043D\u044A\u0442 \u043D\u0430 \u043D\u0435\u0432\u0435\u0441\u0442\u0430\u0442\u0430", "ring", "ring", { haste: 2, crit: 1 }),
+  lanternback: relic("Marshlight Pendant", "\u0411\u043B\u0430\u0442\u043D\u043E\u0442\u043E \u043E\u0433\u044A\u043D\u0447\u0435", "neck", "gem-pendant", { haste: 3, vit: 3 }),
+  thunderhide: relic("Thunderhide Girdle", "\u041F\u043E\u044F\u0441\u044A\u0442 \u043D\u0430 \u0413\u0440\u044A\u043C\u043E\u043A\u043E\u0436\u0438\u044F", "belt", "belt", { crit: 3, vit: 5 }),
+  redsap: relic("Cloak of Red Leaves", "\u041D\u0430\u043C\u0435\u0442\u0430\u043B\u043E\u0442\u043E \u043E\u0442 \u0447\u0435\u0440\u0432\u0435\u043D\u0438 \u043B\u0438\u0441\u0442\u0430", "back", "cape", { dodge: 3, vit: 6 }),
+  dawnless: relic("Ring of No Dawn", "\u041F\u0440\u044A\u0441\u0442\u0435\u043D\u044A\u0442 \u0431\u0435\u0437 \u0437\u043E\u0440\u0430", "ring", "ring", { crit: 4, hit: 2 }),
+  everburn: relic("Everburning Coal", "\u0412\u0435\u0447\u043D\u0438\u044F\u0442 \u0432\u044A\u0433\u043B\u0435\u043D", "neck", "gem-pendant", { haste: 4, crit: 3 })
+};
 
 // src/data/legends.js
 var LEGENDS = [
@@ -4940,6 +5049,8 @@ var LEGEND_MOBS = {
   ] })
 };
 var LEGEND_RELICS = {
+  ...RARE_RELICS,
+  // от редките врагове
   hunter: { name: ["Pelt of the Unseen Sun", "\u041A\u043E\u0436\u0430\u0442\u0430 \u043D\u0430 \u043D\u0435\u0432\u0438\u0434\u044F\u043D\u043E\u0442\u043E \u0441\u043B\u044A\u043D\u0446\u0435"], slot: "back", kind: "back", icon: "cape", s: { speed: 4, crit: 3 } },
   bear: { name: ["Grandmother's Claw", "\u041D\u043E\u043A\u044A\u0442\u044F\u0442 \u043D\u0430 \u0411\u0430\u0431\u0430 \u041C\u0435\u0446\u0430"], slot: "neck", kind: "neck", icon: "gem-pendant", s: { vit: 6 } },
   hala: { name: ["Ring of the Swallowed Storm", "\u041F\u0440\u044A\u0441\u0442\u0435\u043D\u044A\u0442 \u043D\u0430 \u0433\u043B\u044A\u0442\u043D\u0430\u0442\u0430\u0442\u0430 \u0431\u0443\u0440\u044F"], slot: "ring", kind: "ring", icon: "ring", s: { haste: 4 } },
@@ -5200,8 +5311,8 @@ var KEEPERS = [
     "gyrda",
     "Coinwarden Gyrda",
     "\u041A\u043E\u0432\u0447\u0435\u0436\u043D\u0438\u0447\u043A\u0430\u0442\u0430 \u0413\u0438\u0440\u0434\u0430",
-    -5.5,
-    9.5,
+    19.2,
+    6.6,
     { cls: "mage", armor: 2, weapon: 0 },
     ["#b8b2a6", "#3f5a6a", "#8a6a2c"],
     ["I counted the Jarl's gold for eleven winters. On the last night I counted who was still breathing, and left the gold.", "\u0415\u0434\u0438\u043D\u0430\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438 \u0431\u0440\u043E\u044F\u0445 \u0437\u043B\u0430\u0442\u043E\u0442\u043E \u043D\u0430 \u044F\u0440\u043B\u0430. \u0412 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u043D\u043E\u0449 \u043F\u0440\u0435\u0431\u0440\u043E\u0438\u0445 \u043A\u043E\u0439 \u043E\u0449\u0435 \u0434\u0438\u0448\u0430 \u0438 \u043E\u0441\u0442\u0430\u0432\u0438\u0445 \u0437\u043B\u0430\u0442\u043E\u0442\u043E."],
@@ -5325,6 +5436,7 @@ var CLASS_GEAR = {
   ranger: { name: ["Ranger", "\u041B\u043E\u0432\u0435\u0446"], armor: "leather", dual: 1, weapons: ["bow", "bow", "dagger", "sword", "axe"], off: ["quiver"], pool: ["agi", "vit", "crit", "haste", "hit", "dodge"] },
   mage: { name: ["Runemage", "\u0420\u0443\u043D\u0435\u043D \u043C\u0430\u0433"], armor: "cloth", weapons: ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff"], off: ["tome"], pool: ["int", "vit", "crit", "haste", "hit"] },
   rogue: { name: ["Rogue", "\u0420\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u043A"], armor: "leather", weapons: ["dagger", "sword", "bow"], off: ["kit"], pool: ["agi", "str", "vit", "crit", "dodge", "hit"] },
+  druid: { name: ["Oakspeaker", "\u0414\u044A\u0431\u043E\u0441\u043B\u043E\u0432"], armor: "leather", weapons: ["livestaff", "livestaff", "mace"], off: ["totem", "shield"], pool: ["int", "vit", "crit", "haste", "hit"] },
   shaman: { name: ["Shaman", "\u0428\u0430\u043C\u0430\u043D"], armor: "mail", weapons: ["stormstaff", "mace", "axe"], off: ["shield", "totem"], pool: ["int", "str", "vit", "crit", "haste"] }
 };
 var CLASS_IDS = Object.keys(CLASS_GEAR);
@@ -5358,6 +5470,7 @@ var WEAPON_KINDS = {
   froststaff: { name: ["Frost Staff", "\u041B\u0435\u0434\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "crystal-wand" },
   waterstaff: { name: ["Water Staff", "\u0412\u043E\u0434\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "waterstaff" },
   airstaff: { name: ["Air Staff", "\u0412\u044A\u0437\u0434\u0443\u0448\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "airstaff" },
+  livestaff: { name: ["Living Staff", "\u0416\u0438\u0432 \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "livestaff" },
   stormstaff: { name: ["Storm Staff", "\u0411\u0443\u0440\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "lightning-helix" }
 };
 var OTHER = {
@@ -5426,6 +5539,7 @@ var OLD_WEAPON = {
   ranger: ["bow", pairs("Crooked Bow:\u041A\u0440\u0438\u0432 \u043B\u044A\u043A|Hunting Bow:\u041B\u043E\u0432\u0435\u043D \u043B\u044A\u043A|Copper Bow:\u041C\u0435\u0434\u0435\u043D \u043B\u044A\u043A|Iron Bow:\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u043B\u044A\u043A|Frost Bow:\u041B\u0435\u0434\u0435\u043D \u043B\u044A\u043A")],
   mage: ["firestaff", pairs("Withered Branch:\u0418\u0437\u0441\u044A\u0445\u043D\u0430\u043B \u043A\u043B\u043E\u043D|Stone Staff:\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0436\u0435\u0437\u044A\u043B|Copper Staff:\u041C\u0435\u0434\u0435\u043D \u0436\u0435\u0437\u044A\u043B|Iron Staff:\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0436\u0435\u0437\u044A\u043B|Frost Staff:\u041B\u0435\u0434\u0435\u043D \u0436\u0435\u0437\u044A\u043B")],
   rogue: ["dagger", pairs("Whittled Knives:\u0414\u044F\u043B\u0430\u043D\u0438 \u043D\u043E\u0436\u043E\u0432\u0435|Stone Knives:\u041A\u0430\u043C\u0435\u043D\u043D\u0438 \u043D\u043E\u0436\u043E\u0432\u0435|Copper Daggers:\u041C\u0435\u0434\u043D\u0438 \u043A\u0438\u043D\u0436\u0430\u043B\u0438|Iron Daggers:\u0416\u0435\u043B\u0435\u0437\u043D\u0438 \u043A\u0438\u043D\u0436\u0430\u043B\u0438|Frost Daggers:\u041B\u0435\u0434\u0435\u043D\u0438 \u043A\u0438\u043D\u0436\u0430\u043B\u0438")],
+  druid: ["livestaff", pairs("Green Switch:\u0417\u0435\u043B\u0435\u043D\u0430 \u043F\u0440\u044A\u0447\u043A\u0430|Knotted Staff:\u0427\u0435\u043F\u0430\u0442 \u0436\u0435\u0437\u044A\u043B|Copper-Bound Bough:\u041A\u043B\u043E\u043D \u0441 \u043C\u0435\u0434\u0435\u043D \u043E\u0431\u043A\u043E\u0432|Iron-Bound Bough:\u041A\u043B\u043E\u043D \u0441 \u0436\u0435\u043B\u0435\u0437\u0435\u043D \u043E\u0431\u043A\u043E\u0432|Frostbitten Bough:\u0418\u0437\u043C\u0440\u044A\u0437\u043D\u0430\u043B \u043A\u043B\u043E\u043D")],
   shaman: ["mace", pairs("Gnarled Cudgel:\u0427\u0432\u043E\u0440\u0435\u0441\u0442\u0430 \u0441\u043E\u043F\u0430|Stone Mace:\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Copper Mace:\u041C\u0435\u0434\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Iron Mace:\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Frost Mace:\u041B\u0435\u0434\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D")]
 };
 var OLD_MAT = pairs("Tattered:\u0434\u0440\u0438\u043F\u0438|Leather:\u043A\u043E\u0436\u0430|Copper:\u043C\u0435\u0434|Iron:\u0436\u0435\u043B\u044F\u0437\u043E|Frost:\u043B\u0435\u0434");
@@ -5444,6 +5558,8 @@ var SET_SPELLS = {
   night_double: { name: ["Shadow Double", "\u0414\u0432\u043E\u0439\u043D\u0438\u043A \u043E\u0442 \u0441\u0435\u043D\u043A\u0438"], desc: ["A double repeats your strikes at half damage for 10 sec.", "\u0414\u0432\u043E\u0439\u043D\u0438\u043A \u043F\u043E\u0432\u0442\u0430\u0440\u044F \u0443\u0434\u0430\u0440\u0438\u0442\u0435 \u0442\u0438 \u0441 \u043F\u043E\u043B\u043E\u0432\u0438\u043D \u0449\u0435\u0442\u0438 10 \u0441\u0435\u043A."], cd: 90 },
   viper_dance: { name: ["Viper Dance", "\u0422\u0430\u043D\u0446 \u043D\u0430 \u0443\u0441\u043E\u0439\u043D\u0438\u0446\u0430\u0442\u0430"], desc: ["Leap between up to 5 enemies, poisoning each one.", "\u041F\u0440\u0435\u0441\u043A\u0430\u0447\u0430\u0448 \u043C\u0435\u0436\u0434\u0443 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E 5 \u0432\u0440\u0430\u0433\u0430 \u0438 \u0442\u0440\u043E\u0432\u0438\u0448 \u0432\u0441\u0435\u043A\u0438."], cd: 45 },
   storm_totem: { name: ["Thunder Totem", "\u0413\u0440\u044A\u043C\u043E\u0432\u0435\u043D \u0442\u043E\u0442\u0435\u043C"], desc: ["A totem strikes a nearby enemy with lightning every second for 12 sec.", "\u0422\u043E\u0442\u0435\u043C \u0443\u0434\u0440\u044F \u0432\u0440\u0430\u0433 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441 \u043C\u044A\u043B\u043D\u0438\u044F \u0432\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 12 \u0441\u0435\u043A."], cd: 60 },
+  grove_heart: { name: ["Heart of the Grove", "\u0421\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0430 \u0433\u043E\u0440\u0438\u0447\u043A\u0430\u0442\u0430"], desc: ["For 8 sec you and allies within 9 m regain 4.5% health each second.", "8 \u0441\u0435\u043A \u0442\u0438 \u0438 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 9 \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 \u043F\u043E 4,5% \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."], cd: 90 },
+  root_quake: { name: ["Rootquake", "\u041A\u043E\u0440\u0435\u043D\u043E\u0442\u0440\u044A\u0441"], desc: ["The roots under the ground rise: enemies within 9 m take heavy damage and are held for 2.5 sec.", "\u041A\u043E\u0440\u0435\u043D\u0438\u0442\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430 \u0441\u0435 \u043D\u0430\u0434\u0438\u0433\u0430\u0442: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0434\u043E 9 \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0442\u0435\u0436\u043A\u0438 \u0449\u0435\u0442\u0438 \u0438 \u0441\u0430 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0438 2,5 \u0441\u0435\u043A."], cd: 60 },
   ancestor_call: { name: ["Ancestral Call", "\u0417\u043E\u0432 \u043D\u0430 \u043F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435"], desc: ["Instantly restores 40% health to you and allies within 10 m.", "\u0412\u0435\u0434\u043D\u0430\u0433\u0430 \u0432\u0440\u044A\u0449\u0430 40% \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0442\u0435\u0431 \u0438 \u043D\u0430 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 10 \u043C."], cd: 120 }
 };
 var SETS = {};
@@ -5459,6 +5575,8 @@ for (const [id, cls, en, bg, of, lvl, slots2, two, spell] of [
   ["nightfall", "rogue", "Nightfall", "\u0417\u0434\u0440\u0430\u0447\u0430", "\u043D\u0430 \u0417\u0434\u0440\u0430\u0447\u0430", 12, EARLY, { agi: 8, dodge: 3 }, "night_double"],
   ["viper", "rogue", "Viper's Grace", "\u0423\u0441\u043E\u0439\u043D\u0438\u0446\u0430\u0442\u0430", "\u043D\u0430 \u0423\u0441\u043E\u0439\u043D\u0438\u0446\u0430\u0442\u0430", 28, LATE, { agi: 18, crit: 4 }, "viper_dance"],
   ["thunder", "shaman", "Thundercaller", "\u0413\u0440\u044A\u043C\u043E\u0432\u0435\u0440\u0436\u0435\u0446\u0430", "\u043D\u0430 \u0413\u0440\u044A\u043C\u043E\u0432\u0435\u0440\u0436\u0435\u0446\u0430", 12, EARLY, { int: 8, haste: 3 }, "storm_totem"],
+  ["grove", "druid", "the Grovekeeper", "\u0413\u043E\u0440\u0441\u043A\u0438\u044F \u043F\u0430\u0437\u0438\u0442\u0435\u043B", "\u043D\u0430 \u0413\u043E\u0440\u0441\u043A\u0438\u044F \u043F\u0430\u0437\u0438\u0442\u0435\u043B", 12, EARLY, { int: 8, vit: 4 }, "grove_heart"],
+  ["moonroot", "druid", "the Moonroot", "\u041B\u0443\u043D\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D", "\u043D\u0430 \u041B\u0443\u043D\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D", 28, LATE, { int: 16, haste: 4 }, "root_quake"],
   ["ancestor", "shaman", "Ancestral Spirit", "\u041F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435", "\u043D\u0430 \u043F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435", 28, LATE, { int: 14, vit: 14 }, "ancestor_call"]
 ]) {
   const type = CLASS_GEAR[cls].armor;
@@ -5555,8 +5673,8 @@ var SHOPS = [
     "boyan",
     "Trader Brondo",
     "\u0422\u044A\u0440\u0433\u043E\u0432\u0435\u0446\u044A\u0442 \u0411\u0440\u043E\u043D\u0434\u043E",
-    -6,
-    -4,
+    18.4,
+    3.6,
     "tool",
     "ranger",
     1,
@@ -5570,13 +5688,13 @@ var SHOPS = [
     "radan",
     "Weaponsmith Hargrim",
     "\u041E\u0440\u044A\u0436\u0435\u0439\u043D\u0438\u043A\u044A\u0442 \u0425\u0430\u0440\u0433\u0440\u0438\u043C",
-    7,
-    0,
+    8.7,
+    -8,
     "weapon",
     "warrior",
     2,
     2,
-    ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "tome", "totem"],
+    ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "tome", "totem"],
     [],
     ["Pick it up. Feel the weight.", "\u0412\u0437\u0435\u043C\u0438 \u0433\u043E. \u0423\u0441\u0435\u0442\u0438 \u0442\u0435\u0436\u0435\u0441\u0442\u0442\u0430."],
     ["The Jarl's master smith. He has sworn never again to forge a blade without asking what it is for.", "\u041D\u044F\u043A\u043E\u0433\u0430\u0448\u043D\u0438\u044F\u0442 \u043C\u0430\u0439\u0441\u0442\u043E\u0440 \u043A\u043E\u0432\u0430\u0447 \u043D\u0430 \u044F\u0440\u043B\u0430. \u0417\u0430\u043A\u043B\u0435 \u0441\u0435 \u0432\u0435\u0447\u0435 \u0434\u0430 \u043D\u0435 \u043A\u043E\u0432\u0435 \u043E\u0440\u044A\u0436\u0438\u0435, \u0431\u0435\u0437 \u0434\u0430 \u043F\u0438\u0442\u0430 \u0437\u0430 \u043A\u0430\u043A\u0432\u043E \u0435."]
@@ -5585,8 +5703,8 @@ var SHOPS = [
     "stoyan",
     "Armorer Durnholt",
     "\u0411\u0440\u043E\u043D\u0430\u0440\u044F\u0442 \u0414\u0443\u0440\u043D\u0445\u043E\u043B\u0442",
-    5.5,
-    4,
+    -21.1,
+    -3.5,
     "armor",
     "warrior",
     3,
@@ -5600,8 +5718,8 @@ var SHOPS = [
     "dobri",
     "Leatherworker Fenrik",
     "\u041A\u043E\u0436\u0430\u0440\u044F\u0442 \u0424\u0435\u043D\u0440\u0438\u043A",
-    -7,
-    0.5,
+    -7.9,
+    -20.2,
     "armor",
     "ranger",
     2,
@@ -5615,8 +5733,8 @@ var SHOPS = [
     "neda",
     "Seamstress Viltra",
     "\u0428\u0438\u0432\u0430\u0447\u043A\u0430\u0442\u0430 \u0412\u0438\u043B\u0442\u0440\u0430",
-    -2.5,
-    -6.5,
+    -8.2,
+    -5.7,
     "cloth",
     "mage",
     2,
@@ -5631,7 +5749,7 @@ var SHOPS = [
     "kalina",
     "Jeweller Orsinda",
     "\u0411\u0438\u0436\u0443\u0442\u0435\u0440\u043A\u0430\u0442\u0430 \u041E\u0440\u0441\u0438\u043D\u0434\u0430",
-    2.5,
+    -19.9,
     7,
     "jewel",
     "mage",
@@ -5647,8 +5765,8 @@ var SHOPS = [
     "bilyana",
     "Herbalist Moirenn",
     "\u0411\u0438\u043B\u043A\u0430\u0440\u043A\u0430\u0442\u0430 \u041C\u043E\u0439\u0440\u0435\u043D",
-    -5.5,
-    5.5,
+    -9.2,
+    6.5,
     "potion",
     "mage",
     1,
@@ -5663,8 +5781,8 @@ var SHOPS = [
     "petko",
     "Innkeeper Olbram",
     "\u0425\u0430\u043D\u0434\u0436\u0438\u044F\u0442\u0430 \u041E\u043B\u0431\u0440\u0430\u043C",
-    6.5,
-    -4,
+    9.4,
+    7.4,
     "food",
     "warrior",
     0,
@@ -5683,8 +5801,8 @@ var NPCS = [
     "ivan",
     "Watchman Vigmar",
     "\u041F\u0430\u0437\u0430\u0447\u044A\u0442 \u0412\u0438\u0433\u043C\u0430\u0440",
-    5.5,
-    -8,
+    3.6,
+    -28.6,
     { cls: "warrior", armor: 2, weapon: 1 },
     ["I fell asleep on watch once, thirty winters ago. I have not made that mistake again.", "\u0412\u0435\u0434\u043D\u044A\u0436 \u0437\u0430\u0441\u043F\u0430\u0445 \u043D\u0430 \u043F\u043E\u0441\u0442, \u043F\u0440\u0435\u0434\u0438 \u0442\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438. \u0412\u0442\u043E\u0440\u0438 \u043F\u044A\u0442 \u043D\u0435 \u0441\u044A\u043C \u0433\u043E \u043F\u0440\u0430\u0432\u0438\u043B."],
     ["At night the beasts grow bolder and hit harder.", "\u041D\u043E\u0449\u0435\u043C \u0437\u0432\u0435\u0440\u043E\u0432\u0435\u0442\u0435 \u0441\u0442\u0430\u0432\u0430\u0442 \u043F\u043E-\u0434\u0440\u044A\u0437\u043A\u0438 \u0438 \u0443\u0434\u0440\u044F\u0442 \u043F\u043E-\u0441\u0438\u043B\u043D\u043E."],
@@ -5695,8 +5813,8 @@ var NPCS = [
     "mira",
     "Old Hespra",
     "\u0411\u0430\u0431\u0430 \u0425\u0435\u0441\u043F\u0440\u0430",
-    9.5,
-    3.5,
+    -18.4,
+    2.5,
     { cls: "mage", armor: 0, weapon: 0, ...she("#d9d6cc", "#5d5a4a", "#3f3d36") },
     ["I was already old when the Jarl was a boy. The forest taught me its songs, and it kept a few of my years for itself.", "\u0411\u044F\u0445 \u0441\u0442\u0430\u0440\u0430 \u043E\u0449\u0435 \u043A\u043E\u0433\u0430\u0442\u043E \u044F\u0440\u043B\u044A\u0442 \u0431\u0435\u0448\u0435 \u043C\u043E\u043C\u0447\u0435. \u0413\u043E\u0440\u0430\u0442\u0430 \u043C\u0435 \u043D\u0430\u0443\u0447\u0438 \u043D\u0430 \u043F\u0435\u0441\u043D\u0438\u0442\u0435 \u0441\u0438, \u0430 \u0432 \u0437\u0430\u043C\u044F\u043D\u0430 \u0441\u0438 \u043F\u0440\u0438\u0431\u0440\u0430 \u0447\u0430\u0441\u0442 \u043E\u0442 \u0433\u043E\u0434\u0438\u043D\u0438\u0442\u0435 \u043C\u0438."],
     ["A mushroom you do not know may bite back.", "\u041D\u0435\u043F\u043E\u0437\u043D\u0430\u0442\u0430\u0442\u0430 \u0433\u044A\u0431\u0430 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0443\u0445\u0430\u043F\u0435."],
@@ -5707,8 +5825,8 @@ var NPCS = [
     "gancho",
     "Hunter Ulfarn",
     "\u041B\u043E\u0432\u0435\u0446\u044A\u0442 \u0423\u043B\u0444\u0430\u0440\u043D",
-    7.5,
-    7.5,
+    5,
+    26.4,
     { cls: "ranger", armor: 3, weapon: 2 },
     ["I kept the Jarl's hounds, hawks and one small boar that thought it was a hound.", "\u0413\u043B\u0435\u0434\u0430\u0445 \u0445\u0440\u044A\u0442\u043A\u0438\u0442\u0435 \u043D\u0430 \u044F\u0440\u043B\u0430, \u0441\u043E\u043A\u043E\u043B\u0438\u0442\u0435 \u043C\u0443 \u0438 \u0435\u0434\u043D\u043E \u043C\u0430\u043B\u043A\u043E \u043F\u0440\u0430\u0441\u0435, \u043A\u043E\u0435\u0442\u043E \u0441\u0435 \u043C\u0438\u0441\u043B\u0435\u0448\u0435 \u0437\u0430 \u0445\u0440\u044A\u0442\u043A\u0430."],
     ["Skin your kill before it is gone. You will need a knife.", "\u041E\u0434\u0435\u0440\u0438 \u043F\u043B\u044F\u0447\u043A\u0430\u0442\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0438\u0437\u0447\u0435\u0437\u043D\u0435. \u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u043D\u043E\u0436."],
@@ -5719,8 +5837,8 @@ var NPCS = [
     "zara",
     "Sairis of Nowhere",
     "\u0421\u0430\u0439\u0440\u0438\u0441 \u043E\u0442 \u041D\u0438\u043A\u044A\u0434\u0435",
-    -9.5,
-    4.5,
+    5.6,
+    9.2,
     { cls: "ranger", armor: 1, weapon: 1, ...she("#e8eef2", "#7f96a6", "#4d6272") },
     ["Snow does not melt on my hand. Look. Strange, is it not?", "\u0421\u043D\u0435\u0433\u044A\u0442 \u043D\u0435 \u0441\u0435 \u0442\u043E\u043F\u0438 \u043D\u0430 \u0434\u043B\u0430\u043D\u0442\u0430 \u043C\u0438. \u0412\u0438\u0436. \u0421\u0442\u0440\u0430\u043D\u043D\u043E, \u043D\u0430\u043B\u0438?"],
     ["Olbram lets me sit in the empty chair. He never lets anyone sit there.", "\u041E\u043B\u0431\u0440\u0430\u043C \u043C\u0438 \u0434\u0430\u0432\u0430 \u0434\u0430 \u0441\u0435\u0434\u044F \u043D\u0430 \u043F\u0440\u0430\u0437\u043D\u0438\u044F \u0441\u0442\u043E\u043B. \u0410 \u0442\u043E\u0439 \u043D\u0435 \u0434\u0430\u0432\u0430 \u043D\u0430 \u043D\u0438\u043A\u043E\u0433\u043E."],
@@ -5731,22 +5849,22 @@ var NPCS = [
     "eldrun",
     "Eldrun of the Empty Stalls",
     "\u0415\u043B\u0434\u0440\u0443\u043D \u043E\u0442 \u041F\u0440\u0430\u0437\u043D\u0438\u0442\u0435 \u044F\u0441\u043B\u0438",
-    -10.8,
-    -1.6,
+    -14.5,
+    -15.2,
     { cls: "ranger", armor: 2, weapon: 0, ...she("#a8553a", "#6f5236", "#3d5a4a") },
     ["The night the dead got up, I opened every stall in the Jarl's stable. Forty animals ran into the snow. Four came back to me on their own.", "\u0412 \u043D\u043E\u0449\u0442\u0430, \u043A\u043E\u0433\u0430\u0442\u043E \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0441\u0442\u0430\u043D\u0430\u0445\u0430, \u043E\u0442\u0432\u043E\u0440\u0438\u0445 \u0432\u0441\u0438\u0447\u043A\u0438 \u044F\u0441\u043B\u0438 \u0432 \u043A\u043E\u043D\u044E\u0448\u043D\u044F\u0442\u0430 \u043D\u0430 \u044F\u0440\u043B\u0430. \u0427\u0435\u0442\u0438\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0436\u0438\u0432\u043E\u0442\u043D\u0438 \u0438\u0437\u0431\u044F\u0433\u0430\u0445\u0430 \u0432 \u0441\u043D\u0435\u0433\u0430. \u0427\u0435\u0442\u0438\u0440\u0438 \u0441\u0435 \u0432\u044A\u0440\u043D\u0430\u0445\u0430 \u043F\u0440\u0438 \u043C\u0435\u043D \u0441\u0430\u043C\u0438."],
     ["Ulfarn fed the hounds, I fed everything they were afraid of.", "\u0423\u043B\u0444\u0430\u0440\u043D \u0445\u0440\u0430\u043D\u0435\u0448\u0435 \u0445\u0440\u044A\u0442\u043A\u0438\u0442\u0435, \u0430 \u0430\u0437 \u0432\u0441\u0438\u0447\u043A\u043E, \u043E\u0442 \u043A\u043E\u0435\u0442\u043E \u0442\u0435 \u0441\u0435 \u0431\u043E\u044F\u0445\u0430."],
     ["Get off before you fight. A saddle is no place for a sword.", "\u0421\u043B\u0438\u0437\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0441\u0435 \u0431\u0438\u0435\u0448. \u0421\u0435\u0434\u043B\u043E\u0442\u043E \u043D\u0435 \u0435 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043C\u0435\u0447."]
   ), stable: 1, role: ["Stablemaster", "\u041A\u043E\u043D\u044F\u0440\u043A\u0430"] },
-  // учителите стоят в дъга в източния край на площада
+  // всеки стои пред своя къща, сергия или порта: на площада са само старейшината и Сайрис
   trainer(
     "warrior",
     "skarda",
     "Skarda Shieldbreaker",
     "\u0421\u043A\u0430\u0440\u0434\u0430 \u0429\u0438\u0442\u043E\u0442\u0440\u043E\u0448\u0430\u0447\u043A\u0430\u0442\u0430",
     ["Warrior Trainer", "\u0423\u0447\u0438\u0442\u0435\u043B\u043A\u0430 \u043D\u0430 \u0432\u043E\u0438\u043D\u0438\u0442\u0435"],
-    12.6,
-    -5,
+    19.2,
+    -3,
     { armor: 3, weapon: 3, ...she("#c98a3a", "#8d979e", "#7a2f28") },
     ["I led four hundred up the mountain with Hargrim's blades. The cold broke them all in one night, and I walked down alone. Now I teach what does not break.", "\u041F\u043E\u0432\u0435\u0434\u043E\u0445 \u0447\u0435\u0442\u0438\u0440\u0438\u0441\u0442\u043E\u0442\u0438\u043D \u0434\u0443\u0448\u0438 \u043A\u044A\u043C \u043F\u043B\u0430\u043D\u0438\u043D\u0430\u0442\u0430 \u0441 \u043C\u0435\u0447\u043E\u0432\u0435\u0442\u0435 \u043D\u0430 \u0425\u0430\u0440\u0433\u0440\u0438\u043C. \u0421\u0442\u0443\u0434\u044A\u0442 \u0433\u0438 \u0441\u0447\u0443\u043F\u0438 \u0434\u043E \u0435\u0434\u0438\u043D \u0437\u0430 \u0435\u0434\u043D\u0430 \u043D\u043E\u0449 \u0438 \u0441\u043B\u044F\u0437\u043E\u0445 \u0441\u0430\u043C\u0430. \u0421\u0435\u0433\u0430 \u0443\u0447\u0430 \u043D\u0430 \u043E\u043D\u043E\u0432\u0430, \u043A\u043E\u0435\u0442\u043E \u043D\u0435 \u0441\u0435 \u0447\u0443\u043F\u0438."],
     ["Durnholt cannot look me in the eye. He thinks I blame him for running. I only wish more of us had.", "\u0414\u0443\u0440\u043D\u0445\u043E\u043B\u0442 \u043D\u0435 \u0441\u043C\u0435\u0435 \u0434\u0430 \u043C\u0435 \u043F\u043E\u0433\u043B\u0435\u0434\u043D\u0435. \u041C\u0438\u0441\u043B\u0438, \u0447\u0435 \u0433\u043E \u0432\u0438\u043D\u044F, \u0437\u0430\u0434\u0435\u0442\u043E \u0438\u0437\u0431\u044F\u0433\u0430. \u0410 \u0430\u0437 \u0441\u044A\u0436\u0430\u043B\u044F\u0432\u0430\u043C, \u0447\u0435 \u043D\u0435 \u0438\u0437\u0431\u044F\u0433\u0430\u0445\u043C\u0435 \u043F\u043E\u0432\u0435\u0447\u0435."],
@@ -5758,8 +5876,8 @@ var NPCS = [
     "Kestrin Farshot",
     "\u041A\u0435\u0441\u0442\u0440\u0438\u043D \u0414\u0430\u043B\u0435\u043A\u043E\u0441\u0442\u0440\u0435\u043B",
     ["Ranger Trainer", "\u0423\u0447\u0438\u0442\u0435\u043B \u043D\u0430 \u043B\u043E\u0432\u0446\u0438\u0442\u0435"],
-    15.2,
-    -3.4,
+    7.4,
+    -20,
     { armor: 2, weapon: 3 },
     ["I once put an arrow in the Jarl's heart from three hundred paces. He pulled it out, looked at it and thanked me. I have aimed at other things since.", "\u0412\u0435\u0434\u043D\u044A\u0436 \u0437\u0430\u0431\u0438\u0445 \u0441\u0442\u0440\u0435\u043B\u0430 \u0432 \u0441\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0430 \u044F\u0440\u043B\u0430 \u043E\u0442 \u0442\u0440\u0438\u0441\u0442\u0430 \u043A\u0440\u0430\u0447\u043A\u0438. \u0422\u043E\u0439 \u044F \u0438\u0437\u0432\u0430\u0434\u0438, \u043F\u043E\u0433\u043B\u0435\u0434\u043D\u0430 \u044F \u0438 \u043C\u0438 \u0431\u043B\u0430\u0433\u043E\u0434\u0430\u0440\u0438. \u041E\u0442\u0442\u043E\u0433\u0430\u0432\u0430 \u0441\u0435 \u0446\u0435\u043B\u044F \u0432 \u0434\u0440\u0443\u0433\u0438 \u043D\u0435\u0449\u0430."],
     ["Ulfarn reads tracks, I read the wind. Between us we have never lost a trail or agreed on one.", "\u0423\u043B\u0444\u0430\u0440\u043D \u0447\u0435\u0442\u0435 \u0441\u043B\u0435\u0434\u0438\u0442\u0435, \u0430\u0437 \u0432\u044F\u0442\u044A\u0440\u0430. \u0414\u0432\u0430\u043C\u0430\u0442\u0430 \u043D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0441\u043C\u0435 \u0433\u0443\u0431\u0438\u043B\u0438 \u0434\u0438\u0440\u044F \u0438 \u043D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0441\u043C\u0435 \u0431\u0438\u043B\u0438 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u043D\u0435\u043D\u0438\u0435 \u0437\u0430 \u043D\u0435\u044F."],
@@ -5771,8 +5889,8 @@ var NPCS = [
     "Ozrun the Unwritten",
     "\u041E\u0437\u0440\u0443\u043D \u041D\u0435\u043D\u0430\u043F\u0438\u0441\u0430\u043D\u0438\u044F",
     ["Rune Mage Trainer", "\u0423\u0447\u0438\u0442\u0435\u043B \u043D\u0430 \u0440\u0443\u043D\u043D\u0438\u0442\u0435 \u043C\u0430\u0433\u043E\u0432\u0435"],
-    16.6,
-    0,
+    18,
+    -15,
     { armor: 2, weapon: 3 },
     ["The Jarl made me carve his oath into the crown. I left one rune out. He has never noticed, and that is why he can still fall.", "\u042F\u0440\u043B\u044A\u0442 \u043C\u0435 \u043D\u0430\u043A\u0430\u0440\u0430 \u0434\u0430 \u0438\u0437\u0434\u044A\u043B\u0431\u0430\u044F \u043A\u043B\u0435\u0442\u0432\u0430\u0442\u0430 \u043C\u0443 \u0432 \u043A\u043E\u0440\u043E\u043D\u0430\u0442\u0430. \u041F\u0440\u043E\u043F\u0443\u0441\u043D\u0430\u0445 \u0435\u0434\u043D\u0430 \u0440\u0443\u043D\u0430. \u0422\u043E\u0439 \u0442\u0430\u043A\u0430 \u0438 \u043D\u0435 \u0437\u0430\u0431\u0435\u043B\u044F\u0437\u0430 \u0438 \u0442\u043E\u0447\u043D\u043E \u0437\u0430\u0442\u043E\u0432\u0430 \u043E\u0449\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u0430\u0434\u043D\u0435."],
     ["I scratched my own name off every stone in the North. Winter cannot call someone it cannot read.", "\u0418\u0437\u0441\u0442\u044A\u0440\u0433\u0430\u0445 \u0438\u043C\u0435\u0442\u043E \u0441\u0438 \u043E\u0442 \u0432\u0441\u0435\u043A\u0438 \u043A\u0430\u043C\u044A\u043A \u043D\u0430 \u0441\u0435\u0432\u0435\u0440. \u0417\u0438\u043C\u0430\u0442\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u043E\u0432\u0438\u043A\u0430 \u043E\u043D\u0437\u0438, \u043A\u043E\u0433\u043E\u0442\u043E \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u0440\u043E\u0447\u0435\u0442\u0435."],
@@ -5784,12 +5902,25 @@ var NPCS = [
     "Yurga Stormsinger",
     "\u042E\u0440\u0433\u0430 \u0411\u0443\u0440\u0435\u043D\u043E\u0441\u043D\u0430\u0442\u0430",
     ["Shaman Trainer", "\u0423\u0447\u0438\u0442\u0435\u043B\u043A\u0430 \u043D\u0430 \u0448\u0430\u043C\u0430\u043D\u0438\u0442\u0435"],
-    15.4,
-    3.5,
+    -11.6,
+    17.6,
     { armor: 2, weapon: 3, ...she("#2a2024", "#7a5236", "#2f6660") },
     ["The spirits fell silent the winter the crown was made. I sang for nine nights until one of them answered. It was the storm, and it was angry too.", "\u0414\u0443\u0445\u043E\u0432\u0435\u0442\u0435 \u0437\u0430\u043C\u043B\u044A\u043A\u043D\u0430\u0445\u0430 \u0432 \u0437\u0438\u043C\u0430\u0442\u0430, \u043A\u043E\u0433\u0430\u0442\u043E \u0438\u0437\u043A\u043E\u0432\u0430\u0445\u0430 \u043A\u043E\u0440\u043E\u043D\u0430\u0442\u0430. \u041F\u044F\u0445 \u0434\u0435\u0432\u0435\u0442 \u043D\u043E\u0449\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0435\u0434\u0438\u043D \u043C\u0438 \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438. \u0411\u0435\u0448\u0435 \u0431\u0443\u0440\u044F\u0442\u0430, \u0438 \u0442\u044F \u0431\u0435\u0448\u0435 \u0433\u043D\u0435\u0432\u043D\u0430."],
     ["Hespra taught me the songs of the forest. She sings them softly. I never learned that part.", "\u0425\u0435\u0441\u043F\u0440\u0430 \u043C\u0435 \u043D\u0430\u0443\u0447\u0438 \u043D\u0430 \u0433\u043E\u0440\u0441\u043A\u0438\u0442\u0435 \u043F\u0435\u0441\u043D\u0438. \u0422\u044F \u0433\u0438 \u043F\u0435\u0435 \u0442\u0438\u0445\u043E. \u0422\u0430\u0437\u0438 \u0447\u0430\u0441\u0442 \u0442\u0430\u043A\u0430 \u0438 \u043D\u0435 \u044F \u043D\u0430\u0443\u0447\u0438\u0445."],
     ["Plant your totem first, then fight around it. Roots before branches.", "\u041F\u044A\u0440\u0432\u043E \u0437\u0430\u0431\u0438\u0439 \u0442\u043E\u0442\u0435\u043C\u0430, \u043F\u043E\u0441\u043B\u0435 \u0441\u0435 \u0431\u0438\u0439 \u043E\u043A\u043E\u043B\u043E \u043D\u0435\u0433\u043E. \u041F\u044A\u0440\u0432\u043E \u043A\u043E\u0440\u0435\u043D\u0438\u0442\u0435, \u043F\u043E\u0441\u043B\u0435 \u043A\u043B\u043E\u043D\u0438\u0442\u0435."]
+  ),
+  trainer(
+    "druid",
+    "branoch",
+    "Branoch Mossbeard",
+    "\u0411\u0440\u0430\u043D\u043E\u0445 \u041C\u044A\u0445\u043E\u0431\u0440\u0430\u0434\u0438\u044F",
+    ["Oakspeaker Trainer", "\u0423\u0447\u0438\u0442\u0435\u043B \u043D\u0430 \u0434\u044A\u0431\u043E\u0441\u043B\u043E\u0432\u0438\u0442\u0435"],
+    -8.2,
+    21.4,
+    { armor: 2, weapon: 3, pal: { 6: "#8a9a6a" } },
+    ["When the dead rose, everyone ran. I sat down under the oak to think it over. By the time I had decided, spring had come and the oak had an opinion.", "\u041A\u043E\u0433\u0430\u0442\u043E \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0441\u0442\u0430\u043D\u0430\u0445\u0430, \u0432\u0441\u0438\u0447\u043A\u0438 \u0445\u0443\u043A\u043D\u0430\u0445\u0430. \u0410\u0437 \u0441\u0435\u0434\u043D\u0430\u0445 \u043F\u043E\u0434 \u0434\u044A\u0431\u0430 \u0434\u0430 \u0433\u043E \u043E\u0431\u043C\u0438\u0441\u043B\u044F. \u0414\u043E\u043A\u0430\u0442\u043E \u0440\u0435\u0448\u0430, \u0434\u043E\u0439\u0434\u0435 \u043F\u0440\u043E\u043B\u0435\u0442, \u0430 \u0434\u044A\u0431\u044A\u0442 \u0432\u0435\u0447\u0435 \u0438\u043C\u0430\u0448\u0435 \u043C\u043D\u0435\u043D\u0438\u0435."],
+    ["Hespra sang to the forest. I only listened. It turns out that nobody had ever tried that.", "\u0425\u0435\u0441\u043F\u0440\u0430 \u043F\u0435\u0435\u0448\u0435 \u043D\u0430 \u0433\u043E\u0440\u0430\u0442\u0430. \u0410\u0437 \u0441\u0430\u043C\u043E \u0441\u043B\u0443\u0448\u0430\u0445. \u041E\u043A\u0430\u0437\u0430 \u0441\u0435, \u0447\u0435 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u043E \u0435 \u043F\u0440\u043E\u0431\u0432\u0430\u043B."],
+    ["Stand still. The sap does not rise in people who run.", "\u041F\u043E\u0441\u0442\u043E\u0439 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u0421\u043E\u043A\u044A\u0442 \u043D\u0435 \u0440\u0430\u0441\u0442\u0435 \u0443 \u0445\u043E\u0440\u0430, \u043A\u043E\u0438\u0442\u043E \u0442\u0438\u0447\u0430\u0442."]
   ),
   trainer(
     "rogue",
@@ -5797,8 +5928,8 @@ var NPCS = [
     "Sirrik Halfshadow",
     "\u0421\u0438\u0440\u0438\u043A \u041F\u043E\u043B\u0443\u0441\u044F\u043D\u043A\u0430\u0442\u0430",
     ["Rogue Trainer", "\u0423\u0447\u0438\u0442\u0435\u043B \u043D\u0430 \u0440\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u0446\u0438\u0442\u0435"],
-    12.4,
-    4.9,
+    10.2,
+    18.8,
     { armor: 3, weapon: 3 },
     ["I climbed up to steal the crown. I had two fingers on it when it whispered my name. I came back with the two fingers frozen and nothing else.", "\u041A\u0430\u0447\u0438\u0445 \u0441\u0435 \u0434\u0430 \u043E\u0442\u043A\u0440\u0430\u0434\u043D\u0430 \u043A\u043E\u0440\u043E\u043D\u0430\u0442\u0430. \u0411\u044F\u0445 \u044F \u0434\u043E\u043A\u043E\u0441\u043D\u0430\u043B \u0441 \u0434\u0432\u0430 \u043F\u0440\u044A\u0441\u0442\u0430, \u043A\u043E\u0433\u0430\u0442\u043E \u043F\u0440\u043E\u0448\u0435\u043F\u043D\u0430 \u0438\u043C\u0435\u0442\u043E \u043C\u0438. \u0412\u044A\u0440\u043D\u0430\u0445 \u0441\u0435 \u0441 \u0434\u0432\u0430 \u0438\u0437\u043C\u0440\u044A\u0437\u043D\u0430\u043B\u0438 \u043F\u0440\u044A\u0441\u0442\u0430 \u0438 \u043D\u0438\u0449\u043E \u0434\u0440\u0443\u0433\u043E."],
     ["Fenrik walks quietly because he was afraid. I walk quietly because I am paid. The result is the same.", "\u0424\u0435\u043D\u0440\u0438\u043A \u0445\u043E\u0434\u0438 \u0442\u0438\u0445\u043E, \u0437\u0430\u0449\u043E\u0442\u043E \u0433\u043E \u0435 \u0431\u0438\u043B\u043E \u0441\u0442\u0440\u0430\u0445. \u0410\u0437 \u0445\u043E\u0434\u044F \u0442\u0438\u0445\u043E, \u0437\u0430\u0449\u043E\u0442\u043E \u043C\u0438 \u043F\u043B\u0430\u0449\u0430\u0442. \u0420\u0435\u0437\u0443\u043B\u0442\u0430\u0442\u044A\u0442 \u0435 \u0435\u0434\u0438\u043D \u0438 \u0441\u044A\u0449."],
@@ -6278,6 +6409,220 @@ var MOBS = {
       s3("nightmane_maul", "Maul", "\u0420\u0430\u0437\u043A\u044A\u0441\u0432\u0430\u043D\u0435", "claw-slashes", { cast: 1.2, at: "front", r: 3.6, mult: 1.7, every: 8, first: 3, max: 6, fx: { bleed: [6, 1] } }),
       s3("nightmane_pounce", "Pounce", "\u0425\u0432\u044A\u0440\u043B\u044F\u043D\u0435", "fangs", { cast: 1.2, at: "foe", r: 3.2, leap: 1, mult: 1.6, every: 11, first: 2, min: 6, max: 30 })
     ]
+  },
+  trial_emberblood: {
+    name: ["Eskil the Unquenched", "\u0415\u0441\u043A\u0438\u043B \u041D\u0435\u0443\u0433\u0430\u0441\u0438\u043C\u0438\u044F"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3.4,
+    dmg: 0.9,
+    speed: 5.4,
+    weak: { frost: 1.3, fire: 0.6 },
+    phases: [0.6, 0.3],
+    rage: { dealt: 0.15, haste: 0.2 },
+    loot: {},
+    skills: [
+      s3("eskil_cleave", "Burning Cleave", "\u0413\u043E\u0440\u044F\u0449 \u0437\u0430\u043C\u0430\u0445", "axe-swing", { cast: 1.2, at: "front", r: 3.8, school: "fire", mult: 1.6, every: 8, first: 3, max: 6, fx: { burn: [4, 0.6] } }),
+      s3("eskil_burst", "Boiling Over", "\u041A\u0438\u043F\u0435\u0436", "fire-zone", { cast: 1.6, at: "self", r: 6, school: "fire", mult: 1.7, every: 14, first: 8, max: 7 })
+    ]
+  },
+  trial_farglint: {
+    name: ["Sindre One-Shot", "\u0421\u0438\u043D\u0434\u0440\u0435 \u0415\u0434\u043D\u0430\u0442\u0430 \u0441\u0442\u0440\u0435\u043B\u0430"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3,
+    dmg: 0.9,
+    speed: 5.2,
+    dodge: 0.06,
+    weak: { fire: 1.2 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("sindre_breath", "Held Breath", "\u0421\u043F\u0440\u044F\u043D \u0434\u044A\u0445", "crosshair", { cast: 1.8, at: "foe", r: 2.4, mult: 2, every: 7, first: 1, max: 34 }),
+      s3("sindre_rain", "Black Rain", "\u0427\u0435\u0440\u0435\u043D \u0434\u044A\u0436\u0434", "striking-arrows", { cast: 1.5, at: "many", n: 4, r: 2.8, mult: 1.5, every: 13, first: 6, max: 34 })
+    ]
+  },
+  trial_hourthief: {
+    name: ["The Unlived Minute", "\u041D\u0435\u0438\u0437\u0436\u0438\u0432\u044F\u043D\u0430\u0442\u0430 \u043C\u0438\u043D\u0443\u0442\u0430"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3,
+    dmg: 0.85,
+    speed: 5,
+    weak: { holy: 1.2 },
+    phases: [0.5],
+    rage: { dealt: 0.1, haste: 0.35 },
+    loot: {},
+    skills: [
+      s3("minute_slow", "Heavy Seconds", "\u0422\u0435\u0436\u043A\u0438 \u0441\u0435\u043A\u0443\u043D\u0434\u0438", "hourglass", { cast: 2, bolt: 1, kick: 1, school: "storm", mult: 1.4, every: 9, first: 1, max: 30, fx: { slow: [5, { speed: -0.4 }] } }),
+      s3("minute_strike", "It Already Happened", "\u0412\u0435\u0447\u0435 \u0441\u0435 \u0441\u043B\u0443\u0447\u0438", "time-trap", { cast: 1.2, at: "many", n: 3, r: 3, school: "storm", mult: 1.5, every: 11, first: 5, max: 30 })
+    ]
+  },
+  trial_sparkedge: {
+    name: ["Left Yorun", "\u0419\u043E\u0440\u0443\u043D \u041B\u0435\u0432\u0430\u043A\u0430\u0442\u0430"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3,
+    dmg: 0.95,
+    speed: 6,
+    parry: 0.14,
+    weak: { storm: 1.2 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.25 },
+    loot: {},
+    skills: [
+      s3("yorun_feint", "The Wrong Side", "\u0413\u0440\u0435\u0448\u043D\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u043D\u0430", "sword-clash", { cast: 0.9, at: "front", r: 3.4, mult: 1.5, every: 7, first: 3, max: 6, fx: { bleed: [6, 0.8] } }),
+      s3("yorun_leap", "Over the Table", "\u041F\u0440\u0435\u0437 \u043C\u0430\u0441\u0430\u0442\u0430", "boot-stomp", { cast: 1.1, at: "foe", r: 2.8, leap: 1, mult: 1.6, every: 11, first: 2, min: 6, max: 30 })
+    ]
+  },
+  trial_bannerheart: {
+    name: ["Ragna Last-Banner", "\u0420\u0430\u0433\u043D\u0430 \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u043E\u0442\u043E \u0437\u043D\u0430\u043C\u0435"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3.5,
+    dmg: 0.9,
+    speed: 5,
+    block: 0.08,
+    weak: { fire: 1.2 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("ragna_sweep", "Sweep of the Colors", "\u0417\u0430\u043C\u0430\u0445 \u0441\u044A\u0441 \u0437\u043D\u0430\u043C\u0435\u0442\u043E", "knight-banner", { cast: 1.3, at: "front", r: 4.2, mult: 1.5, every: 8, first: 3, max: 6, fx: { slow: [4, { speed: -0.4 }] } }),
+      s3("ragna_advance", "Four Hundred Steps", "\u0427\u0435\u0442\u0438\u0440\u0438\u0441\u0442\u043E\u0442\u0438\u043D \u043A\u0440\u0430\u0447\u043A\u0438", "rally-the-troops", { cast: 1.5, at: "many", n: 4, r: 3, mult: 1.5, every: 12, first: 6, max: 30 })
+    ]
+  },
+  trial_snarewright: {
+    name: ["Old Ironpaw", "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0416\u0435\u043B\u044F\u0437\u043D\u0430 \u043B\u0430\u043F\u0430"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3.3,
+    dmg: 0.95,
+    speed: 5.8,
+    weak: { fire: 1.2 },
+    phases: [0.5],
+    rage: { dealt: 0.2, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("ironpaw_slam", "Iron Slam", "\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0443\u0434\u0430\u0440", "wolf-trap", { cast: 1.3, at: "front", r: 3.8, mult: 1.7, every: 8, first: 3, max: 6, fx: { root: [1.5] } }),
+      s3("ironpaw_rush", "I See You", "\u0412\u0438\u0436\u0434\u0430\u043C \u0442\u0435", "bear-head", { cast: 1.2, at: "foe", r: 3, leap: 1, mult: 1.5, every: 11, first: 1, min: 7, max: 34 })
+    ]
+  },
+  trial_twinrune: {
+    name: ["Both-of-Orm", "\u0414\u0432\u0430\u043C\u0430\u0442\u0430 \u041E\u0440\u043C"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3,
+    dmg: 0.85,
+    speed: 4.8,
+    weak: { storm: 1.2 },
+    phases: [0.5],
+    rage: { dealt: 0.1, haste: 0.25 },
+    loot: {},
+    skills: [
+      s3("orm_fire", "The Warm Half", "\u0422\u043E\u043F\u043B\u0430\u0442\u0430 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430", "fire-zone", { cast: 1.4, at: "many", n: 3, r: 3, school: "fire", mult: 1.4, every: 10, first: 2, max: 30, fx: { burn: [4, 0.5] } }),
+      s3("orm_frost", "The Cold Half", "\u0421\u0442\u0443\u0434\u0435\u043D\u0430\u0442\u0430 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430", "frozen-orb", { cast: 1.4, at: "many", n: 3, r: 3, school: "frost", mult: 1.4, every: 10, first: 5, max: 30, fx: { slow: [4, { speed: -0.4 }] } })
+    ]
+  },
+  trial_bitterhand: {
+    name: ["Mild Osmund", "\u0411\u043B\u0430\u0433\u0438\u044F\u0442 \u041E\u0441\u043C\u0443\u043D\u0434"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3.1,
+    dmg: 0.9,
+    speed: 5.2,
+    dodge: 0.06,
+    weak: { fire: 1.2, nature: 0.7 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.2 },
+    loot: {},
+    skills: [
+      s3("osmund_soup", "Taste This", "\u041E\u043F\u0438\u0442\u0430\u0439 \u0442\u043E\u0432\u0430", "poison-gas", { cast: 1.4, at: "many", n: 4, r: 2.8, school: "nature", mult: 1.3, every: 10, first: 2, max: 28, fx: { poison: [6, 0.6] } }),
+      s3("osmund_knife", "Kitchen Knife", "\u041A\u0443\u0445\u043D\u0435\u043D\u0441\u043A\u0438 \u043D\u043E\u0436", "dripping-blade", { cast: 1, at: "front", r: 3.4, mult: 1.6, every: 8, first: 4, max: 6, fx: { weak: [5] } })
+    ]
+  },
+  trial_thunderherd: {
+    name: ["Thunderhoof", "\u0413\u0440\u044A\u043C\u043A\u043E\u0442\u043E \u043A\u043E\u043F\u0438\u0442\u043E"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3.4,
+    dmg: 0.95,
+    speed: 6.2,
+    weak: { frost: 1.2, storm: 0.6 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.2 },
+    loot: {},
+    skills: [
+      s3("thunderhoof_run", "Step Aside", "\u041E\u0442\u043C\u0435\u0441\u0442\u0438 \u0441\u0435", "charging-bull", { cast: 1.2, at: "foe", r: 3.2, leap: 1, school: "storm", mult: 1.6, every: 9, first: 1, min: 5, max: 34 }),
+      s3("thunderhoof_stomp", "Hooves on Stone", "\u041A\u043E\u043F\u0438\u0442\u0430 \u043F\u043E \u043A\u0430\u043C\u044A\u043A", "thunder-struck", { cast: 1.6, at: "self", r: 6.5, school: "storm", mult: 1.6, every: 13, first: 7, max: 7, fx: { stun: [1] } })
+    ]
+  },
+  sapling: { name: ["Sapling", "\u0424\u0438\u0434\u0430\u043D\u043A\u0430"], lvl: [1, 40], hp: 1, dmg: 1, speed: 6.6, weak: { fire: 1.4 }, loot: {} },
+  // само призована от Дъбослов
+  trial_seedbearer: {
+    name: ["Mother Weed", "\u041C\u0430\u0439\u043A\u0430 \u041F\u043B\u0435\u0432\u0435\u043B"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 2.8,
+    dmg: 0.85,
+    speed: 4.6,
+    weak: { fire: 1.25, nature: 0.7 },
+    phases: [0.5],
+    rage: { dealt: 0.1, haste: 0.2 },
+    loot: {},
+    skills: [
+      s3("weed_seeds", "Everything Grows", "\u0412\u0441\u0438\u0447\u043A\u043E \u0440\u0430\u0441\u0442\u0435", "plant-seed", { cast: 1.4, at: "many", n: 4, r: 2.8, school: "nature", mult: 1.35, every: 10, first: 2, max: 30, fx: { root: [1.2] } }),
+      s3("weed_drink", "The Field Drinks", "\u041F\u043E\u043B\u0435\u0442\u043E \u043F\u0438\u0435", "heart-plus", { cast: 3, heal: 0.07, kick: 1, every: 24, first: 9, max: 45 })
+    ]
+  },
+  trial_thornhide: {
+    name: ["Old Quillback", "\u0421\u0442\u0430\u0440\u0438\u044F \u0411\u043E\u0434\u0438\u043B"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3.6,
+    dmg: 0.95,
+    speed: 5.4,
+    weak: { fire: 1.2, nature: 0.7 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("quill_burst", "Do Not Pet", "\u041D\u0435 \u0433\u043E \u0433\u0430\u043B\u0438", "spiked-shell", { cast: 1.6, at: "self", r: 6.5, mult: 1.6, every: 12, first: 5, max: 7, fx: { bleed: [6, 0.6] } }),
+      s3("quill_roll", "Rolling Thicket", "\u0422\u044A\u0440\u043A\u0430\u043B\u044F\u0449 \u0441\u0435 \u0442\u0440\u044A\u043D\u0430\u043A", "charging-bull", { cast: 1.2, at: "foe", r: 3, leap: 1, mult: 1.5, every: 10, first: 1, min: 6, max: 34 })
+    ]
+  },
+  trial_moonbloom: {
+    name: ["The Sleepless", "\u0411\u0435\u0437\u0441\u044A\u043D\u043D\u0430\u0442\u0430"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 2.8,
+    dmg: 0.9,
+    speed: 4.8,
+    weak: { shadow: 1.25, holy: 0.7 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.2 },
+    loot: {},
+    skills: [
+      s3("sleepless_moon", "Look Up", "\u041F\u043E\u0433\u043B\u0435\u0434\u043D\u0438 \u043D\u0430\u0433\u043E\u0440\u0435", "moon", { cast: 1.4, at: "many", n: 4, r: 3, school: "holy", mult: 1.4, every: 10, first: 2, max: 30 }),
+      s3("sleepless_hush", "Hush", "\u0422\u0438\u0445\u043E", "evil-moon", { cast: 1.8, at: "self", r: 7, kick: 1, school: "holy", mult: 1.4, every: 14, first: 7, max: 8, fx: { mute: [2] } })
+    ]
+  },
+  trial_remembrancer: {
+    name: ["The Forgotten One", "\u0417\u0430\u0431\u0440\u0430\u0432\u0435\u043D\u0438\u044F\u0442"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 2.8,
+    dmg: 0.85,
+    speed: 4.6,
+    weak: { holy: 1.3 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("forgotten_wail", "Forget", "\u0417\u0430\u0431\u0440\u0430\u0432\u0438", "ghost-ally", { cast: 2, at: "self", r: 7, kick: 1, school: "shadow", mult: 1.5, every: 14, first: 7, max: 8 }),
+      s3("forgotten_grief", "Grief", "\u041C\u044A\u043A\u0430", "frozen-orb", { cast: 1.5, at: "many", n: 4, r: 3, school: "shadow", mult: 1.4, every: 10, first: 2, max: 30 })
+    ]
   }
 };
 Object.assign(MOBS, WILD, LEGEND_MOBS);
@@ -6300,6 +6645,17 @@ var edge = (own, foe) => {
 var mobXp = (m3, l) => Math.round((14 + l * 9) * early(RULES.early.xp, l) * (m3.boss ? 6 : 1));
 
 // src/data/abilities.js
+var SCHOOLS = {
+  phys: ["Physical", "\u0424\u0438\u0437\u0438\u0447\u0435\u0441\u043A\u0438"],
+  fire: ["Fire", "\u041E\u0433\u044A\u043D"],
+  frost: ["Frost", "\u041B\u0435\u0434"],
+  storm: ["Storm", "\u0411\u0443\u0440\u044F"],
+  nature: ["Nature", "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"],
+  water: ["Water", "\u0412\u043E\u0434\u0430"],
+  air: ["Air", "\u0412\u044A\u0437\u0434\u0443\u0445"],
+  shadow: ["Shadow", "\u0421\u044F\u043D\u043A\u0430"],
+  holy: ["Holy", "\u0421\u0432\u0435\u0442\u043B\u0438\u043D\u0430"]
+};
 var EFFECTS = {
   stun: { name: ["Stunned", "\u0417\u0430\u0448\u0435\u043C\u0435\u0442\u0435\u043D"], icon: "knocked-out-stars", bad: 1, flag: 4, hold: 1 },
   freeze: { name: ["Frozen", "\u0417\u0430\u043C\u0440\u044A\u0437\u043D\u0430\u043B"], icon: "frozen-block", bad: 1, flag: 32, hold: 1 },
@@ -6317,6 +6673,11 @@ var EFFECTS = {
   spores: { name: ["Lost in Spores", "\u0412 \u043E\u0431\u043B\u0430\u043A \u043E\u0442 \u0441\u043F\u043E\u0440\u0438"], icon: "sight-disabled", bad: 1, lost: 1, s: { hit: -0.5 } },
   // lost: врагът не вижда никого, който не е до него
   weak: { name: ["Weakened", "\u041E\u0442\u0441\u043B\u0430\u0431\u0435\u043D"], icon: "broken-arrow", bad: 1, s: { dealt: -0.2 } },
+  rot: { name: ["Rot", "\u0413\u043D\u0438\u043B\u043E\u0447"], icon: "dart", bad: 1, flag: 64, dot: "nature" },
+  // трите отрови на Горчивника: rot, numb, poison
+  numb: { name: ["Numb", "\u0412\u0446\u0435\u043F\u0435\u043D\u0435\u043D"], icon: "poison-cloud", bad: 1, flag: 8, s: { dealt: -0.12, speed: -0.25 } },
+  charged: { name: ["Charged", "\u0417\u0430\u0440\u0435\u0434\u0435\u043D"], icon: "electric", bad: 1, stack: 3, s: {} },
+  // Гръмогон: zap го изразходва
   shield: { flag: 1 },
   haste: { flag: 2 },
   fury: { flag: 4096 },
@@ -6334,8 +6695,18 @@ var EFFECTS = {
   // всеки удар се повтаря по-слабо
   form: {},
   // облик на звяр
-  combo: {}
+  combo: {},
   // точките на разбойника
+  aim: {},
+  // Далекоок: трупа се, докато стои
+  defy: { flag: 4096, defy: 1 },
+  // животът не пада под 1
+  thorns: { name: ["Thorns", "\u0422\u0440\u044A\u043D\u0438"], icon: "thorny-vine", flag: 1 },
+  // който го удари, поема част от силата му
+  midnight: { flag: 4096 },
+  // Луноцвет: за него е нощ
+  guard: { flag: 1 }
+  // следващият удар се връща
 };
 var PARRY = { id: "parry", name: ["Perfect Parry", "\u0422\u043E\u0447\u043D\u043E \u043F\u0430\u0440\u0440\u0438"], icon: "sword-clash" };
 var COMBO = { id: "combo", max: 5, dur: 15, name: (n) => [`Combo points: ${n}`, `\u0422\u043E\u0447\u043A\u0438: ${n}`], icon: "stars-stack" };
@@ -6347,6 +6718,21 @@ var MIXES = [
   { id: "thaw", on: "freeze", school: "fire", mult: 1.2, off: 1, name: ["Thawed", "\u0420\u0430\u0437\u043C\u0440\u0430\u0437\u0435\u043D"] },
   { id: "blast", on: "poison", school: "fire", mult: 1.35, splash: [5, 0.6], off: 1, name: ["Toxic blast!", "\u041E\u0442\u0440\u043E\u0432\u0435\u043D \u0432\u0437\u0440\u0438\u0432!"] }
 ];
+var ELEMENTS = ["fire", "water", "storm", "frost", "air"];
+var OPPOSITE = { fire: "water", water: "storm", storm: "frost", frost: "fire", air: "fire" };
+var FUSED = { r: 4, mult: 0.5, last: 10 };
+var FUSIONS = {
+  fire_water: { name: ["Steam!", "\u041F\u0430\u0440\u0430!"], school: "water", fx: { blind: [3] } },
+  fire_storm: { name: ["Sunspark!", "\u0421\u043B\u044A\u043D\u0447\u0435\u0432\u0430 \u0438\u0441\u043A\u0440\u0430!"], school: "fire", fx: { burn: [5, 0.6] } },
+  fire_frost: { name: ["Meltwater!", "\u0422\u043E\u043F\u0435\u043D\u0430 \u0432\u043E\u0434\u0430!"], school: "frost", fx: { wet: [6] } },
+  fire_air: { name: ["Wildfire!", "\u0414\u0438\u0432 \u043E\u0433\u044A\u043D!"], school: "fire", fx: { burn: [6, 0.5] } },
+  water_storm: { name: ["Live Water!", "\u0416\u0438\u0432\u0430 \u0432\u043E\u0434\u0430 \u043F\u043E\u0434 \u0442\u043E\u043A!"], school: "storm", fx: { stun: [1] } },
+  water_frost: { name: ["Black Ice!", "\u0427\u0435\u0440\u0435\u043D \u043B\u0435\u0434!"], school: "frost", fx: { root: [2] } },
+  water_air: { name: ["Downpour!", "\u041F\u043E\u0440\u043E\u0439!"], school: "water", fx: { wet: [6] } },
+  storm_frost: { name: ["Hail!", "\u0413\u0440\u0430\u0434\u0443\u0448\u043A\u0430!"], school: "frost", fx: { slow: [4, { speed: -0.5 }] } },
+  storm_air: { name: ["Thunderclap!", "\u0413\u0440\u044A\u043C!"], school: "storm", fx: { mute: [2] } },
+  frost_air: { name: ["Whiteout!", "\u0411\u044F\u043B\u0430 \u043C\u044A\u0433\u043B\u0430!"], school: "air", fx: { blind: [3] } }
+};
 var ABILITIES = {};
 var FOE_KINDS = ["hit", "charge", "rain", "curse", "order", "tame"];
 var A = (id, en, bg, icon, o, den, dbg) => {
@@ -7388,6 +7774,591 @@ A(
   "\u041E\u0442\u0441\u043B\u0430\u0431\u0432\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0434\u043E {radius} \u043C. \u0422\u0438 \u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0443\u0434\u0440\u044F\u0442\u0435 \u0441 {fury.dealt} \u043F\u043E-\u0441\u0438\u043B\u043D\u043E \u0437\u0430 {fury} \u0441\u0435\u043A."
 );
 A(
+  "twin_rend",
+  "Twin Rend",
+  "\u0414\u0432\u043E\u0435\u043D \u0440\u0430\u0437\u0440\u0435\u0437",
+  "crossed-slashes",
+  { kind: "hit", mult: 0.95, hits: 2, leech: 0.15, cost: 20, cd: 5, after: { charge: 1.2 } },
+  "Two cuts for {mult%} damage each. {leech%} of it comes back as health.",
+  "\u0414\u0432\u0430 \u0440\u0430\u0437\u0440\u0435\u0437\u0430, \u0432\u0441\u0435\u043A\u0438 \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438. {leech%} \u043E\u0442 \u0442\u044F\u0445 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430\u0442 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "blood_price",
+  "Blood Price",
+  "\u041A\u0440\u044A\u0432\u043D\u0430 \u0446\u0435\u043D\u0430",
+  "cut-palm",
+  { kind: "buff", pay: 0.12, gain: 45, cd: 20, self: { fury: [10, { dealt: 0.1, haste: 0.15 }] } },
+  "Give {pay%} of your health for 45 rage. For {fury} sec you deal {fury.dealt} more damage and attack {fury.haste} faster.",
+  "\u0414\u0430\u0432\u0430\u0448 {pay%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0441\u0438 \u0437\u0430 45 \u044F\u0440\u043E\u0441\u0442. {fury} \u0441\u0435\u043A \u043D\u0430\u043D\u0430\u0441\u044F\u0448 \u0441 {fury.dealt} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u0438 \u0443\u0434\u0440\u044F\u0448 \u0441 {fury.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+);
+A(
+  "crimson_whirl",
+  "Crimson Whirl",
+  "\u0427\u0435\u0440\u0432\u0435\u043D\u0430 \u0432\u0438\u0445\u0440\u0443\u0448\u043A\u0430",
+  "spinning-sword",
+  { kind: "aoe", radius: 6, mult: 1.35, leech: 0.12, cost: 25, cd: 11, fx: { bleed: [6, 0.5] }, after: { blood_price: 1.2 } },
+  "Cuts everyone within {radius} m for {mult%} damage. They bleed, and {leech%} of the damage heals you.",
+  "\u0420\u0430\u0437\u0441\u0438\u0447\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E {radius} \u043C \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438. \u0422\u0435 \u043A\u044A\u0440\u0432\u044F\u0442, \u0430 {leech%} \u043E\u0442 \u0449\u0435\u0442\u0438\u0442\u0435 \u0442\u0435 \u043B\u0435\u043A\u0443\u0432\u0430\u0442."
+);
+A(
+  "not_yet",
+  "Not Yet",
+  "\u041E\u0449\u0435 \u043D\u0435",
+  "burning-eye",
+  { kind: "buff", cd: 110, self: { defy: [6, 1] } },
+  "For {defy} sec no blow can bring you down: you stay at 1 health at the least.",
+  "{defy} \u0441\u0435\u043A \u043D\u0438\u043A\u043E\u0439 \u0443\u0434\u0430\u0440 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0442\u0435 \u043F\u043E\u0432\u0430\u043B\u0438: \u043E\u0441\u0442\u0430\u0432\u0430\u0448 \u043F\u043E\u043D\u0435 \u0441 1 \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "take_aim",
+  "Steady Aim",
+  "\u041F\u0440\u0438\u0446\u0435\u043B",
+  "on-sight",
+  { kind: "buff", cd: 18, self: { edge: [8, 0.5], fury: [8, { crit: 0.15, hit: 0.1 }] } },
+  "Your next strike deals {edge%} more damage, and for {fury} sec you have {fury.crit} more critical chance.",
+  "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0442\u0438 \u0443\u0434\u0430\u0440 \u0435 \u0441 {edge%} \u043F\u043E-\u0441\u0438\u043B\u0435\u043D \u0438 {fury} \u0441\u0435\u043A \u0438\u043C\u0430\u0448 \u0441 {fury.crit} \u043F\u043E-\u0433\u043E\u043B\u044F\u043C \u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D."
+);
+A(
+  "piercing_shot",
+  "Piercing Shot",
+  "\u041F\u0440\u043E\u043D\u0438\u0437\u0432\u0430\u0449\u0430 \u0441\u0442\u0440\u0435\u043B\u0430",
+  "heavy-arrow",
+  { kind: "cone", radius: 34, arc: 0.1, mult: 1.9, cost: 28, cd: 9, after: { take_aim: 1.15 } },
+  "The arrow flies {radius} m straight ahead and pierces everyone on its way for {mult%} damage.",
+  "\u0421\u0442\u0440\u0435\u043B\u0430\u0442\u0430 \u043B\u0435\u0442\u0438 {radius} \u043C \u043F\u0440\u0430\u0432\u043E \u043D\u0430\u043F\u0440\u0435\u0434 \u0438 \u043F\u0440\u043E\u043D\u0438\u0437\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u043E \u043F\u044A\u0442\u044F \u0441\u0438 \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438."
+);
+A(
+  "in_cover",
+  "Take Cover",
+  "\u041F\u0440\u0438\u043A\u0440\u0438\u0442\u0438\u0435",
+  "hidden",
+  { kind: "buff", cd: 35, self: { shield: [8, { taken: -0.35 }], regen: [8, 0.24] } },
+  "For {shield} sec you take {shield.taken} less damage and regain {regen%} health.",
+  "\u0417\u0430 {shield} \u0441\u0435\u043A \u043F\u043E\u0435\u043C\u0430\u0448 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0448 {regen%} \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "one_breath",
+  "One Breath",
+  "\u0415\u0434\u0438\u043D \u0434\u044A\u0445",
+  "crosshair",
+  { kind: "hit", range: 38, mult: 5, cast: 2.5, cost: 45, cd: 28, heavy: 1, after: { take_aim: 1.2 } },
+  "Hold your breath and shoot from up to {range} m: {mult%} damage.",
+  "\u0417\u0430\u0434\u044A\u0440\u0436\u0430\u0448 \u0434\u044A\u0445 \u0438 \u0441\u0442\u0440\u0435\u043B\u044F\u0448 \u043E\u0442 {range} \u043C: {mult%} \u0449\u0435\u0442\u0438."
+);
+A(
+  "stolen_moment",
+  "Stolen Moment",
+  "\u041E\u0442\u043A\u0440\u0430\u0434\u043D\u0430\u0442 \u043C\u0438\u0433",
+  "hourglass",
+  { kind: "hit", range: 27, mult: 1.6, school: "storm", cost: 26, cd: 11, party: 20, fx: { slow: [8, { speed: -0.4, haste: -0.25 }] }, self: { haste: [8, { haste: 0.15, speed: 0.15 }] } },
+  "Deals {mult%} damage and takes time: the target is slower for {slow} sec, you and nearby allies attack and cast {haste.haste} faster.",
+  "\u041D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u0438 \u0432\u0437\u0438\u043C\u0430 \u0432\u0440\u0435\u043C\u0435: \u0446\u0435\u043B\u0442\u0430 \u0435 \u043F\u043E-\u0431\u0430\u0432\u043D\u0430 {slow} \u0441\u0435\u043A, \u0430 \u0442\u0438 \u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0443\u0434\u0440\u044F\u0442\u0435 \u0438 \u043A\u0430\u0441\u0442\u043E\u0432\u0430\u0442\u0435 \u0441 {haste.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+);
+A(
+  "moment_ago",
+  "A Moment Ago",
+  "\u041F\u0440\u0435\u0434\u0438 \u043C\u0430\u043B\u043A\u043E",
+  "backward-time",
+  { kind: "heal", range: 25, heal: 0.15, rewind: 0.5, school: "holy", cost: 26, cd: 14 },
+  "The selected player, or you, gets back the health from 5 sec ago: at least {heal%}, at most {rewind%}.",
+  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430 \u0436\u0438\u0432\u043E\u0442\u0430 \u043E\u0442\u043F\u0440\u0435\u0434\u0438 5 \u0441\u0435\u043A: \u043F\u043E\u043D\u0435 {heal%}, \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E {rewind%}."
+);
+A(
+  "time_echo",
+  "Echo",
+  "\u0415\u0445\u043E",
+  "echo-ripples",
+  { kind: "echo", echo: 0.7, school: "air", cd: 16 },
+  "Your last spell happens again at once, free of charge, at {echo%} of its power. Spells with a cooldown over 40 sec do not echo.",
+  "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0442\u0438 \u043C\u0430\u0433\u0438\u044F \u0441\u0435 \u0441\u043B\u0443\u0447\u0432\u0430 \u043F\u0430\u043A \u0432\u0435\u0434\u043D\u0430\u0433\u0430 \u0438 \u0431\u0435\u0437 \u0440\u0430\u0437\u0445\u043E\u0434, \u0441 {echo%} \u043E\u0442 \u0441\u0438\u043B\u0430\u0442\u0430 \u0441\u0438. \u041C\u0430\u0433\u0438\u0438 \u0441 \u0438\u0437\u0447\u0430\u043A\u0432\u0430\u043D\u0435 \u043D\u0430\u0434 40 \u0441\u0435\u043A \u043D\u0435 \u0441\u0435 \u043F\u043E\u0432\u0442\u0430\u0440\u044F\u0442."
+);
+A(
+  "still_hour",
+  "The Stopped Hour",
+  "\u0421\u043F\u0440\u044F\u043B \u0447\u0430\u0441",
+  "time-trap",
+  { kind: "aoe", radius: 9, mult: 1.2, school: "storm", cost: 42, cd: 45, kick: 1, fx: { stun: [3], slow: [7, { speed: -0.4, haste: -0.25 }] } },
+  "Time stops within {radius} m: {mult%} damage, enemies stand still for {stun} sec and are slow for {slow}.",
+  "\u0412\u0440\u0435\u043C\u0435\u0442\u043E \u0441\u043F\u0438\u0440\u0430 \u0434\u043E {radius} \u043C: {mult%} \u0449\u0435\u0442\u0438, \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0437\u0430\u043C\u0440\u044A\u0437\u0432\u0430\u0442 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 {stun} \u0441\u0435\u043A \u0438 \u0441\u0430 \u0431\u0430\u0432\u043D\u0438 {slow} \u0441\u0435\u043A."
+);
+A(
+  "deflect",
+  "Deflect",
+  "\u041E\u0442\u0431\u0438\u0432",
+  "shield-bounces",
+  { kind: "buff", cost: 10, cd: 8, self: { guard: [1.5, 1.8] } },
+  "For {guard} sec the next blow does nothing to you. It goes back for {guard%} damage, gives 2 combo points and 15 energy, and Deflect is ready 4 sec sooner.",
+  "{guard} \u0441\u0435\u043A \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0443\u0434\u0430\u0440 \u043D\u0435 \u0442\u0438 \u043F\u0440\u0430\u0432\u0438 \u043D\u0438\u0449\u043E. \u0412\u0440\u044A\u0449\u0430 \u0441\u0435 \u0437\u0430 {guard%} \u0449\u0435\u0442\u0438, \u0434\u0430\u0432\u0430 2 \u0442\u043E\u0447\u043A\u0438 \u0438 15 \u0435\u043D\u0435\u0440\u0433\u0438\u044F, \u0430 \u041E\u0442\u0431\u0438\u0432 \u0435 \u0433\u043E\u0442\u043E\u0432 \u0441 4 \u0441\u0435\u043A \u043F\u043E-\u0440\u0430\u043D\u043E."
+);
+A(
+  "struck_spark",
+  "Struck Spark",
+  "\u0418\u0441\u043A\u0440\u0430",
+  "lightning-slashes",
+  { kind: "hit", mult: 1.15, react: 1.8, chain: 2, jump: 6, fall: 0.7, school: "storm", cost: 25, cd: 6, after: { deflect: 1.2 } },
+  "Deals {mult%} damage, 80% more within 4 sec of deflecting, dodging or parrying. Jumps to {chain} more enemies.",
+  "\u041D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438, \u0441 80% \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u043E 4 \u0441\u0435\u043A \u0441\u043B\u0435\u0434 \u043E\u0442\u0431\u0438\u0432, \u0434\u043E\u0434\u0436 \u0438\u043B\u0438 \u043F\u0430\u0440\u0440\u0438. \u041F\u0440\u0435\u0441\u043A\u0430\u0447\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u0432\u0440\u0430\u0433\u043E\u0432\u0435."
+);
+A(
+  "come_here",
+  "Come Here",
+  "\u0415\u043B\u0430 \u043D\u0430\u0441\u0430\u043C",
+  "grapple",
+  { kind: "hit", range: 20, mult: 0.6, yank: 1, kick: 1, cost: 15, cd: 18, fx: { weak: [6] } },
+  "Pulls the target to you for {mult%} damage, interrupts it and weakens it for {weak} sec. Bosses do not move.",
+  "\u0414\u044A\u0440\u043F\u0430 \u0446\u0435\u043B\u0442\u0430 \u0434\u043E \u0442\u0435\u0431 \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438, \u043F\u0440\u0435\u043A\u044A\u0441\u0432\u0430 \u044F \u0438 \u044F \u043E\u0442\u0441\u043B\u0430\u0431\u0432\u0430 \u0437\u0430 {weak} \u0441\u0435\u043A. \u0411\u043E\u0441\u043E\u0432\u0435\u0442\u0435 \u043D\u0435 \u043F\u043E\u043C\u0440\u044A\u0434\u0432\u0430\u0442."
+);
+A(
+  "edge_dance",
+  "Edge Dance",
+  "\u0422\u0430\u043D\u0446 \u043D\u0430 \u043E\u0441\u0442\u0440\u0438\u0435\u0442\u043E",
+  "dervish-swords",
+  { kind: "buff", cd: 45, self: { fury: [10, { parry: 0.3, haste: 0.25 }] } },
+  "For {fury} sec you parry {fury.parry} more blows and attack {fury.haste} faster.",
+  "{fury} \u0441\u0435\u043A \u043E\u0442\u0431\u0438\u0432\u0430\u0448 \u0441 {fury.parry} \u043F\u043E\u0432\u0435\u0447\u0435 \u0443\u0434\u0430\u0440\u0438 \u0438 \u0443\u0434\u0440\u044F\u0448 \u0441 {fury.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+);
+A(
+  "memory_keeper",
+  "Keeper of Memory",
+  "\u0421\u043F\u043E\u043C\u0435\u043D \u043F\u0430\u0437\u0438\u0442\u0435\u043B",
+  "ghost-ally",
+  { kind: "heal", range: 25, school: "holy", cost: 24, cd: 11, self: { ward: [20, 0.2], regen: [8, 0.16] } },
+  "A fallen friend stands by the selected player, or you: absorbs {ward%} of their health in damage and heals {regen%} over {regen} sec.",
+  "\u041F\u0430\u0434\u043D\u0430\u043B \u043F\u0440\u0438\u044F\u0442\u0435\u043B \u0437\u0430\u0441\u0442\u0430\u0432\u0430 \u0434\u043E \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0434\u043E \u0442\u0435\u0431: \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+);
+A(
+  "the_river",
+  "The River",
+  "\u0420\u0435\u043A\u0430",
+  "river",
+  { kind: "zone", range: 20, school: "water", cost: 36, cd: 20, area: { r: 7, dur: 10, every: 1, heal: 0.035 } },
+  "A quiet river flows for {dur} sec and heals everyone in it for {aheal%} each second.",
+  "\u0422\u0438\u0445\u0430 \u0440\u0435\u043A\u0430 \u0442\u0435\u0447\u0435 {dur} \u0441\u0435\u043A \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0432 \u043D\u0435\u044F \u0441 {aheal%} \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
+);
+A(
+  "their_cry",
+  "Their Cry",
+  "\u0412\u0438\u043A\u044A\u0442 \u0438\u043C",
+  "three-friends",
+  { kind: "heal", own: 1, heal: 0.28, party: 20, cast: 1.6, school: "nature", cost: 40, cd: 14 },
+  "The fallen cry out with you: you and all allies within {party} m regain {heal%} health.",
+  "\u041F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0432\u0438\u043A\u0430\u0442 \u0437\u0430\u0435\u0434\u043D\u043E \u0441 \u0442\u0435\u0431: \u0442\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0432\u0440\u044A\u0449\u0430\u0442\u0435 {heal%} \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "come_back",
+  "Come Back",
+  "\u0412\u044A\u0440\u043D\u0438 \u0441\u0435",
+  "angel-outfit",
+  { kind: "raise", range: 30, raise: 0.4, cast: 3, school: "holy", cost: 50, cd: 150 },
+  "Calls a fallen player back to life where they fell, with {raise%} health.",
+  "\u0412\u0440\u044A\u0449\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447 \u043A\u044A\u043C \u0436\u0438\u0432\u043E\u0442\u0430 \u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u0435 \u043F\u0430\u0434\u043D\u0430\u043B, \u0441 {raise%} \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "war_banner",
+  "Banner of War",
+  "\u0421\u0442\u044F\u0433 \u043D\u0430 \u0432\u043E\u0439\u043D\u0430\u0442\u0430",
+  "knight-banner",
+  { kind: "zone", own: 1, cost: 15, cd: 24, area: { r: 12, dur: 16, every: 1, totem: 1, quiet: 1, ally: { fury: [1.6, { dealt: 0.1, haste: 0.1 }] } } },
+  "Plants a banner for {dur} sec. All allies within {r} m deal {fury.dealt} more damage and attack {fury.haste} faster.",
+  "\u0417\u0430\u0431\u0438\u0432\u0430 \u0441\u0442\u044F\u0433 \u0437\u0430 {dur} \u0441\u0435\u043A. \u0412\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {r} \u043C \u043D\u0430\u043D\u0430\u0441\u044F\u0442 \u0441 {fury.dealt} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u0438 \u0443\u0434\u0440\u044F\u0442 \u0441 {fury.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+);
+A(
+  "stone_banner",
+  "Banner of Stone",
+  "\u0421\u0442\u044F\u0433 \u043D\u0430 \u043A\u0430\u043C\u044A\u043A\u0430",
+  "vertical-banner",
+  { kind: "zone", own: 1, cost: 15, cd: 30, area: { r: 12, dur: 14, every: 1, totem: 1, quiet: 1, heal: 8e-3, ally: { shield: [1.6, { taken: -0.18 }] } } },
+  "Plants a banner for {dur} sec. All allies within {r} m take {shield.taken} less damage and regain {aheal%} health each second.",
+  "\u0417\u0430\u0431\u0438\u0432\u0430 \u0441\u0442\u044F\u0433 \u0437\u0430 {dur} \u0441\u0435\u043A. \u0412\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {r} \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
+);
+A(
+  "muster",
+  "Muster",
+  "\u0421\u0431\u043E\u0440",
+  "rally-the-troops",
+  { kind: "buff", gain: 20, cd: 32, free: 1, party: 25, self: { ward: [10, 0.12], haste: [6, { speed: 0.4 }] } },
+  "Break free and call everyone within {party} m: for {haste} sec they run {haste.speed} faster, and a shield absorbs {ward%} of their health.",
+  "\u041E\u0442\u044A\u0440\u0441\u0432\u0430\u0448 \u0441\u0435 \u043E\u0442 \u0432\u0441\u0438\u0447\u043A\u043E \u0438 \u0432\u0438\u043A\u0430\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E {party} \u043C: {haste} \u0441\u0435\u043A \u0442\u0438\u0447\u0430\u0442 \u0441 {haste.speed} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E, \u0430 \u0449\u0438\u0442 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438\u043C."
+);
+A(
+  "last_formation",
+  "Last Formation",
+  "\u041F\u043E\u0441\u043B\u0435\u0434\u0435\u043D \u0441\u0442\u0440\u043E\u0439",
+  "roman-shield",
+  { kind: "buff", cd: 110, party: 20, taunt: 14, self: { shield: [8, { taken: -0.4 }], regen: [8, 0.24] } },
+  "Close ranks: for {shield} sec you and all allies within {party} m take {shield.taken} less damage and regain {regen%} health. Enemies turn to you.",
+  "\u0421\u0442\u0440\u043E\u044F\u0442 \u0441\u0435 \u0437\u0430\u0442\u0432\u0430\u0440\u044F: {shield} \u0441\u0435\u043A \u0442\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u043F\u043E\u0435\u043C\u0430\u0442\u0435 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 {regen%} \u0436\u0438\u0432\u043E\u0442. \u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u0442\u0435\u0431."
+);
+A(
+  "thrown_net",
+  "Thrown Net",
+  "\u041C\u0440\u0435\u0436\u0430",
+  "fishing-net",
+  { kind: "trap", range: 22, cost: 18, cd: 12, area: { r: 3, dur: 40, keep: 2, blast: 4, mult: 1.5, fx: { root: [3] } } },
+  "Throw a net trap up to {range} m. Whoever steps in is held for {root} sec and takes {amult%} damage. Two can lie at once.",
+  "\u0425\u0432\u044A\u0440\u043B\u044F\u0448 \u043A\u0430\u043F\u0430\u043D \u0441 \u043C\u0440\u0435\u0436\u0430 \u0434\u043E {range} \u043C. \u041A\u043E\u0439\u0442\u043E \u0441\u0442\u044A\u043F\u0438 \u0432 \u043D\u0435\u0433\u043E, \u0435 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D \u0437\u0430 {root} \u0441\u0435\u043A \u0438 \u043F\u043E\u0435\u043C\u0430 {amult%} \u0449\u0435\u0442\u0438. \u041C\u043E\u0436\u0435 \u0434\u0430 \u0438\u043C\u0430 \u0434\u0432\u0430 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436."
+);
+A(
+  "barbs",
+  "Barbs",
+  "\u0428\u0438\u043F\u043E\u0432\u0435",
+  "spikes",
+  { kind: "trap", range: 22, cost: 22, cd: 14, area: { r: 3, dur: 40, keep: 2, blast: 4, mult: 1.9, fx: { bleed: [8, 1.1], slow: [6, { speed: -0.4 }] } } },
+  "Scatter spikes up to {range} m: {amult%} damage, bleeding for {bleed} sec and slow feet. Two can lie at once.",
+  "\u0420\u0430\u0437\u043F\u0440\u044A\u0441\u0432\u0430\u0448 \u0448\u0438\u043F\u043E\u0432\u0435 \u0434\u043E {range} \u043C: {amult%} \u0449\u0435\u0442\u0438, \u043A\u044A\u0440\u0432\u0435\u043D\u0435 {bleed} \u0441\u0435\u043A \u0438 \u0431\u0430\u0432\u043D\u0438 \u043A\u0440\u0430\u043A\u0430. \u041C\u043E\u0436\u0435 \u0434\u0430 \u0438\u043C\u0430 \u0434\u0432\u0430 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436."
+);
+A(
+  "lure",
+  "Lure",
+  "\u041F\u0440\u0438\u043C\u0430\u043C\u043A\u0430",
+  "fishing-lure",
+  { kind: "zone", range: 24, school: "nature", cost: 20, cd: 24, area: { r: 9, dur: 6, every: 0.5, mult: 0.12, pull: 1.3 } },
+  "A tasty bait draws every enemy within {r} m to itself for {dur} sec. Bosses do not fall for it.",
+  "\u0412\u043A\u0443\u0441\u043D\u0430 \u0441\u0442\u0440\u044A\u0432 \u0434\u044A\u0440\u043F\u0430 \u043A\u044A\u043C \u0441\u0435\u0431\u0435 \u0441\u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E {r} \u043C \u0437\u0430 {dur} \u0441\u0435\u043A. \u0411\u043E\u0441\u043E\u0432\u0435\u0442\u0435 \u043D\u0435 \u0441\u0435 \u0445\u0432\u0430\u0449\u0430\u0442."
+);
+A(
+  "chain_burst",
+  "Chain Burst",
+  "\u0412\u0435\u0440\u0438\u0436\u0435\u043D \u0432\u0437\u0440\u0438\u0432",
+  "mine-explosion",
+  { kind: "burst", range: 45, school: "fire", cost: 30, cd: 30, blast: [5.5, 1.7] },
+  "Sets off all your traps within {range} m at once. Each one springs and also explodes for 170% fire damage within 5.5 m.",
+  "\u0412\u0437\u0440\u0438\u0432\u044F\u0432\u0430 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u043A\u0430\u043F\u0430\u043D\u0438 \u0434\u043E {range} \u043C. \u0412\u0441\u0435\u043A\u0438 \u0449\u0440\u0430\u043A\u0432\u0430 \u0438 \u043E\u0442\u0433\u043E\u0440\u0435 \u0438\u0437\u0431\u0443\u0445\u0432\u0430 \u0437\u0430 170% \u0449\u0435\u0442\u0438 \u043E\u0442 \u043E\u0433\u044A\u043D \u0434\u043E 5,5 \u043C."
+);
+A(
+  "merge_runes",
+  "Merge",
+  "\u0421\u043B\u0438\u0432\u0430\u043D\u0435",
+  "magic-swirl",
+  { kind: "hit", range: 27, mult: 1.5, school: "fire", opposite: 1, cost: 24, cd: 8 },
+  "A rune for {mult%} damage. It takes the element that merges with your last one, without waiting.",
+  "\u0420\u0443\u043D\u0430 \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438. \u0421\u0430\u043C\u0430 \u0438\u0437\u0431\u0438\u0440\u0430 \u0441\u0442\u0438\u0445\u0438\u044F\u0442\u0430, \u043A\u043E\u044F\u0442\u043E \u0441\u0435 \u0441\u043B\u0438\u0432\u0430 \u0441 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0442\u0438, \u0438 \u043D\u0435 \u0447\u0430\u043A\u0430."
+);
+A(
+  "steam_veil",
+  "Veil of Steam",
+  "\u041F\u0430\u0440\u043D\u0430 \u0437\u0430\u0432\u0435\u0441\u0430",
+  "steam",
+  { kind: "zone", own: 1, school: "water", cost: 28, cd: 28, area: { r: 7, dur: 8, every: 1, mult: 0.2, heal: 0.022, fx: { blind: [1.6] }, ally: { shield: [1.6, { taken: -0.15 }] } } },
+  "Hot steam for {dur} sec: enemies inside miss half their attacks, allies take {shield.taken} less damage and regain {aheal%} health each second.",
+  "\u0413\u043E\u0440\u0435\u0449\u0430 \u043F\u0430\u0440\u0430 \u0437\u0430 {dur} \u0441\u0435\u043A: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0432 \u043D\u0435\u044F \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u0442 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u0441\u0438 \u0443\u0434\u0430\u0440\u0438, \u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
+);
+A(
+  "hailfall",
+  "Hailfall",
+  "\u0413\u0440\u0430\u0434\u0443\u0448\u043A\u0430",
+  "ice-cubes",
+  { kind: "zone", range: 25, school: "frost", cost: 36, cd: 16, area: { r: 6.5, dur: 5, every: 0.5, mult: 0.42, fx: { slow: [1.5, { speed: -0.4 }] } } },
+  "Hail for {dur} sec: {amult%} frost damage twice a second and slowed enemies.",
+  "\u0413\u0440\u0430\u0434\u0443\u0448\u043A\u0430 \u0437\u0430 {dur} \u0441\u0435\u043A: {amult%} \u0449\u0435\u0442\u0438 \u043E\u0442 \u043B\u0435\u0434 \u0434\u0432\u0430 \u043F\u044A\u0442\u0438 \u0432 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0438 \u0437\u0430\u0431\u0430\u0432\u0435\u043D\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435."
+);
+A(
+  "five_runes",
+  "The Five Runes",
+  "\u041F\u0435\u0442\u0442\u0435 \u0440\u0443\u043D\u0438",
+  "pentarrows-tornado",
+  { kind: "hit", range: 27, mult: 0.85, schools: ELEMENTS, school: "fire", cast: 1.4, cost: 45, cd: 36, fx: { wet: [4] } },
+  "All five elements one after another, {mult%} damage each. They also react with one another.",
+  "\u041F\u0435\u0442\u0442\u0435 \u0441\u0442\u0438\u0445\u0438\u0438 \u0435\u0434\u043D\u0430 \u0441\u043B\u0435\u0434 \u0434\u0440\u0443\u0433\u0430, \u0432\u0441\u044F\u043A\u0430 \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438. \u0414\u0435\u0439\u0441\u0442\u0432\u0430\u0442 \u0441\u0438 \u0438 \u043F\u043E\u043C\u0435\u0436\u0434\u0443 \u0441\u0438."
+);
+A(
+  "rot_dart",
+  "Rotten Dart",
+  "\u0413\u043D\u0438\u043B\u0430 \u0441\u0442\u0440\u0435\u043B\u043A\u0430",
+  "dart",
+  { kind: "hit", range: 20, mult: 0.7, school: "nature", cost: 20, cd: 6, fx: { rot: [12, 1.3] } },
+  "A dart for {mult%} damage. The first poison: rot, {rot%} more over {rot} sec.",
+  "\u0421\u0442\u0440\u0435\u043B\u043A\u0430 \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438. \u041F\u044A\u0440\u0432\u0430\u0442\u0430 \u043E\u0442\u0440\u043E\u0432\u0430: \u0433\u043D\u0438\u043B\u043E\u0447, \u043E\u0449\u0435 {rot%} \u0437\u0430 {rot} \u0441\u0435\u043A."
+);
+A(
+  "plague_cloud",
+  "Plague Cloud",
+  "\u0417\u0430\u0440\u0430\u0437\u0435\u043D \u043E\u0431\u043B\u0430\u043A",
+  "poison-gas",
+  { kind: "zone", range: 18, school: "nature", cost: 25, cd: 20, area: { r: 5.5, dur: 8, every: 1, mult: 0.22, fx: { numb: [6] } } },
+  "A cloud for {dur} sec, {amult%} damage each second. The second poison: numb enemies hit 12% weaker and walk slower.",
+  "\u041E\u0431\u043B\u0430\u043A \u0437\u0430 {dur} \u0441\u0435\u043A, {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0412\u0442\u043E\u0440\u0430\u0442\u0430 \u043E\u0442\u0440\u043E\u0432\u0430: \u0432\u0446\u0435\u043F\u0435\u043D\u0435\u043D\u0438\u0442\u0435 \u0443\u0434\u0440\u044F\u0442 \u0441 12% \u043F\u043E-\u0441\u043B\u0430\u0431\u043E \u0438 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E."
+);
+A(
+  "bitter_sip",
+  "Bitter Sip",
+  "\u0413\u043E\u0440\u0447\u0438\u0432\u0430 \u0433\u043B\u044A\u0442\u043A\u0430",
+  "round-potion",
+  { kind: "buff", school: "nature", cost: 10, cd: 28, self: { coat: [14, 0.3], regen: [8, 0.16] } },
+  "You drink it, they suffer. The third poison: for {coat} sec every strike adds venom for {coat%} damage. You regain {regen%} health over {regen} sec.",
+  "\u0422\u0438 \u0433\u043E \u043F\u0438\u0435\u0448, \u043D\u0430 \u0442\u044F\u0445 \u0438\u043C \u0441\u0442\u0430\u0432\u0430 \u043B\u043E\u0448\u043E. \u0422\u0440\u0435\u0442\u0430\u0442\u0430 \u043E\u0442\u0440\u043E\u0432\u0430: {coat} \u0441\u0435\u043A \u0432\u0441\u0435\u043A\u0438 \u0443\u0434\u0430\u0440 \u0434\u043E\u0431\u0430\u0432\u044F \u0437\u043C\u0438\u0439\u0441\u043A\u0430 \u043E\u0442\u0440\u043E\u0432\u0430 \u0437\u0430 {coat%} \u0449\u0435\u0442\u0438. \u0412\u0440\u044A\u0449\u0430\u0448 \u0441\u0438 {regen%} \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 {regen} \u0441\u0435\u043A."
+);
+A(
+  "poison_burst",
+  "Bitter End",
+  "\u0412\u0437\u0440\u0438\u0432 \u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430\u0442\u0430",
+  "vomiting",
+  { kind: "hit", range: 20, mult: 0.6, ripe: 0.8, splash: [5, 0.6], school: "nature", cost: 30, cd: 12, after: { rot_dart: 1.1 } },
+  "Sets off your poisons in the target: {mult%} damage and {ripe%} for each of the three. With all three it hits 30% harder. The poisons are spent.",
+  "\u0412\u0437\u0440\u0438\u0432\u044F\u0432\u0430 \u043E\u0442\u0440\u043E\u0432\u0438\u0442\u0435 \u0442\u0438 \u0432 \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438 \u0438 \u043F\u043E {ripe%} \u0437\u0430 \u0432\u0441\u044F\u043A\u0430 \u043E\u0442 \u0442\u0440\u0438\u0442\u0435. \u0421 \u0442\u0440\u0438\u0442\u0435 \u0437\u0430\u0435\u0434\u043D\u043E \u0435 \u0441 30% \u043F\u043E-\u0441\u0438\u043B\u043D\u043E. \u041E\u0442\u0440\u043E\u0432\u0438\u0442\u0435 \u0441\u0435 \u0438\u0437\u0440\u0430\u0437\u0445\u043E\u0434\u0432\u0430\u0442."
+);
+A(
+  "static_charge",
+  "Static Charge",
+  "\u0417\u0430\u0440\u044F\u0434",
+  "electric",
+  { kind: "hit", range: 25, mult: 1.35, chain: 2, jump: 8, fall: 0.8, school: "storm", cost: 20, cd: 5, fx: { charged: [14] } },
+  "Deals {mult%} damage and charges the target and {chain} more enemies. A charge gathers up to 3 times.",
+  "\u041D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u0438 \u0437\u0430\u0440\u0435\u0436\u0434\u0430 \u0446\u0435\u043B\u0442\u0430 \u0438 \u043E\u0449\u0435 {chain} \u0432\u0440\u0430\u0433\u043E\u0432\u0435. \u0417\u0430\u0440\u044F\u0434\u044A\u0442 \u0441\u0435 \u0442\u0440\u0443\u043F\u0430 \u0434\u043E 3 \u043F\u044A\u0442\u0438."
+);
+A(
+  "leaping_bolt",
+  "Leaping Bolt",
+  "\u0421\u043A\u0430\u0447\u0430\u0449\u0430 \u043C\u044A\u043B\u043D\u0438\u044F",
+  "lightning-arc",
+  { kind: "hit", range: 25, mult: 1.3, zap: 0.35, chain: 4, jump: 10, fall: 0.92, school: "storm", cost: 28, cd: 8, after: { static_charge: 1.1 } },
+  "Deals {mult%} damage and leaps to {chain} more enemies. It takes their charges: {zap%} more damage for each.",
+  "\u041D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u0438 \u0441\u043A\u0430\u0447\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u0432\u0440\u0430\u0433\u043E\u0432\u0435. \u0412\u0437\u0438\u043C\u0430 \u0437\u0430\u0440\u044F\u0434\u0438\u0442\u0435 \u0438\u043C: \u0441 {zap%} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u0437\u0430 \u0432\u0441\u0435\u043A\u0438."
+);
+A(
+  "storm_eye",
+  "Eye of the Storm",
+  "\u041E\u043A\u043E\u0442\u043E \u043D\u0430 \u0431\u0443\u0440\u044F\u0442\u0430",
+  "beast-eye",
+  { kind: "zone", range: 22, school: "storm", cost: 34, cd: 22, area: { r: 7.5, dur: 8, every: 1, mult: 0.4, fx: { charged: [10] } } },
+  "The storm opens its eye for {dur} sec: {amult%} damage each second, and everyone inside gathers a charge.",
+  "\u0411\u0443\u0440\u044F\u0442\u0430 \u043E\u0442\u0432\u0430\u0440\u044F \u043E\u043A\u043E \u0437\u0430 {dur} \u0441\u0435\u043A: {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u0432\u044A\u0442\u0440\u0435 \u0442\u0440\u0443\u043F\u0430\u0442 \u0437\u0430\u0440\u044F\u0434."
+);
+A(
+  "thunder_herd",
+  "Thunder Herd",
+  "\u0413\u0440\u044A\u043C\u043A\u043E \u0441\u0442\u0430\u0434\u043E",
+  "charging-bull",
+  { kind: "cone", radius: 18, arc: 0.5, mult: 2.1, zap: 0.3, cast: 1.2, school: "storm", cost: 44, cd: 34, kick: 1, fx: { stun: [1.5] } },
+  "A herd of lightning runs {radius} m ahead of you: {mult%} damage, {zap%} more for each charge, and a stun for {stun} sec.",
+  "\u0421\u0442\u0430\u0434\u043E \u043E\u0442 \u043C\u044A\u043B\u043D\u0438\u0438 \u0445\u0443\u043A\u0432\u0430 {radius} \u043C \u043F\u0440\u0435\u0434 \u0442\u0435\u0431: {mult%} \u0449\u0435\u0442\u0438, \u0441 {zap%} \u043F\u043E\u0432\u0435\u0447\u0435 \u0437\u0430 \u0432\u0441\u0435\u043A\u0438 \u0437\u0430\u0440\u044F\u0434, \u0438 \u0437\u0430\u0448\u0435\u043C\u0435\u0442\u044F\u0432\u0430\u043D\u0435 \u0437\u0430 {stun} \u0441\u0435\u043A."
+);
+A(
+  "thorn_shot",
+  "Thorn",
+  "\u0422\u0440\u044A\u043D",
+  "thorny-tentacle",
+  { kind: "hit", range: 25, mult: 1.35, school: "nature", cost: 19, cd: 3, fx: { bleed: [5, 0.3] } },
+  "A long thorn deals {mult%} damage. The target bleeds for {bleed%} more over {bleed} sec.",
+  "\u0414\u044A\u043B\u044A\u0433 \u0442\u0440\u044A\u043D \u043D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438. \u0426\u0435\u043B\u0442\u0430 \u043A\u044A\u0440\u0432\u0438 \u0437\u0430 \u043E\u0449\u0435 {bleed%} \u0437\u0430 {bleed} \u0441\u0435\u043A."
+);
+A(
+  "grasping_roots",
+  "Restless Roots",
+  "\u041D\u0435\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0438 \u043A\u043E\u0440\u0435\u043D\u0438",
+  "tree-roots",
+  { kind: "rain", range: 25, radius: 4.5, mult: 1.15, school: "nature", cost: 26, cd: 10, fx: { root: [2.5] }, after: { thorn_shot: 1.15 } },
+  "Roots grab everyone within {radius} m of the target: {mult%} damage and held for {root} sec.",
+  "\u041A\u043E\u0440\u0435\u043D\u0438 \u0445\u0432\u0430\u0449\u0430\u0442 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E {radius} \u043C \u043E\u0442 \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438 \u0438 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0438 \u0437\u0430 {root} \u0441\u0435\u043A."
+);
+A(
+  "full_bloom",
+  "Full Bloom",
+  "\u0420\u0430\u0437\u0446\u044A\u0444\u0432\u0430\u043D\u0435",
+  "lotus",
+  { kind: "bloom", range: 45, mult: 1.1, heal: 0.05, school: "nature", cost: 24, cd: 14 },
+  "All your seeds burst open at once: each heals allies around it for {heal%} and deals {mult%} damage to enemies.",
+  "\u0412\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0441\u0435\u043C\u0435\u043D\u0430 \u0441\u0435 \u043E\u0442\u0432\u0430\u0440\u044F\u0442 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436: \u0432\u0441\u044F\u043A\u043E \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043E\u043A\u043E\u043B\u043E \u0441\u0435\u0431\u0435 \u0441\u0438 \u0441 {heal%} \u0438 \u043D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435."
+);
+A(
+  "autumn_wind",
+  "Autumn Wind",
+  "\u0415\u0441\u0435\u043D\u0435\u043D \u0432\u044F\u0442\u044A\u0440",
+  "falling-leaf",
+  { kind: "cone", radius: 10, arc: 0.95, mult: 1.45, school: "nature", cost: 28, cd: 8, fx: { weak: [5] }, after: { grasping_roots: 1.2 } },
+  "Sharp leaves sweep everyone in front of you: {mult%} damage and weakened for {weak} sec.",
+  "\u041E\u0441\u0442\u0440\u0438 \u043B\u0438\u0441\u0442\u0430 \u043F\u043E\u043C\u0438\u0442\u0430\u0442 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0435\u0434 \u0442\u0435\u0431: {mult%} \u0449\u0435\u0442\u0438 \u0438 \u043E\u0442\u0441\u043B\u0430\u0431\u0435\u043D\u0438 \u0437\u0430 {weak} \u0441\u0435\u043A."
+);
+A(
+  "bark_skin",
+  "Bark",
+  "\u041A\u043E\u0440\u0430",
+  "tree-face",
+  { kind: "buff", school: "nature", cost: 26, cd: 26, self: { ward: [12, 0.2], regen: [8, 0.1] } },
+  "Bark absorbs damage equal to {ward%} of your health. You regain {regen%} over {regen} sec.",
+  "\u041A\u043E\u0440\u0430 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0442\u0438. \u0412\u0440\u044A\u0449\u0430\u0448 \u0441\u0438 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+);
+A(
+  "sudden_forest",
+  "Sudden Forest",
+  "\u0412\u043D\u0435\u0437\u0430\u043F\u043D\u0430 \u0433\u043E\u0440\u0430",
+  "forest",
+  { kind: "zone", range: 25, school: "nature", cost: 48, cd: 34, area: { r: 8, dur: 8, every: 1, mult: 0.85, trees: 9, fx: { slow: [1.5, { speed: -0.6 }] } } },
+  "A forest bursts out of the ground for {dur} sec: {amult%} damage each second, and enemies can barely walk.",
+  "\u041E\u0442 \u0437\u0435\u043C\u044F\u0442\u0430 \u0438\u0437\u0441\u043A\u0430\u0447\u0430 \u0433\u043E\u0440\u0430 \u0437\u0430 {dur} \u0441\u0435\u043A: {amult%} \u0449\u0435\u0442\u0438 \u0432\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0435\u0434\u0432\u0430 \u0445\u043E\u0434\u044F\u0442."
+);
+A(
+  "healing_sap",
+  "Healing Sap",
+  "\u0426\u0435\u043B\u0435\u0431\u0435\u043D \u0441\u043E\u043A",
+  "droplets",
+  { kind: "heal", range: 25, heal: 0.26, school: "nature", cast: 1.4, cost: 24, cd: 4, self: { regen: [6, 0.06] } },
+  "Heals the selected player, or yourself, for {heal%} of maximum health and {regen%} more over {regen} sec.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438 \u043E\u0449\u0435 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+);
+A(
+  "plant_seed",
+  "Plant a Seed",
+  "\u041F\u043E\u0441\u0435\u0439 \u0441\u0435\u043C\u0435",
+  "plant-seed",
+  { kind: "zone", range: 24, school: "nature", cost: 20, cd: 5, area: { r: 4.5, dur: 15, every: 1, keep: 3, quiet: 1, seed: [2, 8], heal: 0.01, mult: 0.42, fx: { slow: [1.5, { speed: -0.4 }] } } },
+  "A seed blooms after 2 sec and heals allies within {r} m for {aheal%} each second. After 8 sec it grows wild: enemies take {amult%} damage each second and walk slower. Three can grow at once.",
+  "\u0421\u0435\u043C\u0435\u0442\u043E \u0440\u0430\u0437\u0446\u044A\u0444\u0432\u0430 \u0441\u043B\u0435\u0434 2 \u0441\u0435\u043A \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u0441 {aheal%} \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0421\u043B\u0435\u0434 8 \u0441\u0435\u043A \u0438\u0437\u0431\u0443\u044F\u0432\u0430: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0438 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u041C\u043E\u0436\u0435 \u0434\u0430 \u0440\u0430\u0441\u0442\u0430\u0442 \u0442\u0440\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436."
+);
+A(
+  "mossbed",
+  "Moss Bed",
+  "\u041C\u044A\u0445\u043E\u0432\u0430 \u043F\u043E\u0441\u0442\u0435\u043B\u044F",
+  "curled-leaf",
+  { kind: "heal", range: 25, school: "nature", cost: 20, cd: 9, self: { regen: [12, 0.28] } },
+  "The selected player, or you, regains {regen%} health over {regen} sec.",
+  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 {regen%} \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 {regen} \u0441\u0435\u043A."
+);
+A(
+  "root_walk",
+  "Root Walk",
+  "\u041F\u0440\u0435\u0437 \u043A\u043E\u0440\u0435\u043D\u0438\u0442\u0435",
+  "root-tip",
+  { kind: "blink", dist: 14, burst: [5, 1.1], school: "nature", cost: 20, cd: 18, fx: { root: [2] } },
+  "You sink into the ground and come up {dist} m ahead. Roots hold everyone around the place you left for {root} sec.",
+  "\u041F\u043E\u0442\u044A\u0432\u0430\u0448 \u0432 \u0437\u0435\u043C\u044F\u0442\u0430 \u0438 \u0438\u0437\u043B\u0438\u0437\u0430\u0448 {dist} \u043C \u043D\u0430\u043F\u0440\u0435\u0434. \u041A\u043E\u0440\u0435\u043D\u0438 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u0432\u0430\u0442 \u0437\u0430 {root} \u0441\u0435\u043A \u0432\u0441\u0438\u0447\u043A\u0438 \u043E\u043A\u043E\u043B\u043E \u043C\u044F\u0441\u0442\u043E\u0442\u043E, \u043E\u0442 \u043A\u043E\u0435\u0442\u043E \u0442\u0440\u044A\u0433\u043D\u0430."
+);
+A(
+  "old_oak",
+  "The Old Oak",
+  "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0434\u044A\u0431",
+  "oak",
+  { kind: "zone", own: 1, school: "nature", cost: 32, cd: 30, area: { r: 10, dur: 15, every: 1, totem: 1, tree: 1, quiet: 1, heal: 0.014, ally: { shield: [1.6, { taken: -0.1 }] } } },
+  "An oak grows beside you for {dur} sec. Allies within {r} m take {shield.taken} less damage and regain {aheal%} health each second. Your sap rises faster next to it.",
+  "\u0414\u043E \u0442\u0435\u0431 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0431 \u0437\u0430 {dur} \u0441\u0435\u043A. \u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0414\u043E \u043D\u0435\u0433\u043E \u0441\u043E\u043A\u044A\u0442 \u0442\u0438 \u0440\u0430\u0441\u0442\u0435 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+);
+A(
+  "walking_saplings",
+  "Walking Saplings",
+  "\u0425\u043E\u0434\u0435\u0449\u0438 \u0444\u0438\u0434\u0430\u043D\u043A\u0438",
+  "sprout",
+  { kind: "summon", school: "nature", cost: 36, cd: 60, summon: { type: "sapling", n: 3, dur: 16, mult: 0.32 } },
+  "Three saplings pull up their roots and fight beside you for 16 sec.",
+  "\u0422\u0440\u0438 \u0444\u0438\u0434\u0430\u043D\u043A\u0438 \u0432\u0430\u0434\u044F\u0442 \u043A\u043E\u0440\u0435\u043D\u0438\u0442\u0435 \u0441\u0438 \u0438 \u0441\u0435 \u0431\u0438\u044F\u0442 \u0434\u043E \u0442\u0435\u0431 16 \u0441\u0435\u043A."
+);
+A(
+  "whole_forest",
+  "The Whole Forest",
+  "\u0426\u044F\u043B\u0430\u0442\u0430 \u0433\u043E\u0440\u0430",
+  "three-leaves",
+  { kind: "zone", own: 1, school: "nature", cost: 50, cd: 75, area: { r: 11, dur: 10, every: 1, heal: 0.028, mult: 0.55, trees: 12, fx: { slow: [1.5, { speed: -0.4 }] } } },
+  "The forest answers for {dur} sec: allies within {r} m regain {aheal%} health each second, enemies take {amult%} damage and walk slower.",
+  "\u0413\u043E\u0440\u0430\u0442\u0430 \u043E\u0442\u0433\u043E\u0432\u0430\u0440\u044F \u0437\u0430 {dur} \u0441\u0435\u043A: \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 {amult%} \u0449\u0435\u0442\u0438 \u0438 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E."
+);
+A(
+  "golden_acorn",
+  "Golden Acorn",
+  "\u0417\u043B\u0430\u0442\u0435\u043D \u0436\u044A\u043B\u044A\u0434",
+  "acorn",
+  { kind: "heal", range: 28, heal: 0.24, chain: 2, jump: 12, fall: 0.75, school: "nature", cast: 1.3, cost: 32, cd: 7 },
+  "Heals for {heal%} and rolls on to {chain} more allies.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 {heal%} \u0438 \u0441\u0435 \u0442\u044A\u0440\u043A\u0443\u043B\u0432\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438."
+);
+A(
+  "seed_rain",
+  "Handful of Seeds",
+  "\u0428\u0435\u043F\u0430 \u0441\u0435\u043C\u0435\u043D\u0430",
+  "seedling",
+  { kind: "sow", range: 24, n: 3, school: "nature", cost: 32, cd: 20 },
+  "Throw a handful: {n} seeds sprout at once around the chosen place.",
+  "\u0425\u0432\u044A\u0440\u043B\u044F\u0448 \u0448\u0435\u043F\u0430: \u043E\u043A\u043E\u043B\u043E \u0438\u0437\u0431\u0440\u0430\u043D\u043E\u0442\u043E \u043C\u044F\u0441\u0442\u043E \u043F\u043E\u043D\u0438\u043A\u0432\u0430\u0442 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436 {n} \u0441\u0435\u043C\u0435\u043D\u0430."
+);
+A(
+  "green_breath",
+  "Green Breath",
+  "\u0417\u0435\u043B\u0435\u043D \u0434\u044A\u0445",
+  "zigzag-leaf",
+  { kind: "heal", own: 1, party: 20, heal: 0.11, school: "nature", cost: 38, cd: 24, self: { regen: [8, 0.12] } },
+  "You and all allies within {party} m regain {heal%} health at once and {regen%} more over {regen} sec.",
+  "\u0422\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 \u0432\u0435\u0434\u043D\u0430\u0433\u0430 {heal%} \u0436\u0438\u0432\u043E\u0442 \u0438 \u043E\u0449\u0435 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+);
+A(
+  "from_the_root",
+  "From the Root",
+  "\u041E\u0442 \u043A\u043E\u0440\u0435\u043D\u0430",
+  "tree-growth",
+  { kind: "raise", range: 30, raise: 0.5, cast: 2.6, school: "nature", cost: 50, cd: 130 },
+  "A tree grows over a fallen player, and they step out of it alive, with {raise%} health.",
+  "\u041D\u0430\u0434 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0440\u0432\u043E \u0438 \u0442\u043E\u0439 \u0438\u0437\u043B\u0438\u0437\u0430 \u043E\u0442 \u043D\u0435\u0433\u043E \u0436\u0438\u0432, \u0441 {raise%} \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "bristle",
+  "Bristle",
+  "\u041D\u0430\u0441\u0442\u0440\u044A\u0445\u0432\u0430\u043D\u0435",
+  "spiked-shell",
+  { kind: "buff", school: "nature", cost: 16, cd: 18, taunt: 10, self: { thorns: [9, { thorns: 0.45 }], shield: [9, { taken: -0.2 }] } },
+  "For {thorns} sec you take {shield.taken} less damage and everyone who strikes you takes {thorns.thorns} more in return. Nearby enemies turn to you.",
+  "{thorns} \u0441\u0435\u043A \u043F\u043E\u0435\u043C\u0430\u0448 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438, \u0430 \u043A\u043E\u0439\u0442\u043E \u0442\u0435 \u0443\u0434\u0430\u0440\u0438, \u043F\u043E\u0435\u043C\u0430 \u0432 \u0437\u0430\u043C\u044F\u043D\u0430 \u043E\u0449\u0435 {thorns.thorns}. \u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u0442\u0435\u0431."
+);
+A(
+  "bramble_lash",
+  "Bramble Lash",
+  "\u041A\u044A\u043F\u0438\u043D\u043E\u0432 \u043A\u0430\u043C\u0448\u0438\u043A",
+  "vine-whip",
+  { kind: "hit", range: 18, mult: 1.3, yank: 1, taunt: 6, school: "nature", cost: 18, cd: 9, fx: { weak: [6] } },
+  "A bramble pulls the target to you for {mult%} damage and weakens it for {weak} sec. Bosses cannot be pulled.",
+  "\u041A\u044A\u043F\u0438\u043D\u0430 \u0434\u044A\u0440\u043F\u0430 \u0446\u0435\u043B\u0442\u0430 \u0434\u043E \u0442\u0435\u0431, \u043D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u0438 \u044F \u043E\u0442\u0441\u043B\u0430\u0431\u0432\u0430 \u0437\u0430 {weak} \u0441\u0435\u043A. \u0411\u043E\u0441\u043E\u0432\u0435\u0442\u0435 \u043D\u0435 \u0441\u0435 \u0434\u044A\u0440\u043F\u0430\u0442."
+);
+A(
+  "living_hedge",
+  "Living Hedge",
+  "\u0416\u0438\u0432 \u043F\u043B\u0435\u0442",
+  "vines",
+  { kind: "buff", school: "nature", cost: 30, cd: 28, party: 15, self: { ward: [12, 0.16], thorns: [12, { thorns: 0.15 }] } },
+  "Thorns grow around you and all allies within {party} m: absorb damage equal to {ward%} of health and prick whoever strikes.",
+  "\u041E\u043A\u043E\u043B\u043E \u0442\u0435\u0431 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430\u0442 \u0442\u0440\u044A\u043D\u0438: \u043F\u043E\u0435\u043C\u0430\u0442 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438 \u0431\u043E\u0434\u0430\u0442 \u043A\u043E\u0439\u0442\u043E \u0443\u0434\u0430\u0440\u0438."
+);
+A(
+  "heartwood",
+  "Heartwood",
+  "\u0421\u044A\u0440\u0446\u0435\u0432\u0438\u043D\u0430",
+  "trunk-mushroom",
+  { kind: "buff", school: "nature", cd: 105, free: 1, taunt: 15, self: { shield: [10, { taken: -0.45 }], regen: [10, 0.35] } },
+  "You become as hard as the heart of an oak: for {shield} sec you take {shield.taken} less damage and regain {regen%} health. Enemies turn to you.",
+  "\u0421\u0442\u0430\u0432\u0430\u0448 \u0442\u0432\u044A\u0440\u0434 \u043A\u0430\u0442\u043E \u0441\u044A\u0440\u0446\u0435\u0432\u0438\u043D\u0430\u0442\u0430 \u043D\u0430 \u0434\u044A\u0431: {shield} \u0441\u0435\u043A \u043F\u043E\u0435\u043C\u0430\u0448 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0448 {regen%} \u0436\u0438\u0432\u043E\u0442. \u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u0442\u0435\u0431."
+);
+A(
+  "moon_petals",
+  "Moon Petals",
+  "\u041B\u0443\u043D\u043D\u0438 \u043B\u0438\u0441\u0442\u0435\u043D\u0446\u0430",
+  "lotus-flower",
+  { kind: "hit", range: 27, mult: 0.62, hits: 3, school: "holy", cost: 24, cd: 5, after: { thorn_shot: 1.15 } },
+  "Three petals of moonlight, {mult%} damage each.",
+  "\u0422\u0440\u0438 \u043B\u0438\u0441\u0442\u0435\u043D\u0446\u0430 \u043E\u0442 \u043B\u0443\u043D\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430, \u0432\u0441\u044F\u043A\u043E \u0437\u0430 {mult%} \u0449\u0435\u0442\u0438."
+);
+A(
+  "night_pollen",
+  "Night Pollen",
+  "\u041D\u043E\u0449\u0435\u043D \u043F\u0440\u0430\u0448\u0435\u0446",
+  "dandelion-flower",
+  { kind: "rain", range: 25, radius: 5, mult: 0.7, school: "nature", cost: 28, cd: 13, fx: { poison: [8, 1.1], blind: [3] } },
+  "Pollen covers everyone within {radius} m of the target: {mult%} damage, {poison%} more over {poison} sec, and blinded for {blind} sec.",
+  "\u041F\u0440\u0430\u0448\u0435\u0446 \u043F\u043E\u043A\u0440\u0438\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E {radius} \u043C \u043E\u0442 \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438, \u043E\u0449\u0435 {poison%} \u0437\u0430 {poison} \u0441\u0435\u043A \u0438 \u0437\u0430\u0441\u043B\u0435\u043F\u0435\u043D\u0438 \u0437\u0430 {blind} \u0441\u0435\u043A."
+);
+A(
+  "moonfall",
+  "Moonfall",
+  "\u041B\u0443\u043D\u043E\u043F\u0430\u0434",
+  "moon",
+  { kind: "rain", range: 27, radius: 6, mult: 2.5, school: "holy", cast: 1.5, cost: 34, cd: 12, after: { night_pollen: 1.2 } },
+  "A piece of moonlight falls on the target: {mult%} damage within {radius} m.",
+  "\u041F\u0430\u0440\u0447\u0435 \u043B\u0443\u043D\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u043F\u0430\u0434\u0430 \u0432\u044A\u0440\u0445\u0443 \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438 \u0434\u043E {radius} \u043C."
+);
+A(
+  "midnight_bloom",
+  "Midnight Bloom",
+  "\u041F\u043E\u043B\u0443\u043D\u043E\u0449\u0435\u043D \u0446\u0432\u044F\u0442",
+  "evil-moon",
+  { kind: "buff", school: "holy", cost: 10, cd: 75, self: { midnight: [14, { midnight: 1 }], fury: [14, { dealt: 0.12, haste: 0.2 }] } },
+  "For {midnight} sec it is night for you, even at noon. You also deal {fury.dealt} more damage and act {fury.haste} faster.",
+  "{midnight} \u0441\u0435\u043A \u0437\u0430 \u0442\u0435\u0431 \u0435 \u043D\u043E\u0449, \u0434\u043E\u0440\u0438 \u043F\u043E \u043E\u0431\u0435\u0434. \u041D\u0430\u043D\u0430\u0441\u044F\u0448 \u0438 \u0441 {fury.dealt} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0430\u0448 \u0441 {fury.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+);
+A(
   "rake",
   "Rake",
   "\u041D\u043E\u043A\u0442\u0435\u0441\u0442\u0430 \u0440\u0430\u043D\u0430",
@@ -7451,6 +8422,8 @@ var SET = {
   night_double: { icon: "two-shadows", kind: "buff", school: "shadow", self: { echo: [10, 0.5] } },
   viper_dance: { icon: "snake-bite", kind: "hit", range: 14, mult: 1.6, chain: 4, jump: 9, fall: 1, school: "nature", fx: { poison: [8, 1.2] } },
   storm_totem: { icon: "totem-mask", kind: "zone", own: 1, school: "storm", area: { r: 11, dur: 12, every: 1, mult: 0.9, one: 1, totem: 1 } },
+  grove_heart: { icon: "solid-leaf", kind: "zone", own: 1, school: "nature", area: { r: 9, dur: 8, every: 1, heal: 0.045 } },
+  root_quake: { icon: "plant-roots", kind: "aoe", radius: 9, mult: 2.8, school: "nature", fx: { root: [2.5] } },
   ancestor_call: { icon: "heart-wings", kind: "heal", own: 1, school: "nature", heal: 0.4, party: 10 }
 };
 for (const [id, o] of Object.entries(SET)) ABILITIES[id] = { id, school: "phys", cost: 0, lvl: 1, set: 1, ...SET_SPELLS[id], ...o };
@@ -7467,6 +8440,7 @@ var WEAPON_ABILITIES = {
   froststaff: ["ice_shard", "frozen_breath", "glacial_spike", "blizzard", "ice_barrier", "absolute_zero"],
   stormstaff: ["lightning_bolt", "chain_lightning", "rain_cloud", "static_field", "thunderstep", "tempest"],
   waterstaff: ["water_bolt", "tidal_wave", "healing_spring", "geyser", "water_bubble", "maelstrom"],
+  livestaff: ["thorn_shot", "grasping_roots", "full_bloom", "autumn_wind", "bark_skin", "sudden_forest"],
   airstaff: ["wind_blade", "gust", "sky_lance", "cyclone", "tailwind", "hurricane"],
   wolf: ["rake", "pounce", "frenzy"],
   bear: ["maul", "paw_swipe", "bear_roar"]
@@ -7476,13 +8450,13 @@ var SPELL_AT = [1, 4, 8, 13, 19, 26, 34];
 var SPELL_PRICE = [0, 60, 250, 900, 2500, 7e3, 18e3];
 var spellsOf = (cls, sub) => CLASSES[cls].spells.map((id, i) => SUBCLASSES[sub]?.swap[SPELL_AT[i]] ?? id);
 for (const [weapon, list3] of Object.entries(WEAPON_ABILITIES)) list3.forEach((id, i) => Object.assign(ABILITIES[id], { weapon, skill: weapon in { wolf: 1, bear: 1 } ? 0 : SKILL_AT[i] }));
-for (const [cls, k] of Object.entries(CLASSES)) for (const sub of [null, k.sub]) spellsOf(cls, sub).forEach((id, i) => Object.assign(ABILITIES[id], { cls, lvl: SPELL_AT[i], price: SPELL_PRICE[i] }));
+for (const [cls, k] of Object.entries(CLASSES)) for (const sub of [null, ...subsOf(cls)]) spellsOf(cls, sub).forEach((id, i) => Object.assign(ABILITIES[id], { cls, lvl: SPELL_AT[i], price: SPELL_PRICE[i] }));
 var CHAIN = [(n, p2) => ` Within 4 sec after ${n}: +${p2}% damage.`, (n, p2) => ` \u0414\u043E 4 \u0441\u0435\u043A \u0441\u043B\u0435\u0434 \u201E${n}\u201C: +${p2}% \u0449\u0435\u0442\u0438.`];
 var nice = (n, i) => i ? String(+n.toFixed(2)).replace(".", ",") : String(+n.toFixed(2));
 for (const a2 of Object.values(ABILITIES)) {
-  const all = { ...a2.area, amult: a2.area?.mult, aheal: a2.area?.heal, ...a2 }, fx = { ...a2.area?.fx, ...a2.area?.ally, ...a2.fx, ...a2.self };
+  const all2 = { ...a2.area, amult: a2.area?.mult, aheal: a2.area?.heal, ...a2 }, fx = { ...a2.area?.fx, ...a2.area?.ally, ...a2.fx, ...a2.self };
   a2.desc = a2.desc.map((t, i) => t.replace(/\{(\w+)(%|\.\w+)?\}/g, (_, k, more) => {
-    const e = fx[k], v = more === "%" ? e ? e[1] : all[k] : more ? e[1][more.slice(1)] : e ? e[0] : all[k];
+    const e = fx[k], v = more === "%" ? e ? e[1] : all2[k] : more ? e[1][more.slice(1)] : e ? e[0] : all2[k];
     return more ? nice(Math.abs(v) * 100, i) + "%" : nice(v, i);
   }) + Object.entries(a2.after ?? {}).map(([id, m3]) => CHAIN[i](ABILITIES[id].name[i], Math.round(m3 * 100 - 100))).join(""));
 }
@@ -7514,6 +8488,8 @@ var BUFF_STATS = {
   echo: ["Echoed damage", "\u041F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438 \u0449\u0435\u0442\u0438"],
   surge: ["Instant spells", "\u041C\u0438\u0433\u043D\u043E\u0432\u0435\u043D\u0438 \u043C\u0430\u0433\u0438\u0438"],
   stealth: ["Unseen", "\u041D\u0435\u0432\u0438\u0434\u0438\u043C"],
+  defy: ["Cannot fall", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u0430\u0434\u043D\u0435"],
+  guard: ["The next blow goes back", "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0443\u0434\u0430\u0440 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430"],
   immune: ["Immune", "\u041D\u0435\u0443\u044F\u0437\u0432\u0438\u043C"],
   breath: ["Seconds of breath underwater", "\u0421\u0435\u043A\u0443\u043D\u0434\u0438 \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430"],
   ghosts: ["Hallucinations", "\u0425\u0430\u043B\u044E\u0446\u0438\u043D\u0430\u0446\u0438\u0438"],
@@ -7629,6 +8605,32 @@ var TREE = {
       ["p_plague", "Weak Spot", "\u0421\u043B\u0430\u0431\u043E \u043C\u044F\u0441\u0442\u043E", "death-skull", { ab: { id: ["heartseeker", "eviscerate"], crit: 0.15 } }]
     ]]
   ],
+  druid: [
+    [["The Wild", "\u0414\u0438\u0432\u043E\u0442\u043E"], [
+      ["d_nature", "Green Fingers", "\u0417\u0435\u043B\u0435\u043D\u0438 \u043F\u0440\u044A\u0441\u0442\u0438", "three-leaves", { ab: { school: "nature", who: ["Nature spells", "\u041C\u0430\u0433\u0438\u0438\u0442\u0435 \u043E\u0442 \u043F\u0440\u0438\u0440\u043E\u0434\u0430"], mult: 0.02 } }],
+      ["d_wind", "Rustling Leaves", "\u0428\u0443\u043C\u043E\u043B\u0435\u043D\u0435", "falling-leaf", { s: { haste: 0.01 } }],
+      ["d_roots", "Deep Roots", "\u0414\u044A\u043B\u0431\u043E\u043A\u0438 \u043A\u043E\u0440\u0435\u043D\u0438", "tree-roots", { ab: { id: ["grasping_roots", "root_walk"], dur: 0.12 } }],
+      ["d_sharp", "Sharp Thorns", "\u041E\u0441\u0442\u0440\u0438 \u0442\u0440\u044A\u043D\u0438", "thorny-vine", { s: { crit: 0.015 } }],
+      ["d_spring", "Rising Sap", "\u041F\u0440\u043E\u043B\u0435\u0442\u0435\u043D \u0441\u043E\u043A", "droplets", { proc: { on: "crit", res: 3 } }],
+      ["d_forest", "No Way Through", "\u041D\u044F\u043C\u0430 \u043F\u044A\u0442", "forest", { ab: { id: "sudden_forest", cd: -8, mult: 0.15 } }]
+    ]],
+    [["Bark", "\u041A\u043E\u0440\u0430\u0442\u0430"], [
+      ["d_rings", "Many Rings", "\u041C\u043D\u043E\u0433\u043E \u043F\u0440\u044A\u0441\u0442\u0435\u043D\u0438", "trunk-mushroom", { s: { hp: 0.02 } }],
+      ["d_mace", "Cudgel", "\u041A\u0440\u0438\u0432\u0430\u043A", "spiked-mace", { ab: { weapon: "mace", who: ["Mace abilities", "\u0423\u043C\u0435\u043D\u0438\u044F\u0442\u0430 \u0441 \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D"], mult: 0.02 } }],
+      ["d_bark", "Thick Bark", "\u0414\u0435\u0431\u0435\u043B\u0430 \u043A\u043E\u0440\u0430", "tree-face", { ab: { id: "bark_skin", heal: 0.08 } }],
+      ["d_skin", "Weathered", "\u041E\u0431\u0440\u0443\u043B\u0435\u043D\u0430 \u043A\u043E\u0436\u0430", "leather-armor", { s: { armorPct: 0.06 } }],
+      ["d_walk", "Short Cut", "\u041F\u0440\u044F\u043A \u043F\u044A\u0442", "root-tip", { ab: { id: "root_walk", cd: -1.5 } }],
+      ["d_stand", "Stand Like an Oak", "\u0421\u0442\u043E\u0439 \u043A\u0430\u0442\u043E \u0434\u044A\u0431", "oak", { s: { taken: -0.08 } }]
+    ]],
+    [["Sap", "\u0421\u043E\u043A\u044A\u0442"], [
+      ["d_heal", "Sweet Sap", "\u0421\u043B\u0430\u0434\u044A\u043A \u0441\u043E\u043A", "honeypot", { s: { heal: 0.03 } }],
+      ["d_flow", "Strong Flow", "\u0421\u0438\u043B\u043D\u043E \u0442\u0435\u0447\u0435\u043D\u0438\u0435", "sprout", { s: { resRegen: 0.04 } }],
+      ["d_quick", "Quick Drops", "\u0411\u044A\u0440\u0437\u0438 \u043A\u0430\u043F\u043A\u0438", "water-drop", { ab: { id: "healing_sap", cast: -0.08 } }],
+      ["d_seed", "Good Soil", "\u0414\u043E\u0431\u0440\u0430 \u043F\u043E\u0447\u0432\u0430", "plant-seed", { ab: { id: "plant_seed", heal: 0.08, mult: 0.05 } }],
+      ["d_shade", "Wide Shade", "\u0428\u0438\u0440\u043E\u043A\u0430 \u0441\u044F\u043D\u043A\u0430", "oak-leaf", { ab: { id: "old_oak", dur: 0.12 } }],
+      ["d_again", "New Shoot", "\u041D\u043E\u0432 \u0444\u0438\u043B\u0438\u0437", "seedling", { proc: { on: "low", heal: 0.3, cd: 120 } }]
+    ]]
+  ],
   shaman: [
     [["Storm", "\u0411\u0443\u0440\u044F"], [
       ["h_storm", "Storm's Fury", "\u042F\u0440\u043E\u0441\u0442 \u043D\u0430 \u0431\u0443\u0440\u044F\u0442\u0430", "lightning-storm", { ab: { school: "storm", who: ["Storm spells", "\u041C\u0430\u0433\u0438\u0438\u0442\u0435 \u043E\u0442 \u0431\u0443\u0440\u044F"], mult: 0.025 } }],
@@ -7696,6 +8698,110 @@ var SUB = {
     ["f_howl", "Echoing Howl", "\u0414\u044A\u043B\u044A\u0433 \u0432\u043E\u0439", "wolf-howl", { ab: { id: "blood_howl", cd: -5 } }],
     ["f_blood", "Wild Blood", "\u0414\u0438\u0432\u0430 \u043A\u0440\u044A\u0432", "werewolf", { s: { hp: 0.02, crit: 0.01 } }],
     ["f_moon", "Blood Moon", "\u041A\u044A\u0440\u0432\u0430\u0432\u0430 \u043B\u0443\u043D\u0430", "evil-moon", { ab: { id: ["rake", "frenzy", "maul", "savage_bite"], mult: 0.15 } }]
+  ]],
+  emberblood: [["Live Coals", "\u0416\u0438\u0432\u0438 \u0432\u044A\u0433\u043B\u0435\u043D\u0438"], [
+    ["eb_heat", "Rising Heat", "\u041D\u0430\u0434\u0438\u0433\u0430\u0449 \u0441\u0435 \u0436\u0430\u0440", "flame", { s: { dealt: 0.01 } }],
+    ["eb_scars", "Old Scars", "\u0421\u0442\u0430\u0440\u0438 \u0431\u0435\u043B\u0435\u0437\u0438", "ragged-wound", { s: { hp: 0.02 } }],
+    ["eb_twin", "Thirsty Blades", "\u0416\u0430\u0434\u043D\u0438 \u043E\u0441\u0442\u0440\u0438\u0435\u0442\u0430", "crossed-slashes", { ab: { id: "twin_rend", mult: 0.04, leech: 0.04 } }],
+    ["eb_price", "Cheap Blood", "\u0415\u0432\u0442\u0438\u043D\u0430 \u043A\u0440\u044A\u0432", "cut-palm", { ab: { id: "blood_price", cd: -2 } }],
+    ["eb_whirl", "Red Circle", "\u0427\u0435\u0440\u0432\u0435\u043D \u043A\u0440\u044A\u0433", "spinning-sword", { ab: { id: "crimson_whirl", cd: -1, mult: 0.05 } }],
+    ["eb_last", "Last Ember", "\u041F\u043E\u0441\u043B\u0435\u0434\u0435\u043D \u0432\u044A\u0433\u043B\u0435\u043D", "burning-eye", { proc: { on: "low", heal: 0.15, self: { fury: [8, { haste: 0.2 }] }, cd: 90 } }]
+  ]],
+  farglint: [["Held Breath", "\u0421\u043F\u0440\u044F\u043D \u0434\u044A\u0445"], [
+    ["fg_eye", "Clear Eye", "\u0411\u0438\u0441\u0442\u0440\u043E \u043E\u043A\u043E", "on-sight", { s: { crit: 0.01 } }],
+    ["fg_calm", "Calm Heart", "\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u043E \u0441\u044A\u0440\u0446\u0435", "heart-beats", { s: { critDmg: 0.03 } }],
+    ["fg_aim", "Practised Aim", "\u041E\u043F\u0438\u0442\u0435\u043D \u043F\u0440\u0438\u0446\u0435\u043B", "eye-target", { ab: { id: "take_aim", cd: -1.5 } }],
+    ["fg_pierce", "Heavy Arrowheads", "\u0422\u0435\u0436\u043A\u0438 \u0432\u044A\u0440\u0445\u043E\u0432\u0435", "heavy-arrow", { ab: { id: "piercing_shot", mult: 0.06 } }],
+    ["fg_cover", "Good Cover", "\u0414\u043E\u0431\u0440\u043E \u043F\u0440\u0438\u043A\u0440\u0438\u0442\u0438\u0435", "hidden", { ab: { id: "in_cover", cd: -4 } }],
+    ["fg_breath", "The Second Breath", "\u0412\u0442\u043E\u0440\u0438\u044F\u0442 \u0434\u044A\u0445", "crosshair", { ab: { id: "one_breath", mult: 0.15, cd: -5 } }]
+  ]],
+  hourthief: [["Stolen Sand", "\u041A\u0440\u0430\u0434\u0435\u043D \u043F\u044F\u0441\u044A\u043A"], [
+    ["ht_sand", "Quick Sand", "\u0411\u044A\u0440\u0437 \u043F\u044F\u0441\u044A\u043A", "hourglass", { s: { haste: 0.01 } }],
+    ["ht_gift", "Given Time", "\u041F\u043E\u0434\u0430\u0440\u0435\u043D\u043E \u0432\u0440\u0435\u043C\u0435", "extra-time", { s: { heal: 0.03 } }],
+    ["ht_steal", "Long Fingers", "\u0414\u044A\u043B\u0433\u0438 \u043F\u0440\u044A\u0441\u0442\u0438", "sands-of-time", { ab: { id: "stolen_moment", dur: 0.1, cd: -0.6 } }],
+    ["ht_ago", "Good Memory", "\u0414\u043E\u0431\u0440\u0430 \u043F\u0430\u043C\u0435\u0442", "backward-time", { ab: { id: "moment_ago", cd: -1.2 } }],
+    ["ht_echo", "Double Echo", "\u0414\u0432\u043E\u0439\u043D\u043E \u0435\u0445\u043E", "echo-ripples", { ab: { id: "time_echo", cd: -1.2 } }],
+    ["ht_hour", "The Long Hour", "\u0414\u044A\u043B\u0433\u0438\u044F\u0442 \u0447\u0430\u0441", "time-trap", { ab: { id: "still_hour", cd: -10, radius: 2 } }]
+  ]],
+  sparkedge: [["Flint and Steel", "\u041A\u0440\u0435\u043C\u044A\u043A \u0438 \u0441\u0442\u043E\u043C\u0430\u043D\u0430"], [
+    ["se_wrist", "Loose Wrist", "\u041B\u0435\u043A\u0430 \u043A\u0438\u0442\u043A\u0430", "sword-clash", { s: { parry: 8e-3 } }],
+    ["se_blade", "Keen Edge", "\u041D\u0430\u0442\u043E\u0447\u0435\u043D\u043E \u043E\u0441\u0442\u0440\u0438\u0435", "saber-slash", { s: { dealt: 8e-3 } }],
+    ["se_deflect", "Right Moment", "\u0422\u043E\u0447\u043D\u0438\u044F\u0442 \u043C\u0438\u0433", "shield-bounces", { ab: { id: "deflect", cd: -0.5 } }],
+    ["se_spark", "Shower of Sparks", "\u0414\u044A\u0436\u0434 \u043E\u0442 \u0438\u0441\u043A\u0440\u0438", "lightning-slashes", { ab: { id: "struck_spark", mult: 0.06 } }],
+    ["se_come", "Long Reach", "\u0414\u044A\u043B\u0433\u0430 \u0440\u044A\u043A\u0430", "grapple", { ab: { id: "come_here", cd: -2 } }],
+    ["se_dance", "Last Dance", "\u041F\u043E\u0441\u043B\u0435\u0434\u0435\u043D \u0442\u0430\u043D\u0446", "dervish-swords", { ab: { id: "edge_dance", cd: -10 } }]
+  ]],
+  bannerheart: [["The Colors", "\u0417\u043D\u0430\u043C\u0435\u0442\u043E"], [
+    ["bh_pole", "Oak Pole", "\u0414\u044A\u0431\u043E\u0432 \u043F\u0440\u044A\u0442", "tower-flag", { s: { hp: 0.02 } }],
+    ["bh_voice", "Carrying Voice", "\u0421\u0438\u043B\u0435\u043D \u0433\u043B\u0430\u0441", "mighty-horn", { s: { resRegen: 0.05 } }],
+    ["bh_war", "Tall Banner", "\u0412\u0438\u0441\u043E\u043A \u0441\u0442\u044F\u0433", "knight-banner", { ab: { id: ["war_banner", "stone_banner"], radius: 1, dur: 0.05 } }],
+    ["bh_step", "In Step", "\u0412 \u043A\u0440\u0430\u043A", "meeple-army", { s: { armorPct: 0.04 } }],
+    ["bh_call", "Quick Muster", "\u0411\u044A\u0440\u0437 \u0441\u0431\u043E\u0440", "rally-the-troops", { ab: { id: "muster", cd: -2 } }],
+    ["bh_last", "To the Last", "\u0414\u043E \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F", "roman-shield", { ab: { id: "last_formation", cd: -30 } }]
+  ]],
+  snarewright: [["The Web", "\u041C\u0440\u0435\u0436\u0430\u0442\u0430"], [
+    ["sw_rope", "Good Rope", "\u0417\u0434\u0440\u0430\u0432\u043E \u0432\u044A\u0436\u0435", "rope-coil", { s: { dealt: 0.01 } }],
+    ["sw_net", "Wide Net", "\u0428\u0438\u0440\u043E\u043A\u0430 \u043C\u0440\u0435\u0436\u0430", "fishing-net", { ab: { id: "thrown_net", cd: -0.8 } }],
+    ["sw_barbs", "Sharp Barbs", "\u041E\u0441\u0442\u0440\u0438 \u0448\u0438\u043F\u043E\u0432\u0435", "spikes", { ab: { id: "barbs", mult: 0.06 } }],
+    ["sw_quiet", "Patient Hands", "\u0422\u044A\u0440\u043F\u0435\u043B\u0438\u0432\u0438 \u0440\u044A\u0446\u0435", "mantrap", { s: { crit: 0.01 } }],
+    ["sw_bait", "Fresh Bait", "\u041F\u0440\u044F\u0441\u043D\u0430 \u0441\u0442\u0440\u044A\u0432", "fishing-lure", { ab: { id: "lure", cd: -2, radius: 0.5 } }],
+    ["sw_all", "Everything at Once", "\u0412\u0441\u0438\u0447\u043A\u043E \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436", "mine-explosion", { ab: { id: "chain_burst", cd: -8, mult: 0.15 } }]
+  ]],
+  twinrune: [["Between Elements", "\u041C\u0435\u0436\u0434\u0443 \u0441\u0442\u0438\u0445\u0438\u0438\u0442\u0435"], [
+    ["tw_ink", "Two Inks", "\u0414\u0432\u0435 \u043C\u0430\u0441\u0442\u0438\u043B\u0430", "rune-sword", { s: { dealt: 0.01 } }],
+    ["tw_mind", "Split Mind", "\u0414\u0432\u0435 \u043C\u0438\u0441\u043B\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436", "triple-yin", { s: { haste: 0.01 } }],
+    ["tw_merge", "Clean Merge", "\u0427\u0438\u0441\u0442\u043E \u0441\u043B\u0438\u0432\u0430\u043D\u0435", "magic-swirl", { ab: { id: "merge_runes", cd: -0.5, mult: 0.03 } }],
+    ["tw_steam", "Thick Steam", "\u0413\u044A\u0441\u0442\u0430 \u043F\u0430\u0440\u0430", "steam", { ab: { id: "steam_veil", cd: -2 } }],
+    ["tw_hail", "Heavy Hail", "\u0415\u0434\u0440\u0430 \u0433\u0440\u0430\u0434\u0443\u0448\u043A\u0430", "ice-cubes", { ab: { id: "hailfall", mult: 0.05 } }],
+    ["tw_five", "The Sixth Line", "\u0428\u0435\u0441\u0442\u0430\u0442\u0430 \u0447\u0435\u0440\u0442\u0430", "pentarrows-tornado", { ab: { id: "five_runes", cd: -8, mult: 0.15 } }]
+  ]],
+  bitterhand: [["Bitter Craft", "\u0413\u043E\u0440\u0447\u0438\u0432 \u0437\u0430\u043D\u0430\u044F\u0442"], [
+    ["bt_taste", "Used to the Taste", "\u0421\u0432\u0438\u043A\u043D\u0430\u043B\u043E \u043D\u0435\u0431\u0446\u0435", "round-potion", { s: { hp: 0.02 } }],
+    ["bt_tip", "Dirty Tips", "\u041C\u0440\u044A\u0441\u043D\u0438 \u0432\u044A\u0440\u0445\u043E\u0432\u0435", "dart", { ab: { id: "rot_dart", dur: 0.04, mult: 0.03 } }],
+    ["bt_cloud", "Thick Cloud", "\u0413\u044A\u0441\u0442 \u043E\u0431\u043B\u0430\u043A", "poison-gas", { ab: { id: "plague_cloud", radius: 0.4, cd: -1 } }],
+    ["bt_blade", "Slow Death", "\u0411\u0430\u0432\u043D\u0430 \u0441\u043C\u044A\u0440\u0442", "vile-fluid", { s: { dealt: 0.01 } }],
+    ["bt_sip", "One More Sip", "\u041E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0433\u043B\u044A\u0442\u043A\u0430", "potion-ball", { ab: { id: "bitter_sip", cd: -2 } }],
+    ["bt_end", "The Dose", "\u0414\u043E\u0437\u0430\u0442\u0430", "vomiting", { ab: { id: "poison_burst", cd: -2, mult: 0.12 } }]
+  ]],
+  thunderherd: [["Open Sky", "\u041E\u0442\u043A\u0440\u0438\u0442\u043E \u043D\u0435\u0431\u0435"], [
+    ["th_hair", "Hair on End", "\u041D\u0430\u0441\u0442\u0440\u044A\u0445\u043D\u0430\u043B\u0430 \u043A\u043E\u0441\u0430", "electric", { s: { crit: 0.01 } }],
+    ["th_hooves", "Hoofbeat", "\u0422\u0440\u043E\u043F\u043E\u0442", "bull-horns", { s: { haste: 0.01 } }],
+    ["th_charge", "Strong Charge", "\u0421\u0438\u043B\u0435\u043D \u0437\u0430\u0440\u044F\u0434", "lightning-helix", { ab: { id: "static_charge", mult: 0.04, cd: -0.2 } }],
+    ["th_leap", "Restless Bolt", "\u041D\u0435\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0430 \u043C\u044A\u043B\u043D\u0438\u044F", "lightning-arc", { ab: { id: "leaping_bolt", mult: 0.04, cd: -0.3 } }],
+    ["th_eye", "Open Eye", "\u041E\u0442\u0432\u043E\u0440\u0435\u043D\u043E \u043E\u043A\u043E", "beast-eye", { ab: { id: "storm_eye", cd: -1.5, radius: 0.4 } }],
+    ["th_herd", "The Lead Bull", "\u0412\u043E\u0434\u0430\u0447\u044A\u0442", "charging-bull", { ab: { id: "thunder_herd", mult: 0.2, cd: -5 } }]
+  ]],
+  seedbearer: [["The Garden", "\u0413\u0440\u0430\u0434\u0438\u043D\u0430\u0442\u0430"], [
+    ["sb_sow", "Generous Hand", "\u0429\u0435\u0434\u0440\u0430 \u0440\u044A\u043A\u0430", "plant-seed", { s: { heal: 0.02 } }],
+    ["sb_rain", "Soft Rain", "\u041C\u0435\u043A \u0434\u044A\u0436\u0434", "droplets", { s: { resRegen: 0.04 } }],
+    ["sb_acorn", "Rolling Acorn", "\u0422\u044A\u0440\u043A\u0443\u043B\u043D\u0430\u0442 \u0436\u044A\u043B\u044A\u0434", "acorn", { ab: { id: "golden_acorn", heal: 0.06 } }],
+    ["sb_hand", "Full Pockets", "\u041F\u044A\u043B\u043D\u0438 \u0434\u0436\u043E\u0431\u043E\u0432\u0435", "seedling", { ab: { id: "seed_rain", cd: -2 } }],
+    ["sb_breath", "Deep Breath", "\u0414\u044A\u043B\u0431\u043E\u043A \u0434\u044A\u0445", "zigzag-leaf", { ab: { id: "green_breath", heal: 0.1 } }],
+    ["sb_root", "Roots Remember", "\u041A\u043E\u0440\u0435\u043D\u0438\u0442\u0435 \u043F\u043E\u043C\u043D\u044F\u0442", "tree-growth", { ab: { id: "from_the_root", cd: -40, cast: -0.3 } }]
+  ]],
+  thornhide: [["Thorns", "\u0422\u0440\u044A\u043D\u0438\u0442\u0435"], [
+    ["td_thick", "Old Growth", "\u0421\u0442\u0430\u0440\u0430 \u0433\u043E\u0440\u0430", "oak", { s: { hp: 0.02 } }],
+    ["td_prick", "Longer Thorns", "\u041F\u043E-\u0434\u044A\u043B\u0433\u0438 \u0442\u0440\u044A\u043D\u0438", "thorny-vine", { s: { thorns: 0.02 } }],
+    ["td_brist", "Always Ready", "\u0412\u0438\u043D\u0430\u0433\u0438 \u043D\u0430\u0449\u0440\u0435\u043A", "spiked-shell", { ab: { id: "bristle", cd: -1.5 } }],
+    ["td_lash", "Long Lash", "\u0414\u044A\u043B\u044A\u0433 \u043A\u0430\u043C\u0448\u0438\u043A", "vine-whip", { ab: { id: "bramble_lash", cd: -0.8, mult: 0.08 } }],
+    ["td_hedge", "Dense Hedge", "\u0413\u044A\u0441\u0442 \u043F\u043B\u0435\u0442", "vines", { ab: { id: "living_hedge", heal: 0.1 } }],
+    ["td_heart", "The Hundredth Ring", "\u0421\u0442\u043E\u0442\u043D\u0438\u044F\u0442 \u043F\u0440\u044A\u0441\u0442\u0435\u043D", "trunk-mushroom", { ab: { id: "heartwood", cd: -30 } }]
+  ]],
+  moonbloom: [["Moonlight", "\u041B\u0443\u043D\u043D\u0430\u0442\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430"], [
+    ["mb_pale", "Pale Light", "\u0411\u043B\u0435\u0434\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430", "moon", { s: { dealt: 0.01 } }],
+    ["mb_wake", "Awake at Night", "\u0411\u0443\u0434\u0435\u043D \u043D\u043E\u0449\u0435\u043C", "night-sky", { s: { haste: 0.01 } }],
+    ["mb_petal", "Sharp Petals", "\u041E\u0441\u0442\u0440\u0438 \u043B\u0438\u0441\u0442\u0435\u043D\u0446\u0430", "lotus-flower", { ab: { id: "moon_petals", mult: 0.04 } }],
+    ["mb_dust", "Clinging Dust", "\u041F\u043E\u043B\u0435\u043F\u043D\u0430\u043B \u043F\u0440\u0430\u0448\u0435\u0446", "dandelion-flower", { ab: { id: "night_pollen", dur: 0.1 } }],
+    ["mb_fall", "Low Moon", "\u041D\u0438\u0441\u043A\u0430 \u043B\u0443\u043D\u0430", "moon-orbit", { ab: { id: "moonfall", cd: -1, mult: 0.05 } }],
+    ["mb_noon", "Moon at Noon", "\u041B\u0443\u043D\u0430 \u043F\u043E \u043E\u0431\u0435\u0434", "evil-moon", { ab: { id: "midnight_bloom", cd: -20, dur: 0.2 } }]
+  ]],
+  remembrancer: [["Memory", "\u041F\u0430\u043C\u0435\u0442"], [
+    ["rm_names", "All Their Names", "\u0412\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0438\u043C \u0438\u043C\u0435\u043D\u0430", "candle-light", { s: { heal: 0.03 } }],
+    ["rm_roots", "Deep Roots", "\u0414\u044A\u043B\u0431\u043E\u043A\u0438 \u043A\u043E\u0440\u0435\u043D\u0438", "tree-roots", { s: { hp: 0.02 } }],
+    ["rm_keeper", "Faithful Keeper", "\u0412\u0435\u0440\u0435\u043D \u043F\u0430\u0437\u0438\u0442\u0435\u043B", "ghost-ally", { ab: { id: "memory_keeper", cd: -0.8 } }],
+    ["rm_river", "Wide River", "\u0428\u0438\u0440\u043E\u043A\u0430 \u0440\u0435\u043A\u0430", "river", { ab: { id: "the_river", dur: 0.1, radius: 0.5 } }],
+    ["rm_cry", "One Voice", "\u0415\u0434\u0438\u043D \u0433\u043B\u0430\u0441", "three-friends", { ab: { id: "their_cry", cast: -0.1, cd: -0.8 } }],
+    ["rm_back", "Not Forgotten", "\u041D\u0435\u0437\u0430\u0431\u0440\u0430\u0432\u0435\u043D\u0438", "angel-outfit", { ab: { id: "come_back", cd: -50, cast: -0.3 } }]
   ]]
 };
 var nice2 = (n, i) => {
@@ -7704,7 +8810,7 @@ var nice2 = (n, i) => {
 };
 var sign = (n, i) => (n < 0 ? "\u2212" : "+") + nice2(n, i);
 var pct = (n, i) => sign(n * 100, i) + "%";
-var STAT = { crit: ["critical chance", "\u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], block: ["chance to block", "\u0448\u0430\u043D\u0441 \u0437\u0430 \u0431\u043B\u043E\u043A"], dodge: ["chance to dodge", "\u0448\u0430\u043D\u0441 \u0437\u0430 \u0434\u043E\u0434\u0436"], haste: ["attack and cast speed", "\u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u043D\u0430 \u0443\u0434\u0430\u0440\u0438 \u0438 \u043C\u0430\u0433\u0438\u0438"], hit: ["hit chance", "\u0442\u043E\u0447\u043D\u043E\u0441\u0442"], speed: ["movement speed", "\u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u043D\u0430 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435"] };
+var STAT = { thorns: ["thorns", "\u0431\u043E\u0434\u0435\u043D\u0435"], parry: ["chance to parry", "\u0448\u0430\u043D\u0441 \u0437\u0430 \u043F\u0430\u0440\u0440\u0438"], crit: ["critical chance", "\u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], block: ["chance to block", "\u0448\u0430\u043D\u0441 \u0437\u0430 \u0431\u043B\u043E\u043A"], dodge: ["chance to dodge", "\u0448\u0430\u043D\u0441 \u0437\u0430 \u0434\u043E\u0434\u0436"], haste: ["attack and cast speed", "\u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u043D\u0430 \u0443\u0434\u0430\u0440\u0438 \u0438 \u043C\u0430\u0433\u0438\u0438"], hit: ["hit chance", "\u0442\u043E\u0447\u043D\u043E\u0441\u0442"], speed: ["movement speed", "\u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u043D\u0430 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435"] };
 var low = (t) => t[0].toLowerCase() + t.slice(1);
 var stats = (s4, i) => Object.entries(s4).map(([k, v]) => k === "chain" ? [`${sign(v)} sec to chain abilities`, `${sign(v, 1)} \u0441\u0435\u043A \u0437\u0430 \u0432\u0435\u0440\u0438\u0433\u0430 \u043E\u0442 \u0443\u043C\u0435\u043D\u0438\u044F`][i] : `${pct(v, i)} ${low((STAT[k] ?? BUFF_STATS[k])[i])}`).join(", ");
 var CHANGE = {
@@ -7840,6 +8946,8 @@ var POTIONS = {
   stoneskin: pot("Stoneskin Brew", "\u041A\u0430\u043C\u0435\u043D\u043D\u0430 \u043A\u043E\u0436\u0430", { dur: 600, s: { vit: 10 } }, "Great Stamina for 10 min.", "\u0413\u043E\u043B\u044F\u043C\u0430 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442 \u0437\u0430 10 \u043C\u0438\u043D.", { in: ["porcini", "devilbolete", "yarrow"], skill: 10, secret: 1 }),
   trance: pot("Seer's Tea", "\u0427\u0430\u0439 \u043D\u0430 \u0433\u043B\u0435\u0434\u0430\u0447\u0430", { dur: 120, s: { ghosts: 1, sense: 1 } }, "For 2 min the map shows locked chests nearby, and some things that are not there.", "2 \u043C\u0438\u043D \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0437\u0430\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0442\u0435 \u0441\u0430\u043D\u0434\u044A\u0446\u0438 \u043D\u0430\u043E\u043A\u043E\u043B\u043E, \u0438 \u043C\u0430\u043B\u043A\u043E \u043D\u0435\u0449\u0430, \u043A\u043E\u0438\u0442\u043E \u0433\u0438 \u043D\u044F\u043C\u0430.", { in: ["datura", "thyme"], skill: 10, secret: 1 }),
   // готви се от каменна гъба и мъх (не се вари в котела)
+  ...DISHES,
+  // готвят се от съставките на редките врагове и риболова (rare.js)
   mossycap: pot("Mossy Stonecap", "\u041A\u0430\u043C\u0435\u043D\u043D\u0430 \u0433\u044A\u0431\u0430 \u0441 \u043C\u044A\u0445", { dur: 180, group: "form", s: { form: "tree" } }, "You turn into a tree for up to 3 min, until you strike someone.", "\u0421\u0442\u0430\u0432\u0430\u0448 \u0434\u044A\u0440\u0432\u043E \u0434\u043E 3 \u043C\u0438\u043D, \u0434\u043E\u043A\u0430\u0442\u043E \u043D\u0435 \u0443\u0434\u0430\u0440\u0438\u0448 \u043D\u044F\u043A\u043E\u0433\u043E.")
 };
 var ANTIDOTE_PRICE = { antidote_weak: 80, antidote_strong: 600 };
@@ -7937,7 +9045,8 @@ var MATS = {
   healpot: ["Healing Potion", "\u041B\u0435\u043A\u043E\u0432\u0438\u0442\u0430 \u043E\u0442\u0432\u0430\u0440\u0430"],
   breathpot: ["Potion of Deep Breath", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u0434\u044A\u043B\u044A\u0433 \u0434\u044A\u0445"],
   elixir: ["Elixir of Vigor", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0441\u0438\u043B\u0430\u0442\u0430"],
-  mappiece: ["Treasure Map Piece", "\u041F\u0430\u0440\u0447\u0435 \u043E\u0442 \u043A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0435"]
+  mappiece: ["Treasure Map Piece", "\u041F\u0430\u0440\u0447\u0435 \u043E\u0442 \u043A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0435"],
+  ...RARE_MATS
 };
 for (const [id, h2] of Object.entries(HERBS)) MATS[id] = UNKNOWN[h2.type];
 for (const [id, p2] of Object.entries({ ...POTIONS, ...RUNES, ...GADGETS, ...PARTS })) MATS[id] = p2.name;
@@ -8042,6 +9151,7 @@ var FISHING = { wait: [3, 9], window: 2.5, reach: [7, 6, 5, 4, 3, 2] };
 rec("roastfish", "cooking", 5, "fire", { fish: 1 }, give("cooked"));
 rec("fishstew", "cooking", 15, "fire", { fish: 2, herb: 2, salt: 1 }, give("fishstew"));
 rec("feast", "cooking", 40, "fire", { meat: 4, fish: 2, moonflower: 1, salt: 2 }, give("feast"));
+for (const [id, d] of Object.entries(DISHES)) rec(id, "cooking", d.skill, "fire", { [RARES[d.zone].mat]: 1, [FISH_SPOTS[d.zone].fish]: 2, salt: 1 }, give(id, 2));
 rec("healpot", "alchemy", 1, "bench", { herb: 3, vial: 1 }, give("healpot"));
 rec("breathpot", "alchemy", 20, "bench", { herb: 4, fish: 2, vial: 1 }, give("breathpot"));
 rec("elixir", "alchemy", 35, "bench", { moonflower: 2, essence: 1, vial: 1 }, give("elixir"));
@@ -8057,7 +9167,7 @@ for (const [g2, need, x] of CRAFT_GRADES) {
     rec(`lw_${s4}${g2}`, "leatherworking", need, "bench", { hide: 6 * x, thread: x }, make(`leather_${s4}${g2}`, q));
     rec(`tl_${s4}${g2}`, "tailoring", need, "bench", { cloth: 5 * x, thread: x }, make(`cloth_${s4}${g2}`, q));
   }
-  for (const k of ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff"]) rec(`tl_${k}${g2}`, "tailoring", need, "bench", { wood: 10 * x, cloth: 3 * x, resin: x }, make(`${k}${g2}`, q));
+  for (const k of ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff"]) rec(`tl_${k}${g2}`, "tailoring", need, "bench", { wood: 10 * x, cloth: 3 * x, resin: x }, make(`${k}${g2}`, q));
   rec(`jw_ring${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x }, make(`ring${g2}`, q));
   rec(`jw_neck${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x, fang: x }, make(`neck${g2}`, q));
 }
@@ -8077,20 +9187,20 @@ rec("ct_ore", "cartography", 12, "bench", { parchment: 2, coal: 2, copper: 2 }, 
 rec("ct_elite", "cartography", 20, "bench", { parchment: 2, coal: 1, fang: 3 }, give("chart_elite"));
 rec("ct_portal", "cartography", 28, "bench", { parchment: 3, essence: 2, moonflower: 1 }, give("chart_portal"));
 rec("ct_piece", "cartography", 40, "bench", { parchment: 4, essence: 2, silver: 3 }, give("mappiece"));
-var rare = (id, prof2, lvl, at3, cost, out2) => rec(id, prof2, lvl, at3, cost, { ...out2, rare: 1 });
-rare("r_ring", "jewelcrafting", 30, "bench", { silver: 10, gem: 6, essence: 3 }, make("ring4", 3));
-rare("r_neck", "jewelcrafting", 50, "bench", { silver: 16, gem: 8, moonflower: 3 }, make("neck6", 3));
-rare("r_sword", "blacksmithing", 40, "forge", { iron: 30, silver: 10, essence: 4, flux: 3 }, make("sword4", 3));
-rare("r_axe", "blacksmithing", 40, "forge", { iron: 36, frost: 8, essence: 4, flux: 3 }, make("axe4", 3));
-rare("r_bow", "leatherworking", 40, "bench", { wood: 40, resin: 12, frost: 8, fang: 6 }, make("bow4", 3));
-rare("r_cloak", "tailoring", 40, "bench", { cloth: 30, essence: 5, moonflower: 2, thread: 5 }, make("back5", 3));
-rare("r_dragon", "inscription", 50, "bench", { silver: 8, gem: 4, essence: 5, fang: 8 }, give("rune_dragon"));
-rare("r_mine", "engineering", 35, "forge", { iron: 4, frost: 4, essence: 1 }, give("frostmine", 2));
-rare("r_survey", "cartography", 45, "bench", { parchment: 8, silver: 3, moonflower: 1 }, give("chart_grand"));
-rare("r_blossom", "alchemy", 25, "bench", { blossom: 5, moonflower: 2, vial: 1 }, give("elixir", 3));
-rare("r_sun", "cooking", 25, "fire", { sunherb: 4, meat: 4, salt: 2 }, give("feast", 2));
-rare("r_shroom", "cooking", 25, "fire", { mushroom: 5, fish: 3, salt: 1 }, give("fishstew", 3));
-rare("r_snow", "alchemy", 25, "bench", { snowdrop: 5, frost: 2, vial: 1 }, give("healpot", 4));
+var rare2 = (id, prof2, lvl, at3, cost, out2) => rec(id, prof2, lvl, at3, cost, { ...out2, rare: 1 });
+rare2("r_ring", "jewelcrafting", 30, "bench", { silver: 10, gem: 6, essence: 3 }, make("ring4", 3));
+rare2("r_neck", "jewelcrafting", 50, "bench", { silver: 16, gem: 8, moonflower: 3 }, make("neck6", 3));
+rare2("r_sword", "blacksmithing", 40, "forge", { iron: 30, silver: 10, essence: 4, flux: 3 }, make("sword4", 3));
+rare2("r_axe", "blacksmithing", 40, "forge", { iron: 36, frost: 8, essence: 4, flux: 3 }, make("axe4", 3));
+rare2("r_bow", "leatherworking", 40, "bench", { wood: 40, resin: 12, frost: 8, fang: 6 }, make("bow4", 3));
+rare2("r_cloak", "tailoring", 40, "bench", { cloth: 30, essence: 5, moonflower: 2, thread: 5 }, make("back5", 3));
+rare2("r_dragon", "inscription", 50, "bench", { silver: 8, gem: 4, essence: 5, fang: 8 }, give("rune_dragon"));
+rare2("r_mine", "engineering", 35, "forge", { iron: 4, frost: 4, essence: 1 }, give("frostmine", 2));
+rare2("r_survey", "cartography", 45, "bench", { parchment: 8, silver: 3, moonflower: 1 }, give("chart_grand"));
+rare2("r_blossom", "alchemy", 25, "bench", { blossom: 5, moonflower: 2, vial: 1 }, give("elixir", 3));
+rare2("r_sun", "cooking", 25, "fire", { sunherb: 4, meat: 4, salt: 2 }, give("feast", 2));
+rare2("r_shroom", "cooking", 25, "fire", { mushroom: 5, fish: 3, salt: 1 }, give("fishstew", 3));
+rare2("r_snow", "alchemy", 25, "bench", { snowdrop: 5, frost: 2, vial: 1 }, give("healpot", 4));
 var rift = (id, prof2, lvl, at3, cost, out2) => rec(id, prof2, lvl, at3, cost, { ...out2, rare: 1, rift: 1 });
 rift("x_sword", "blacksmithing", 50, "forge", { riftshard: 6, silver: 20, gem: 4, flux: 4 }, make("sword6", 4));
 rift("x_plate", "blacksmithing", 55, "forge", { riftshard: 7, iron: 40, silver: 16, flux: 4 }, make("plate_chest6", 4));
@@ -8101,6 +9211,8 @@ rift("x_ring", "jewelcrafting", 55, "bench", { riftshard: 5, silver: 20, gem: 10
 var SCROLL = (id) => `scroll_${id}`;
 var worth = (cost, n = 1) => Math.ceil(Object.entries(cost).reduce((a2, [k, v]) => a2 + priceOf(k) * v, 0) * 1.2 / n);
 PRICE.riftshard = 150;
+for (const r of RARES) PRICE[r.mat] = 60 + r.lvl * 8;
+for (const s4 of FISH_SPOTS) PRICE[s4.fish] = 15 + s4.lvl * 2;
 for (const id of Object.keys(HERBS)) PRICE[id] = 4;
 for (const [id, t] of Object.entries(TOOLS)) PRICE[id] = t.price;
 for (const r of RECIPES) if (r.give) PRICE[r.give] = Math.max(PRICE[r.give] ?? 0, worth(r.cost, r.n));
@@ -8476,7 +9588,7 @@ var PATHS = {
       n: 1,
       xp: 800,
       text: ["Talk to Armorer Durnholt in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0431\u0440\u043E\u043D\u0430\u0440\u044F \u0414\u0443\u0440\u043D\u0445\u043E\u043B\u0442 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
-      say: ["You hit hard. Many do. A knight stands still so that others can leave. Durnholt ran from the mountain, and he thinks it was cowardice. Ask him what he carried on the way down.", "\u0423\u0434\u0440\u044F\u0448 \u0441\u0438\u043B\u043D\u043E. \u041C\u043D\u043E\u0437\u0438\u043D\u0430 \u0433\u043E \u043C\u043E\u0433\u0430\u0442. \u0420\u0438\u0446\u0430\u0440\u044F\u0442 \u0441\u0442\u043E\u0438 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E, \u0437\u0430 \u0434\u0430 \u043C\u043E\u0433\u0430\u0442 \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0434\u0430 \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0430\u0442. \u0414\u0443\u0440\u043D\u0445\u043E\u043B\u0442 \u0438\u0437\u0431\u044F\u0433\u0430 \u043E\u0442 \u043F\u043B\u0430\u043D\u0438\u043D\u0430\u0442\u0430 \u0438 \u043C\u0438\u0441\u043B\u0438, \u0447\u0435 \u0435 \u0431\u0438\u043B\u043E \u043E\u0442 \u0441\u0442\u0440\u0430\u0445. \u041F\u0438\u0442\u0430\u0439 \u0433\u043E \u043A\u0430\u043A\u0432\u043E \u0435 \u043D\u043E\u0441\u0438\u043B \u043F\u043E \u043F\u044A\u0442\u044F \u043D\u0430\u0434\u043E\u043B\u0443."],
+      say: ["You hit hard. Many do. An Oathbound stands still so that others can leave. Durnholt ran from the mountain, and he thinks it was cowardice. Ask him what he carried on the way down.", "\u0423\u0434\u0440\u044F\u0448 \u0441\u0438\u043B\u043D\u043E. \u041C\u043D\u043E\u0437\u0438\u043D\u0430 \u0433\u043E \u043C\u043E\u0433\u0430\u0442. \u041A\u043B\u0435\u0442\u0432\u0435\u043D\u0438\u043A\u044A\u0442 \u0441\u0442\u043E\u0438 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E, \u0437\u0430 \u0434\u0430 \u043C\u043E\u0433\u0430\u0442 \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0434\u0430 \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0430\u0442. \u0414\u0443\u0440\u043D\u0445\u043E\u043B\u0442 \u0438\u0437\u0431\u044F\u0433\u0430 \u043E\u0442 \u043F\u043B\u0430\u043D\u0438\u043D\u0430\u0442\u0430 \u0438 \u043C\u0438\u0441\u043B\u0438, \u0447\u0435 \u0435 \u0431\u0438\u043B\u043E \u043E\u0442 \u0441\u0442\u0440\u0430\u0445. \u041F\u0438\u0442\u0430\u0439 \u0433\u043E \u043A\u0430\u043A\u0432\u043E \u0435 \u043D\u043E\u0441\u0438\u043B \u043F\u043E \u043F\u044A\u0442\u044F \u043D\u0430\u0434\u043E\u043B\u0443."],
       done: ["What did I carry? My shield. I held it over forty people all the way down the mountain. In thirty winters nobody has asked me that. Take a shield. It is no use hanging on my wall.", "\u041A\u0430\u043A\u0432\u043E \u043D\u043E\u0441\u0435\u0445 \u043B\u0438? \u0429\u0438\u0442\u0430 \u0441\u0438. \u0414\u044A\u0440\u0436\u0430\u0445 \u0433\u043E \u043D\u0430\u0434 \u0447\u0435\u0442\u0438\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0434\u0443\u0448\u0438 \u0447\u0430\u043A \u0434\u043E \u043F\u043E\u0434\u043D\u043E\u0436\u0438\u0435\u0442\u043E. \u0422\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u043C\u0435 \u043F\u043E\u043F\u0438\u0442\u0430 \u0437\u0430 \u0442\u043E\u0432\u0430. \u0412\u0437\u0435\u043C\u0438 \u0441\u0438 \u0449\u0438\u0442. \u041D\u0430 \u0441\u0442\u0435\u043D\u0430\u0442\u0430 \u043C\u0438 \u043D\u0435 \u043F\u0430\u0437\u0438 \u043D\u0438\u043A\u043E\u0433\u043E."]
     },
     {
@@ -8511,7 +9623,7 @@ var PATHS = {
       xp: 6e3,
       text: ["Walk out of the village, away from the fence. Captain Hallvard will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u041A\u0430\u043F\u0438\u0442\u0430\u043D \u0425\u0430\u043B\u0432\u0430\u0440\u0434 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
       say: ["He will not listen to words. He gave an oath not to step back while anyone stands against him. So stand against him, and hold until he can rest. I would go myself, but he would salute me, and I could not bear it.", "\u0414\u0443\u043C\u0438 \u043D\u044F\u043C\u0430 \u0434\u0430 \u0447\u0443\u0435. \u0417\u0430\u043A\u043B\u0435 \u0441\u0435 \u0434\u0430 \u043D\u0435 \u043E\u0442\u0441\u0442\u044A\u043F\u0432\u0430, \u0434\u043E\u043A\u0430\u0442\u043E \u043D\u044F\u043A\u043E\u0439 \u0441\u0442\u043E\u0438 \u043D\u0430\u0441\u0440\u0435\u0449\u0430 \u043C\u0443. \u0417\u0430\u0442\u043E\u0432\u0430 \u0437\u0430\u0441\u0442\u0430\u043D\u0438 \u043D\u0430\u0441\u0440\u0435\u0449\u0430 \u043C\u0443 \u0438 \u0438\u0437\u0434\u0440\u044A\u0436, \u0434\u043E\u043A\u0430\u0442\u043E \u043D\u0430\u043C\u0435\u0440\u0438 \u043F\u043E\u043A\u043E\u0439. \u0411\u0438\u0445 \u043E\u0442\u0438\u0448\u043B\u0430 \u0441\u0430\u043C\u0430, \u043D\u043E \u0442\u043E\u0439 \u0449\u0435 \u043C\u0438 \u043E\u0442\u0434\u0430\u0434\u0435 \u0447\u0435\u0441\u0442, \u0430 \u0442\u043E\u0432\u0430 \u043D\u0435 \u043C\u043E\u0433\u0430 \u0434\u0430 \u043F\u043E\u043D\u0435\u0441\u0430."],
-      done: ["He laid his sword at your feet? Then he has handed over the watch. The oath of a knight is yours, if you want it. Think well. An oath is easy to say and long to keep.", "\u041E\u0441\u0442\u0430\u0432\u0438 \u043C\u0435\u0447\u0430 \u0441\u0438 \u0432 \u043A\u0440\u0430\u043A\u0430\u0442\u0430 \u0442\u0438? \u0417\u043D\u0430\u0447\u0438 \u0442\u0438 \u0435 \u043F\u0440\u0435\u0434\u0430\u043B \u043F\u043E\u0441\u0442\u0430. \u041A\u043B\u0435\u0442\u0432\u0430\u0442\u0430 \u043D\u0430 \u0440\u0438\u0446\u0430\u0440\u044F \u0435 \u0442\u0432\u043E\u044F, \u0430\u043A\u043E \u044F \u0438\u0441\u043A\u0430\u0448. \u041F\u043E\u043C\u0438\u0441\u043B\u0438 \u0434\u043E\u0431\u0440\u0435. \u041A\u043B\u0435\u0442\u0432\u0430 \u0441\u0435 \u0434\u0430\u0432\u0430 \u043B\u0435\u0441\u043D\u043E, \u0430 \u0441\u0435 \u043F\u0430\u0437\u0438 \u0434\u044A\u043B\u0433\u043E."]
+      done: ["He laid his sword at your feet? Then he has handed over the watch. The oath is yours, if you want it. Think well. An oath is easy to say and long to keep.", "\u041E\u0441\u0442\u0430\u0432\u0438 \u043C\u0435\u0447\u0430 \u0441\u0438 \u0432 \u043A\u0440\u0430\u043A\u0430\u0442\u0430 \u0442\u0438? \u0417\u043D\u0430\u0447\u0438 \u0442\u0438 \u0435 \u043F\u0440\u0435\u0434\u0430\u043B \u043F\u043E\u0441\u0442\u0430. \u041A\u043B\u0435\u0442\u0432\u0430\u0442\u0430 \u0435 \u0442\u0432\u043E\u044F, \u0430\u043A\u043E \u044F \u0438\u0441\u043A\u0430\u0448. \u041F\u043E\u043C\u0438\u0441\u043B\u0438 \u0434\u043E\u0431\u0440\u0435. \u041A\u043B\u0435\u0442\u0432\u0430 \u0441\u0435 \u0434\u0430\u0432\u0430 \u043B\u0435\u0441\u043D\u043E, \u0430 \u0441\u0435 \u043F\u0430\u0437\u0438 \u0434\u044A\u043B\u0433\u043E."]
     }
   ],
   warden: [
@@ -8558,7 +9670,7 @@ var PATHS = {
       xp: 6e3,
       text: ["Walk out of the village, away from the fence. Winterfang will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0417\u0438\u043C\u043D\u0438\u044F\u0442 \u0437\u044A\u0431 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
       say: ["I missed a wolf three times. I do not miss. He led the Jarl's hounds once, and there is ice in him now that lets him neither sleep nor die. My hand knew it before I did. Do not hunt him. Break the ice.", "\u0422\u0440\u0438 \u043F\u044A\u0442\u0438 \u043F\u0440\u043E\u043F\u0443\u0441\u043D\u0430\u0445 \u0435\u0434\u0438\u043D \u0432\u044A\u043B\u043A. \u0410\u0437 \u043D\u0435 \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u043C. \u041D\u044F\u043A\u043E\u0433\u0430 \u0432\u043E\u0434\u0435\u0448\u0435 \u0445\u0440\u044A\u0442\u043A\u0438\u0442\u0435 \u043D\u0430 \u044F\u0440\u043B\u0430, \u0430 \u0441\u0435\u0433\u0430 \u0432 \u043D\u0435\u0433\u043E \u0438\u043C\u0430 \u043B\u0435\u0434, \u043A\u043E\u0439\u0442\u043E \u043D\u0435 \u043C\u0443 \u0434\u0430\u0432\u0430 \u043D\u0438\u0442\u043E \u0434\u0430 \u0441\u043F\u0438, \u043D\u0438\u0442\u043E \u0434\u0430 \u0443\u043C\u0440\u0435. \u0420\u044A\u043A\u0430\u0442\u0430 \u043C\u0438 \u0433\u043E \u0435 \u0440\u0430\u0437\u0431\u0440\u0430\u043B\u0430 \u043F\u0440\u0435\u0434\u0438 \u043C\u0435\u043D. \u041D\u0435 \u0433\u043E \u043F\u0440\u0435\u0441\u043B\u0435\u0434\u0432\u0430\u0439 \u043A\u0430\u0442\u043E \u043F\u043B\u044F\u0447\u043A\u0430. \u0421\u0447\u0443\u043F\u0438 \u043B\u0435\u0434\u0430."],
-      done: ["He got up, shook off the ice and looked back to see if you were coming. I have shot at beasts all my life, and none has ever waited for me. You can be a warden, if you want. They have already agreed.", "\u0421\u0442\u0430\u043D\u0430, \u0438\u0437\u0442\u044A\u0440\u0441\u0438 \u043B\u0435\u0434\u0430 \u0438 \u0441\u0435 \u043E\u0431\u044A\u0440\u043D\u0430 \u0434\u0430 \u0432\u0438\u0434\u0438 \u0438\u0434\u0432\u0430\u0448 \u043B\u0438. \u0426\u044F\u043B \u0436\u0438\u0432\u043E\u0442 \u0441\u0442\u0440\u0435\u043B\u044F\u043C \u043F\u043E \u0437\u0432\u0435\u0440\u043E\u0432\u0435 \u0438 \u043D\u0438\u0442\u043E \u0435\u0434\u0438\u043D \u043D\u0435 \u043C\u0435 \u0435 \u0447\u0430\u043A\u0430\u043B. \u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043F\u043E\u0435\u043C\u0435\u0448 \u043F\u044A\u0442\u044F \u043D\u0430 \u0443\u043E\u0440\u0434\u0435\u043D\u0430, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448. \u0422\u0435 \u0432\u0435\u0447\u0435 \u0441\u0430 \u0441\u044A\u0433\u043B\u0430\u0441\u043D\u0438."]
+      done: ["He got up, shook off the ice and looked back to see if you were coming. I have shot at beasts all my life, and none has ever waited for me. You can be a Packcaller, if you want. They have already agreed.", "\u0421\u0442\u0430\u043D\u0430, \u0438\u0437\u0442\u044A\u0440\u0441\u0438 \u043B\u0435\u0434\u0430 \u0438 \u0441\u0435 \u043E\u0431\u044A\u0440\u043D\u0430 \u0434\u0430 \u0432\u0438\u0434\u0438 \u0438\u0434\u0432\u0430\u0448 \u043B\u0438. \u0426\u044F\u043B \u0436\u0438\u0432\u043E\u0442 \u0441\u0442\u0440\u0435\u043B\u044F\u043C \u043F\u043E \u0437\u0432\u0435\u0440\u043E\u0432\u0435 \u0438 \u043D\u0438\u0442\u043E \u0435\u0434\u0438\u043D \u043D\u0435 \u043C\u0435 \u0435 \u0447\u0430\u043A\u0430\u043B. \u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043F\u043E\u0435\u043C\u0435\u0448 \u043F\u044A\u0442\u044F \u043D\u0430 \u0433\u043B\u0443\u0442\u043D\u0438\u0447\u0430\u0440\u044F, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448. \u0422\u0435 \u0432\u0435\u0447\u0435 \u0441\u0430 \u0441\u044A\u0433\u043B\u0430\u0441\u043D\u0438."]
     }
   ],
   blackmage: [
@@ -8703,6 +9815,619 @@ var PATHS = {
       text: ["Walk out of the village at night, away from the fence. Nightmane will come to you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u041D\u043E\u0449\u043D\u0430\u0442\u0430 \u0433\u0440\u0438\u0432\u0430 \u0449\u0435 \u0434\u043E\u0439\u0434\u0435 \u043F\u0440\u0438 \u0442\u0435\u0431."],
       say: ["It has no name of its own, so the forest calls it Nightmane. Do not kill it in anger and do not run from it. Fight until you both know which one opens the door and which one waits outside.", "\u0421\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043E \u0438\u043C\u0435 \u043D\u044F\u043C\u0430, \u0437\u0430\u0442\u043E\u0432\u0430 \u0433\u043E\u0440\u0430\u0442\u0430 \u0433\u043E \u043D\u0430\u0440\u0438\u0447\u0430 \u041D\u043E\u0449\u043D\u0430\u0442\u0430 \u0433\u0440\u0438\u0432\u0430. \u041D\u0435 \u0433\u043E \u0443\u0431\u0438\u0432\u0430\u0439 \u0441 \u0433\u043D\u044F\u0432 \u0438 \u043D\u0435 \u0431\u044F\u0433\u0430\u0439 \u043E\u0442 \u043D\u0435\u0433\u043E. \u0411\u0438\u0439 \u0441\u0435, \u0434\u043E\u043A\u0430\u0442\u043E \u0438 \u0434\u0432\u0430\u043C\u0430\u0442\u0430 \u0440\u0430\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u043A\u043E\u0439 \u043E\u0442\u0432\u0430\u0440\u044F \u0432\u0440\u0430\u0442\u0430\u0442\u0430 \u0438 \u043A\u043E\u0439 \u0447\u0430\u043A\u0430 \u043E\u0442\u0432\u044A\u043D."],
       done: ["It lies down when you raise your hand. The storm has stopped, too, it wants to see what you will do. Take its skin, if you want, wolf or bear. Or leave it asleep by your fire. It will wait.", "\u041B\u044F\u0433\u0430, \u0449\u043E\u043C \u0432\u0434\u0438\u0433\u043D\u0435\u0448 \u0440\u044A\u043A\u0430. \u0418 \u0431\u0443\u0440\u044F\u0442\u0430 \u0441\u043F\u0440\u044F, \u0438\u0441\u043A\u0430 \u0434\u0430 \u0432\u0438\u0434\u0438 \u043A\u0430\u043A\u0432\u043E \u0449\u0435 \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u0448. \u0412\u0437\u0435\u043C\u0438 \u043A\u043E\u0436\u0430\u0442\u0430 \u043C\u0443, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448, \u043D\u0430 \u0432\u044A\u043B\u043A \u0438\u043B\u0438 \u043D\u0430 \u043C\u0435\u0447\u043A\u0430. \u0418\u043B\u0438 \u0433\u043E \u043E\u0441\u0442\u0430\u0432\u0438 \u0434\u0430 \u0441\u043F\u0438 \u0434\u043E \u043E\u0433\u044A\u043D\u044F \u0442\u0438. \u0429\u0435 \u043F\u043E\u0447\u0430\u043A\u0430."]
+    }
+  ],
+  emberblood: [
+    {
+      title: ["The Smith's Question", "\u0412\u044A\u043F\u0440\u043E\u0441\u044A\u0442 \u043D\u0430 \u043A\u043E\u0432\u0430\u0447\u0430"],
+      by: "skarda",
+      ev: "talk",
+      id: ["radan"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Weaponsmith Hargrim in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u043E\u0440\u044A\u0436\u0435\u0439\u043D\u0438\u043A\u0430 \u0425\u0430\u0440\u0433\u0440\u0438\u043C \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["I saw you bleed, and I saw you hit harder after it. Most people slow down. There is a name for that, and I do not like it. Hargrim knows more about things that burn from the inside.", "\u0412\u0438\u0434\u044F\u0445 \u043A\u0430\u043A \u0442\u0438 \u0442\u0435\u0447\u0435 \u043A\u0440\u044A\u0432 \u0438 \u043A\u0430\u043A \u0441\u043B\u0435\u0434 \u0442\u043E\u0432\u0430 \u0443\u0434\u0430\u0440\u0438\u0442\u0435 \u0442\u0438 \u0441\u0442\u0430\u043D\u0430\u0445\u0430 \u043F\u043E-\u0441\u0438\u043B\u043D\u0438. \u041F\u043E\u0432\u0435\u0447\u0435\u0442\u043E \u0445\u043E\u0440\u0430 \u043E\u0442\u0441\u043B\u0430\u0431\u0432\u0430\u0442. \u0417\u0430 \u0442\u043E\u0432\u0430 \u0438\u043C\u0430 \u0438\u043C\u0435 \u0438 \u0442\u043E \u043D\u0435 \u043C\u0438 \u0445\u0430\u0440\u0435\u0441\u0432\u0430. \u0425\u0430\u0440\u0433\u0440\u0438\u043C \u0437\u043D\u0430\u0435 \u043F\u043E\u0432\u0435\u0447\u0435 \u0437\u0430 \u043D\u0435\u0449\u0430\u0442\u0430, \u043A\u043E\u0438\u0442\u043E \u0433\u043E\u0440\u044F\u0442 \u043E\u0442\u0432\u044A\u0442\u0440\u0435."],
+      done: ["Give me your hand. Hm. Hotter than my tongs. Emberblood, we called them. They won battles nobody else could, and most of them did not come home. The fire is a tool. Learn who holds it.", "\u0414\u0430\u0439 \u0441\u0438 \u0440\u044A\u043A\u0430\u0442\u0430. \u0425\u043C. \u041F\u043E-\u0433\u043E\u0440\u0435\u0449\u0430 \u0435 \u043E\u0442 \u043A\u043B\u0435\u0449\u0438\u0442\u0435 \u043C\u0438. \u0416\u0430\u0440\u043E\u043A\u0440\u044A\u0432\u0438 \u0438\u043C \u0432\u0438\u043A\u0430\u0445\u043C\u0435. \u041F\u0435\u0447\u0435\u043B\u0435\u0445\u0430 \u0431\u0438\u0442\u043A\u0438, \u043A\u043E\u0438\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u0434\u0440\u0443\u0433 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448\u0435, \u0438 \u043F\u043E\u0432\u0435\u0447\u0435\u0442\u043E \u043D\u0435 \u0441\u0435 \u043F\u0440\u0438\u0431\u0440\u0430\u0445\u0430. \u041E\u0433\u044A\u043D\u044F\u0442 \u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442. \u041D\u0430\u0443\u0447\u0438 \u0441\u0435 \u043A\u043E\u0439 \u0433\u043E \u0434\u044A\u0440\u0436\u0438."]
+    },
+    {
+      title: ["Cold Against Hot", "\u0421\u0442\u0443\u0434 \u0441\u0440\u0435\u0449\u0443 \u0436\u0430\u0440"],
+      by: "skarda",
+      ev: "kill",
+      id: ["giant"],
+      n: 8,
+      xp: 2500,
+      text: ["Defeat frost giants.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u0435\u043B\u0438\u043A\u0430\u043D\u0438."],
+      say: ["Blood that burns needs something cold to lean on. Frost giants are as cold as it gets. Go and find out how long your fire lasts when everything around it wants it out.", "\u041A\u0440\u044A\u0432, \u043A\u043E\u044F\u0442\u043E \u0433\u043E\u0440\u0438, \u0438\u043C\u0430 \u043D\u0443\u0436\u0434\u0430 \u043E\u0442 \u043D\u0435\u0449\u043E \u0441\u0442\u0443\u0434\u0435\u043D\u043E \u043D\u0430\u0441\u0440\u0435\u0449\u0430. \u041F\u043E-\u0441\u0442\u0443\u0434\u0435\u043D\u043E \u043E\u0442 \u043B\u0435\u0434\u0435\u043D\u0438\u0442\u0435 \u0432\u0435\u043B\u0438\u043A\u0430\u043D\u0438 \u043D\u044F\u043C\u0430. \u0418\u0434\u0438 \u0438 \u0432\u0438\u0436 \u043A\u043E\u043B\u043A\u043E \u0449\u0435 \u0442\u0440\u0430\u0435 \u043E\u0433\u044A\u043D\u044F\u0442 \u0442\u0438, \u043A\u043E\u0433\u0430\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u043E \u043D\u0430\u043E\u043A\u043E\u043B\u043E \u0438\u0441\u043A\u0430 \u0434\u0430 \u0433\u043E \u0443\u0433\u0430\u0441\u0438."],
+      done: ["There is steam coming off you. My captain used to look like that. Now comes the part I never wanted to teach.", "\u041E\u0442 \u0442\u0435\u0431 \u0441\u0435 \u0432\u0434\u0438\u0433\u0430 \u043F\u0430\u0440\u0430. \u0418 \u043C\u043E\u044F\u0442 \u043A\u0430\u043F\u0438\u0442\u0430\u043D \u0438\u0437\u0433\u043B\u0435\u0436\u0434\u0430\u0448\u0435 \u0442\u0430\u043A\u0430. \u0421\u0435\u0433\u0430 \u0438\u0434\u0432\u0430 \u043E\u043D\u043E\u0432\u0430, \u043A\u043E\u0435\u0442\u043E \u043D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0441\u044A\u043C \u0438\u0441\u043A\u0430\u043B\u0430 \u0434\u0430 \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u043C."]
+    },
+    {
+      title: ["What It Costs", "\u041A\u043E\u043B\u043A\u043E \u0441\u0442\u0440\u0443\u0432\u0430"],
+      by: "skarda",
+      ev: "kill",
+      id: ["draugr"],
+      n: 12,
+      when: { low: 0.5 },
+      xp: 3500,
+      text: ["Defeat draugr while your health is below half.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430."],
+      say: ["Let them hurt you. Then do not drink, do not run and do not heal. Fight on what is left. You have to know the exact place where the fire ends and foolishness begins.", "\u041E\u0441\u0442\u0430\u0432\u0438 \u0433\u0438 \u0434\u0430 \u0442\u0435 \u0440\u0430\u043D\u044F\u0442. \u041F\u043E\u0441\u043B\u0435 \u043D\u0435 \u043F\u0438\u0439, \u043D\u0435 \u0431\u044F\u0433\u0430\u0439 \u0438 \u043D\u0435 \u0441\u0435 \u043B\u0435\u043A\u0443\u0432\u0430\u0439. \u0411\u0438\u0439 \u0441\u0435 \u0441 \u043A\u0430\u043A\u0432\u043E\u0442\u043E \u0435 \u043E\u0441\u0442\u0430\u043D\u0430\u043B\u043E. \u0422\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0437\u043D\u0430\u0435\u0448 \u0442\u043E\u0447\u043D\u043E \u043A\u044A\u0434\u0435 \u0441\u0432\u044A\u0440\u0448\u0432\u0430 \u043E\u0433\u044A\u043D\u044F\u0442 \u0438 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u0433\u043B\u0443\u043F\u043E\u0441\u0442\u0442\u0430."],
+      done: ["You found the place and you stopped there. Eskil did not. He was the best of the four hundred, and he is still burning. Somebody has to tell him he may stop.", "\u041D\u0430\u043C\u0435\u0440\u0438 \u043C\u044F\u0441\u0442\u043E\u0442\u043E \u0438 \u0441\u043F\u0440\u044F \u0442\u0430\u043C. \u0415\u0441\u043A\u0438\u043B \u043D\u0435 \u0441\u043F\u0440\u044F. \u0411\u0435\u0448\u0435 \u043D\u0430\u0439-\u0434\u043E\u0431\u0440\u0438\u044F\u0442 \u043E\u0442 \u0447\u0435\u0442\u0438\u0440\u0438\u0441\u0442\u043E\u0442\u0438\u043D\u0442\u0435 \u0438 \u043E\u0449\u0435 \u0433\u043E\u0440\u0438. \u041D\u044F\u043A\u043E\u0439 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u043C\u0443 \u043A\u0430\u0436\u0435, \u0447\u0435 \u0432\u0435\u0447\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u043F\u0440\u0435."]
+    },
+    {
+      title: ["The One Who Did Not Stop", "\u041E\u043D\u0437\u0438, \u043A\u043E\u0439\u0442\u043E \u043D\u0435 \u0441\u043F\u0440\u044F"],
+      by: "skarda",
+      ev: "trial",
+      id: ["trial_emberblood"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Eskil the Unquenched will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0415\u0441\u043A\u0438\u043B \u041D\u0435\u0443\u0433\u0430\u0441\u0438\u043C\u0438\u044F \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["He smells the same fire in you and he will come. The weaker he gets, the harder he hits. So will you. Whoever keeps a cool head will be the one who walks away.", "\u0429\u0435 \u043D\u0430\u0434\u0443\u0448\u0438 \u0441\u044A\u0449\u0438\u044F \u043E\u0433\u044A\u043D \u0432 \u0442\u0435\u0431 \u0438 \u0449\u0435 \u0434\u043E\u0439\u0434\u0435. \u041A\u043E\u043B\u043A\u043E\u0442\u043E \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0441\u0438\u043B\u0438 \u043C\u0443 \u043E\u0441\u0442\u0430\u0432\u0430\u0442, \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u043F\u043E-\u0441\u0438\u043B\u043D\u043E \u0443\u0434\u0440\u044F. \u0422\u0438 \u0441\u044A\u0449\u043E. \u0429\u0435 \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0435 \u043E\u043D\u0437\u0438, \u043A\u043E\u0439\u0442\u043E \u0437\u0430\u043F\u0430\u0437\u0438 \u0433\u043B\u0430\u0432\u0430\u0442\u0430 \u0441\u0438 \u0445\u043B\u0430\u0434\u043D\u0430."],
+      done: ["He is cold at last? Good. That is the kindest word I have said about anyone this winter. The blood of the Emberbloods is yours, if you want it. Pay with it wisely. You will not get change.", "\u041D\u0430\u0439-\u043F\u043E\u0441\u043B\u0435 \u0435 \u0438\u0437\u0441\u0442\u0438\u043D\u0430\u043B? \u0414\u043E\u0431\u0440\u0435. \u0422\u043E\u0432\u0430 \u0435 \u043D\u0430\u0439-\u043C\u0438\u043B\u0430\u0442\u0430 \u0434\u0443\u043C\u0430, \u043A\u043E\u044F\u0442\u043E \u0441\u044A\u043C \u043A\u0430\u0437\u0430\u043B\u0430 \u0437\u0430 \u043D\u044F\u043A\u043E\u0433\u043E \u0442\u0430\u0437\u0438 \u0437\u0438\u043C\u0430. \u041F\u044A\u0442\u044F\u0442 \u043D\u0430 \u0436\u0430\u0440\u043E\u043A\u0440\u044A\u0432\u0438\u0442\u0435 \u0435 \u0442\u0432\u043E\u0439, \u0430\u043A\u043E \u0433\u043E \u0438\u0441\u043A\u0430\u0448. \u041F\u043B\u0430\u0449\u0430\u0439 \u0440\u0430\u0437\u0443\u043C\u043D\u043E. \u0420\u0435\u0441\u0442\u043E \u043D\u0435 \u0432\u0440\u044A\u0449\u0430\u0442."]
+    }
+  ],
+  farglint: [
+    {
+      title: ["The Man Who Only Looks", "\u041E\u043D\u0437\u0438, \u043A\u043E\u0439\u0442\u043E \u0441\u0430\u043C\u043E \u0433\u043B\u0435\u0434\u0430"],
+      by: "kestrin",
+      ev: "talk",
+      id: ["ivan"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Watchman Vigmar at the gate of the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u043F\u0430\u0437\u0430\u0447\u0430 \u0412\u0438\u0433\u043C\u0430\u0440 \u0434\u043E \u043F\u043E\u0440\u0442\u0430\u0442\u0430 \u043D\u0430 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["You shoot fast. That is a bad habit. Vigmar has stood at the same gate for thirty years and has seen everything that ever came near it. Ask him how he does it.", "\u0421\u0442\u0440\u0435\u043B\u044F\u0448 \u0431\u044A\u0440\u0437\u043E. \u041B\u043E\u0448 \u043D\u0430\u0432\u0438\u043A. \u0412\u0438\u0433\u043C\u0430\u0440 \u0441\u0442\u043E\u0438 \u043D\u0430 \u0441\u044A\u0449\u0430\u0442\u0430 \u043F\u043E\u0440\u0442\u0430 \u043E\u0442 \u0442\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0433\u043E\u0434\u0438\u043D\u0438 \u0438 \u0435 \u0432\u0438\u0434\u044F\u043B \u0432\u0441\u0438\u0447\u043A\u043E, \u043A\u043E\u0435\u0442\u043E \u0441\u0435 \u0435 \u043F\u0440\u0438\u0431\u043B\u0438\u0436\u0430\u0432\u0430\u043B\u043E. \u041F\u0438\u0442\u0430\u0439 \u0433\u043E \u043A\u0430\u043A \u0433\u043E \u043F\u0440\u0430\u0432\u0438."],
+      done: ["How do I see so far? I do not look for things. I stand until the world forgets me, and then it starts to move. The first minute is the hard one. Kestrin never had the patience for a second one.", "\u041A\u0430\u043A \u0432\u0438\u0436\u0434\u0430\u043C \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u0434\u0430\u043B\u0435\u0447 \u043B\u0438? \u041D\u0435 \u0442\u044A\u0440\u0441\u044F \u043D\u0438\u0449\u043E. \u0421\u0442\u043E\u044F, \u0434\u043E\u043A\u0430\u0442\u043E \u0441\u0432\u0435\u0442\u044A\u0442 \u043C\u0435 \u0437\u0430\u0431\u0440\u0430\u0432\u0438, \u0438 \u0442\u043E\u0433\u0430\u0432\u0430 \u0442\u043E\u0439 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u0434\u0430 \u043C\u044A\u0440\u0434\u0430. \u0422\u0440\u0443\u0434\u043D\u0430 \u0435 \u0441\u0430\u043C\u043E \u043F\u044A\u0440\u0432\u0430\u0442\u0430 \u043C\u0438\u043D\u0443\u0442\u0430. \u041A\u0435\u0441\u0442\u0440\u0438\u043D \u043D\u0438\u043A\u043E\u0433\u0430 \u043D\u044F\u043C\u0430\u0448\u0435 \u0442\u044A\u0440\u043F\u0435\u043D\u0438\u0435 \u0437\u0430 \u0432\u0442\u043E\u0440\u0430."]
+    },
+    {
+      title: ["Eighteen Paces", "\u041E\u0441\u0435\u043C\u043D\u0430\u0434\u0435\u0441\u0435\u0442 \u043A\u0440\u0430\u0447\u043A\u0438"],
+      by: "kestrin",
+      ev: "kill",
+      id: ["icewolf"],
+      n: 8,
+      when: { far: 14 },
+      xp: 2500,
+      text: ["Finish off ice wolves from at least 14 m away.", "\u0414\u043E\u0432\u044A\u0440\u0448\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u044A\u043B\u0446\u0438 \u043E\u0442 \u043F\u043E\u043D\u0435 14 \u043C."],
+      say: ["He said that about me? Hm. Then you will learn what I did not. An ice wolf needs two breaths to reach you. Make sure that it does not have them.", "\u0422\u043E\u0432\u0430 \u043B\u0438 \u043A\u0430\u0437\u0430 \u0437\u0430 \u043C\u0435\u043D? \u0425\u043C. \u0422\u043E\u0433\u0430\u0432\u0430 \u0449\u0435 \u043D\u0430\u0443\u0447\u0438\u0448 \u043A\u0430\u043A\u0432\u043E\u0442\u043E \u0430\u0437 \u043D\u0435 \u043D\u0430\u0443\u0447\u0438\u0445. \u041D\u0430 \u043B\u0435\u0434\u0435\u043D\u0438\u044F \u0432\u044A\u043B\u043A \u043C\u0443 \u0442\u0440\u044F\u0431\u0432\u0430\u0442 \u0434\u0432\u0430 \u0434\u044A\u0445\u0430, \u0437\u0430 \u0434\u0430 \u0441\u0442\u0438\u0433\u043D\u0435 \u0434\u043E \u0442\u0435\u0431. \u041F\u043E\u0433\u0440\u0438\u0436\u0438 \u0441\u0435 \u0434\u0430 \u0433\u0438 \u043D\u044F\u043C\u0430."],
+      done: ["No teeth marks on the bow. Good. Now something that sees you coming and does not hurry.", "\u041F\u043E \u043B\u044A\u043A\u0430 \u043D\u044F\u043C\u0430 \u0441\u043B\u0435\u0434\u0438 \u043E\u0442 \u0437\u044A\u0431\u0438. \u0414\u043E\u0431\u0440\u0435. \u0421\u0435\u0433\u0430 \u043D\u0435\u0449\u043E, \u043A\u043E\u0435\u0442\u043E \u0442\u0435 \u0432\u0438\u0436\u0434\u0430 \u043E\u0442\u0434\u0430\u043B\u0435\u0447 \u0438 \u043D\u0435 \u0431\u044A\u0440\u0437\u0430."]
+    },
+    {
+      title: ["A Mountain at a Distance", "\u041F\u043B\u0430\u043D\u0438\u043D\u0430 \u043E\u0442\u0434\u0430\u043B\u0435\u0447"],
+      by: "kestrin",
+      ev: "kill",
+      id: ["giant"],
+      n: 6,
+      when: { far: 16 },
+      xp: 3500,
+      text: ["Finish off frost giants from at least 16 m away.", "\u0414\u043E\u0432\u044A\u0440\u0448\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u0435\u043B\u0438\u043A\u0430\u043D\u0438 \u043E\u0442 \u043F\u043E\u043D\u0435 16 \u043C."],
+      say: ["When I shot the jarl, my hand was steady. My heart was not. A giant is large enough that you cannot miss. So do not think about the arrow. Listen to your heart and shoot between two beats.", "\u041A\u043E\u0433\u0430\u0442\u043E \u0441\u0442\u0440\u0435\u043B\u044F\u0445 \u043F\u043E \u044F\u0440\u043B\u0430, \u0440\u044A\u043A\u0430\u0442\u0430 \u043C\u0438 \u0431\u0435\u0448\u0435 \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0430. \u0421\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0435 \u0431\u0435\u0448\u0435. \u0412\u0435\u043B\u0438\u043A\u0430\u043D\u044A\u0442 \u0435 \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u0433\u043E\u043B\u044F\u043C, \u0447\u0435 \u043D\u044F\u043C\u0430 \u043A\u0430\u043A \u0434\u0430 \u043F\u0440\u043E\u043F\u0443\u0441\u043D\u0435\u0448. \u0417\u0430\u0442\u043E\u0432\u0430 \u043D\u0435 \u043C\u0438\u0441\u043B\u0438 \u0437\u0430 \u0441\u0442\u0440\u0435\u043B\u0430\u0442\u0430. \u0421\u043B\u0443\u0448\u0430\u0439 \u0441\u044A\u0440\u0446\u0435\u0442\u043E \u0441\u0438 \u0438 \u043F\u0443\u0441\u043A\u0430\u0439 \u043C\u0435\u0436\u0434\u0443 \u0434\u0432\u0430 \u0443\u0434\u0430\u0440\u0430."],
+      done: ["Between two beats. I have waited thirty winters for someone to understand that. There is one more archer who knows it. He is not on our side.", "\u041C\u0435\u0436\u0434\u0443 \u0434\u0432\u0430 \u0443\u0434\u0430\u0440\u0430. \u0422\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438 \u0447\u0430\u043A\u0430\u043C \u043D\u044F\u043A\u043E\u0439 \u0434\u0430 \u0433\u043E \u0440\u0430\u0437\u0431\u0435\u0440\u0435. \u0418\u043C\u0430 \u043E\u0449\u0435 \u0435\u0434\u0438\u043D \u0441\u0442\u0440\u0435\u043B\u0435\u0446, \u043A\u043E\u0439\u0442\u043E \u0433\u043E \u0437\u043D\u0430\u0435. \u041D\u0435 \u0435 \u043E\u0442 \u043D\u0430\u0448\u0438\u0442\u0435."]
+    },
+    {
+      title: ["The Other Archer", "\u0414\u0440\u0443\u0433\u0438\u044F\u0442 \u0441\u0442\u0440\u0435\u043B\u0435\u0446"],
+      by: "kestrin",
+      ev: "trial",
+      id: ["trial_farglint"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Sindre One-Shot will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0421\u0438\u043D\u0434\u0440\u0435 \u0415\u0434\u043D\u0430\u0442\u0430 \u0441\u0442\u0440\u0435\u043B\u0430 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["Sindre guarded the jarl. We looked at each other across the whole field that day, and I shot first. He has been looking for me ever since. He will take you for me. When he holds his breath, do not stand still.", "\u0421\u0438\u043D\u0434\u0440\u0435 \u043F\u0430\u0437\u0435\u0448\u0435 \u044F\u0440\u043B\u0430. \u041E\u043D\u0437\u0438 \u0434\u0435\u043D \u0441\u0435 \u0433\u043B\u0435\u0434\u0430\u0445\u043C\u0435 \u043F\u0440\u0435\u0437 \u0446\u044F\u043B\u043E\u0442\u043E \u043F\u043E\u043B\u0435 \u0438 \u0430\u0437 \u0441\u0442\u0440\u0435\u043B\u044F\u0445 \u043F\u0440\u044A\u0432. \u041E\u0442\u0442\u043E\u0433\u0430\u0432\u0430 \u043C\u0435 \u0442\u044A\u0440\u0441\u0438. \u0429\u0435 \u0442\u0435 \u0432\u0437\u0435\u043C\u0435 \u0437\u0430 \u043C\u0435\u043D. \u041A\u043E\u0433\u0430\u0442\u043E \u0437\u0430\u0434\u044A\u0440\u0436\u0438 \u0434\u044A\u0445, \u043D\u0435 \u0441\u0442\u043E\u0439 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E."],
+      done: ["He nodded? So he knew it was not me, and he came anyway. He wanted to see who comes after us. The far eye is yours, if you want it. It sees everything, and it never gets to be close.", "\u041A\u0438\u043C\u043D\u0430\u043B \u043B\u0438 \u0435? \u0417\u043D\u0430\u0447\u0438 \u0435 \u0437\u043D\u0430\u0435\u043B, \u0447\u0435 \u043D\u0435 \u0441\u044A\u043C \u0430\u0437, \u0438 \u043F\u0430\u043A \u0435 \u0434\u043E\u0448\u044A\u043B. \u0418\u0441\u043A\u0430\u043B \u0435 \u0434\u0430 \u0432\u0438\u0434\u0438 \u043A\u043E\u0439 \u0438\u0434\u0432\u0430 \u0441\u043B\u0435\u0434 \u043D\u0430\u0441. \u0414\u0430\u043B\u0435\u0447\u043D\u043E\u0442\u043E \u043E\u043A\u043E \u0435 \u0442\u0432\u043E\u0435, \u0430\u043A\u043E \u0433\u043E \u0438\u0441\u043A\u0430\u0448. \u0422\u043E \u0432\u0438\u0436\u0434\u0430 \u0432\u0441\u0438\u0447\u043A\u043E, \u043D\u043E \u043D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E."]
+    }
+  ],
+  hourthief: [
+    {
+      title: ["The Hour That Is Missing", "\u0427\u0430\u0441\u044A\u0442, \u043A\u043E\u0439\u0442\u043E \u043B\u0438\u043F\u0441\u0432\u0430"],
+      by: "ozrun",
+      ev: "talk",
+      id: ["petko"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Innkeeper Olbram in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0445\u0430\u043D\u0434\u0436\u0438\u044F\u0442\u0430 \u041E\u043B\u0431\u0440\u0430\u043C \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["Your last rune was finished before you began it. Do not look so pleased. Someone is an hour poorer now. Ask Olbram about his candle.", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0442\u0438 \u0440\u0443\u043D\u0430 \u0431\u0435\u0448\u0435 \u0433\u043E\u0442\u043E\u0432\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u044F \u0437\u0430\u043F\u043E\u0447\u043D\u0435\u0448. \u041D\u0435 \u0441\u0435 \u0440\u0430\u0434\u0432\u0430\u0439 \u0442\u043E\u043B\u043A\u043E\u0432\u0430. \u0421\u0435\u0433\u0430 \u043D\u044F\u043A\u043E\u0439 \u0435 \u0441 \u0435\u0434\u0438\u043D \u0447\u0430\u0441 \u043F\u043E-\u0431\u0435\u0434\u0435\u043D. \u041F\u0438\u0442\u0430\u0439 \u041E\u043B\u0431\u0440\u0430\u043C \u0437\u0430 \u0441\u0432\u0435\u0449\u0442\u0430 \u043C\u0443."],
+      done: ["So it was you! I lit it, blinked, and it was a stump. The soup burned and two guests swear they had already paid. If you can take an hour, can you also give one? My wife never has enough of them.", "\u0417\u043D\u0430\u0447\u0438 \u0435 \u043E\u0442 \u0442\u0435\u0431! \u0417\u0430\u043F\u0430\u043B\u0438\u0445 \u044F, \u043C\u0438\u0433\u043D\u0430\u0445 \u0438 \u0431\u0435\u0448\u0435 \u0443\u0433\u0430\u0440\u043A\u0430. \u0421\u0443\u043F\u0430\u0442\u0430 \u0437\u0430\u0433\u043E\u0440\u044F, \u0430 \u0434\u0432\u0430\u043C\u0430 \u0433\u043E\u0441\u0442\u0438 \u0441\u0435 \u043A\u044A\u043B\u043D\u0430\u0442, \u0447\u0435 \u0432\u0435\u0447\u0435 \u0441\u0430 \u043F\u043B\u0430\u0442\u0438\u043B\u0438. \u0429\u043E\u043C \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0432\u0437\u0435\u043C\u0435\u0448 \u0447\u0430\u0441, \u043C\u043E\u0436\u0435\u0448 \u043B\u0438 \u0438 \u0434\u0430 \u0434\u0430\u0434\u0435\u0448? \u041D\u0430 \u0436\u0435\u043D\u0430 \u043C\u0438 \u0432\u0441\u0435 \u043D\u0435 \u045D \u0441\u0442\u0438\u0433\u0430\u0442."]
+    },
+    {
+      title: ["Weights for the Clock", "\u0422\u0435\u0436\u0435\u0441\u0442\u0438 \u0437\u0430 \u0447\u0430\u0441\u043E\u0432\u043D\u0438\u043A\u0430"],
+      by: "ozrun",
+      ev: "gather",
+      id: ["iron"],
+      n: 15,
+      xp: 2500,
+      text: ["Mine iron in the snowlands.", "\u041A\u043E\u043F\u0430\u0439 \u0436\u0435\u043B\u044F\u0437\u043E \u0432 \u0421\u043D\u0435\u0436\u043D\u0438\u0442\u0435 \u0437\u0435\u043C\u0438."],
+      say: ["Time runs downhill, like water. Whoever takes from it needs a weight on the other side. Bring me iron. We will build a clock that does not show the hour, only the debt.", "\u0412\u0440\u0435\u043C\u0435\u0442\u043E \u0442\u0435\u0447\u0435 \u043D\u0430\u0434\u043E\u043B\u0443, \u043A\u0430\u0442\u043E \u0432\u043E\u0434\u0430\u0442\u0430. \u041A\u043E\u0439\u0442\u043E \u0432\u0437\u0438\u043C\u0430 \u043E\u0442 \u043D\u0435\u0433\u043E, \u0438\u043C\u0430 \u043D\u0443\u0436\u0434\u0430 \u043E\u0442 \u0442\u0435\u0436\u0435\u0441\u0442 \u043D\u0430 \u0434\u0440\u0443\u0433\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u043D\u0430. \u0414\u043E\u043D\u0435\u0441\u0438 \u043C\u0438 \u0436\u0435\u043B\u044F\u0437\u043E. \u0429\u0435 \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u043C \u0447\u0430\u0441\u043E\u0432\u043D\u0438\u043A, \u043A\u043E\u0439\u0442\u043E \u043D\u0435 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0447\u0430\u0441\u0430, \u0430 \u0441\u0430\u043C\u043E \u0434\u044A\u043B\u0433\u0430."],
+      done: ["It ticks. Do you see where the hand points? That is what you owe already. Do not pale, everyone pays. The trick is to choose who.", "\u0422\u0438\u043A\u0442\u0430\u043A\u0430. \u0412\u0438\u0436\u0434\u0430\u0448 \u043B\u0438 \u043D\u0430\u043A\u044A\u0434\u0435 \u0441\u043E\u0447\u0438 \u0441\u0442\u0440\u0435\u043B\u043A\u0430\u0442\u0430? \u0422\u043E\u043B\u043A\u043E\u0432\u0430 \u0434\u044A\u043B\u0436\u0438\u0448 \u0432\u0435\u0447\u0435. \u041D\u0435 \u043F\u0440\u0435\u0431\u043B\u0435\u0434\u043D\u044F\u0432\u0430\u0439, \u0432\u0441\u0435\u043A\u0438 \u043F\u043B\u0430\u0449\u0430. \u041D\u043E\u043C\u0435\u0440\u044A\u0442 \u0435 \u0434\u0430 \u0438\u0437\u0431\u0435\u0440\u0435\u0448 \u043A\u043E\u0439."]
+    },
+    {
+      title: ["Those With Too Much Time", "\u041E\u043D\u0435\u0437\u0438 \u0441 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u0432\u0440\u0435\u043C\u0435"],
+      by: "ozrun",
+      ev: "kill",
+      id: ["draugr"],
+      n: 15,
+      when: { night: 1 },
+      xp: 3500,
+      text: ["Defeat draugr in the Dark Forest at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["The draugr have thirty years that they never lived. Nobody will miss them, least of all they. Take the hours back at night, when they are heaviest.", "\u0414\u0440\u0430\u0443\u0433\u0440\u0438\u0442\u0435 \u0438\u043C\u0430\u0442 \u043F\u043E \u0442\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0433\u043E\u0434\u0438\u043D\u0438, \u043A\u043E\u0438\u0442\u043E \u043D\u0435 \u0441\u0430 \u0436\u0438\u0432\u0435\u043B\u0438. \u041D\u0430 \u043D\u0438\u043A\u043E\u0433\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u043B\u0438\u043F\u0441\u0432\u0430\u0442, \u043D\u0430\u0439-\u043C\u0430\u043B\u043A\u043E \u043D\u0430 \u0442\u044F\u0445. \u0412\u0437\u0435\u043C\u0438 \u0441\u0438 \u0447\u0430\u0441\u043E\u0432\u0435\u0442\u0435 \u043E\u0431\u0440\u0430\u0442\u043D\u043E \u043D\u043E\u0449\u0435\u043C, \u043A\u043E\u0433\u0430\u0442\u043E \u0441\u0430 \u043D\u0430\u0439-\u0442\u0435\u0436\u043A\u0438."],
+      done: ["The hand is back at zero. You are the first of my pupils who has paid in full. But one minute is too many, and it has started to walk.", "\u0421\u0442\u0440\u0435\u043B\u043A\u0430\u0442\u0430 \u043F\u0430\u043A \u0435 \u043D\u0430 \u043D\u0443\u043B\u0430. \u041E\u0442 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u043C\u0438 \u0443\u0447\u0435\u043D\u0438\u0446\u0438 \u0441\u0430\u043C\u043E \u0442\u0438 \u0441\u0438 \u043F\u043B\u0430\u0449\u0430\u0448 \u0434\u043E\u043A\u0440\u0430\u0439. \u041D\u043E \u0435\u0434\u043D\u0430 \u043C\u0438\u043D\u0443\u0442\u0430 \u0435 \u0432 \u043F\u043E\u0432\u0435\u0447\u0435 \u0438 \u0432\u0435\u0447\u0435 \u0435 \u043F\u0440\u043E\u0445\u043E\u0434\u0438\u043B\u0430."]
+    },
+    {
+      title: ["The Minute Nobody Lived", "\u041C\u0438\u043D\u0443\u0442\u0430\u0442\u0430, \u043A\u043E\u044F\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0435 \u0436\u0438\u0432\u044F\u043B"],
+      by: "ozrun",
+      ev: "trial",
+      id: ["trial_hourthief"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. The Unlived Minute will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u041D\u0435\u0438\u0437\u0436\u0438\u0432\u044F\u043D\u0430\u0442\u0430 \u043C\u0438\u043D\u0443\u0442\u0430 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["It belongs to no one, so it wants to belong to you. It will slow your feet and hurry its own. Keep moving, and do not let it finish what it begins.", "\u041D\u0438\u0447\u0438\u044F \u0435 \u0438 \u0437\u0430\u0442\u043E\u0432\u0430 \u0438\u0441\u043A\u0430 \u0434\u0430 \u0441\u0442\u0430\u043D\u0435 \u0442\u0432\u043E\u044F. \u0429\u0435 \u0437\u0430\u0431\u0430\u0432\u044F \u0442\u0432\u043E\u0438\u0442\u0435 \u043A\u0440\u0430\u043A\u0430 \u0438 \u0449\u0435 \u0431\u044A\u0440\u0437\u0430 \u0441\u044A\u0441 \u0441\u0432\u043E\u0438\u0442\u0435. \u041D\u0435 \u0441\u043F\u0438\u0440\u0430\u0439 \u0434\u0430 \u0441\u0435 \u0434\u0432\u0438\u0436\u0438\u0448 \u0438 \u043D\u0435 \u045D \u0434\u0430\u0432\u0430\u0439 \u0434\u0430 \u0434\u043E\u0432\u044A\u0440\u0448\u0438 \u0437\u0430\u043F\u043E\u0447\u043D\u0430\u0442\u043E\u0442\u043E."],
+      done: ["It is quiet. Listen, even the clock is waiting for you. You may take the road of the Hourthief, if you want. Give away more than you keep. That is the only way this ends well.", "\u0422\u0438\u0445\u043E \u0435. \u0427\u0443\u0439, \u0434\u043E\u0440\u0438 \u0447\u0430\u0441\u043E\u0432\u043D\u0438\u043A\u044A\u0442 \u0442\u0435 \u0447\u0430\u043A\u0430. \u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043F\u043E\u0435\u043C\u0435\u0448 \u043F\u044A\u0442\u044F \u043D\u0430 \u0447\u0430\u0441\u043E\u043A\u0440\u0430\u0434\u0430, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448. \u0420\u0430\u0437\u0434\u0430\u0432\u0430\u0439 \u043F\u043E\u0432\u0435\u0447\u0435, \u043E\u0442\u043A\u043E\u043B\u043A\u043E\u0442\u043E \u0437\u0430\u0434\u044A\u0440\u0436\u0430\u0448. \u0421\u0430\u043C\u043E \u0442\u0430\u043A\u0430 \u0441\u0432\u044A\u0440\u0448\u0432\u0430 \u0434\u043E\u0431\u0440\u0435."]
+    }
+  ],
+  sparkedge: [
+    {
+      title: ["Ask the Shield", "\u041F\u0438\u0442\u0430\u0439 \u0449\u0438\u0442\u0430"],
+      by: "sirrik",
+      ev: "talk",
+      id: ["stoyan"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Armorer Durnholt in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0431\u0440\u043E\u043D\u0430\u0440\u044F \u0414\u0443\u0440\u043D\u0445\u043E\u043B\u0442 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["I teach people not to be there when the blow lands. You keep standing there. All right, then learn to do it well. Durnholt knows every sound that steel can make.", "\u0410\u0437 \u0443\u0447\u0430 \u0445\u043E\u0440\u0430\u0442\u0430 \u0434\u0430 \u0433\u0438 \u043D\u044F\u043C\u0430, \u043A\u043E\u0433\u0430\u0442\u043E \u043F\u0430\u0434\u043D\u0435 \u0443\u0434\u0430\u0440\u044A\u0442. \u0422\u0438 \u0432\u0441\u0435 \u043E\u0441\u0442\u0430\u0432\u0430\u0448 \u0442\u0430\u043C. \u0414\u043E\u0431\u0440\u0435, \u0442\u043E\u0433\u0430\u0432\u0430 \u043F\u043E\u043D\u0435 \u0433\u043E \u043F\u0440\u0430\u0432\u0438 \u043A\u0430\u043A\u0442\u043E \u0442\u0440\u044F\u0431\u0432\u0430. \u0414\u0443\u0440\u043D\u0445\u043E\u043B\u0442 \u043F\u043E\u0437\u043D\u0430\u0432\u0430 \u0432\u0441\u0435\u043A\u0438 \u0437\u0432\u0443\u043A, \u043A\u043E\u0439\u0442\u043E \u0441\u0442\u043E\u043C\u0430\u043D\u0430\u0442\u0430 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0438\u0437\u0434\u0430\u0434\u0435."],
+      done: ["A bad block sounds like a pot. A good one sings, and it throws a spark. The spark is the blow, changing its mind. Catch it at that moment and it will go wherever you send it.", "\u041B\u043E\u0448\u0438\u044F\u0442 \u0431\u043B\u043E\u043A \u0437\u0432\u0443\u0447\u0438 \u043A\u0430\u0442\u043E \u0442\u0435\u043D\u0434\u0436\u0435\u0440\u0430. \u0414\u043E\u0431\u0440\u0438\u044F\u0442 \u043F\u0435\u0435 \u0438 \u0445\u0432\u044A\u0440\u043B\u044F \u0438\u0441\u043A\u0440\u0430. \u0418\u0441\u043A\u0440\u0430\u0442\u0430 \u0435 \u0443\u0434\u0430\u0440\u044A\u0442, \u043A\u043E\u0439\u0442\u043E \u0441\u0438 \u0435 \u043F\u0440\u043E\u043C\u0435\u043D\u0438\u043B \u043C\u043D\u0435\u043D\u0438\u0435\u0442\u043E. \u0425\u0432\u0430\u043D\u0438 \u0433\u043E \u0432 \u0442\u043E\u0437\u0438 \u043C\u0438\u0433 \u0438 \u0449\u0435 \u043E\u0442\u0438\u0434\u0435, \u043A\u044A\u0434\u0435\u0442\u043E \u0433\u043E \u043F\u0440\u0430\u0442\u0438\u0448."]
+    },
+    {
+      title: ["Wait for It", "\u0418\u0437\u0447\u0430\u043A\u0430\u0439 \u0433\u043E"],
+      by: "sirrik",
+      ev: "kill",
+      id: ["draugr"],
+      n: 5,
+      when: { react: 1 },
+      xp: 2500,
+      text: ["Finish off draugr within 4 sec of dodging or parrying. Evasion helps.", "\u0414\u043E\u0432\u044A\u0440\u0448\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438 \u0434\u043E 4 \u0441\u0435\u043A \u0441\u043B\u0435\u0434 \u0434\u043E\u0434\u0436 \u0438\u043B\u0438 \u043F\u0430\u0440\u0440\u0438. \u0418\u0437\u043F\u043B\u044A\u0437\u0432\u0430\u043D\u0435 \u043F\u043E\u043C\u0430\u0433\u0430."],
+      say: ["The dead are slow and honest, they swing exactly where they look. Let them swing first. Then answer. If you answer before the question, it does not count.", "\u041C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0441\u0430 \u0431\u0430\u0432\u043D\u0438 \u0438 \u0447\u0435\u0441\u0442\u043D\u0438, \u0443\u0434\u0440\u044F\u0442 \u0442\u043E\u0447\u043D\u043E \u043A\u044A\u0434\u0435\u0442\u043E \u0433\u043B\u0435\u0434\u0430\u0442. \u041D\u0435\u043A\u0430 \u0437\u0430\u043C\u0430\u0445\u043D\u0430\u0442 \u043F\u044A\u0440\u0432\u0438. \u041F\u043E\u0441\u043B\u0435 \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438. \u0410\u043A\u043E \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438\u0448 \u043F\u0440\u0435\u0434\u0438 \u0432\u044A\u043F\u0440\u043E\u0441\u0430, \u043D\u0435 \u0441\u0435 \u0431\u0440\u043E\u0438."],
+      done: ["You are smiling. Everyone smiles the first time. Now try it with something that has teeth and no manners.", "\u0423\u0441\u043C\u0438\u0445\u0432\u0430\u0448 \u0441\u0435. \u0412\u0441\u0438\u0447\u043A\u0438 \u0441\u0435 \u0443\u0441\u043C\u0438\u0445\u0432\u0430\u0442 \u043F\u044A\u0440\u0432\u0438\u044F \u043F\u044A\u0442. \u0421\u0435\u0433\u0430 \u043E\u043F\u0438\u0442\u0430\u0439 \u0441 \u043D\u0435\u0449\u043E, \u043A\u043E\u0435\u0442\u043E \u0438\u043C\u0430 \u0437\u044A\u0431\u0438 \u0438 \u043D\u044F\u043C\u0430 \u043E\u0431\u043D\u043E\u0441\u043A\u0438."]
+    },
+    {
+      title: ["Faster Than Teeth", "\u041F\u043E-\u0431\u044A\u0440\u0437\u043E \u043E\u0442 \u0437\u044A\u0431\u0438"],
+      by: "sirrik",
+      ev: "kill",
+      id: ["icewolf"],
+      n: 6,
+      when: { react: 1 },
+      xp: 3500,
+      text: ["Finish off ice wolves within 4 sec of dodging or parrying. Evasion helps.", "\u0414\u043E\u0432\u044A\u0440\u0448\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u044A\u043B\u0446\u0438 \u0434\u043E 4 \u0441\u0435\u043A \u0441\u043B\u0435\u0434 \u0434\u043E\u0434\u0436 \u0438\u043B\u0438 \u043F\u0430\u0440\u0440\u0438. \u0418\u0437\u043F\u043B\u044A\u0437\u0432\u0430\u043D\u0435 \u043F\u043E\u043C\u0430\u0433\u0430."],
+      say: ["A wolf does not wait for you to be ready. Neither will the next man with a knife. By the way, there is one asking about you in the tavern. He holds his cup in the left hand.", "\u0412\u044A\u043B\u043A\u044A\u0442 \u043D\u0435 \u0447\u0430\u043A\u0430 \u0434\u0430 \u0441\u0435 \u043F\u0440\u0438\u0433\u043E\u0442\u0432\u0438\u0448. \u0418 \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0441 \u043D\u043E\u0436 \u043D\u044F\u043C\u0430 \u0434\u0430 \u0447\u0430\u043A\u0430. \u0412\u043F\u0440\u043E\u0447\u0435\u043C \u0435\u0434\u0438\u043D \u0440\u0430\u0437\u043F\u0438\u0442\u0432\u0430 \u0437\u0430 \u0442\u0435\u0431 \u0432 \u043A\u0440\u044A\u0447\u043C\u0430\u0442\u0430. \u0414\u044A\u0440\u0436\u0438 \u0447\u0430\u0448\u0430\u0442\u0430 \u0441 \u043B\u044F\u0432\u0430\u0442\u0430 \u0440\u044A\u043A\u0430."],
+      done: ["Six wolves, and the blade is still sharp. Good, because the left-handed one has paid for his beer and left. I did not like the way he looked at the door.", "\u0428\u0435\u0441\u0442 \u0432\u044A\u043B\u043A\u0430, \u0430 \u043E\u0441\u0442\u0440\u0438\u0435\u0442\u043E \u043E\u0449\u0435 \u0440\u0435\u0436\u0435. \u0414\u043E\u0431\u0440\u0435, \u0437\u0430\u0449\u043E\u0442\u043E \u043B\u0435\u0432\u0430\u043A\u044A\u0442 \u0441\u0438 \u043F\u043B\u0430\u0442\u0438 \u0431\u0438\u0440\u0430\u0442\u0430 \u0438 \u0438\u0437\u043B\u0435\u0437\u0435. \u041D\u0435 \u043C\u0438 \u0445\u0430\u0440\u0435\u0441\u0430 \u043A\u0430\u043A \u043F\u043E\u0433\u043B\u0435\u0434\u043D\u0430 \u0432\u0440\u0430\u0442\u0430\u0442\u0430."]
+    },
+    {
+      title: ["The Left-Handed One", "\u041B\u0435\u0432\u0430\u043A\u044A\u0442"],
+      by: "sirrik",
+      ev: "trial",
+      id: ["trial_sparkedge"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Left Yorun will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0419\u043E\u0440\u0443\u043D \u041B\u0435\u0432\u0430\u043A\u0430\u0442\u0430 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["Yorun has never lost, because everyone defends the wrong side. It is my fault, I taught him. Do not look at the hand. Look at the shoulder. It cannot lie.", "\u0419\u043E\u0440\u0443\u043D \u043D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0435 \u0433\u0443\u0431\u0438\u043B, \u0437\u0430\u0449\u043E\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0430\u0437\u044F\u0442 \u0433\u0440\u0435\u0448\u043D\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u043D\u0430. \u0412\u0438\u043D\u0430\u0442\u0430 \u0435 \u043C\u043E\u044F, \u0430\u0437 \u0433\u043E \u043D\u0430\u0443\u0447\u0438\u0445. \u041D\u0435 \u0433\u043B\u0435\u0434\u0430\u0439 \u0440\u044A\u043A\u0430\u0442\u0430. \u0413\u043B\u0435\u0434\u0430\u0439 \u0440\u0430\u043C\u043E\u0442\u043E. \u0422\u043E \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043B\u044A\u0436\u0435."],
+      done: ['He left his knife stuck in my door with a note: "This one." From him that is a love letter. The road of the Sparkedge is open, if you want it. Try to stay out of my tavern when you practise.', "\u0417\u0430\u0431\u0438\u043B \u043D\u043E\u0436\u0430 \u0441\u0438 \u0432\u044A\u0432 \u0432\u0440\u0430\u0442\u0430\u0442\u0430 \u043C\u0438 \u0441 \u0431\u0435\u043B\u0435\u0436\u043A\u0430: \u201E\u0415\u0442\u043E \u0442\u043E\u0432\u0430 \u0435 \u0447\u043E\u0432\u0435\u043A\u044A\u0442\u201C. \u041E\u0442 \u043D\u0435\u0433\u043E \u0442\u043E\u0432\u0430 \u0441\u0438 \u0435 \u043B\u044E\u0431\u043E\u0432\u043D\u043E \u043F\u0438\u0441\u043C\u043E. \u041F\u044A\u0442\u044F\u0442 \u043D\u0430 \u0438\u0441\u043A\u0440\u043E\u043E\u0441\u0442\u0438\u0442\u0435 \u0435 \u043E\u0442\u0432\u043E\u0440\u0435\u043D, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448. \u0421\u0430\u043C\u043E \u043D\u0435 \u0441\u0435 \u0443\u043F\u0440\u0430\u0436\u043D\u044F\u0432\u0430\u0439 \u0432 \u043A\u0440\u044A\u0447\u043C\u0430\u0442\u0430."]
+    }
+  ],
+  bannerheart: [
+    {
+      title: ["A Piece of Cloth", "\u041F\u0430\u0440\u0447\u0435 \u043F\u043B\u0430\u0442"],
+      by: "skarda",
+      ev: "talk",
+      id: ["dobri"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Leatherworker Fenrik in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u043A\u043E\u0436\u0430\u0440\u044F \u0424\u0435\u043D\u0440\u0438\u043A \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["When you walk into a fight, people follow. Have you noticed? You never look back, so I am telling you. They need something to look at besides your back. Fenrik still sews the old way.", "\u041A\u043E\u0433\u0430\u0442\u043E \u0442\u0440\u044A\u0433\u043D\u0435\u0448 \u043A\u044A\u043C \u0431\u0438\u0442\u043A\u0430, \u0445\u043E\u0440\u0430\u0442\u0430 \u0432\u044A\u0440\u0432\u044F\u0442 \u0441\u043B\u0435\u0434 \u0442\u0435\u0431. \u0417\u0430\u0431\u0435\u043B\u044F\u0437\u0432\u0430\u0448 \u043B\u0438 \u0433\u043E? \u0422\u0438 \u043D\u0435 \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0448 \u043D\u0430\u0437\u0430\u0434, \u0437\u0430\u0442\u043E\u0432\u0430 \u0442\u0438 \u0433\u043E \u043A\u0430\u0437\u0432\u0430\u043C \u0430\u0437. \u0422\u0440\u044F\u0431\u0432\u0430 \u0438\u043C \u043D\u0435\u0449\u043E, \u043A\u043E\u0435\u0442\u043E \u0434\u0430 \u0433\u043B\u0435\u0434\u0430\u0442, \u043E\u0441\u0432\u0435\u043D \u0433\u044A\u0440\u0431\u0430 \u0442\u0438. \u0424\u0435\u043D\u0440\u0438\u043A \u043E\u0449\u0435 \u0448\u0438\u0435 \u043F\u043E \u0441\u0442\u0430\u0440\u0438\u044F \u043D\u0430\u0447\u0438\u043D."],
+      done: ["A banner? It is only a piece of cloth. I have seen men run through fire for a piece of cloth, because their brothers stood under it. I will sew it. You find out what it is worth.", "\u0421\u0442\u044F\u0433 \u043B\u0438? \u0422\u043E\u0432\u0430 \u0435 \u0441\u0430\u043C\u043E \u043F\u0430\u0440\u0447\u0435 \u043F\u043B\u0430\u0442. \u0412\u0438\u0436\u0434\u0430\u043B \u0441\u044A\u043C \u043A\u0430\u043A \u0445\u043E\u0440\u0430 \u043C\u0438\u043D\u0430\u0432\u0430\u0442 \u043F\u0440\u0435\u0437 \u043E\u0433\u044A\u043D \u0437\u0430 \u043F\u0430\u0440\u0447\u0435 \u043F\u043B\u0430\u0442, \u0437\u0430\u0449\u043E\u0442\u043E \u0431\u0440\u0430\u0442\u044F\u0442\u0430 \u0438\u043C \u0441\u0442\u043E\u044F\u0442 \u043F\u043E\u0434 \u043D\u0435\u0433\u043E. \u0410\u0437 \u0449\u0435 \u0433\u043E \u0443\u0448\u0438\u044F. \u0410 \u0442\u0438 \u0440\u0430\u0437\u0431\u0435\u0440\u0438 \u043A\u043E\u043B\u043A\u043E \u0441\u0442\u0440\u0443\u0432\u0430."]
+    },
+    {
+      title: ["Something to Stand On", "\u041D\u0435\u0449\u043E, \u043D\u0430 \u043A\u043E\u0435\u0442\u043E \u0434\u0430 \u0441\u0435 \u0434\u044A\u0440\u0436\u0438"],
+      by: "skarda",
+      ev: "gather",
+      id: ["iron"],
+      n: 18,
+      xp: 2500,
+      text: ["Mine iron in the snowlands.", "\u041A\u043E\u043F\u0430\u0439 \u0436\u0435\u043B\u044F\u0437\u043E \u0432 \u0421\u043D\u0435\u0436\u043D\u0438\u0442\u0435 \u0437\u0435\u043C\u0438."],
+      say: ["Cloth needs a pole, and a pole needs an iron foot, or the first wind will take it. My four hundred had a wooden one. Bring iron. I will not make that mistake twice.", "\u041F\u043B\u0430\u0442\u044A\u0442 \u0438\u0441\u043A\u0430 \u043F\u0440\u044A\u0442, \u0430 \u043F\u0440\u044A\u0442\u044A\u0442 \u0438\u0441\u043A\u0430 \u0436\u0435\u043B\u044F\u0437\u043D\u0430 \u043F\u0435\u0442\u0430, \u0438\u043D\u0430\u0447\u0435 \u043F\u044A\u0440\u0432\u0438\u044F\u0442 \u0432\u044F\u0442\u044A\u0440 \u0449\u0435 \u0433\u043E \u0432\u0437\u0435\u043C\u0435. \u041D\u0430 \u043C\u043E\u0438\u0442\u0435 \u0447\u0435\u0442\u0438\u0440\u0438\u0441\u0442\u043E\u0442\u0438\u043D \u0431\u0435\u0448\u0435 \u0434\u044A\u0440\u0432\u0435\u043D\u0430. \u0414\u043E\u043D\u0435\u0441\u0438 \u0436\u0435\u043B\u044F\u0437\u043E. \u041D\u044F\u043C\u0430 \u0434\u0430 \u0441\u0431\u044A\u0440\u043A\u0430\u043C \u0432\u0442\u043E\u0440\u0438 \u043F\u044A\u0442."],
+      done: ["Heavy, is it not? It should be. You will carry it while the others have both hands free. That is what a banner is.", "\u0422\u0435\u0436\u0438, \u043D\u0430\u043B\u0438? \u0422\u0430\u043A\u0430 \u0442\u0440\u044F\u0431\u0432\u0430. \u0422\u0438 \u0449\u0435 \u0433\u043E \u043D\u043E\u0441\u0438\u0448, \u0434\u043E\u043A\u0430\u0442\u043E \u0440\u044A\u0446\u0435\u0442\u0435 \u043D\u0430 \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0441\u0430 \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u0438. \u0422\u043E\u0432\u0430 \u0435 \u0441\u0442\u044F\u0433\u044A\u0442."]
+    },
+    {
+      title: ["Do Not Let It Fall", "\u0414\u0430 \u043D\u0435 \u043F\u0430\u0434\u043D\u0435"],
+      by: "skarda",
+      ev: "kill",
+      id: ["draugr"],
+      n: 14,
+      when: { whole: 0.5 },
+      xp: 3500,
+      text: ["Defeat draugr while your health is above half.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u0435 \u043D\u0430\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430."],
+      say: ["If the one with the banner falls, the line falls. So you are not allowed to. Fight, but keep your head. Let the dead see the colors and let them see that they do not shake.", "\u041F\u0430\u0434\u043D\u0435 \u043B\u0438 \u043E\u043D\u0437\u0438 \u0441\u044A\u0441 \u0441\u0442\u044F\u0433\u0430, \u043F\u0430\u0434\u0430 \u0438 \u0441\u0442\u0440\u043E\u044F\u0442. \u0417\u0430\u0442\u043E\u0432\u0430 \u0442\u0438 \u043D\u044F\u043C\u0430\u0448 \u043F\u0440\u0430\u0432\u043E. \u0411\u0438\u0439 \u0441\u0435, \u043D\u043E \u0441 \u0443\u043C\u0430 \u0441\u0438. \u041D\u0435\u043A\u0430 \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0432\u0438\u0434\u044F\u0442 \u0437\u043D\u0430\u043C\u0435\u0442\u043E \u0438 \u043D\u0435\u043A\u0430 \u0432\u0438\u0434\u044F\u0442, \u0447\u0435 \u043D\u0435 \u0442\u0440\u0435\u043F\u0435\u0440\u0438."],
+      done: ["It did not shake. I was watching from the fence. There was somebody else watching too, from the trees, with a banner of her own.", "\u041D\u0435 \u0442\u0440\u0435\u043F\u043D\u0430. \u0413\u043B\u0435\u0434\u0430\u0445 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0413\u043B\u0435\u0434\u0430\u0448\u0435 \u0438 \u043E\u0449\u0435 \u043D\u044F\u043A\u043E\u0439, \u043E\u0442\u043A\u044A\u043C \u0434\u044A\u0440\u0432\u0435\u0442\u0430\u0442\u0430, \u0441\u044A\u0441 \u0441\u0432\u043E\u0435 \u0437\u043D\u0430\u043C\u0435."]
+    },
+    {
+      title: ["The Banner Nobody Follows", "\u0417\u043D\u0430\u043C\u0435\u0442\u043E, \u0441\u043B\u0435\u0434 \u043A\u043E\u0435\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0432\u044A\u0440\u0432\u0438"],
+      by: "skarda",
+      ev: "trial",
+      id: ["trial_bannerheart"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Ragna Last-Banner will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0420\u0430\u0433\u043D\u0430 \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u043E\u0442\u043E \u0437\u043D\u0430\u043C\u0435 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["Ragna carried the colors for my four hundred. She is still walking, and she thinks that they are right behind her. She will not turn around, because she knows. Take the banner from her hands. Gently, if you can.", "\u0420\u0430\u0433\u043D\u0430 \u043D\u043E\u0441\u0435\u0448\u0435 \u0437\u043D\u0430\u043C\u0435\u0442\u043E \u043D\u0430 \u043C\u043E\u0438\u0442\u0435 \u0447\u0435\u0442\u0438\u0440\u0438\u0441\u0442\u043E\u0442\u0438\u043D. \u041E\u0449\u0435 \u0432\u044A\u0440\u0432\u0438 \u0438 \u0441\u0438 \u043C\u0438\u0441\u043B\u0438, \u0447\u0435 \u0441\u0430 \u0442\u043E\u0447\u043D\u043E \u0437\u0430\u0434 \u043D\u0435\u044F. \u041D\u044F\u043C\u0430 \u0434\u0430 \u0441\u0435 \u043E\u0431\u044A\u0440\u043D\u0435, \u0437\u0430\u0449\u043E\u0442\u043E \u0437\u043D\u0430\u0435. \u0412\u0437\u0435\u043C\u0438 \u0437\u043D\u0430\u043C\u0435\u0442\u043E \u043E\u0442 \u0440\u044A\u0446\u0435\u0442\u0435 \u045D. \u0412\u043D\u0438\u043C\u0430\u0442\u0435\u043B\u043D\u043E, \u0430\u043A\u043E \u043C\u043E\u0436\u0435\u0448."],
+      done: ["She looked back? At last. Give me the old cloth, I will put it with the names. The new one is yours, if you want it. And look behind you now and then. Someone will be there.", "\u041E\u0431\u044A\u0440\u043D\u0430\u043B\u0430 \u0441\u0435 \u0435? \u041D\u0430\u0439-\u043F\u043E\u0441\u043B\u0435. \u0414\u0430\u0439 \u043C\u0438 \u0441\u0442\u0430\u0440\u0438\u044F \u043F\u043B\u0430\u0442, \u0449\u0435 \u0433\u043E \u0441\u043B\u043E\u0436\u0430 \u043F\u0440\u0438 \u0438\u043C\u0435\u043D\u0430\u0442\u0430. \u041D\u043E\u0432\u0438\u044F\u0442 \u0435 \u0442\u0432\u043E\u0439, \u0430\u043A\u043E \u0433\u043E \u0438\u0441\u043A\u0430\u0448. \u0418 \u043F\u043E\u0433\u043B\u0435\u0436\u0434\u0430\u0439 \u043D\u0430\u0437\u0430\u0434 \u043E\u0442 \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0432\u0440\u0435\u043C\u0435. \u0422\u0430\u043C \u0449\u0435 \u0438\u043C\u0430 \u043D\u044F\u043A\u043E\u0433\u043E."]
+    }
+  ],
+  snarewright: [
+    {
+      title: ["The Smith's Teeth", "\u0417\u044A\u0431\u0438\u0442\u0435 \u043D\u0430 \u043A\u043E\u0432\u0430\u0447\u0430"],
+      by: "kestrin",
+      ev: "talk",
+      id: ["radan"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Weaponsmith Hargrim in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u043E\u0440\u044A\u0436\u0435\u0439\u043D\u0438\u043A\u0430 \u0425\u0430\u0440\u0433\u0440\u0438\u043C \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["You set a snare and then you stand next to it. Why? A good trap does not need you. Hargrim forged the best jaws in the north, before he was ashamed of them. Ask him.", "\u0417\u0430\u043B\u0430\u0433\u0430\u0448 \u043F\u0440\u0438\u043C\u043A\u0430 \u0438 \u043F\u043E\u0441\u043B\u0435 \u0441\u0442\u043E\u0438\u0448 \u0434\u043E \u043D\u0435\u044F. \u0417\u0430\u0449\u043E? \u041D\u0430 \u0434\u043E\u0431\u0440\u0438\u044F \u043A\u0430\u043F\u0430\u043D \u043D\u0435 \u043C\u0443 \u0442\u0440\u044F\u0431\u0432\u0430\u0448. \u0425\u0430\u0440\u0433\u0440\u0438\u043C \u043A\u043E\u0432\u0435\u0448\u0435 \u043D\u0430\u0439-\u0434\u043E\u0431\u0440\u0438\u0442\u0435 \u0447\u0435\u043B\u044E\u0441\u0442\u0438 \u043D\u0430 \u0441\u0435\u0432\u0435\u0440, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0441\u0435 \u0437\u0430\u0441\u0440\u0430\u043C\u0438 \u043E\u0442 \u0442\u044F\u0445. \u041F\u0438\u0442\u0430\u0439 \u0433\u043E."],
+      done: ["Yes, I made them. One trap catches a leg. Two traps on one rope catch a beast. I stopped the day I found only the leg. If you must do it, tie them together, so that it is quick.", "\u0414\u0430, \u0430\u0437 \u0433\u0438 \u043F\u0440\u0430\u0432\u0435\u0445. \u0415\u0434\u0438\u043D \u043A\u0430\u043F\u0430\u043D \u0445\u0432\u0430\u0449\u0430 \u043A\u0440\u0430\u043A. \u0414\u0432\u0430 \u043A\u0430\u043F\u0430\u043D\u0430 \u043D\u0430 \u0435\u0434\u043D\u043E \u0432\u044A\u0436\u0435 \u0445\u0432\u0430\u0449\u0430\u0442 \u0437\u0432\u044F\u0440. \u0421\u043F\u0440\u044F\u0445 \u0432 \u0434\u0435\u043D\u044F, \u043A\u043E\u0433\u0430\u0442\u043E \u043D\u0430\u043C\u0435\u0440\u0438\u0445 \u0441\u0430\u043C\u043E \u043A\u0440\u0430\u043A\u0430. \u0410\u043A\u043E \u0449\u0435 \u0433\u043E \u043F\u0440\u0430\u0432\u0438\u0448, \u0432\u0440\u044A\u0437\u0432\u0430\u0439 \u0433\u0438 \u0437\u0430\u0435\u0434\u043D\u043E, \u0437\u0430 \u0434\u0430 \u0435 \u0431\u044A\u0440\u0437\u043E."]
+    },
+    {
+      title: ["What They Like", "\u041A\u0430\u043A\u0432\u043E \u0438\u043C \u0445\u0430\u0440\u0435\u0441\u0432\u0430"],
+      by: "kestrin",
+      ev: "gather",
+      id: ["berry"],
+      n: 25,
+      xp: 2500,
+      text: ["Pick berries from the bushes.", "\u041D\u0430\u0431\u0435\u0440\u0438 \u0433\u043E\u0440\u0441\u043A\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u043E\u0442 \u0445\u0440\u0430\u0441\u0442\u0438\u0442\u0435."],
+      say: ["Nobody walks into a trap. They walk to something they want. First learn what that is. Pick sweet ones, and do not eat them on the way. I will count.", "\u041D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0432\u043B\u0438\u0437\u0430 \u0432 \u043A\u0430\u043F\u0430\u043D. \u0412\u0441\u0435\u043A\u0438 \u043E\u0442\u0438\u0432\u0430 \u043F\u0440\u0438 \u043D\u0435\u0449\u043E, \u043A\u043E\u0435\u0442\u043E \u0438\u0441\u043A\u0430. \u041F\u044A\u0440\u0432\u043E \u043D\u0430\u0443\u0447\u0438 \u043A\u0430\u043A\u0432\u043E \u0435 \u0442\u043E. \u0411\u0435\u0440\u0438 \u043E\u0442 \u0441\u043B\u0430\u0434\u043A\u0438\u0442\u0435 \u0438 \u043D\u0435 \u0433\u0438 \u044F\u0436 \u043F\u043E \u043F\u044A\u0442\u044F. \u0429\u0435 \u0433\u0438 \u0431\u0440\u043E\u044F."],
+      done: ["Three are missing. Ha, it was only a guess, but look at your face. You see? I put out a bait and you walked in.", "\u0422\u0440\u0438 \u043B\u0438\u043F\u0441\u0432\u0430\u0442. \u0425\u0430, \u0441\u0430\u043C\u043E \u043F\u0440\u0435\u0434\u043F\u043E\u043B\u043E\u0436\u0438\u0445, \u043D\u043E \u0434\u0430 \u0441\u0438 \u0432\u0438\u0434\u0438\u0448 \u043B\u0438\u0446\u0435\u0442\u043E. \u0412\u0438\u0434\u044F \u043B\u0438? \u0421\u043B\u043E\u0436\u0438\u0445 \u0441\u0442\u0440\u044A\u0432 \u0438 \u0442\u0438 \u0432\u043B\u0435\u0437\u0435."]
+    },
+    {
+      title: ["From Behind the Tree", "\u0418\u0437\u0437\u0430\u0434 \u0434\u044A\u0440\u0432\u043E\u0442\u043E"],
+      by: "kestrin",
+      ev: "kill",
+      id: ["icewolf"],
+      n: 10,
+      when: { far: 10 },
+      xp: 3500,
+      text: ["Finish off ice wolves from at least 10 m away.", "\u0414\u043E\u0432\u044A\u0440\u0448\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u044A\u043B\u0446\u0438 \u043E\u0442 \u043F\u043E\u043D\u0435 10 \u043C."],
+      say: ["Wolves know what iron smells like. They will look for you, not for the rope. So be far from it, and let them look.", "\u0412\u044A\u043B\u0446\u0438\u0442\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0442 \u043C\u0438\u0440\u0438\u0437\u043C\u0430\u0442\u0430 \u043D\u0430 \u0436\u0435\u043B\u044F\u0437\u043E. \u0429\u0435 \u0442\u044A\u0440\u0441\u044F\u0442 \u0442\u0435\u0431, \u0430 \u043D\u0435 \u0432\u044A\u0436\u0435\u0442\u043E. \u0417\u0430\u0442\u043E\u0432\u0430 \u0431\u044A\u0434\u0438 \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043D\u0435\u0433\u043E \u0438 \u0433\u0438 \u043E\u0441\u0442\u0430\u0432\u0438 \u0434\u0430 \u0442\u044A\u0440\u0441\u044F\u0442."],
+      done: ["Good. You were never there, and still it was you. But one of my old traps came back last night. It was on something's paw.", "\u0414\u043E\u0431\u0440\u0435. \u0422\u0430\u043C \u0442\u0435 \u043D\u044F\u043C\u0430\u0448\u0435, \u0430 \u043F\u0430\u043A \u0431\u0435\u0448\u0435 \u043E\u0442 \u0442\u0435\u0431. \u0421\u0430\u043C\u043E \u0447\u0435 \u0435\u0434\u0438\u043D \u043C\u043E\u0439 \u0441\u0442\u0430\u0440 \u043A\u0430\u043F\u0430\u043D \u0441\u0435 \u0432\u044A\u0440\u043D\u0430 \u0441\u043D\u043E\u0449\u0438. \u0411\u0435\u0448\u0435 \u043D\u0430 \u043D\u0435\u0447\u0438\u044F \u043B\u0430\u043F\u0430."]
+    },
+    {
+      title: ["The One That Got Away", "\u041E\u043D\u0437\u0438, \u043A\u043E\u0439\u0442\u043E \u0441\u0435 \u0438\u0437\u043C\u044A\u043A\u043D\u0430"],
+      by: "kestrin",
+      ev: "trial",
+      id: ["trial_snarewright"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Old Ironpaw will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0416\u0435\u043B\u044F\u0437\u043D\u0430 \u043B\u0430\u043F\u0430 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["Every trap I ever set, he has sprung. One he never took off. He wears it like a ring. He knows all my tricks, so use yours. Do not stand where he looks.", "\u0429\u0440\u0430\u043A\u043D\u0430\u043B \u0435 \u0432\u0441\u0435\u043A\u0438 \u043A\u0430\u043F\u0430\u043D, \u043A\u043E\u0439\u0442\u043E \u0441\u044A\u043C \u0437\u0430\u043B\u0430\u0433\u0430\u043B. \u0415\u0434\u0438\u043D \u0442\u0430\u043A\u0430 \u0438 \u043D\u0435 \u0441\u0432\u0430\u043B\u0438. \u041D\u043E\u0441\u0438 \u0433\u043E \u043A\u0430\u0442\u043E \u043F\u0440\u044A\u0441\u0442\u0435\u043D. \u0417\u043D\u0430\u0435 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u043C\u0438 \u043D\u043E\u043C\u0435\u0440\u0430, \u0437\u0430\u0442\u043E\u0432\u0430 \u043F\u043E\u043B\u0437\u0432\u0430\u0439 \u0441\u0432\u043E\u0438\u0442\u0435. \u041D\u0435 \u0441\u0442\u043E\u0439 \u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u0433\u043B\u0435\u0434\u0430."],
+      done: ["You brought back my trap. Look, the rope is still good. I will hang it above the door and be quiet for a while. The craft is yours, if you want it. Tie good knots.", "\u0412\u044A\u0440\u043D\u0430 \u043C\u0438 \u043A\u0430\u043F\u0430\u043D\u0430. \u0413\u043B\u0435\u0434\u0430\u0439, \u0432\u044A\u0436\u0435\u0442\u043E \u043E\u0449\u0435 \u0434\u044A\u0440\u0436\u0438. \u0429\u0435 \u0433\u043E \u043E\u043A\u0430\u0447\u0430 \u043D\u0430\u0434 \u0432\u0440\u0430\u0442\u0430\u0442\u0430 \u0438 \u0449\u0435 \u043F\u043E\u043C\u044A\u043B\u0447\u0430 \u043C\u0430\u043B\u043A\u043E. \u0417\u0430\u043D\u0430\u044F\u0442\u044A\u0442 \u0435 \u0442\u0432\u043E\u0439, \u0430\u043A\u043E \u0433\u043E \u0438\u0441\u043A\u0430\u0448. \u0412\u0440\u044A\u0437\u0432\u0430\u0439 \u0437\u0434\u0440\u0430\u0432\u0438 \u0432\u044A\u0437\u043B\u0438."]
+    }
+  ],
+  twinrune: [
+    {
+      title: ["Both at Once", "\u0418 \u0434\u0432\u0435\u0442\u0435 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436"],
+      by: "ozrun",
+      ev: "talk",
+      id: ["zara"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Sairis of Nowhere in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441\u044A\u0441 \u0421\u0430\u0439\u0440\u0438\u0441 \u043E\u0442 \u041D\u0438\u043A\u044A\u0434\u0435 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["Yesterday you drew fire with one hand and frost with the other, and you did not notice. I did. My eyebrows did too. Sairis is one person here and another one there. Ask her how she keeps them apart.", "\u0412\u0447\u0435\u0440\u0430 \u0440\u0438\u0441\u0443\u0432\u0430\u0448\u0435 \u043E\u0433\u044A\u043D \u0441 \u0435\u0434\u043D\u0430\u0442\u0430 \u0440\u044A\u043A\u0430 \u0438 \u043B\u0435\u0434 \u0441 \u0434\u0440\u0443\u0433\u0430\u0442\u0430, \u0431\u0435\u0437 \u0434\u0430 \u0437\u0430\u0431\u0435\u043B\u0435\u0436\u0438\u0448. \u0410\u0437 \u0437\u0430\u0431\u0435\u043B\u044F\u0437\u0430\u0445. \u0412\u0435\u0436\u0434\u0438\u0442\u0435 \u043C\u0438 \u0441\u044A\u0449\u043E. \u0421\u0430\u0439\u0440\u0438\u0441 \u0435 \u0435\u0434\u0438\u043D \u0447\u043E\u0432\u0435\u043A \u0442\u0443\u043A \u0438 \u0434\u0440\u0443\u0433 \u043E\u0442\u0442\u0430\u0442\u044A\u043A. \u041F\u0438\u0442\u0430\u0439 \u044F \u043A\u0430\u043A \u0433\u0438 \u0434\u044A\u0440\u0436\u0438 \u043E\u0442\u0434\u0435\u043B\u043D\u043E."],
+      done: ["Apart? I do not keep them apart. That was the mistake, I tried for years. Let them meet. What comes out is neither the one nor the other, and it is not angry anymore.", "\u041E\u0442\u0434\u0435\u043B\u043D\u043E \u043B\u0438? \u041D\u0435 \u0433\u0438 \u0434\u044A\u0440\u0436\u0430 \u043E\u0442\u0434\u0435\u043B\u043D\u043E. \u0422\u0430\u043C \u0431\u0435\u0448\u0435 \u0433\u0440\u0435\u0448\u043A\u0430\u0442\u0430, \u043E\u043F\u0438\u0442\u0432\u0430\u0445 \u0441 \u0433\u043E\u0434\u0438\u043D\u0438. \u041E\u0441\u0442\u0430\u0432\u0438 \u0433\u0438 \u0434\u0430 \u0441\u0435 \u0441\u0440\u0435\u0449\u043D\u0430\u0442. \u041E\u043D\u043E\u0432\u0430, \u043A\u043E\u0435\u0442\u043E \u0438\u0437\u043B\u0438\u0437\u0430, \u043D\u0435 \u0435 \u043D\u0438\u0442\u043E \u0435\u0434\u043D\u043E\u0442\u043E, \u043D\u0438\u0442\u043E \u0434\u0440\u0443\u0433\u043E\u0442\u043E, \u0438 \u0432\u0435\u0447\u0435 \u043D\u0435 \u0435 \u0433\u043D\u0435\u0432\u043D\u043E."]
+    },
+    {
+      title: ["A Plate with Two Sides", "\u041F\u043B\u043E\u0447\u0430 \u0441 \u0434\u0432\u0435 \u0441\u0442\u0440\u0430\u043D\u0438"],
+      by: "ozrun",
+      ev: "gather",
+      id: ["iron"],
+      n: 18,
+      xp: 2500,
+      text: ["Mine iron in the snowlands.", "\u041A\u043E\u043F\u0430\u0439 \u0436\u0435\u043B\u044F\u0437\u043E \u0432 \u0421\u043D\u0435\u0436\u043D\u0438\u0442\u0435 \u0437\u0435\u043C\u0438."],
+      say: ["A rune cut in wood burns, a rune cut in ice melts. We need something that has been in the fire and in the cold and remembers both. Iron from the snow, then. Bring enough, the first ones will crack.", "\u0420\u0443\u043D\u0430 \u0432 \u0434\u044A\u0440\u0432\u043E \u0438\u0437\u0433\u0430\u0440\u044F, \u0440\u0443\u043D\u0430 \u0432 \u043B\u0435\u0434 \u0441\u0435 \u0442\u043E\u043F\u0438. \u0422\u0440\u044F\u0431\u0432\u0430 \u043D\u0438 \u043D\u0435\u0449\u043E, \u043A\u043E\u0435\u0442\u043E \u0435 \u043C\u0438\u043D\u0430\u043B\u043E \u0438 \u043F\u0440\u0435\u0437 \u043E\u0433\u044A\u043D\u044F, \u0438 \u043F\u0440\u0435\u0437 \u0441\u0442\u0443\u0434\u0430 \u0438 \u043F\u043E\u043C\u043D\u0438 \u0438 \u0434\u0432\u0435\u0442\u0435. \u0417\u043D\u0430\u0447\u0438 \u0436\u0435\u043B\u044F\u0437\u043E \u043E\u0442 \u0441\u043D\u0435\u0433\u0430. \u0414\u043E\u043D\u0435\u0441\u0438 \u043F\u043E\u0432\u0435\u0447\u0435, \u043F\u044A\u0440\u0432\u0438\u0442\u0435 \u0449\u0435 \u0441\u0435 \u043F\u0443\u043A\u043D\u0430\u0442."],
+      done: ["Seven cracked. The eighth sings. Put your ear to it. One side is warm, the other is cold, and in the middle, listen, it rains.", "\u0421\u0435\u0434\u0435\u043C \u0441\u0435 \u043F\u0443\u043A\u043D\u0430\u0445\u0430. \u041E\u0441\u043C\u0430\u0442\u0430 \u043F\u0435\u0435. \u0414\u043E\u043B\u0435\u043F\u0438 \u0443\u0445\u043E. \u0415\u0434\u043D\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u043D\u0430 \u0435 \u0442\u043E\u043F\u043B\u0430, \u0434\u0440\u0443\u0433\u0430\u0442\u0430 \u0441\u0442\u0443\u0434\u0435\u043D\u0430, \u0430 \u043F\u043E \u0441\u0440\u0435\u0434\u0430\u0442\u0430, \u0447\u0443\u0439, \u0432\u0430\u043B\u0438."]
+    },
+    {
+      title: ["The Third Thing", "\u0422\u0440\u0435\u0442\u043E\u0442\u043E \u043D\u0435\u0449\u043E"],
+      by: "ozrun",
+      ev: "kill",
+      id: ["giant"],
+      n: 8,
+      when: { whole: 0.5 },
+      xp: 3500,
+      text: ["Defeat frost giants while your health is above half.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u0435\u043B\u0438\u043A\u0430\u043D\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u0435 \u043D\u0430\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430."],
+      say: ["Go and try it on something large, which will not mind if you miss. Two elements, one after the other, and then watch what appears between them. And stay in one piece. I have only one pupil with eyebrows.", "\u0418\u0434\u0438 \u0433\u043E \u043F\u0440\u043E\u0431\u0432\u0430\u0439 \u043D\u0430 \u043D\u0435\u0449\u043E \u0433\u043E\u043B\u044F\u043C\u043E, \u043A\u043E\u0435\u0442\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u0441\u0435 \u043E\u0431\u0438\u0434\u0438, \u0430\u043A\u043E \u043D\u0435 \u0443\u043B\u0443\u0447\u0438\u0448. \u0414\u0432\u0435 \u0441\u0442\u0438\u0445\u0438\u0438, \u0435\u0434\u043D\u0430 \u0441\u043B\u0435\u0434 \u0434\u0440\u0443\u0433\u0430, \u0438 \u0433\u043B\u0435\u0434\u0430\u0439 \u043A\u0430\u043A\u0432\u043E \u0441\u0435 \u043F\u043E\u044F\u0432\u044F\u0432\u0430 \u043C\u0435\u0436\u0434\u0443 \u0442\u044F\u0445. \u0418 \u0441\u0435 \u0432\u044A\u0440\u043D\u0438 \u043D\u0430 \u0435\u0434\u043D\u043E \u043F\u0430\u0440\u0447\u0435. \u0418\u043C\u0430\u043C \u0441\u0430\u043C\u043E \u0435\u0434\u0438\u043D \u0443\u0447\u0435\u043D\u0438\u043A \u0441 \u0432\u0435\u0436\u0434\u0438."],
+      done: ["You smell of steam, and you are smiling. Good. Now the bad news. Someone else learned this before you, and could not decide which side to come home on.", "\u041C\u0438\u0440\u0438\u0448\u0435\u0448 \u043D\u0430 \u043F\u0430\u0440\u0430 \u0438 \u0441\u0435 \u0443\u0441\u043C\u0438\u0445\u0432\u0430\u0448. \u0414\u043E\u0431\u0440\u0435. \u0410 \u0441\u0435\u0433\u0430 \u043B\u043E\u0448\u0430\u0442\u0430 \u043D\u043E\u0432\u0438\u043D\u0430. \u041D\u044F\u043A\u043E\u0439 \u0434\u0440\u0443\u0433 \u0433\u043E \u0435 \u043D\u0430\u0443\u0447\u0438\u043B \u043F\u0440\u0435\u0434\u0438 \u0442\u0435\u0431 \u0438 \u043D\u0435 \u0435 \u043C\u043E\u0433\u044A\u043B \u0434\u0430 \u0440\u0435\u0448\u0438 \u043E\u0442 \u043A\u043E\u044F \u0441\u0442\u0440\u0430\u043D\u0430 \u0434\u0430 \u0441\u0435 \u043F\u0440\u0438\u0431\u0435\u0440\u0435."]
+    },
+    {
+      title: ["The Two Who Are One", "\u0414\u0432\u0430\u043C\u0430\u0442\u0430, \u043A\u043E\u0438\u0442\u043E \u0441\u0430 \u0435\u0434\u0438\u043D"],
+      by: "ozrun",
+      ev: "trial",
+      id: ["trial_twinrune"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Both-of-Orm will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0414\u0432\u0430\u043C\u0430\u0442\u0430 \u041E\u0440\u043C \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["Orm was my best friend, both of him. One half burns, the other freezes, and they have not spoken for twenty years. When he lifts the fire, wait for the frost. It always comes second.", "\u041E\u0440\u043C \u0431\u0435\u0448\u0435 \u043D\u0430\u0439-\u0434\u043E\u0431\u0440\u0438\u044F\u0442 \u043C\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B, \u0438 \u0434\u0432\u0430\u043C\u0430\u0442\u0430. \u0415\u0434\u043D\u0430\u0442\u0430 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u0433\u043E\u0440\u0438, \u0434\u0440\u0443\u0433\u0430\u0442\u0430 \u043C\u0440\u044A\u0437\u043D\u0435 \u0438 \u043D\u0435 \u0441\u0430 \u0441\u0438 \u0433\u043E\u0432\u043E\u0440\u0438\u043B\u0438 \u043E\u0442 \u0434\u0432\u0430\u0434\u0435\u0441\u0435\u0442 \u0433\u043E\u0434\u0438\u043D\u0438. \u0412\u0434\u0438\u0433\u043D\u0435 \u043B\u0438 \u043E\u0433\u044A\u043D\u044F, \u0447\u0430\u043A\u0430\u0439 \u0438 \u043B\u0435\u0434\u0430. \u0422\u043E\u0439 \u0432\u0438\u043D\u0430\u0433\u0438 \u0438\u0434\u0432\u0430 \u0432\u0442\u043E\u0440\u0438."],
+      done: ["They said goodbye with one voice? Then you gave them more than I could. The road of the Twinrune is yours, if you want it. When you argue with yourself, let both sides win.", "\u0421\u0431\u043E\u0433\u0443\u0432\u0430\u043B\u0438 \u0441\u0430 \u0441\u0435 \u0441 \u0435\u0434\u0438\u043D \u0433\u043B\u0430\u0441? \u0417\u043D\u0430\u0447\u0438 \u0438\u043C \u0434\u0430\u0432\u0430\u0448 \u043F\u043E\u0432\u0435\u0447\u0435, \u043E\u0442\u043A\u043E\u043B\u043A\u043E\u0442\u043E \u0430\u0437 \u043C\u043E\u0436\u0430\u0445. \u041F\u044A\u0442\u044F\u0442 \u043D\u0430 \u0434\u0432\u0443\u0440\u0443\u043D\u0438\u0442\u0435 \u0435 \u0442\u0432\u043E\u0439, \u0430\u043A\u043E \u0433\u043E \u0438\u0441\u043A\u0430\u0448. \u041A\u043E\u0433\u0430\u0442\u043E \u0441\u043F\u043E\u0440\u0438\u0448 \u0441\u044A\u0441 \u0441\u0435\u0431\u0435 \u0441\u0438, \u043E\u0441\u0442\u0430\u0432\u0438 \u0438 \u0434\u0432\u0435\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0438 \u0434\u0430 \u0441\u043F\u0435\u0447\u0435\u043B\u044F\u0442."]
+    }
+  ],
+  bitterhand: [
+    {
+      title: ["Grandmother's Cupboard", "\u0414\u043E\u043B\u0430\u043F\u044A\u0442 \u043D\u0430 \u0431\u0430\u0431\u0430"],
+      by: "sirrik",
+      ev: "talk",
+      id: ["mira"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Old Hespra in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0431\u0430\u0431\u0430 \u0425\u0435\u0441\u043F\u0440\u0430 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["You put poison on a knife like butter on bread. Thick, and all the same kind. It hurts my heart. Hespra has a cupboard that she never opens for children. Knock politely.", "\u041C\u0430\u0436\u0435\u0448 \u043E\u0442\u0440\u043E\u0432\u0430 \u043F\u043E \u043D\u043E\u0436\u0430 \u043A\u0430\u0442\u043E \u043C\u0430\u0441\u043B\u043E \u043D\u0430 \u0445\u043B\u044F\u0431. \u0414\u0435\u0431\u0435\u043B\u043E \u0438 \u0432\u0441\u0435 \u043E\u0442 \u0435\u0434\u043D\u0430. \u0411\u043E\u043B\u0438 \u043C\u0435 \u0441\u044A\u0440\u0446\u0435\u0442\u043E. \u0425\u0435\u0441\u043F\u0440\u0430 \u0438\u043C\u0430 \u0434\u043E\u043B\u0430\u043F, \u043A\u043E\u0439\u0442\u043E \u043D\u0435 \u043E\u0442\u0432\u0430\u0440\u044F \u043F\u0440\u0435\u0434 \u0434\u0435\u0446\u0430. \u041F\u043E\u0447\u0443\u043A\u0430\u0439 \u0443\u0447\u0442\u0438\u0432\u043E."],
+      done: ["Every medicine is a poison that knows when to stop, child. One takes the strength, one takes the feeling, one takes the breath. Alone they are bitter. Together nobody has time to taste them. First you must know them yourself.", "\u0412\u0441\u044F\u043A\u043E \u043B\u0435\u043A\u0430\u0440\u0441\u0442\u0432\u043E \u0435 \u043E\u0442\u0440\u043E\u0432\u0430, \u043A\u043E\u044F\u0442\u043E \u0437\u043D\u0430\u0435 \u043A\u043E\u0433\u0430 \u0434\u0430 \u0441\u043F\u0440\u0435, \u0447\u0435\u0434\u043E. \u0415\u0434\u043D\u0430\u0442\u0430 \u0432\u0437\u0438\u043C\u0430 \u0441\u0438\u043B\u0430\u0442\u0430, \u0434\u0440\u0443\u0433\u0430\u0442\u0430 \u0443\u0441\u0435\u0449\u0430\u043D\u0435\u0442\u043E, \u0442\u0440\u0435\u0442\u0430\u0442\u0430 \u0434\u044A\u0445\u0430. \u041F\u043E\u043E\u0442\u0434\u0435\u043B\u043D\u043E \u0433\u043E\u0440\u0447\u0430\u0442. \u0417\u0430\u0435\u0434\u043D\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u044F\u043C\u0430 \u0432\u0440\u0435\u043C\u0435 \u0434\u0430 \u0433\u0438 \u0432\u043A\u0443\u0441\u0438. \u041F\u044A\u0440\u0432\u043E \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0433\u0438 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0448 \u0438 \u0442\u0438."]
+    },
+    {
+      title: ["Know Your Own Medicine", "\u041F\u043E\u0437\u043D\u0430\u0439 \u043B\u0435\u043A\u0430\u0440\u0441\u0442\u0432\u043E\u0442\u043E \u0441\u0438"],
+      by: "mira",
+      ev: "taste",
+      id: ["belladonna", "datura", "monkshood"],
+      n: 2,
+      xp: 2500,
+      text: ["Eat belladonna, datura or monkshood, twice. It will be unpleasant.", "\u0418\u0437\u044F\u0436 \u0431\u0435\u043B\u0430\u0434\u043E\u043D\u0430, \u0442\u0430\u0442\u0443\u043B \u0438\u043B\u0438 \u0441\u0430\u043C\u0430\u043A\u0438\u0442\u043A\u0430, \u0434\u0432\u0430 \u043F\u044A\u0442\u0438. \u041D\u044F\u043C\u0430 \u0434\u0430 \u0435 \u043F\u0440\u0438\u044F\u0442\u043D\u043E."],
+      say: ["Do not give to others what you have not tasted. That is the rule of my cupboard. Take a little, sit down, and remember everything. And eat something first, for heaven's sake.", "\u041D\u0435 \u0434\u0430\u0432\u0430\u0439 \u043D\u0430 \u0434\u0440\u0443\u0433\u0438 \u043A\u0430\u043A\u0432\u043E\u0442\u043E \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0448 \u043D\u0430 \u0432\u043A\u0443\u0441. \u0422\u043E\u0432\u0430 \u0435 \u043F\u0440\u0430\u0432\u0438\u043B\u043E\u0442\u043E \u043D\u0430 \u043C\u043E\u044F \u0434\u043E\u043B\u0430\u043F. \u0412\u0437\u0435\u043C\u0438 \u043C\u0430\u043B\u043A\u043E, \u0441\u0435\u0434\u043D\u0438 \u0438 \u0437\u0430\u043F\u043E\u043C\u043D\u0438 \u0432\u0441\u0438\u0447\u043A\u043E. \u0418 \u043F\u044A\u0440\u0432\u043E \u0445\u0430\u043F\u043D\u0438 \u043D\u0435\u0449\u043E, \u0437\u0430 \u0431\u043E\u0433\u0430."],
+      done: ["Your hands shake, but your eyes are clear. Good. Now you will always know how much is too much. Not everyone who learned from me wanted to know that.", "\u0420\u044A\u0446\u0435\u0442\u0435 \u0442\u0438 \u0442\u0440\u0435\u043F\u0435\u0440\u044F\u0442, \u043D\u043E \u043E\u0447\u0438\u0442\u0435 \u0441\u0430 \u0442\u0438 \u044F\u0441\u043D\u0438. \u0414\u043E\u0431\u0440\u0435. \u0412\u0435\u0447\u0435 \u0432\u0438\u043D\u0430\u0433\u0438 \u0449\u0435 \u0437\u043D\u0430\u0435\u0448 \u043A\u043E\u043B\u043A\u043E \u0435 \u043F\u0440\u0435\u043A\u0430\u043B\u0435\u043D\u043E. \u041D\u0435 \u0432\u0441\u0435\u043A\u0438, \u043A\u043E\u0439\u0442\u043E \u0441\u0435 \u0435 \u0443\u0447\u0438\u043B \u043E\u0442 \u043C\u0435\u043D, \u0438\u0441\u043A\u0430\u0448\u0435 \u0434\u0430 \u0433\u043E \u0437\u043D\u0430\u0435."]
+    },
+    {
+      title: ["Night Patients", "\u041D\u043E\u0449\u043D\u0438 \u043F\u0430\u0446\u0438\u0435\u043D\u0442\u0438"],
+      by: "sirrik",
+      ev: "kill",
+      id: ["draugr"],
+      n: 15,
+      when: { night: 1 },
+      xp: 3500,
+      text: ["Defeat draugr in the Dark Forest at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["The dead have a strong stomach. If it works on them, it will work on anyone. Go at night, they complain less.", "\u041C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0438\u043C\u0430\u0442 \u0437\u0434\u0440\u0430\u0432 \u0441\u0442\u043E\u043C\u0430\u0445. \u0410\u043A\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0430 \u043D\u0430 \u0442\u044F\u0445, \u0449\u0435 \u043F\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0430 \u043D\u0430 \u0432\u0441\u0435\u043A\u0438. \u0418\u0434\u0438 \u043D\u043E\u0449\u0435\u043C, \u0442\u043E\u0433\u0430\u0432\u0430 \u043C\u0440\u044A\u043D\u043A\u0430\u0442 \u043F\u043E-\u043C\u0430\u043B\u043A\u043E."],
+      done: ["They fell without a sound? Beautiful. By the way, do not eat in the tavern today. There is a new cook, and nobody hired him.", "\u041F\u0430\u0434\u043D\u0430\u043B\u0438 \u0441\u0430 \u0431\u0435\u0437 \u0437\u0432\u0443\u043A? \u041F\u0440\u0435\u043A\u0440\u0430\u0441\u043D\u043E. \u0412\u043F\u0440\u043E\u0447\u0435\u043C \u0434\u043D\u0435\u0441 \u043D\u0435 \u044F\u0436 \u0432 \u043A\u0440\u044A\u0447\u043C\u0430\u0442\u0430. \u0418\u043C\u0430 \u043D\u043E\u0432 \u0433\u043E\u0442\u0432\u0430\u0447, \u0430 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u043E \u0435 \u043D\u0430\u0435\u043C\u0430\u043B."]
+    },
+    {
+      title: ["The Smiling Cook", "\u0423\u0441\u043C\u0438\u0445\u043D\u0430\u0442\u0438\u044F\u0442 \u0433\u043E\u0442\u0432\u0430\u0447"],
+      by: "sirrik",
+      ev: "trial",
+      id: ["trial_bitterhand"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Mild Osmund will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0411\u043B\u0430\u0433\u0438\u044F\u0442 \u041E\u0441\u043C\u0443\u043D\u0434 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["Osmund learned from Hespra too, but he left before the lesson about stopping. He smiles because he can no longer feel his face. Whatever he throws, do not stand in it. Whatever he offers, you are not hungry.", "\u041E\u0441\u043C\u0443\u043D\u0434 \u0441\u044A\u0449\u043E \u0441\u0435 \u0435 \u0443\u0447\u0438\u043B \u043E\u0442 \u0425\u0435\u0441\u043F\u0440\u0430, \u043D\u043E \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0430 \u043F\u0440\u0435\u0434\u0438 \u0443\u0440\u043E\u043A\u0430 \u0437\u0430 \u0441\u043F\u0438\u0440\u0430\u043D\u0435\u0442\u043E. \u0423\u0441\u043C\u0438\u0445\u0432\u0430 \u0441\u0435, \u0437\u0430\u0449\u043E\u0442\u043E \u0432\u0435\u0447\u0435 \u043D\u0435 \u0441\u0438 \u0443\u0441\u0435\u0449\u0430 \u043B\u0438\u0446\u0435\u0442\u043E. \u041A\u0430\u043A\u0432\u043E\u0442\u043E \u0438 \u0434\u0430 \u0445\u0432\u044A\u0440\u043B\u0438, \u043D\u0435 \u0441\u0442\u043E\u0439 \u0432 \u043D\u0435\u0433\u043E. \u041A\u0430\u043A\u0432\u043E\u0442\u043E \u0438 \u0434\u0430 \u0442\u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0438, \u043D\u0435 \u0442\u0438 \u0441\u0435 \u044F\u0434\u0435."],
+      done: ["He asked for the recipe at the end? That is how you know that it was good. The cupboard is open for you, if you want it. Wash your hands before you touch my cups.", "\u041D\u0430\u043A\u0440\u0430\u044F \u0435 \u043F\u043E\u0438\u0441\u043A\u0430\u043B \u0440\u0435\u0446\u0435\u043F\u0442\u0430\u0442\u0430? \u0422\u0430\u043A\u0430 \u0441\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430, \u0447\u0435 \u0435 \u0431\u0438\u043B\u043E \u0434\u043E\u0431\u0440\u043E. \u0414\u043E\u043B\u0430\u043F\u044A\u0442 \u0435 \u043E\u0442\u0432\u043E\u0440\u0435\u043D \u0437\u0430 \u0442\u0435\u0431, \u0430\u043A\u043E \u0433\u043E \u0438\u0441\u043A\u0430\u0448. \u0418 \u0441\u0438 \u043C\u0438\u0439 \u0440\u044A\u0446\u0435\u0442\u0435, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u043F\u0438\u043F\u0430\u0448 \u0447\u0430\u0448\u0438\u0442\u0435 \u043C\u0438."]
+    }
+  ],
+  thunderherd: [
+    {
+      title: ["Hoofprints in the Sky", "\u041A\u043E\u043F\u0438\u0442\u0430 \u043F\u043E \u043D\u0435\u0431\u0435\u0442\u043E"],
+      by: "yurga",
+      ev: "talk",
+      id: ["gancho"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Hunter Ulfarn in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u043B\u043E\u0432\u0435\u0446\u0430 \u0423\u043B\u0444\u0430\u0440\u043D \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["Your thunder does not fall. It runs! I hear hooves in it. In my songs there is a herd up there, but I only know how to call the rain. Ulfarn has followed herds all his life. Go!", "\u0422\u0432\u043E\u044F\u0442 \u0433\u0440\u044A\u043C \u043D\u0435 \u043F\u0430\u0434\u0430. \u0422\u043E\u0439 \u0442\u0438\u0447\u0430! \u0427\u0443\u0432\u0430\u043C \u043A\u043E\u043F\u0438\u0442\u0430 \u0432 \u043D\u0435\u0433\u043E. \u0412 \u043C\u043E\u0438\u0442\u0435 \u043F\u0435\u0441\u043D\u0438 \u0433\u043E\u0440\u0435 \u0438\u043C\u0430 \u0441\u0442\u0430\u0434\u043E, \u043D\u043E \u0430\u0437 \u0443\u043C\u0435\u044F \u0441\u0430\u043C\u043E \u0434\u0430 \u0432\u0438\u043A\u0430\u043C \u0434\u044A\u0436\u0434\u0430. \u0423\u043B\u0444\u0430\u0440\u043D \u0446\u044F\u043B \u0436\u0438\u0432\u043E\u0442 \u0432\u044A\u0440\u0432\u0438 \u0441\u043B\u0435\u0434 \u0441\u0442\u0430\u0434\u0430. \u0422\u0438\u0447\u0430\u0439!"],
+      done: ["A herd does not obey you, up there or down here. You run beside it, and it lets you. When one turns, all turn. Find the one that the others look at.", "\u0421\u0442\u0430\u0434\u043E\u0442\u043E \u043D\u0435 \u0442\u0435 \u0441\u043B\u0443\u0448\u0430, \u043D\u0438\u0442\u043E \u0433\u043E\u0440\u0435, \u043D\u0438\u0442\u043E \u0434\u043E\u043B\u0443. \u0422\u0438\u0447\u0430\u0448 \u0434\u043E \u043D\u0435\u0433\u043E \u0438 \u0442\u043E \u0442\u0438 \u043F\u043E\u0437\u0432\u043E\u043B\u044F\u0432\u0430. \u041E\u0431\u044A\u0440\u043D\u0435 \u043B\u0438 \u0441\u0435 \u0435\u0434\u0438\u043D, \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u0441\u0435 \u0432\u0441\u0438\u0447\u043A\u0438. \u041D\u0430\u043C\u0435\u0440\u0438 \u043E\u043D\u0437\u0438, \u043A\u043E\u0433\u043E\u0442\u043E \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0433\u043B\u0435\u0434\u0430\u0442."]
+    },
+    {
+      title: ["Salt and Sweet", "\u0421\u043E\u043B\u0435\u043D\u043E \u0438 \u0441\u043B\u0430\u0434\u043A\u043E"],
+      by: "gancho",
+      ev: "gather",
+      id: ["berry"],
+      n: 25,
+      xp: 2500,
+      text: ["Pick berries from the bushes.", "\u041D\u0430\u0431\u0435\u0440\u0438 \u0433\u043E\u0440\u0441\u043A\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u043E\u0442 \u0445\u0440\u0430\u0441\u0442\u0438\u0442\u0435."],
+      say: ["Before you run with a herd, you feed it. Put berries on a high stone when the air smells of iron. I do not know what comes to eat them. I only know that in the morning the stone is warm.", "\u041F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0442\u0438\u0447\u0430\u0448 \u0441\u044A\u0441 \u0441\u0442\u0430\u0434\u043E\u0442\u043E, \u0433\u043E \u043D\u0430\u0445\u0440\u0430\u043D\u0438. \u0421\u043B\u043E\u0436\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A \u043A\u0430\u043C\u044A\u043A, \u043A\u043E\u0433\u0430\u0442\u043E \u0432\u044A\u0437\u0434\u0443\u0445\u044A\u0442 \u043C\u0438\u0440\u0438\u0448\u0435 \u043D\u0430 \u0436\u0435\u043B\u044F\u0437\u043E. \u041D\u0435 \u0437\u043D\u0430\u043C \u043A\u043E\u0439 \u0438\u0434\u0432\u0430 \u0434\u0430 \u0433\u0438 \u044F\u0434\u0435. \u0417\u043D\u0430\u043C \u0441\u0430\u043C\u043E, \u0447\u0435 \u0441\u0443\u0442\u0440\u0438\u043D \u043A\u0430\u043C\u044A\u043A\u044A\u0442 \u0435 \u0442\u043E\u043F\u044A\u043B."],
+      done: ["The stone is cracked in the middle and the berries are gone. They have accepted you, I think. Or they are still hungry. Go back to Yurga.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u0435 \u043F\u0443\u043A\u043D\u0430\u0442 \u043F\u0440\u0435\u0437 \u0441\u0440\u0435\u0434\u0430\u0442\u0430, \u0430 \u043F\u043B\u043E\u0434\u043E\u0432\u0435\u0442\u0435 \u0433\u0438 \u043D\u044F\u043C\u0430. \u041F\u0440\u0438\u0435\u043B\u0438 \u0441\u0430 \u0442\u0435, \u0441\u0442\u0440\u0443\u0432\u0430 \u043C\u0438 \u0441\u0435. \u0418\u043B\u0438 \u043E\u0449\u0435 \u0441\u0430 \u0433\u043B\u0430\u0434\u043D\u0438. \u0412\u044A\u0440\u043D\u0438 \u0441\u0435 \u043F\u0440\u0438 \u042E\u0440\u0433\u0430."]
+    },
+    {
+      title: ["Run Them Down", "\u041D\u0430\u0441\u0442\u0438\u0433\u043D\u0438 \u0433\u0438"],
+      by: "yurga",
+      ev: "kill",
+      id: ["icewolf"],
+      n: 12,
+      when: { night: 1 },
+      xp: 3500,
+      text: ["Defeat ice wolves at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u044A\u043B\u0446\u0438 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["Wolves hunt every herd, this one too. Go out at night, when the sky is open, and let the lightning choose its own way from one to the next. Do not hold it! You are not a rope, you are a gate!", "\u0412\u044A\u043B\u0446\u0438\u0442\u0435 \u043B\u043E\u0432\u044F\u0442 \u0432\u0441\u044F\u043A\u043E \u0441\u0442\u0430\u0434\u043E, \u0438 \u0442\u043E\u0432\u0430. \u0418\u0437\u043B\u0435\u0437 \u043D\u043E\u0449\u0435\u043C, \u043A\u043E\u0433\u0430\u0442\u043E \u043D\u0435\u0431\u0435\u0442\u043E \u0435 \u043E\u0442\u0432\u043E\u0440\u0435\u043D\u043E, \u0438 \u043E\u0441\u0442\u0430\u0432\u0438 \u043C\u044A\u043B\u043D\u0438\u044F\u0442\u0430 \u0441\u0430\u043C\u0430 \u0434\u0430 \u0441\u0438 \u0438\u0437\u0431\u0438\u0440\u0430 \u043F\u044A\u0442\u044F \u043E\u0442 \u0435\u0434\u0438\u043D \u043A\u044A\u043C \u0434\u0440\u0443\u0433. \u041D\u0435 \u044F \u0434\u0440\u044A\u0436! \u0422\u0438 \u043D\u0435 \u0441\u0438 \u0432\u044A\u0436\u0435, \u0442\u0438 \u0441\u0438 \u043F\u043E\u0440\u0442\u0430!"],
+      done: ["I saw it from the roof! It jumped and jumped! Everyone in the village thinks that I did it, and I said nothing. But now the leader knows you, and he is coming down to look.", "\u0412\u0438\u0434\u044F\u0445 \u043E\u0442 \u043F\u043E\u043A\u0440\u0438\u0432\u0430! \u0421\u043A\u0430\u0447\u0430\u0448\u0435 \u0438 \u0441\u043A\u0430\u0447\u0430\u0448\u0435! \u0426\u044F\u043B\u043E\u0442\u043E \u0441\u0435\u043B\u043E \u043C\u0438\u0441\u043B\u0438, \u0447\u0435 \u0441\u044A\u043C \u0430\u0437, \u0438 \u0430\u0437 \u0441\u0438 \u043C\u044A\u043B\u0447\u0430. \u041D\u043E \u0441\u0435\u0433\u0430 \u0432\u043E\u0434\u0430\u0447\u044A\u0442 \u0442\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430 \u0438 \u0441\u043B\u0438\u0437\u0430 \u0434\u0430 \u0442\u0435 \u0432\u0438\u0434\u0438."]
+    },
+    {
+      title: ["The One in Front", "\u041E\u043D\u0437\u0438 \u043E\u0442\u043F\u0440\u0435\u0434"],
+      by: "yurga",
+      ev: "trial",
+      id: ["trial_thunderherd"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Thunderhoof will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0413\u0440\u044A\u043C\u043A\u043E\u0442\u043E \u043A\u043E\u043F\u0438\u0442\u043E \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["He is not evil. He wants to know if you will step aside. Everyone steps aside. When he lowers his head, move your feet, but do not give up your place!", "\u041D\u0435 \u0435 \u0437\u044A\u043B. \u0418\u0441\u043A\u0430 \u0434\u0430 \u0440\u0430\u0437\u0431\u0435\u0440\u0435 \u0434\u0430\u043B\u0438 \u0449\u0435 \u0441\u0435 \u043E\u0442\u043C\u0435\u0441\u0442\u0438\u0448. \u0412\u0441\u0438\u0447\u043A\u0438 \u0441\u0435 \u043E\u0442\u043C\u0435\u0441\u0442\u0432\u0430\u0442. \u041D\u0430\u0432\u0435\u0434\u0435 \u043B\u0438 \u0433\u043B\u0430\u0432\u0430, \u043C\u044A\u0440\u0434\u0430\u0439 \u043A\u0440\u0430\u043A\u0430, \u043D\u043E \u043D\u0435 \u0441\u0438 \u043E\u0442\u0441\u0442\u044A\u043F\u0432\u0430\u0439 \u043C\u044F\u0441\u0442\u043E\u0442\u043E!"],
+      done: ["He bowed? To you? I have sung to him for twenty years and he never even looked down! Run with them, if you want. And when you pass over my roof, stamp twice, so that I know it is you.", "\u041F\u043E\u043A\u043B\u043E\u043D\u0438\u043B \u0441\u0435 \u0435? \u041D\u0430 \u0442\u0435\u0431? \u0414\u0432\u0430\u0434\u0435\u0441\u0435\u0442 \u0433\u043E\u0434\u0438\u043D\u0438 \u043C\u0443 \u043F\u0435\u044F \u0438 \u043D\u0438\u0442\u043E \u0432\u0435\u0434\u043D\u044A\u0436 \u043D\u0435 \u043F\u043E\u0433\u043B\u0435\u0434\u043D\u0430 \u043D\u0430\u0434\u043E\u043B\u0443! \u0422\u0438\u0447\u0430\u0439 \u0441 \u0442\u044F\u0445, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448. \u0418 \u043A\u0430\u0442\u043E \u043C\u0438\u043D\u0430\u0432\u0430\u0448 \u043D\u0430\u0434 \u043F\u043E\u043A\u0440\u0438\u0432\u0430 \u043C\u0438, \u0442\u0440\u043E\u043F\u043D\u0438 \u0434\u0432\u0430 \u043F\u044A\u0442\u0438, \u0437\u0430 \u0434\u0430 \u0437\u043D\u0430\u043C, \u0447\u0435 \u0441\u0438 \u0442\u0438."]
+    }
+  ],
+  seedbearer: [
+    {
+      title: ["Forty Empty Stalls", "\u0427\u0435\u0442\u0438\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u043F\u0440\u0430\u0437\u043D\u0438 \u044F\u0441\u043B\u0438"],
+      by: "branoch",
+      ev: "talk",
+      id: ["eldrun"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Eldrun of the Empty Stalls in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0415\u043B\u0434\u0440\u0443\u043D \u043E\u0442 \u041F\u0440\u0430\u0437\u043D\u0438\u0442\u0435 \u044F\u0441\u043B\u0438 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["Your seeds bloom early. Mine never did that. Somebody who plants for others should talk to somebody who lost what they were keeping. Eldrun is by the stables. Do not hurry.", "\u0422\u0432\u043E\u0438\u0442\u0435 \u0441\u0435\u043C\u0435\u043D\u0430 \u0446\u044A\u0444\u0442\u044F\u0442 \u0440\u0430\u043D\u043E. \u041C\u043E\u0438\u0442\u0435 \u043D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0441\u0430. \u041A\u043E\u0439\u0442\u043E \u0441\u0435\u0435 \u0437\u0430 \u0434\u0440\u0443\u0433\u0438\u0442\u0435, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u043F\u043E\u0433\u043E\u0432\u043E\u0440\u0438 \u0441 \u043D\u044F\u043A\u043E\u0433\u043E, \u043A\u043E\u0439\u0442\u043E \u0435 \u0438\u0437\u0433\u0443\u0431\u0438\u043B \u043A\u0430\u043A\u0432\u043E\u0442\u043E \u0435 \u043F\u0430\u0437\u0438\u043B. \u0415\u043B\u0434\u0440\u0443\u043D \u0435 \u043F\u0440\u0438 \u043A\u043E\u043D\u044E\u0448\u043D\u044F\u0442\u0430. \u041D\u0435 \u0431\u044A\u0440\u0437\u0430\u0439."],
+      done: ["Forty went into the snow, four came back. You know what brought them? Not my calling. There was a little grass by the gate that would not die. Things come back to where something still grows.", "\u0427\u0435\u0442\u0438\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0432\u043B\u044F\u0437\u043E\u0445\u0430 \u0432 \u0441\u043D\u0435\u0433\u0430, \u0447\u0435\u0442\u0438\u0440\u0438 \u0441\u0435 \u0432\u044A\u0440\u043D\u0430\u0445\u0430. \u0417\u043D\u0430\u0435\u0448 \u043B\u0438 \u043A\u0430\u043A\u0432\u043E \u0433\u0438 \u0434\u043E\u0432\u0435\u0434\u0435? \u041D\u0435 \u043C\u043E\u0435\u0442\u043E \u0432\u0438\u043A\u0430\u043D\u0435. \u0414\u043E \u043F\u043E\u0440\u0442\u0430\u0442\u0430 \u0438\u043C\u0430\u0448\u0435 \u043C\u0430\u043B\u043A\u043E \u0442\u0440\u0435\u0432\u0430, \u043A\u043E\u044F\u0442\u043E \u043D\u0435 \u0438\u0441\u043A\u0430\u0448\u0435 \u0434\u0430 \u0443\u043C\u0440\u0435. \u0412\u0441\u0438\u0447\u043A\u043E \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u043E\u0449\u0435 \u043D\u0435\u0449\u043E \u0440\u0430\u0441\u0442\u0435."]
+    },
+    {
+      title: ["A Pocketful of Spring", "\u041F\u0440\u043E\u043B\u0435\u0442 \u0432 \u0434\u0436\u043E\u0431\u0430"],
+      by: "branoch",
+      ev: "gather",
+      id: ["berry"],
+      n: 25,
+      xp: 2500,
+      text: ["Pick berries from the bushes.", "\u041D\u0430\u0431\u0435\u0440\u0438 \u0433\u043E\u0440\u0441\u043A\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u043E\u0442 \u0445\u0440\u0430\u0441\u0442\u0438\u0442\u0435."],
+      say: ["Berries. Eat what you like and keep the seeds. No, I am not joking. Every forest you have ever seen came out of somebody's pocket.", "\u041F\u043B\u043E\u0434\u043E\u0432\u0435. \u0418\u0437\u044F\u0436 \u043A\u043E\u043B\u043A\u043E\u0442\u043E \u0438\u0441\u043A\u0430\u0448 \u0438 \u0437\u0430\u043F\u0430\u0437\u0438 \u0441\u0435\u043C\u043A\u0438\u0442\u0435. \u041D\u0435, \u043D\u0435 \u0441\u0435 \u0448\u0435\u0433\u0443\u0432\u0430\u043C. \u0412\u0441\u044F\u043A\u0430 \u0433\u043E\u0440\u0430, \u043A\u043E\u044F\u0442\u043E \u0432\u0438\u0436\u0434\u0430\u0448, \u0435 \u0438\u0437\u043B\u044F\u0437\u043B\u0430 \u043E\u0442 \u043D\u0435\u0447\u0438\u0439 \u0434\u0436\u043E\u0431."],
+      done: ["Good. I counted them. It took me most of the morning, and it was a fine morning. Now they need a place where nothing has grown for a long time.", "\u0414\u043E\u0431\u0440\u0435. \u041F\u0440\u0435\u0431\u0440\u043E\u0438\u0445 \u0433\u0438. \u041E\u0442\u0438\u0434\u0435 \u043C\u0438 \u043F\u043E\u0447\u0442\u0438 \u0446\u044F\u043B\u0430\u0442\u0430 \u0441\u0443\u0442\u0440\u0438\u043D, \u0438 \u0431\u0435\u0448\u0435 \u0445\u0443\u0431\u0430\u0432\u0430 \u0441\u0443\u0442\u0440\u0438\u043D. \u0421\u0435\u0433\u0430 \u0438\u043C \u0442\u0440\u044F\u0431\u0432\u0430 \u043C\u044F\u0441\u0442\u043E, \u043A\u044A\u0434\u0435\u0442\u043E \u043E\u0442\u0434\u0430\u0432\u043D\u0430 \u043D\u0438\u0449\u043E \u043D\u0435 \u0435 \u0440\u0430\u0441\u043B\u043E."]
+    },
+    {
+      title: ["Where Nothing Grows", "\u041A\u044A\u0434\u0435\u0442\u043E \u043D\u0438\u0449\u043E \u043D\u0435 \u0440\u0430\u0441\u0442\u0435"],
+      by: "branoch",
+      ev: "kill",
+      id: ["draugr"],
+      n: 15,
+      when: { night: 1 },
+      xp: 3500,
+      text: ["Defeat draugr in the Dark Forest at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["The dead trample the same circle every night and nothing takes root in it. Lay them down, put a seed where each one falls, and leave. Do not wait to see it. That is the hard part.", "\u041C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0442\u044A\u043F\u0447\u0430\u0442 \u0435\u0434\u0438\u043D \u0438 \u0441\u044A\u0449 \u043A\u0440\u044A\u0433 \u0432\u0441\u044F\u043A\u0430 \u043D\u043E\u0449 \u0438 \u0432 \u043D\u0435\u0433\u043E \u043D\u0438\u0449\u043E \u043D\u0435 \u0445\u0432\u0430\u0449\u0430 \u043A\u043E\u0440\u0435\u043D. \u041F\u043E\u043B\u043E\u0436\u0438 \u0433\u0438 \u0434\u0430 \u043B\u0435\u0433\u043D\u0430\u0442, \u0441\u043B\u043E\u0436\u0438 \u0441\u0435\u043C\u0435 \u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u043F\u0430\u0434\u043D\u0435 \u0432\u0441\u0435\u043A\u0438, \u0438 \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0438. \u041D\u0435 \u0447\u0430\u043A\u0430\u0439 \u0434\u0430 \u0432\u0438\u0434\u0438\u0448. \u0422\u043E\u0432\u0430 \u0435 \u0442\u0440\u0443\u0434\u043D\u043E\u0442\u043E."],
+      done: ["I went to look. I walked there and back, so it is Thursday now. Fifteen small green things. One of them was holding up a helmet like a hat.", "\u041E\u0442\u0438\u0434\u043E\u0445 \u0434\u0430 \u0432\u0438\u0434\u044F. \u0412\u044A\u0440\u0432\u044F\u0445 \u0434\u043E\u0442\u0430\u043C \u0438 \u043E\u0431\u0440\u0430\u0442\u043D\u043E, \u0442\u0430 \u0432\u0435\u0447\u0435 \u0435 \u0447\u0435\u0442\u0432\u044A\u0440\u0442\u044A\u043A. \u041F\u0435\u0442\u043D\u0430\u0434\u0435\u0441\u0435\u0442 \u043C\u0430\u043B\u043A\u0438 \u0437\u0435\u043B\u0435\u043D\u0438 \u043D\u0435\u0449\u0430. \u0415\u0434\u043D\u043E \u0434\u044A\u0440\u0436\u0435\u0448\u0435 \u0448\u043B\u0435\u043C \u043A\u0430\u0442\u043E \u0448\u0430\u043F\u043A\u0430."]
+    },
+    {
+      title: ["Mother Weed", "\u041C\u0430\u0439\u043A\u0430 \u041F\u043B\u0435\u0432\u0435\u043B"],
+      by: "branoch",
+      ev: "trial",
+      id: ["trial_seedbearer"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Mother Weed will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u041C\u0430\u0439\u043A\u0430 \u041F\u043B\u0435\u0432\u0435\u043B \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["She gave life to everything, and to nothing in particular. Now her field drinks from whatever stands in it. When she begins to drink, interrupt her. It is not rude. I asked the oak.", "\u0422\u044F \u0434\u0430\u0432\u0430\u0448\u0435 \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0432\u0441\u0438\u0447\u043A\u043E \u0438 \u043D\u0430 \u043D\u0438\u0449\u043E \u043E\u0442\u0434\u0435\u043B\u043D\u043E. \u0421\u0435\u0433\u0430 \u043F\u043E\u043B\u0435\u0442\u043E \u045D \u043F\u0438\u0435 \u043E\u0442 \u0432\u0441\u0435\u043A\u0438, \u043A\u043E\u0439\u0442\u043E \u0441\u0442\u044A\u043F\u0438 \u0432 \u043D\u0435\u0433\u043E. \u041F\u043E\u0447\u043D\u0435 \u043B\u0438 \u0434\u0430 \u043F\u0438\u0435, \u043F\u0440\u0435\u043A\u044A\u0441\u043D\u0438 \u044F. \u041D\u0435 \u0435 \u043D\u0435\u0432\u044A\u0437\u043F\u0438\u0442\u0430\u043D\u043E. \u041F\u0438\u0442\u0430\u0445 \u0434\u044A\u0431\u0430."],
+      done: ["She let go? Then the field can rest. If you want it, I will show you the oldest thing I know: how a tree gives back what it was given to hold. Even a person.", "\u041F\u0443\u0441\u043D\u0430\u043B\u0430 \u0435? \u0422\u043E\u0433\u0430\u0432\u0430 \u043F\u043E\u043B\u0435\u0442\u043E \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0438 \u043F\u043E\u0447\u0438\u043D\u0435. \u0410\u043A\u043E \u0438\u0441\u043A\u0430\u0448, \u0449\u0435 \u0442\u0438 \u043F\u043E\u043A\u0430\u0436\u0430 \u043D\u0430\u0439-\u0441\u0442\u0430\u0440\u043E\u0442\u043E \u043D\u0435\u0449\u043E, \u043A\u043E\u0435\u0442\u043E \u0437\u043D\u0430\u043C: \u043A\u0430\u043A \u0434\u044A\u0440\u0432\u043E\u0442\u043E \u0432\u0440\u044A\u0449\u0430 \u043E\u043D\u043E\u0432\u0430, \u043A\u043E\u0435\u0442\u043E \u0441\u0430 \u043C\u0443 \u0434\u0430\u043B\u0438 \u0434\u0430 \u043F\u0430\u0437\u0438. \u0414\u043E\u0440\u0438 \u0447\u043E\u0432\u0435\u043A."]
+    }
+  ],
+  thornhide: [
+    {
+      title: ["Softer Than You Look", "\u041F\u043E-\u043C\u0435\u043A\u0430, \u043E\u0442\u043A\u043E\u043B\u043A\u043E\u0442\u043E \u0438\u0437\u0433\u043B\u0435\u0436\u0434\u0430"],
+      by: "branoch",
+      ev: "talk",
+      id: ["skarda"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Skarda Shieldbreaker in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441\u044A\u0441 \u0421\u043A\u0430\u0440\u0434\u0430 \u0429\u0438\u0442\u043E\u0442\u0440\u043E\u0448\u0430\u0447\u043A\u0430\u0442\u0430 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["I watched them hit you. You leaned into it, like a trunk into the wind. I know about trunks, not about being hit. Skarda does. She talks loudly, but it passes.", "\u0413\u043B\u0435\u0434\u0430\u0445 \u043A\u0430\u043A \u0442\u0435 \u0443\u0434\u0440\u044F\u0442. \u041E\u0431\u043B\u0435\u0433\u043D\u0430 \u0441\u0435 \u043D\u0430 \u0443\u0434\u0430\u0440\u0430, \u043A\u0430\u0442\u043E \u0441\u0442\u0432\u043E\u043B \u043D\u0430 \u0432\u044F\u0442\u044A\u0440\u0430. \u0420\u0430\u0437\u0431\u0438\u0440\u0430\u043C \u043E\u0442 \u0441\u0442\u0432\u043E\u043B\u043E\u0432\u0435, \u043D\u043E \u043D\u0435 \u0438 \u043E\u0442 \u0443\u0434\u0430\u0440\u0438. \u0421\u043A\u0430\u0440\u0434\u0430 \u0440\u0430\u0437\u0431\u0438\u0440\u0430. \u0413\u043E\u0432\u043E\u0440\u0438 \u0432\u0438\u0441\u043E\u043A\u043E, \u043D\u043E \u045D \u043C\u0438\u043D\u0430\u0432\u0430."],
+      done: ["You have no shield, and you want to stand in front? Ha! A shield only says no. Grow something that says no and bites. Let them learn it with their own hands, that is how everyone learns.", "\u0411\u0435\u0437 \u0449\u0438\u0442, \u0430 \u0438\u0441\u043A\u0430\u0448 \u0434\u0430 \u0441\u0442\u043E\u0438\u0448 \u043E\u0442\u043F\u0440\u0435\u0434? \u0425\u0430! \u0429\u0438\u0442\u044A\u0442 \u0441\u0430\u043C\u043E \u043A\u0430\u0437\u0432\u0430 \u201E\u043D\u0435\u201C. \u041E\u0442\u0433\u043B\u0435\u0434\u0430\u0439 \u043D\u0435\u0449\u043E, \u043A\u043E\u0435\u0442\u043E \u043A\u0430\u0437\u0432\u0430 \u201E\u043D\u0435\u201C \u0438 \u0445\u0430\u043F\u0435. \u041D\u0435\u043A\u0430 \u0433\u043E \u043D\u0430\u0443\u0447\u0430\u0442 \u0441\u044A\u0441 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u0438\u0442\u0435 \u0441\u0438 \u0440\u044A\u0446\u0435, \u0442\u0430\u043A\u0430 \u0441\u0435 \u0443\u0447\u0438 \u0432\u0441\u0435\u043A\u0438."]
+    },
+    {
+      title: ["What Bark Is For", "\u0417\u0430 \u043A\u0430\u043A\u0432\u043E \u0435 \u043A\u043E\u0440\u0430\u0442\u0430"],
+      by: "branoch",
+      ev: "kill",
+      id: ["draugr"],
+      n: 12,
+      when: { low: 0.5 },
+      xp: 2500,
+      text: ["Defeat draugr while your health is below half.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430."],
+      say: ["Bark is only the place where the tree was hurt and did not stop. So. You will have to be hurt a little. Go into the Dark Forest and do not stop. Take food.", "\u041A\u043E\u0440\u0430\u0442\u0430 \u0435 \u043F\u0440\u043E\u0441\u0442\u043E \u043C\u044F\u0441\u0442\u043E\u0442\u043E, \u043A\u044A\u0434\u0435\u0442\u043E \u0434\u044A\u0440\u0432\u043E\u0442\u043E \u0435 \u0431\u0438\u043B\u043E \u0440\u0430\u043D\u0435\u043D\u043E \u0438 \u043D\u0435 \u0435 \u0441\u043F\u0440\u044F\u043B\u043E. \u0422\u0430\u043A\u0430 \u0447\u0435 \u0449\u0435 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0442\u0435 \u0437\u0430\u0431\u043E\u043B\u0438 \u043C\u0430\u043B\u043A\u043E. \u0418\u0434\u0438 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430 \u0438 \u043D\u0435 \u0441\u043F\u0438\u0440\u0430\u0439. \u0412\u0437\u0435\u043C\u0438 \u0441\u0438 \u0445\u0440\u0430\u043D\u0430."],
+      done: ["Show me. Yes, that is a good ring. The oak has two hundred of them and is proud of every one, though it says it is not.", "\u041F\u043E\u043A\u0430\u0436\u0438. \u0414\u0430, \u0445\u0443\u0431\u0430\u0432 \u043F\u0440\u044A\u0441\u0442\u0435\u043D. \u0414\u044A\u0431\u044A\u0442 \u0438\u043C\u0430 \u0434\u0432\u0435\u0441\u0442\u0430 \u0438 \u0441\u0435 \u0433\u043E\u0440\u0434\u0435\u0435 \u0441 \u0432\u0441\u0435\u043A\u0438, \u043C\u0430\u043A\u0430\u0440 \u0434\u0430 \u043A\u0430\u0437\u0432\u0430, \u0447\u0435 \u043D\u0435 \u0435 \u0442\u0430\u043A\u0430."]
+    },
+    {
+      title: ["Iron in the Roots", "\u0416\u0435\u043B\u044F\u0437\u043E \u0432 \u043A\u043E\u0440\u0435\u043D\u0438\u0442\u0435"],
+      by: "branoch",
+      ev: "gather",
+      id: ["iron"],
+      n: 18,
+      xp: 3500,
+      text: ["Mine iron in the snowlands.", "\u041A\u043E\u043F\u0430\u0439 \u0436\u0435\u043B\u044F\u0437\u043E \u0432 \u0421\u043D\u0435\u0436\u043D\u0438\u0442\u0435 \u0437\u0435\u043C\u0438."],
+      say: ["A tree on a red hill grows hard. It drinks the iron. Bring me some and I will bury it where you sleep. You will feel nothing, and then one day someone will punch you and cry.", "\u0414\u044A\u0440\u0432\u043E\u0442\u043E \u043D\u0430 \u0447\u0435\u0440\u0432\u0435\u043D \u0445\u044A\u043B\u043C \u0440\u0430\u0441\u0442\u0435 \u0442\u0432\u044A\u0440\u0434\u043E. \u0422\u043E \u043F\u0438\u0435 \u0436\u0435\u043B\u044F\u0437\u043E\u0442\u043E. \u0414\u043E\u043D\u0435\u0441\u0438 \u043C\u0430\u043B\u043A\u043E \u0438 \u0449\u0435 \u0433\u043E \u0437\u0430\u0440\u043E\u0432\u044F \u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u0441\u043F\u0438\u0448. \u041D\u0438\u0449\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u0443\u0441\u0435\u0442\u0438\u0448, \u0430 \u0435\u0434\u0438\u043D \u0434\u0435\u043D \u043D\u044F\u043A\u043E\u0439 \u0449\u0435 \u0442\u0435 \u0443\u0434\u0430\u0440\u0438 \u0438 \u0449\u0435 \u0441\u0435 \u0440\u0430\u0437\u043F\u043B\u0430\u0447\u0435."],
+      done: ["Buried. It rained in the night, which helps. A hedgehog came by and nodded to you, did you see? They do not do that for everyone.", "\u0417\u0430\u0440\u043E\u0432\u0438\u0445 \u0433\u043E. \u041F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430 \u0432\u0430\u043B\u044F, \u0442\u043E\u0432\u0430 \u043F\u043E\u043C\u0430\u0433\u0430. \u041C\u0438\u043D\u0430 \u0435\u0434\u0438\u043D \u0442\u0430\u0440\u0430\u043B\u0435\u0436 \u0438 \u0442\u0438 \u043A\u0438\u043C\u043D\u0430, \u0432\u0438\u0434\u044F \u043B\u0438? \u0422\u0435 \u043D\u0435 \u0433\u043E \u043F\u0440\u0430\u0432\u044F\u0442 \u0437\u0430 \u0432\u0441\u0435\u043A\u0438."]
+    },
+    {
+      title: ["Old Quillback", "\u0421\u0442\u0430\u0440\u0438\u044F \u0411\u043E\u0434\u0438\u043B"],
+      by: "branoch",
+      ev: "trial",
+      id: ["trial_thornhide"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Old Quillback will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0421\u0442\u0430\u0440\u0438\u044F \u0411\u043E\u0434\u0438\u043B \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["He was a boar once. He lay down in a thicket to be left alone, and the thicket agreed. Now no one can come near him, and he is furious that no one does. When he shivers, step back.", "\u041D\u044F\u043A\u043E\u0433\u0430 \u0431\u0435\u0448\u0435 \u043F\u0440\u043E\u0441\u0442\u043E \u0433\u043B\u0438\u0433\u0430\u043D. \u041B\u0435\u0433\u043D\u0430\u043B \u0432 \u0435\u0434\u0438\u043D \u0442\u0440\u044A\u043D\u0430\u043A, \u0437\u0430 \u0434\u0430 \u0433\u043E \u043E\u0441\u0442\u0430\u0432\u044F\u0442 \u043D\u0430 \u043C\u0438\u0440\u0430, \u0438 \u0442\u0440\u044A\u043D\u0430\u043A\u044A\u0442 \u0441\u0435 \u0441\u044A\u0433\u043B\u0430\u0441\u0438\u043B. \u0421\u0435\u0433\u0430 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0433\u043E \u0434\u043E\u0431\u043B\u0438\u0436\u0438, \u0430 \u0442\u043E\u0439 \u0435 \u0431\u0435\u0441\u0435\u043D, \u0447\u0435 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0438\u0434\u0432\u0430. \u041F\u043E\u0442\u0440\u0435\u043F\u0435\u0440\u0438 \u043B\u0438, \u043E\u0442\u0441\u0442\u044A\u043F\u0438."],
+      done: ["He let you scratch his ear at the end? Then you know the secret. Thorns are not for keeping everyone out. They are so that those behind you can sleep. Will you grow them?", "\u041D\u0430\u043A\u0440\u0430\u044F \u0435 \u0434\u0430\u043B \u0434\u0430 \u0433\u043E \u043F\u043E\u0447\u0435\u0448\u0435\u0448 \u043F\u043E \u0443\u0445\u043E\u0442\u043E? \u0422\u043E\u0433\u0430\u0432\u0430 \u0437\u043D\u0430\u0435\u0448 \u0442\u0430\u0439\u043D\u0430\u0442\u0430. \u0422\u0440\u044A\u043D\u0438\u0442\u0435 \u043D\u0435 \u0441\u0430, \u0437\u0430 \u0434\u0430 \u0434\u044A\u0440\u0436\u0438\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u043D\u0430\u0432\u044A\u043D. \u0422\u0435 \u0441\u0430, \u0437\u0430 \u0434\u0430 \u043C\u043E\u0433\u0430\u0442 \u043E\u043D\u0435\u0437\u0438 \u0437\u0430\u0434 \u0442\u0435\u0431 \u0434\u0430 \u0441\u043F\u044F\u0442. \u0429\u0435 \u0433\u0438 \u043E\u0442\u0433\u043B\u0435\u0434\u0430\u0448 \u043B\u0438?"]
+    }
+  ],
+  moonbloom: [
+    {
+      title: ["Up Past Bedtime", "\u0411\u0443\u0434\u043D\u0438 \u0441\u043B\u0435\u0434 \u043F\u043E\u043B\u0443\u043D\u043E\u0449"],
+      by: "branoch",
+      ev: "talk",
+      id: ["zara"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Sairis of Nowhere in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441\u044A\u0441 \u0421\u0430\u0439\u0440\u0438\u0441 \u043E\u0442 \u041D\u0438\u043A\u044A\u0434\u0435 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["Your flowers opened last night. I went to bed at sunset, so I had to hear it from an owl. I know the day. For the night you need someone who does not sleep either. Ask Sairis.", "\u0426\u0432\u0435\u0442\u044F\u0442\u0430 \u0442\u0438 \u0441\u0435 \u043E\u0442\u0432\u043E\u0440\u0438\u043B\u0438 \u043D\u043E\u0449\u0435\u0441. \u0410\u0437 \u043B\u044F\u0433\u0430\u043C \u043F\u043E \u0437\u0430\u043B\u0435\u0437, \u0442\u0430 \u0433\u043E \u043D\u0430\u0443\u0447\u0438\u0445 \u043E\u0442 \u0435\u0434\u0438\u043D \u0431\u0443\u0445\u0430\u043B. \u041F\u043E\u0437\u043D\u0430\u0432\u0430\u043C \u0434\u0435\u043D\u044F. \u0417\u0430 \u043D\u043E\u0449\u0442\u0430 \u0442\u0438 \u0442\u0440\u044F\u0431\u0432\u0430 \u043D\u044F\u043A\u043E\u0439, \u043A\u043E\u0439\u0442\u043E \u0441\u044A\u0449\u043E \u043D\u0435 \u0441\u043F\u0438. \u041F\u0438\u0442\u0430\u0439 \u0421\u0430\u0439\u0440\u0438\u0441."],
+      done: ["I do not sleep, that is true. The snow is bright at night, have you noticed? The light is not its own. It only holds it for a while and gives it back. You could learn that. It is cold, but it is honest.", "\u0412\u044F\u0440\u043D\u043E \u0435, \u043D\u0435 \u0441\u043F\u044F. \u0421\u043D\u0435\u0433\u044A\u0442 \u0441\u0432\u0435\u0442\u0438 \u043D\u043E\u0449\u0435\u043C, \u0437\u0430\u0431\u0435\u043B\u044F\u0437\u0432\u0430\u0448 \u043B\u0438? \u0421\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430 \u043D\u0435 \u0435 \u043D\u0435\u0433\u043E\u0432\u0430. \u0421\u0430\u043C\u043E \u044F \u0434\u044A\u0440\u0436\u0438 \u043C\u0430\u043B\u043A\u043E \u0438 \u044F \u0432\u0440\u044A\u0449\u0430. \u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0433\u043E \u043D\u0430\u0443\u0447\u0438\u0448. \u0421\u0442\u0443\u0434\u0435\u043D\u043E \u0435, \u043D\u043E \u0435 \u0447\u0435\u0441\u0442\u043D\u043E."]
+    },
+    {
+      title: ["The White Hour", "\u0411\u0435\u043B\u0438\u044F\u0442 \u0447\u0430\u0441"],
+      by: "zara",
+      ev: "kill",
+      id: ["icewolf"],
+      n: 12,
+      when: { night: 1 },
+      xp: 2500,
+      text: ["Defeat ice wolves at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u044A\u043B\u0446\u0438 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["Go to the snow when the moon is high. The wolves will come, they always come to me too. Do not look at them. Look at the light on them, and then take it back.", "\u0418\u0434\u0438 \u0432 \u0441\u043D\u0435\u0433\u0430, \u043A\u043E\u0433\u0430\u0442\u043E \u043B\u0443\u043D\u0430\u0442\u0430 \u0435 \u0432\u0438\u0441\u043E\u043A\u043E. \u0412\u044A\u043B\u0446\u0438\u0442\u0435 \u0449\u0435 \u0434\u043E\u0439\u0434\u0430\u0442, \u043F\u0440\u0438 \u043C\u0435\u043D \u0441\u044A\u0449\u043E \u0438\u0434\u0432\u0430\u0442. \u041D\u0435 \u0433\u043B\u0435\u0434\u0430\u0439 \u0442\u044F\u0445. \u0413\u043B\u0435\u0434\u0430\u0439 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430 \u043F\u043E \u0442\u044F\u0445 \u0438 \u043F\u043E\u0441\u043B\u0435 \u0441\u0438 \u044F \u0432\u0437\u0435\u043C\u0438 \u043E\u0431\u0440\u0430\u0442\u043D\u043E."],
+      done: ["Your hands are cold now. Good, mine too. Keep them open when the moon is out. It fills them slowly, like a well.", "\u0420\u044A\u0446\u0435\u0442\u0435 \u0442\u0438 \u0432\u0435\u0447\u0435 \u0441\u0430 \u0441\u0442\u0443\u0434\u0435\u043D\u0438. \u0414\u043E\u0431\u0440\u0435, \u043C\u043E\u0438\u0442\u0435 \u0441\u044A\u0449\u043E. \u0414\u0440\u044A\u0436 \u0433\u0438 \u043E\u0442\u0432\u043E\u0440\u0435\u043D\u0438, \u043A\u043E\u0433\u0430\u0442\u043E \u0438\u043C\u0430 \u043B\u0443\u043D\u0430. \u041F\u044A\u043B\u043D\u0438 \u0433\u0438 \u0431\u0430\u0432\u043D\u043E, \u043A\u0430\u0442\u043E \u043A\u043B\u0430\u0434\u0435\u043D\u0435\u0446."]
+    },
+    {
+      title: ["Fruit for the Night Shift", "\u041F\u043B\u043E\u0434 \u0437\u0430 \u043D\u043E\u0449\u043D\u0430\u0442\u0430 \u0441\u043C\u044F\u043D\u0430"],
+      by: "branoch",
+      ev: "gather",
+      id: ["berry"],
+      n: 25,
+      xp: 3500,
+      text: ["Pick berries from the bushes.", "\u041D\u0430\u0431\u0435\u0440\u0438 \u0433\u043E\u0440\u0441\u043A\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u043E\u0442 \u0445\u0440\u0430\u0441\u0442\u0438\u0442\u0435."],
+      say: ["You look pale. Sairis forgets that people eat. Somebody has to stay up for the moths and the owls, and it seems to be you now, so bring berries. For them, and for yourself.", "\u041F\u0440\u0435\u0431\u043B\u0435\u0434\u043D\u044F\u0432\u0430\u0448. \u0421\u0430\u0439\u0440\u0438\u0441 \u0437\u0430\u0431\u0440\u0430\u0432\u044F, \u0447\u0435 \u0445\u043E\u0440\u0430\u0442\u0430 \u044F\u0434\u0430\u0442. \u041D\u044F\u043A\u043E\u0439 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u043E\u0438 \u0431\u0443\u0434\u0435\u043D \u0437\u0430\u0440\u0430\u0434\u0438 \u043F\u0435\u043F\u0435\u0440\u0443\u0434\u0438\u0442\u0435 \u0438 \u0431\u0443\u0445\u0430\u043B\u0438\u0442\u0435, \u0438 \u043C\u0430\u0439 \u0442\u043E\u0432\u0430 \u0441\u0438 \u0442\u0438, \u0442\u0430\u043A\u0430 \u0447\u0435 \u0434\u043E\u043D\u0435\u0441\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435. \u0417\u0430 \u0442\u044F\u0445 \u0438 \u0437\u0430 \u0442\u0435\u0431."],
+      done: ["I stayed up to see it, once. All of them white, all at the same moment. I am told I then slept for two days. There is somebody else who saw them, and she has not closed her eyes since.", "\u0412\u0435\u0434\u043D\u044A\u0436 \u043E\u0441\u0442\u0430\u043D\u0430\u0445 \u0431\u0443\u0434\u0435\u043D \u0434\u0430 \u0433\u043E \u0432\u0438\u0434\u044F. \u0412\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0431\u0435\u043B\u0438, \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0432 \u0435\u0434\u0438\u043D \u043C\u0438\u0433. \u041A\u0430\u0437\u0430\u0445\u0430 \u043C\u0438, \u0447\u0435 \u043F\u043E\u0441\u043B\u0435 \u0441\u044A\u043C \u0441\u043F\u0430\u043B \u0434\u0432\u0430 \u0434\u043D\u0438. \u0418\u043C\u0430 \u043E\u0449\u0435 \u043D\u044F\u043A\u043E\u0433\u043E, \u043A\u043E\u0439\u0442\u043E \u0433\u0438 \u0435 \u0432\u0438\u0434\u044F\u043B, \u0438 \u0442\u044F \u043E\u0442\u0442\u043E\u0433\u0430\u0432\u0430 \u043D\u0435 \u0435 \u043C\u0438\u0433\u043D\u0430\u043B\u0430."]
+    },
+    {
+      title: ["The Sleepless", "\u0411\u0435\u0437\u0441\u044A\u043D\u043D\u0430\u0442\u0430"],
+      by: "branoch",
+      ev: "trial",
+      id: ["trial_moonbloom"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. The Sleepless will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0411\u0435\u0437\u0441\u044A\u043D\u043D\u0430\u0442\u0430 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["She loved the moon so much that she would not let the night end. Now she carries it around with her, and it is heavy. If she tells you to look up, move first. Then look, if there is time.", "\u0422\u043E\u043B\u043A\u043E\u0432\u0430 \u043E\u0431\u0438\u0447\u0430\u0448\u0435 \u043B\u0443\u043D\u0430\u0442\u0430, \u0447\u0435 \u043D\u0435 \u0434\u0430\u0432\u0430\u0448\u0435 \u043D\u0430 \u043D\u043E\u0449\u0442\u0430 \u0434\u0430 \u0441\u0432\u044A\u0440\u0448\u0438. \u0421\u0435\u0433\u0430 \u044F \u043D\u043E\u0441\u0438 \u0441\u044A\u0441 \u0441\u0435\u0431\u0435 \u0441\u0438, \u0430 \u0442\u044F \u0435 \u0442\u0435\u0436\u043A\u0430. \u041A\u0430\u0436\u0435 \u043B\u0438 \u0442\u0438 \u0434\u0430 \u043F\u043E\u0433\u043B\u0435\u0434\u043D\u0435\u0448 \u043D\u0430\u0433\u043E\u0440\u0435, \u043F\u044A\u0440\u0432\u043E \u0441\u0435 \u043E\u0442\u043C\u0435\u0441\u0442\u0438. \u041F\u043E\u0441\u043B\u0435 \u0433\u043B\u0435\u0434\u0430\u0439, \u0430\u043A\u043E \u0438\u043C\u0430 \u0432\u0440\u0435\u043C\u0435."],
+      done: ["She is asleep under the oak. I put my cloak over her. The moon is back where it belongs, but it seems to know your name. If you want its light, take it. And go to bed sometimes.", "\u0421\u043F\u0438 \u043F\u043E\u0434 \u0434\u044A\u0431\u0430. \u0417\u0430\u0432\u0438\u0445 \u044F \u0441 \u043D\u0430\u043C\u0435\u0442\u0430\u043B\u043E\u0442\u043E \u0441\u0438. \u041B\u0443\u043D\u0430\u0442\u0430 \u0441\u0438 \u0435 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E\u0442\u043E, \u043D\u043E \u043C\u0430\u0439 \u0432\u0435\u0447\u0435 \u0437\u043D\u0430\u0435 \u0438\u043C\u0435\u0442\u043E \u0442\u0438. \u0410\u043A\u043E \u0438\u0441\u043A\u0430\u0448 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430 \u045D, \u0432\u0437\u0435\u043C\u0438 \u044F. \u0418 \u043F\u043E\u043D\u044F\u043A\u043E\u0433\u0430 \u0441\u0438 \u043B\u044F\u0433\u0430\u0439."]
+    }
+  ],
+  remembrancer: [
+    {
+      title: ["The Names at Dusk", "\u0418\u043C\u0435\u043D\u0430\u0442\u0430 \u043F\u043E \u0437\u0434\u0440\u0430\u0447"],
+      by: "yurga",
+      ev: "talk",
+      id: ["mira"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Old Hespra in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0431\u0430\u0431\u0430 \u0425\u0435\u0441\u043F\u0440\u0430 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["When you heal, I hear more than one voice. The others are older and very quiet. I only know how to shout at the sky. Hespra speaks with those who no longer answer. Go to her.", "\u041A\u043E\u0433\u0430\u0442\u043E \u043B\u0435\u043A\u0443\u0432\u0430\u0448, \u0447\u0443\u0432\u0430\u043C \u043F\u043E\u0432\u0435\u0447\u0435 \u043E\u0442 \u0435\u0434\u0438\u043D \u0433\u043B\u0430\u0441. \u0414\u0440\u0443\u0433\u0438\u0442\u0435 \u0441\u0430 \u043F\u043E-\u0441\u0442\u0430\u0440\u0438 \u0438 \u0441\u044A\u0432\u0441\u0435\u043C \u0442\u0438\u0445\u0438. \u0410\u0437 \u0443\u043C\u0435\u044F \u0441\u0430\u043C\u043E \u0434\u0430 \u0432\u0438\u043A\u0430\u043C \u043A\u044A\u043C \u043D\u0435\u0431\u0435\u0442\u043E. \u0425\u0435\u0441\u043F\u0440\u0430 \u0433\u043E\u0432\u043E\u0440\u0438 \u0441 \u043E\u043D\u0435\u0437\u0438, \u043A\u043E\u0438\u0442\u043E \u0432\u0435\u0447\u0435 \u043D\u0435 \u043E\u0442\u0433\u043E\u0432\u0430\u0440\u044F\u0442. \u0418\u0434\u0438 \u043F\u0440\u0438 \u043D\u0435\u044F."],
+      done: ["Every evening I say the names, child, all of them, or they get cold. I am old, and I have begun to skip some. Will you learn them? They will hold your hand when you hold someone else's.", "\u0412\u0441\u044F\u043A\u0430 \u0432\u0435\u0447\u0435\u0440 \u043A\u0430\u0437\u0432\u0430\u043C \u0438\u043C\u0435\u043D\u0430\u0442\u0430, \u0447\u0435\u0434\u043E, \u0434\u043E \u0435\u0434\u043D\u043E, \u0438\u043D\u0430\u0447\u0435 \u0438\u043C \u0441\u0442\u0430\u0432\u0430 \u0441\u0442\u0443\u0434\u0435\u043D\u043E. \u041E\u0441\u0442\u0430\u0440\u044F\u0445 \u0438 \u043F\u043E\u0447\u043D\u0430\u0445 \u0434\u0430 \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u043C. \u0429\u0435 \u0433\u0438 \u043D\u0430\u0443\u0447\u0438\u0448 \u043B\u0438? \u0422\u0435 \u0449\u0435 \u0434\u044A\u0440\u0436\u0430\u0442 \u0442\u0432\u043E\u044F\u0442\u0430 \u0440\u044A\u043A\u0430, \u0434\u043E\u043A\u0430\u0442\u043E \u0442\u0438 \u0434\u044A\u0440\u0436\u0438\u0448 \u0447\u0443\u0436\u0434\u0430."]
+    },
+    {
+      title: ["Something Sweet for the Road", "\u041D\u0435\u0449\u043E \u0441\u043B\u0430\u0434\u043A\u043E \u0437\u0430 \u0438\u0437 \u043F\u044A\u0442"],
+      by: "mira",
+      ev: "gather",
+      id: ["berry"],
+      n: 25,
+      xp: 2500,
+      text: ["Pick berries from the bushes.", "\u041D\u0430\u0431\u0435\u0440\u0438 \u0433\u043E\u0440\u0441\u043A\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u043E\u0442 \u0445\u0440\u0430\u0441\u0442\u0438\u0442\u0435."],
+      say: ["The dead do not eat, I know that. But they remember the taste. We leave a bowl by the river, and those who are lost find their way to it. Pick some, and say a name for each handful.", "\u041C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u043D\u0435 \u044F\u0434\u0430\u0442, \u0437\u043D\u0430\u043C \u0433\u043E. \u041D\u043E \u043F\u043E\u043C\u043D\u044F\u0442 \u0432\u043A\u0443\u0441\u0430. \u041E\u0441\u0442\u0430\u0432\u044F\u043C\u0435 \u043F\u0430\u043D\u0438\u0446\u0430 \u0434\u043E \u0440\u0435\u043A\u0430\u0442\u0430 \u0438 \u0438\u0437\u0433\u0443\u0431\u0435\u043D\u0438\u0442\u0435 \u043D\u0430\u043C\u0438\u0440\u0430\u0442 \u043F\u044A\u0442\u044F \u043A\u044A\u043C \u043D\u0435\u044F. \u041D\u0430\u0431\u0435\u0440\u0438 \u0438 \u043A\u0430\u0437\u0432\u0430\u0439 \u043F\u043E \u0435\u0434\u043D\u043E \u0438\u043C\u0435 \u043D\u0430 \u0432\u0441\u044F\u043A\u0430 \u0448\u0435\u043F\u0430."],
+      done: ["The bowl was empty in the morning, and the grass around it was not trodden. They came. But some cannot come, because they are still walking. You know which ones.", "\u041D\u0430 \u0441\u0443\u0442\u0440\u0438\u043D\u0442\u0430 \u043F\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0431\u0435\u0448\u0435 \u043F\u0440\u0430\u0437\u043D\u0430, \u0430 \u0442\u0440\u0435\u0432\u0430\u0442\u0430 \u043D\u0430\u043E\u043A\u043E\u043B\u043E \u043D\u0435 \u0431\u0435\u0448\u0435 \u0441\u0442\u044A\u043F\u043A\u0430\u043D\u0430. \u0414\u043E\u0439\u0434\u043E\u0445\u0430. \u041D\u043E \u043D\u044F\u043A\u043E\u0438 \u043D\u0435 \u043C\u043E\u0433\u0430\u0442 \u0434\u0430 \u0434\u043E\u0439\u0434\u0430\u0442, \u0437\u0430\u0449\u043E\u0442\u043E \u043E\u0449\u0435 \u0445\u043E\u0434\u044F\u0442. \u0417\u043D\u0430\u0435\u0448 \u043A\u043E\u0438."]
+    },
+    {
+      title: ["Let Them Lie Down", "\u041D\u0435\u043A\u0430 \u043B\u0435\u0433\u043D\u0430\u0442"],
+      by: "mira",
+      ev: "kill",
+      id: ["draugr"],
+      n: 15,
+      when: { night: 1 },
+      xp: 3500,
+      text: ["Defeat draugr in the Dark Forest at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["They were bakers and brothers, child. Winter does not let them lie down. Go at night, when they remember a little. Do not hate them while you do it.", "\u0422\u0435 \u0441\u0430 \u0431\u0438\u043B\u0438 \u0445\u043B\u0435\u0431\u0430\u0440\u0438 \u0438 \u0431\u0440\u0430\u0442\u044F, \u0447\u0435\u0434\u043E. \u0417\u0438\u043C\u0430\u0442\u0430 \u043D\u0435 \u0438\u043C \u0434\u0430\u0432\u0430 \u0434\u0430 \u043B\u0435\u0433\u043D\u0430\u0442. \u0418\u0434\u0438 \u043D\u043E\u0449\u0435\u043C, \u043A\u043E\u0433\u0430\u0442\u043E \u043F\u043E\u043C\u043D\u044F\u0442 \u043F\u043E \u043C\u0430\u043B\u043A\u043E. \u0418 \u043D\u0435 \u0433\u0438 \u043C\u0440\u0430\u0437\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0433\u043E \u043F\u0440\u0430\u0432\u0438\u0448."],
+      done: ["Fifteen new names tonight, they told them to me themselves. Go back to Yurga. There is one whom nobody remembers, not even I, and he is angry about it.", "\u041F\u0435\u0442\u043D\u0430\u0434\u0435\u0441\u0435\u0442 \u043D\u043E\u0432\u0438 \u0438\u043C\u0435\u043D\u0430 \u0442\u0430\u0437\u0438 \u043D\u043E\u0449, \u0441\u0430\u043C\u0438 \u043C\u0438 \u0433\u0438 \u043A\u0430\u0437\u0430\u0445\u0430. \u0412\u044A\u0440\u043D\u0438 \u0441\u0435 \u043F\u0440\u0438 \u042E\u0440\u0433\u0430. \u0418\u043C\u0430 \u0435\u0434\u0438\u043D, \u043A\u043E\u0433\u043E\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u043F\u043E\u043C\u043D\u0438, \u0434\u043E\u0440\u0438 \u0430\u0437, \u0438 \u0442\u043E\u0439 \u0441\u0435 \u0441\u044A\u0440\u0434\u0438 \u0437\u0430 \u0442\u043E\u0432\u0430."]
+    },
+    {
+      title: ["The Forgotten One", "\u0417\u0430\u0431\u0440\u0430\u0432\u0435\u043D\u0438\u044F\u0442"],
+      by: "yurga",
+      ev: "trial",
+      id: ["trial_remembrancer"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. The Forgotten One will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0417\u0430\u0431\u0440\u0430\u0432\u0435\u043D\u0438\u044F\u0442 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["He tore his own name out so that it would not hurt. Now he wants everyone else to forget as well. You cannot heal him. You can only stay until he is done being angry.", "\u0421\u0430\u043C \u0435 \u0438\u0437\u0442\u0440\u044A\u0433\u043D\u0430\u043B \u0438\u043C\u0435\u0442\u043E \u0441\u0438, \u0437\u0430 \u0434\u0430 \u043D\u0435 \u0433\u043E \u0431\u043E\u043B\u0438. \u0421\u0435\u0433\u0430 \u0438\u0441\u043A\u0430 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u0440\u0443\u0433\u0438 \u0434\u0430 \u0437\u0430\u0431\u0440\u0430\u0432\u044F\u0442. \u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0433\u043E \u0438\u0437\u043B\u0435\u043A\u0443\u0432\u0430\u0448. \u041C\u043E\u0436\u0435\u0448 \u0441\u0430\u043C\u043E \u0434\u0430 \u043E\u0441\u0442\u0430\u043D\u0435\u0448, \u0434\u043E\u043A\u0430\u0442\u043E \u043C\u0443 \u043C\u0438\u043D\u0435 \u0433\u043D\u0435\u0432\u044A\u0442."],
+      done: ["He told you his name? Then keep it. Tonight Hespra will say one more. You may be the one who remembers, if you want. It is heavy, but you will never fight alone again.", "\u041A\u0430\u0437\u0430\u043B \u0442\u0438 \u0435 \u0438\u043C\u0435\u0442\u043E \u0441\u0438? \u041F\u0430\u0437\u0438 \u0433\u043E \u0442\u043E\u0433\u0430\u0432\u0430. \u0422\u0430\u0437\u0438 \u0432\u0435\u0447\u0435\u0440 \u0425\u0435\u0441\u043F\u0440\u0430 \u0449\u0435 \u043A\u0430\u0436\u0435 \u0435\u0434\u043D\u043E \u043F\u043E\u0432\u0435\u0447\u0435. \u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0438 \u043E\u043D\u0437\u0438, \u043A\u043E\u0439\u0442\u043E \u043F\u043E\u043C\u043D\u0438, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448. \u0422\u0435\u0436\u043A\u043E \u0435, \u043D\u043E \u043D\u0438\u043A\u043E\u0433\u0430 \u0432\u0435\u0447\u0435 \u043D\u044F\u043C\u0430 \u0434\u0430 \u0441\u0438 \u0432 \u0431\u0438\u0442\u043A\u0430 \u0431\u0435\u0437 \u043D\u0438\u043A\u043E\u0433\u043E \u0434\u043E \u0442\u0435\u0431."]
     }
   ]
 };
@@ -9005,12 +10730,12 @@ var CAMPS = [];
   }
   for (const [i, Z] of ZONES.entries()) if (Z.at) {
     const [cx, cz, rx, rz] = Z.at, town2 = NEW_TOWNS.find((t) => Math.hypot(t.x - cx, t.z - cz) < 520 && zoneOf(t.x, t.z) === i), far = Math.max(rx, rz) * 1.15;
-    const spot4 = () => {
+    const spot5 = () => {
       const a2 = rand2() * Math.PI * 2, r = Math.sqrt(rand2());
       return [cx + Math.cos(a2) * r * rx * 1.05, cz + Math.sin(a2) * r * rz * 1.05];
     };
     for (let t = 0; t < 4600; t++) {
-      const [x, z] = spot4(), k = rand2(), size = 0.8 + rand2() * 0.55, rot = rand2() * 6.28;
+      const [x, z] = spot5(), k = rand2(), size = 0.8 + rand2() * 0.55, rot = rand2() * 6.28;
       if (biome(x, z) !== i || terrainY(x, z) < 0.8 || townAt(x, z, 4) || nearBoss(x, z, 15) || roadDist(x, z, 9) < 4 || nearDoor(x, z, 9)) continue;
       const clump = noise(x / 26 + 90, z / 26);
       let at3 = 0;
@@ -9023,7 +10748,7 @@ var CAMPS = [];
       }
     }
     for (let t = 0, n = 0; t < 1200 && n < 46; t++) {
-      const [x, z] = spot4(), k = rand2(), deep = Math.hypot(x - town2.x, z - town2.z) / far;
+      const [x, z] = spot5(), k = rand2(), deep = Math.hypot(x - town2.x, z - town2.z) / far;
       if (biome(x, z) !== i || terrainY(x, z) < 1 || townAt(x, z, 22) || nearBoss(x, z, 28) || roadDist(x, z) < 13 || nearDoor(x, z, 20) || CAMPS.some((c) => Math.hypot(c.x - x, c.z - z) < 30)) continue;
       const fit = Z.mobs.filter((m3) => deep >= m3[1] && deep < m3[2]);
       if (!fit.length) continue;
@@ -9488,8 +11213,8 @@ function finish(sim2, e) {
   e.roll = null;
   tellAll(sim2, e, { t: "rolled", id: e.id, item: e.item, win, list: list3 });
   if (!win) return tellAll(sim2, e, { t: "drop", list: [seen(e)] });
-  const all = ground(sim2, SHARED), p2 = online(sim2, e).find((q) => q.c.name === win), i = p2 ? p2.c.bag.indexOf(null) : -1;
-  all.splice(all.indexOf(e), 1);
+  const all2 = ground(sim2, SHARED), p2 = online(sim2, e).find((q) => q.c.name === win), i = p2 ? p2.c.bag.indexOf(null) : -1;
+  all2.splice(all2.indexOf(e), 1);
   tellAll(sim2, e, { t: "took", id: e.id, by: p2?.id ?? null });
   if (i >= 0) {
     p2.c.bag[i] = e.item;
@@ -9870,11 +11595,11 @@ var items = {
       const inv = p2.c.inv;
       if (typeof m3.mat === "string" && typeof m3.to === "string") {
         if (p2.dead || m3.mat === m3.to || !has2(inv, m3.mat) || !has2(inv, m3.to)) return;
-        const keys = Object.keys(inv), at3 = keys.indexOf(m3.to), all = { ...inv };
+        const keys = Object.keys(inv), at3 = keys.indexOf(m3.to), all2 = { ...inv };
         keys.splice(keys.indexOf(m3.mat), 1);
         keys.splice(at3, 0, m3.mat);
         for (const k of keys) delete inv[k];
-        for (const k of keys) inv[k] = all[k];
+        for (const k of keys) inv[k] = all2[k];
         return sim2.me(p2);
       }
       if (p2.dead || !index(p2.c, m3.a) || !index(p2.c, m3.b) || m3.a === m3.b) return;
@@ -10230,6 +11955,7 @@ function train(sim2, p2, foe) {
     sim2.note(p2, [`New ability: ${name[0]}`, `\u041D\u043E\u0432\u043E \u0443\u043C\u0435\u043D\u0438\u0435: ${name[1]}`], 0);
   }
 }
+var byName = (cls, arg) => arg ? subsOf(cls).find((s4) => [s4, ...SUBCLASSES[s4].name].some((n) => n.toLowerCase().startsWith(arg))) : subsOf(cls)[0];
 function subclass(sim2, p2, id = null) {
   const { c } = p2;
   if (id === c.sub || id && !(has(SUBCLASSES, id) && SUBCLASSES[id].cls === c.cls)) return false;
@@ -10248,7 +11974,7 @@ function subclass(sim2, p2, id = null) {
   p2.v++;
   p2.stale = 1;
   const { name } = id ? SUBCLASSES[id] : CLASSES[c.cls];
-  sim2.note(p2, [`You are now a ${name[0]}`, `\u0412\u0435\u0447\u0435 \u0441\u0438 ${name[1]}`], 0);
+  sim2.note(p2, [`You are now ${/^[AEIOU]/.test(name[0]) ? "an" : "a"} ${name[0]}`, `\u0412\u0435\u0447\u0435 \u0441\u0438 ${name[1]}`], 0);
   return true;
 }
 function xp(sim2, p2, n) {
@@ -10286,6 +12012,7 @@ var hero = {
     rework(p2);
   },
   stats(sim2, p2, d) {
+    for (const [k, v] of Object.entries(SUBCLASSES[p2.c.sub]?.s ?? {})) d[k] = (d[k] ?? 0) + v;
     for (const { t, r } of talents(p2)) for (const k in t.s) d[k] = (d[k] ?? 0) + t.s[k] * r;
   },
   on: {
@@ -10351,8 +12078,10 @@ var hero = {
       p2.c.tp = clamp(arg === void 0 ? 60 : arg | 0, 0, 200);
       sim2.say(p2, [`Talent points: ${p2.c.tp}`, `\u0422\u043E\u0447\u043A\u0438 \u0437\u0430 \u0442\u0430\u043B\u0430\u043D\u0442\u0438: ${p2.c.tp}`]);
     },
-    "subclass \u043F\u043E\u0434\u043A\u043B\u0430\u0441"(sim2, p2) {
-      subclass(sim2, p2, p2.c.sub ? null : CLASSES[p2.c.cls].sub);
+    "subclass \u043F\u043E\u0434\u043A\u043B\u0430\u0441"(sim2, p2, arg) {
+      const id = byName(p2.c.cls, arg);
+      subclass(sim2, p2, arg ? id : p2.c.sub ? null : id);
+      sim2.say(p2, both2((i) => ["Subclasses: ", "\u041F\u043E\u0434\u043A\u043B\u0430\u0441\u043E\u0432\u0435: "][i] + subsOf(p2.c.cls).map((s4) => SUBCLASSES[s4].name[i]).join(", ")));
     }
   }
 };
@@ -10395,7 +12124,7 @@ var curse = (sim2, m3, u, s4, dmg) => {
   if (s4?.hex && u.c) sim2.emit("hex", u, s4.hex);
   for (const k in s4?.fx) affect(sim2, m3, u, k, s4.fx[k], s4, dmg);
 };
-var fullHp = (m3) => mobHp(m3.m, m3.lvl) * (m3.elite ? ELITE.hp : 1);
+var fullHp = (m3) => mobHp(m3.m, m3.lvl) * (m3.elite ? ELITE.hp : 1) * (m3.rare === void 0 ? 1 : RARE.hp);
 var punch = (m3) => mobDmg(m3.m, m3.lvl) * (m3.elite ? ELITE.dmg : 1);
 function tickMob(sim2, m3, dt) {
   const now = sim2.t;
@@ -10920,7 +12649,11 @@ var craft = {
         const [en, bg] = matName(c, k);
         return sim2.note(p2, [`Not enough ${en} (${have}/${n})`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${bg} (${have}/${n})`]);
       }
-      const made = produce(sim2, r, c);
+      const made = produce(sim2, r, c), better = (skill - r.lvl) / PROF_MAX * MASTERY.make;
+      if (r.make && r.make.q < 3 && !BASES[r.make.b].slots && !BASES[r.make.b].relic && sim2.rnd() < better) {
+        made[0] = makeItem(sim2, r.make.b, made[0].l, r.make.q + 1, c.cls);
+        made.fine = 1;
+      }
       if (r.gear && crafted(c, r)) return sim2.note(p2, ["You already have something as good or better", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0441\u044A\u0449\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E"]);
       const free2 = c.bag.reduce((a2, x, i) => (x || a2.push(i), a2), []);
       if (made.length > free2.length) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
@@ -10932,7 +12665,12 @@ var craft = {
       if (r.learn) {
         c.recipes.push(r.learn);
         sim2.note(p2, [`Learned: ${BY_ID.get(r.learn).name[0]}`, `\u041D\u0430\u0443\u0447\u0438: ${BY_ID.get(r.learn).name[1]}`], 0);
-      } else if (r.give) sim2.give(p2, { [r.give]: r.n });
+      } else if (r.give) {
+        const more = ["cooking", "alchemy"].includes(r.prof) && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.portion;
+        sim2.give(p2, { [r.give]: r.n + more });
+        if (more) sim2.note(p2, ["Your skill made one more", "\u0423\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u0442\u0438 \u0438\u0437\u043A\u0430\u0440\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u043F\u043E\u0440\u0446\u0438\u044F"], 0);
+      }
+      if (made.fine) sim2.note(p2, ["Masterwork! It came out better than the recipe.", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u0441\u043A\u0430 \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430! \u0418\u0437\u043B\u0435\u0437\u0435 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E \u043E\u0442 \u0440\u0435\u0446\u0435\u043F\u0442\u0430\u0442\u0430."], 0);
       if (!r.learn) train2(sim2, p2, r.prof);
       if (made.length) p2.v++;
       p2.send({ t: "crafted", id: r.id });
@@ -10947,6 +12685,7 @@ var craft = {
     if (taught && (id !== "berry" || !needTool(p2.c, "herb"))) {
       for (const [k, ch] of g2.extra) if (sim2.rnd() < ch * (1 + skill / PROF_MAX) * (season2.boost[k] ?? 1)) got[k] = 1;
     }
+    if (taught && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.gather) got[id] = 1;
     if (sim2.rnd() < season2.chance) got[season2.mat] = 1;
     train2(sim2, p2, g2.prof);
     if (Object.keys(got).length) sim2.give(p2, got);
@@ -11143,7 +12882,7 @@ var drop = (sim2, u, eff) => {
 };
 var shown = ({ eff, by, hit, hot, next, left: left2, ...b }) => b;
 function refresh(sim2, u) {
-  const mod = {}, is = { flag: 0, held: false, pin: false, mute: false, immune: false, hidden: false, lost: false };
+  const mod = {}, is = { flag: 0, held: false, pin: false, mute: false, immune: false, defy: false, hidden: false, lost: false };
   for (const b of u.buffs.values()) {
     const e = EFFECTS[b.eff];
     if (e) {
@@ -11152,6 +12891,7 @@ function refresh(sim2, u) {
       is.pin ||= !!e.pin;
       is.mute ||= !!e.mute;
       is.immune ||= !!e.immune;
+      is.defy ||= !!e.defy;
       is.hidden ||= !!e.hide;
       is.lost ||= !!e.lost;
     }
@@ -11250,6 +12990,23 @@ function lands(sim2, from, to, o) {
   }
   return 1 - (to.m || BASES[to.c.eq?.off?.b]?.kind === "shield" ? B2.shield : B2.bare);
 }
+function turned(sim2, from, to, g2) {
+  sim2.unbuff(to, g2.id);
+  to.react = sim2.t;
+  to.res = Math.min(100, to.res + 15);
+  points(sim2, to, 2);
+  sim2.near(to, { t: "miss", id: to.id, by: from.owner ?? from.id, k: "parry" }, 50);
+  const cd = Math.max(0, (to.cds.deflect ?? 0) - sim2.t - 4);
+  to.cds.deflect = sim2.t + cd;
+  to.send({ t: "cd", id: "deflect", cd });
+  if (dist(from, to) - fat(from) < 7) sim2.later(0.05, () => {
+    if (!to.dead) {
+      sim2.near(to, { t: "fx", k: "pulse", ab: "deflect", school: "storm", x: from.x, z: from.z, r: 1.5, b: from.id });
+      hurt(sim2, to, from, power2(to) * g2.s.guard, { plain: 1 });
+    }
+  });
+  return 0;
+}
 function hurt(sim2, from, to, n, o = {}) {
   if (to.dead || to.god || to.state === "return") return 0;
   const man = from?.c ? from : sim2.players.get(from?.owner);
@@ -11259,6 +13016,8 @@ function hurt(sim2, from, to, n, o = {}) {
   if (from && !dot) {
     from.combat = to.combat = now;
     if (me) reveal(sim2, from);
+    const g2 = to.c && !o.plain && find(to, "guard");
+    if (g2) return turned(sim2, from, to, g2);
     if (!(x *= lands(sim2, from, to, o))) return 0;
     if (!o.plain) for (const mix of MIXES) {
       const b = find(to, mix.on);
@@ -11286,6 +13045,8 @@ function hurt(sim2, from, to, n, o = {}) {
     x *= 1 - a2 / (a2 + A2.base + A2.lvl * lvlOf(from ?? to));
   }
   if (to.d?.[WARDS[school]]) x *= 1 - WARD.hurt;
+  if (me) x *= 1 + (SUBCLASSES[from.c.sub]?.low ?? 0) * (1 - clamp2(from.hp / me.maxHp, 0, 1));
+  if (me && (from.d.midnight || isNight(now))) x *= 1 + (SUBCLASSES[from.c.sub]?.moon ?? 0);
   if (from?.m && !from.owner && isNight(now)) x *= RULES.night;
   const wide = o.spread ?? RULES.spread;
   x *= 1 - wide + sim2.rnd() * wide * 2;
@@ -11307,13 +13068,16 @@ function hurt(sim2, from, to, n, o = {}) {
     return 1;
   }
   const dmg = Math.max(1, Math.round(x));
-  to.hp -= dmg;
+  to.hp = to.defy ? Math.max(1, to.hp - dmg) : to.hp - dmg;
   sim2.near(to, { t: "num", id: to.id, n: dmg, k: to.c ? "hurt" : crit ? "crit" : "hit", by: from?.owner ?? from?.id }, 50);
   if (to.c && !dot) {
     to.res = Math.min(100, to.res + CLASSES[to.c.cls].onHurt * (1 + to.d.resRegen));
     reveal(sim2, to);
     sim2.emit("struck", to, dmg);
   }
+  if (to.d?.thorns && from && !dot && !o.plain && dist(from, to) - fat(from) < 7) sim2.later(0.05, () => {
+    if (!to.dead && !from.dead) hurt(sim2, to, from, power2(to) * to.d.thorns, { school: "nature", plain: 1 });
+  });
   if (foe && from) addThreat(sim2, to, from, dmg * (me?.threat ?? 1.3));
   if (from?.owner) {
     const p2 = sim2.players.get(from.owner);
@@ -11402,7 +13166,7 @@ function killPlayer(sim2, p2, m3, why) {
   p2.buffs.clear();
   p2.form = null;
   refresh(sim2, p2);
-  Object.assign(p2, { hp: 0, dead: true, auto: false, target: null, next: null });
+  Object.assign(p2, { hp: 0, dead: true, auto: false, target: null, next: null, past: [] });
   p2.v++;
   const who2 = sim2.players.get(m3?.owner) ?? m3, lost = {}, by = why ?? (who2 ? nameOf(who2) : ["the wild", "\u0434\u0438\u0432\u043E\u0442\u043E"]);
   if (who2?.c) robbed(sim2, p2, who2);
@@ -11468,7 +13232,7 @@ function use(sim2, p2, id, at3) {
     const f = unit(sim2, p2.target);
     if (f && f !== p2 && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range && !sim2.map.sees(p2, f)) return sim2.note(p2, HIDDEN);
   }
-  const no = NO[a2.kind]?.(sim2, p2, foe);
+  const no = NO[a2.kind]?.(sim2, p2, foe, a2);
   if (no) return sim2.note(p2, no);
   if (poor(sim2, p2, a2)) return;
   p2.next = null;
@@ -11479,31 +13243,80 @@ function use(sim2, p2, id, at3) {
   p2.cast = { ...job, x: p2.x, z: p2.z, until: now + dur };
   sim2.near(p2, { t: "castbar", id: p2.id, ability: id, dur, b: p2.cast.foe ?? p2.target ?? void 0 }, 60);
 }
+var fallen = (sim2, p2, r) => {
+  const l = [...sim2.players.values()].filter((q) => q.dead && dist(q, p2) < r);
+  return l.find((q) => q.id === p2.target) ?? closest(l, p2);
+};
+var wants = (a2) => FOE_KINDS.includes(a2.kind) || a2.behind;
 var pet = (sim2, p2) => {
   const m3 = sim2.mobs.get(p2.pet);
   return m3 && !m3.dead ? m3 : null;
 };
 var NO = {
   order: (sim2, p2) => pet(sim2, p2) ? null : ["Your beast is not here", "\u0417\u0432\u044F\u0440\u044A\u0442 \u0442\u0438 \u043D\u0435 \u0435 \u0442\u0443\u043A"],
+  bloom: (sim2, p2, m3, a2) => seeds(sim2, p2, a2.range).length ? null : ["You have no seeds nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430\u0448 \u0441\u0435\u043C\u0435\u043D\u0430"],
+  burst: (sim2, p2) => traps(sim2, p2, ABILITIES.chain_burst.range).length ? null : ["You have no traps nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430\u0448 \u043A\u0430\u043F\u0430\u043D\u0438"],
   recall: (sim2, p2) => p2.c.pet ? null : ["Tame a beast first", "\u041F\u044A\u0440\u0432\u043E \u043E\u043F\u0438\u0442\u043E\u043C\u0438 \u0437\u0432\u044F\u0440"],
+  raise: (sim2, p2, m3, a2) => fallen(sim2, p2, a2.range) ? null : ["Nobody has fallen nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447"],
+  echo(sim2, p2) {
+    if (!p2.echo) return ["No spell to repeat yet", "\u041E\u0449\u0435 \u043D\u044F\u043C\u0430 \u043A\u0430\u043A\u0432\u043E \u0434\u0430 \u0441\u0435 \u043F\u043E\u0432\u0442\u043E\u0440\u0438"];
+    const a2 = tuned(p2, p2.echo.id), foe = wants(a2) && target(sim2, p2);
+    return !wants(a2) ? null : !foe ? ["Pick a target with Tab", "\u0418\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433 \u0441 Tab"] : dist(p2, foe) - fat(foe) > a2.range ? ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"] : sim2.map.sees(p2, foe) ? null : HIDDEN;
+  },
   tame: (sim2, p2, m3) => !m3.m?.tame || m3.elite ? ["This one cannot be tamed", "\u0422\u043E\u0437\u0438 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u043E\u043F\u0438\u0442\u043E\u043C\u0438"] : m3.lvl > p2.c.lvl ? ["It is too strong for you", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0441\u0438\u043B\u0435\u043D \u0435 \u0437\u0430 \u0442\u0435\u0431"] : m3.hp > m3.maxHp / 2 ? ["Weaken it below half health first", "\u041F\u044A\u0440\u0432\u043E \u0433\u043E \u0441\u0432\u0430\u043B\u0438 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D \u0436\u0438\u0432\u043E\u0442"] : null
 };
-function lay(sim2, p2, a2, x, z, pw) {
+var traps = (sim2, p2, r, o = p2) => sim2.areas.filter((q) => q.by === p2.id && q.a.kind === "trap" && dist(q, o) < r);
+var seeds = (sim2, p2, r) => sim2.areas.filter((q) => q.by === p2.id && q.a.area.seed && dist(q, p2) < r);
+function lay(sim2, p2, a2, x, z, pw, more) {
   const o = a2.area, now = sim2.t;
-  sim2.areas = sim2.areas.filter((q2) => q2.by !== p2.id || q2.a.id !== a2.id);
+  if (!more) {
+    const mine2 = sim2.areas.filter((q2) => q2.by === p2.id && q2.a.id === a2.id), old = mine2.slice(0, Math.max(0, mine2.length + 1 - (o.keep ?? 1)));
+    for (const q2 of old) if (o.keep) sim2.near(q2, { t: "areaend", id: q2.id });
+    sim2.areas = sim2.areas.filter((q2) => !old.includes(q2));
+  }
   const q = { id: "a" + sim2.nextId++, by: p2.id, room: p2.room, a: a2, x, z, r: o.r, until: now + o.dur, next: now + (a2.kind === "trap" ? 0.8 : 0.3), pw };
+  if (o.seed) Object.assign(q, { at: now, seed: SUBCLASSES[p2.c.sub]?.garden ? [SUBCLASSES[p2.c.sub].garden, 1e9] : o.seed });
   sim2.areas.push(q);
-  sim2.near(q, { t: "area", id: q.id, by: p2.id, ab: a2.id, school: a2.school, x, z, r: o.r, dur: o.dur });
+  sim2.near(q, { t: "area", id: q.id, by: p2.id, ab: a2.id, school: a2.school, x, z, r: o.r, dur: o.dur, seed: q.seed });
 }
-function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
+function spring(sim2, p2, q, at3 = q) {
+  const { a: a2 } = q, o = a2.area, r = o.blast ?? o.r;
+  sim2.areas = sim2.areas.filter((z) => z !== q);
+  sim2.near(q, { t: "areaend", id: q.id });
+  sim2.near(at3, { t: "fx", k: "pulse", ab: a2.id, school: a2.school, x: at3.x, z: at3.z, r });
+  for (const m3 of foes(sim2, at3, r, p2)) {
+    if (o.mult && !hurt(sim2, p2, m3, q.pw * o.mult, { school: a2.school, heavy: a2.heavy })) continue;
+    for (const k in o.fx) affect(sim2, p2, m3, k, o.fx[k], a2, q.pw);
+  }
+}
+function fuse(sim2, p2, m3, school, now) {
+  const S2 = SUBCLASSES[p2.c.sub]?.fuse;
+  if (!S2 || !ELEMENTS.includes(school)) return;
+  const old = p2.buffs.get("rune")?.school, f = old !== school && m3 && !m3.dead && (now || !(p2.fuseT > sim2.t)) && FUSIONS[[old, school].sort((x, y) => ELEMENTS.indexOf(x) - ELEMENTS.indexOf(y)).join("_")];
+  sim2.buff(p2, { id: "rune", eff: "aim", school, name: [`Last rune: ${SCHOOLS[school][0].toLowerCase()}`, `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0440\u0443\u043D\u0430: ${SCHOOLS[school][1].toLowerCase()}`], icon: "rune-stone", until: sim2.t + FUSED.last, bad: false, s: {} });
+  if (!f) return;
+  p2.fuseT = sim2.t + S2;
+  p2.send({ t: "gain", text: f.name });
+  sim2.near(m3, { t: "fx", k: "pulse", ab: "merge_runes", school: f.school, x: m3.x, z: m3.z, r: FUSED.r });
+  for (const u of foes(sim2, m3, FUSED.r, p2)) if (hurt(sim2, p2, u, power2(p2) * FUSED.mult, { school: f.school, plain: 1 })) for (const k in f.fx) affect(sim2, p2, u, k, f.fx[k], { id: "fuse", name: f.name, icon: "rune-stone", school: f.school }, power2(p2));
+}
+function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
+  if (a2.opposite) a2 = { ...a2, school: OPPOSITE[p2.buffs.get("rune")?.school] ?? "fire" };
   const now = sim2.t, { c, d } = p2, foe = unit(sim2, want), foes2 = (sim3, o, r) => around(sim3, o, r, p2).filter((m3) => sim3.map.sees(o, m3)), ghost = p2.hidden;
   if (want && (!foe || foe.dead || dist(p2, foe) - fat(foe) > (a2.range ?? d.range) + 6)) return;
   if (want && !sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
-  if (poor(sim2, p2, a2)) return;
-  p2.res = Math.min(100, p2.res - price(p2, a2) + (a2.gain ?? 0));
-  const cd = p2.free ? RULES.gcd : Math.max(RULES.gcd, a2.cd);
-  p2.cds[id] = now + cd;
-  p2.send({ t: "cd", id, cd });
+  if (!again) {
+    if (poor(sim2, p2, a2)) return;
+    p2.res = Math.min(100, p2.res - price(p2, a2) + (a2.gain ?? 0));
+    if (a2.pay) {
+      const n = Math.min(p2.hp - 1, Math.round(d.maxHp * a2.pay));
+      p2.hp -= n;
+      sim2.near(p2, { t: "num", id: p2.id, n, k: "hurt" }, 50);
+    }
+    const cd = p2.free ? RULES.gcd : Math.max(RULES.gcd, a2.cd);
+    p2.cds[id] = now + cd;
+    p2.send({ t: "cd", id, cd });
+  }
   const chain = Object.entries(a2.after ?? {}).filter(([k]) => now - (p2.used[k] ?? -99) <= RULES.chain + d.chain).map(([, m3]) => m3);
   const pw = power2(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
   p2.used[id] = now;
@@ -11522,7 +13335,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
     for (const k in fx) affect(sim2, p2, u, k, fx[k], a2, pw);
   };
   let landed = 0;
-  const hit = (m3, k) => {
+  const hit = (m3, k, school = a2.school) => {
     let x = pw * k;
     if (a2.low && m3.hp < maxOf(m3) * a2.low[0]) x *= a2.low[1];
     if (a2.back && (m3.held || ghost || turn(m3, p2) > RULES.behind)) x *= a2.back;
@@ -11532,10 +13345,27 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
       x *= a2.eat[1];
       drop(sim2, m3, a2.eat[0]);
     }
-    const n = hurt(sim2, p2, m3, x, { school: a2.school, heavy: a2.heavy, kick: a2.kick, crit: a2.crit, leech: a2.leech, always: a2.sure?.some((e) => find(m3, e)) });
-    if (n) {
-      landed ||= m3;
-      curse2(m3);
+    if (a2.zap) {
+      const b = find(m3, "charged");
+      if (b) {
+        x *= 1 + a2.zap * b.n;
+        sim2.unbuff(m3, b.id);
+      }
+    }
+    if (a2.ripe) {
+      const mine2 = [...m3.buffs.values()].filter((b) => b.by === p2.id && ["rot", "numb", "poison"].includes(b.eff));
+      x = (x + pw * a2.ripe * mine2.length) * (mine2.length > 2 ? 1.3 : 1);
+      for (const b of mine2) sim2.unbuff(m3, b.id);
+    }
+    const n = hurt(sim2, p2, m3, x, { school, heavy: a2.heavy, kick: a2.kick, crit: a2.crit, leech: a2.leech, always: a2.sure?.some((e) => find(m3, e)) });
+    if (!n) return;
+    landed ||= m3;
+    curse2(m3);
+    if (a2.yank && m3.m && !m3.dead && !m3.m.boss && !m3.m.legend && dist(p2, m3) > 2.2) {
+      const q = 2 / dist(p2, m3);
+      [m3.x, m3.z] = sim2.map.collide(p2.x + (m3.x - p2.x) * q, p2.z + (m3.z - p2.z) * q, p2.y, 0.4);
+      m3.y = sim2.map.groundAt(m3.x, m3.z, p2.y + 1);
+      m3.hit = null;
     }
   };
   const splash = (o) => {
@@ -11549,11 +13379,19 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
     for (let s4 = 0; s4 < len; s4 += 0.3) [x, z] = sim2.map.collide(x + Math.sin(yaw) * 0.3, z + Math.cos(yaw) * 0.3, p2.y, 0.4);
     dash(x, z, dur);
   };
+  const place2 = () => {
+    if (a2.own || !a2.range) return [p2.x, p2.z];
+    const t = target(sim2, p2), [x, z] = num(at3?.x) && num(at3.z) ? [at3.x, at3.z] : t ? [t.x, t.z] : [p2.x + Math.sin(p2.yaw) * 8, p2.z + Math.cos(p2.yaw) * 8];
+    const s4 = Math.min(1, a2.range / (Math.hypot(x - p2.x, z - p2.z) || 1));
+    return [p2.x + (x - p2.x) * s4, p2.z + (z - p2.z) * s4];
+  };
   const go = {
     hit() {
       say2("hit", { b: foe.id });
-      for (let i = 0; i < (a2.hits ?? 1); i++) sim2.later(i * 0.13, () => {
-        if (!foe.dead && !p2.dead) hit(foe, mult);
+      for (let i = 0; i < (a2.schools?.length ?? a2.hits ?? 1); i++) sim2.later(i * (a2.schools ? 0.22 : 0.13), () => {
+        if (foe.dead || p2.dead) return;
+        if (i && a2.schools) say2("chain", { b: foe.id, school: a2.schools[i] });
+        hit(foe, mult, a2.schools?.[i]);
       });
       splash(foe);
       const seen3 = [foe];
@@ -11615,16 +13453,16 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
       }
     },
     heal() {
-      const f = unit(sim2, p2.target), all = [!a2.own && f && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range ? f : p2];
+      const f = unit(sim2, p2.target), all2 = [!a2.own && f && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range ? f : p2];
       let k = a2.heal;
-      say2("heal", { b: all[0].id });
+      say2("heal", { b: all2[0].id });
       for (let i = 0; i < (a2.chain ?? 0); i++) {
-        const u = friends(sim2, all.at(-1), a2.jump).filter((u2) => !all.includes(u2)).sort((x, y) => x.hp / maxOf(x) - y.hp / maxOf(y))[0];
-        if (u) all.push(u);
+        const u = friends(sim2, all2.at(-1), a2.jump).filter((u2) => !all2.includes(u2)).sort((x, y) => x.hp / maxOf(x) - y.hp / maxOf(y))[0];
+        if (u) all2.push(u);
       }
-      if (a2.party) all.push(...friends(sim2, p2, a2.party).filter((u) => u !== p2));
-      for (const u of all) {
-        if (k) heal(sim2, p2, u, k);
+      if (a2.party) all2.push(...friends(sim2, p2, a2.party).filter((u) => u !== p2));
+      for (const u of all2) {
+        if (k) heal(sim2, p2, u, a2.rewind && u.past?.length ? clamp2((u.past[0] - u.hp) / maxOf(u), k, a2.rewind) : k);
         k *= a2.party ? 1 : a2.fall ?? 1;
         bless(u, a2.self);
       }
@@ -11642,21 +13480,62 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
       if (a2.heal) sim2.later(0.05, () => heal(sim2, p2, p2, a2.heal));
     },
     zone() {
-      let x = p2.x, z = p2.z;
-      if (!a2.own) {
-        const t = target(sim2, p2);
-        [x, z] = num(at3?.x) && num(at3.z) ? [at3.x, at3.z] : t ? [t.x, t.z] : [p2.x + Math.sin(p2.yaw) * 8, p2.z + Math.cos(p2.yaw) * 8];
-        const q = Math.hypot(x - p2.x, z - p2.z), s4 = Math.min(1, a2.range / (q || 1));
-        x = p2.x + (x - p2.x) * s4;
-        z = p2.z + (z - p2.z) * s4;
-      }
+      let [x, z] = place2();
       if (a2.area.totem) [x, z] = sim2.map.collide(x + Math.cos(p2.yaw) * 1.5, z - Math.sin(p2.yaw) * 1.5, p2.y, 0.4);
       say2(a2.own ? "aoe" : "rain", { x, z, r: a2.area.r });
-      lay(sim2, p2, a2, x, z, pw);
+      lay(sim2, p2, a2, x, z, pw, again);
     },
     trap() {
-      say2("leap");
-      lay(sim2, p2, a2, p2.x, p2.z, pw);
+      const [x, z] = place2();
+      say2("leap", { px: x, pz: z });
+      lay(sim2, p2, a2, x, z, pw);
+    },
+    burst() {
+      say2("buff", { b: p2.id });
+      traps(sim2, p2, a2.range).forEach((q, i) => sim2.later(0.05 + i * 0.12, () => {
+        if (p2.dead || !sim2.areas.includes(q)) return;
+        spring(sim2, p2, q);
+        sim2.near(q, { t: "fx", k: "pulse", ab: id, school: a2.school, x: q.x, z: q.z, r: a2.blast[0] });
+        for (const m3 of foes2(sim2, q, a2.blast[0])) hurt(sim2, p2, m3, pw * a2.blast[1], { school: a2.school });
+      }));
+    },
+    bloom() {
+      say2("heal", { b: p2.id });
+      seeds(sim2, p2, a2.range).forEach((q, i) => sim2.later(0.05 + i * 0.1, () => {
+        if (p2.dead || !sim2.areas.includes(q)) return;
+        sim2.areas = sim2.areas.filter((z) => z !== q);
+        sim2.near(q, { t: "areaend", id: q.id });
+        sim2.near(q, { t: "fx", k: "pulse", ab: id, school: a2.school, x: q.x, z: q.z, r: q.r });
+        for (const u of friends(sim2, q, q.r)) heal(sim2, p2, u, a2.heal, 1);
+        for (const m3 of foes2(sim2, q, q.r)) hurt(sim2, p2, m3, pw * mult, { school: a2.school });
+      }));
+    },
+    sow() {
+      const [x, z] = place2(), s4 = tuned(p2, "plant_seed");
+      say2("rain", { x, z, r: 4 });
+      for (let i = 0; i < a2.n; i++) {
+        const q = i / a2.n * 6.28;
+        lay(sim2, p2, s4, ...sim2.map.collide(x + Math.sin(q) * 3, z + Math.cos(q) * 3, p2.y, 0.3), pw, 1);
+      }
+    },
+    echo() {
+      const q = p2.echo, b = tuned(p2, q.id);
+      fire(sim2, p2, { ...q, a: { ...b, power: b.power * a2.echo, heal: b.heal && b.heal * a2.echo }, foe: wants(b) ? target(sim2, p2)?.id : null, again: 1 });
+      say2("buff", { b: p2.id });
+    },
+    raise() {
+      const q = fallen(sim2, p2, a2.range);
+      if (!q) return;
+      say2("heal", { b: q.id });
+      q.dead = false;
+      q.hp = Math.round(sim2.stats(q).maxHp * a2.raise);
+      q.res = 50;
+      q.combat = now;
+      sim2.teleport(q, q.x, q.z);
+      sim2.emit("respawn", q);
+      sim2.me(q);
+      sim2.note(q, [`${c.name} called you back`, `${c.name} \u0442\u0435 \u0432\u044A\u0440\u043D\u0430`], 0);
+      sim2.note(p2, [`${q.c.name} is back`, `${q.c.name} \u0441\u0435 \u0432\u044A\u0440\u043D\u0430`], 0);
     },
     summon() {
       const { n, dur, type, mult: mult2 } = a2.summon;
@@ -11728,6 +13607,8 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want }) {
   }
   if (landed && a2.weapon) train(sim2, p2, landed);
   if (CLASSES[c.cls].combo && !ends && landed && (a2.points || a2.kind === "hit" || a2.kind === "charge")) points(sim2, p2, a2.points ?? 1);
+  if (landed || !wants(a2)) fuse(sim2, p2, landed, a2.schools?.at(-1) ?? a2.school, a2.opposite);
+  if (c.sub === "hourthief" && !again && a2.kind !== "echo" && a2.cd <= 40 && !a2.channel) p2.echo = { id, at: at3 };
 }
 function points(sim2, p2, n) {
   n = Math.min(COMBO.max, (find(p2, "combo")?.n ?? 0) + n);
@@ -11752,6 +13633,7 @@ function tickCast(sim2, p2) {
 }
 function tickAreas(sim2) {
   for (const q of [...sim2.areas]) {
+    if (!sim2.areas.includes(q)) continue;
     const p2 = sim2.players.get(q.by), { a: a2 } = q, o = a2.area, done3 = () => {
       sim2.areas = sim2.areas.filter((z) => z !== q);
       sim2.near(q, { t: "areaend", id: q.id });
@@ -11766,23 +13648,33 @@ function tickAreas(sim2) {
     q.next += trap3 ? 0.15 : o.every;
     if (trap3) {
       if (!list3.length) continue;
-      if (o.blast) list3 = foes(sim2, q, o.blast, p2);
+      const link = SUBCLASSES[p2.c.sub]?.link, more = link ? traps(sim2, p2, link, q).filter((z) => z !== q) : [];
+      spring(sim2, p2, q);
+      more.forEach((z, i) => sim2.later(0.2 + i * 0.2, () => {
+        if (!p2.dead && sim2.areas.includes(z)) spring(sim2, p2, z, q);
+      }));
+      continue;
+    }
+    let good = true;
+    if (o.seed) {
+      const age = sim2.t - q.at;
+      good = age >= q.seed[0] && age < q.seed[1];
+      if (age < q.seed[1]) list3 = [];
     }
     if (o.one && list3.length) {
       const t = list3.find((m3) => m3.id === p2.target);
       list3 = [o.totem && t ? t : list3[Math.floor(sim2.rnd() * list3.length)]];
     }
-    if ((list3.length || !trap3) && !o.quiet) sim2.near(q, { t: "fx", k: "pulse", ab: a2.id, school: a2.school, x: q.x, z: q.z, r: o.blast ?? o.r, b: o.one ? list3[0]?.id : void 0 });
+    if (!o.quiet) sim2.near(q, { t: "fx", k: "pulse", ab: a2.id, school: a2.school, x: q.x, z: q.z, r: o.r, b: o.one ? list3[0]?.id : void 0 });
     for (const m3 of list3) {
       if (o.pull && m3.m && !m3.m.boss) step(sim2, m3, q.x, q.z, o.pull / 0.05, 0.05);
       if (o.mult && !hurt(sim2, p2, m3, q.pw * o.mult, { school: a2.school, heavy: a2.heavy })) continue;
       for (const k in o.fx) affect(sim2, p2, m3, k, o.fx[k], a2, q.pw);
     }
-    if (o.heal || o.ally) for (const u of friends(sim2, q, o.r)) {
+    if (good && (o.heal || o.ally)) for (const u of friends(sim2, q, o.r)) {
       if (o.heal) heal(sim2, p2, u, o.heal, 1);
       for (const k in o.ally) affect(sim2, p2, u, k, o.ally[k], a2);
     }
-    if (trap3) done3();
   }
 }
 var combat = {
@@ -11808,6 +13700,8 @@ var combat = {
     if (p2.c.pet && !pet(sim2, p2)) callPet(sim2, p2);
   },
   subclass(sim2, p2) {
+    p2.echo = null;
+    for (const id of ["still", "crew", "rune"]) sim2.unbuff(p2, id);
     if (p2.form) {
       drop(sim2, p2, "form");
       p2.form = null;
@@ -11865,17 +13759,58 @@ function draw(sim2, p2, m3) {
     sim2.me(p2);
   }
 }
+function steady(sim2, p2, S2) {
+  const n = p2.buffs.get("still")?.n ?? 0, o = p2.spot;
+  if (!o || dist(o, p2) > 0.4) {
+    p2.spot = { x: p2.x, z: p2.z, room: p2.room, at: sim2.t };
+    if (n) sim2.unbuff(p2, "still");
+    return;
+  }
+  if (n >= S2.max || sim2.t - o.at < n + 1) return;
+  sim2.buff(p2, { id: "still", eff: "aim", name: S2.name, icon: S2.icon, until: null, bad: false, s: scale(S2.s, n + 1), n: n + 1 });
+}
+function sap(sim2, p2, S2) {
+  if (p2.sapT > sim2.t) return p2.sapUp ?? 1;
+  const o = p2.sapAt, still = !!o && dist(o, p2) < 0.4;
+  p2.sapT = sim2.t + 0.5;
+  p2.sapAt = { x: p2.x, z: p2.z, room: p2.room };
+  let tree = false;
+  if (still) {
+    sim2.map.nodes.near(p2.x, p2.z, S2.r, (n2) => {
+      if (NODES[n2.type].item === "wood" && !sim2.map.gone.has(n2.i) && Math.hypot(n2.x - p2.x, n2.z - p2.z) < S2.r) tree = true;
+    });
+    tree ||= sim2.areas.some((q) => q.a.area.tree && dist(q, p2) < S2.r);
+  }
+  const n = still ? tree ? 2 : 1 : 0;
+  if (n !== (p2.buffs.get("sap")?.n ?? 0)) n ? sim2.buff(p2, { id: "sap", eff: "aim", name: n > 1 ? ["Beside a tree: sap rises fast", "\u0414\u043E \u0434\u044A\u0440\u0432\u043E: \u0441\u043E\u043A\u044A\u0442 \u0440\u0430\u0441\u0442\u0435 \u0431\u044A\u0440\u0437\u043E"] : ["Standing still: sap rises", "\u041D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E: \u0441\u043E\u043A\u044A\u0442 \u0440\u0430\u0441\u0442\u0435"], icon: n > 1 ? "oak" : "sprout", until: null, bad: false, s: {}, n }) : sim2.unbuff(p2, "sap");
+  return p2.sapUp = still ? S2.still * (tree ? S2.tree : 1) : 1;
+}
+function crew(sim2, p2, S2) {
+  p2.crewT = sim2.t + 1;
+  const n = Math.min(S2.max, [...sim2.players.values()].filter((q) => q !== p2 && !q.dead && dist(q, p2) < S2.r).length);
+  if (n === (p2.buffs.get("crew")?.n ?? 0)) return;
+  if (n) sim2.buff(p2, { id: "crew", eff: "aim", name: S2.name, icon: S2.icon, until: null, bad: false, s: scale(S2.s, n), n });
+  else sim2.unbuff(p2, "crew");
+}
 function tickPlayer(sim2, p2, dt) {
   tickBuffs(sim2, p2);
   if (p2.dead) return;
   const { d } = p2, k = CLASSES[p2.c.cls], now = sim2.t, fight = now - p2.combat < RULES.fight, S2 = RULES.sta, was = p2.sta;
+  const { still, crew: C } = SUBCLASSES[p2.c.sub] ?? {};
+  if (still) steady(sim2, p2, still);
+  if (C && !(p2.crewT > now)) crew(sim2, p2, C);
+  if (!(p2.pastT > now)) {
+    p2.pastT = now + 0.5;
+    (p2.past ??= []).push(p2.hp);
+    if (p2.past.length > 11) p2.past.shift();
+  }
   if (p2.cast) tickCast(sim2, p2);
   if (p2.next && !p2.cast && now >= p2.gcd) {
     const q = p2.next;
     p2.next = null;
     use(sim2, p2, q.id, q.at);
   }
-  p2.res = clamp2(p2.res + (k.regen > 0 ? k.regen * (1 + d.resRegen) : fight ? 0 : k.regen) * dt, 0, 100);
+  p2.res = clamp2(p2.res + (k.regen > 0 ? k.regen * (1 + d.resRegen) * (k.sap ? sap(sim2, p2, k.sap) : 1) : fight ? 0 : k.regen) * dt, 0, 100);
   p2.sta = clamp2(was + (p2.an === 2 ? -S2.sprint : S2.regen) * dt, 0, S2.max);
   if (!fight && !d.noRegen) p2.hp = Math.min(d.maxHp, p2.hp + d.maxHp * (sim2.station(p2, "fire") ? RULES.fire : RULES.rest) * dt);
   const m3 = target(sim2, p2) ?? sim2.mobs.get(p2.target);
@@ -12203,6 +14138,11 @@ var WHEN2 = {
   night: [(sim2) => isNight(sim2.t), ["only at night", "\u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C"]],
   shield: [(sim2, p2) => BASES[p2.c.eq.off?.b]?.kind === "shield", ["carry a shield", "\u043D\u043E\u0441\u0438 \u0449\u0438\u0442"]],
   low: [(sim2, p2, v) => p2.hp < p2.d.maxHp * v, ["your health must be below half", "\u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430"]],
+  far: [(sim2, p2, v) => {
+    const m3 = sim2.mobs.get(p2.target);
+    return !!m3 && dist(p2, m3) >= v;
+  }, ["strike from farther away", "\u0443\u0434\u0440\u044F\u0439 \u043E\u0442 \u043F\u043E-\u0434\u0430\u043B\u0435\u0447"]],
+  react: [(sim2, p2) => sim2.t - p2.react < RULES.react, ["right after you dodge, parry or block", "\u0432\u0435\u0434\u043D\u0430\u0433\u0430 \u0441\u043B\u0435\u0434 \u0434\u043E\u0434\u0436, \u043F\u0430\u0440\u0440\u0438 \u0438\u043B\u0438 \u0431\u043B\u043E\u043A"]],
   whole: [(sim2, p2, v) => p2.hp >= p2.d.maxHp * v, ["you lost too much health", "\u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u043F\u0430\u0434\u043D\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E"]]
 };
 var missing = (sim2, p2, q) => Object.keys(q.when ?? {}).find((k) => !WHEN2[k][0](sim2, p2, q.when[k]));
@@ -12214,8 +14154,8 @@ function pathDone(sim2, p2, q) {
   sim2.xp(p2, q.xp);
   p2.stale = 1;
 }
-var start = (c) => {
-  c.path = { id: CLASSES[c.cls].sub, i: 0, n: 0, on: 1 };
+var start = (c, id) => {
+  c.path = { id, i: 0, n: 0, on: 1 };
 };
 var full = (p2, q) => {
   p2.c.path.n = q.n;
@@ -12268,11 +14208,11 @@ var paths = {
       const o = typeof id === "string" && [...SHOPS, ...NPCS].find((o2) => o2.id === id);
       if (o && !p2.dead && dist(p2, o) < o.range + 1) sim2.emit("used", p2, "talk", id, 1);
     },
-    path(sim2, p2, { go }) {
-      const { c } = p2, id = CLASSES[c.cls].sub;
-      if (p2.dead || c.subs.includes(id) || c.lvl < SUB_LVL || sim2.t - p2.combat < RULES.fight || !atTrainer(sim2, p2)) return;
-      if (!c.path) {
-        start(c);
+    path(sim2, p2, { go, id: want }) {
+      const { c } = p2, id = want ?? c.path?.id;
+      if (p2.dead || !subsOf(c.cls).includes(id) || c.subs.includes(id) || c.lvl < SUB_LVL || sim2.t - p2.combat < RULES.fight || !atTrainer(sim2, p2)) return;
+      if (c.path?.id !== id) {
+        start(c, id);
         p2.send({ t: "taken", title: pathOf(c).title });
       } else if (pathOf(c) === "end" && typeof go === "boolean") {
         delete c.path;
@@ -12284,11 +14224,14 @@ var paths = {
     }
   },
   admin: {
-    "path \u043F\u044A\u0442"(sim2, p2) {
+    "path \u043F\u044A\u0442"(sim2, p2, arg) {
       const q = pathOf(p2.c);
-      if (!q) {
-        p2.c.subs = p2.c.subs.filter((s4) => s4 === p2.c.sub);
-        if (!p2.c.sub) start(p2.c);
+      if (!q || arg) {
+        const id = byName(p2.c.cls, arg);
+        if (id && id !== p2.c.sub) {
+          p2.c.subs = p2.c.subs.filter((s4) => s4 !== id);
+          start(p2.c, id);
+        }
       } else if (q !== "end") pathDone(sim2, p2, q);
     }
   }
@@ -12743,14 +14686,14 @@ var inspect = {
 var LOCKED = { key: "raskovnik", loot: "chestGold", range: 3.5, rest: 45 * 6e4, name: ["Locked Chest", "\u0417\u0430\u043A\u043B\u044E\u0447\u0435\u043D \u0441\u0430\u043D\u0434\u044A\u043A"] };
 
 // src/sim/chests.js
-function spot(c) {
+function spot2(c) {
   for (let i = 0; i < 40; i++) {
     const a2 = i * 2.4, r = 3.5 + i * 0.12, x = c.x + Math.cos(a2) * r, z = c.z + Math.sin(a2) * r;
     if (terrainY(x, z) > 1 && !NODE_LIST.some((n) => Math.abs(n.x - x) < 3 && dist(n, { x, z }) < n.r + 1.4)) return { x, z, yaw: Math.atan2(x - c.x, z - c.z) };
   }
 }
 var CHESTS = CAMPS.filter((c, k) => c.elite === void 0 && k % ELITE.every === ELITE.every - 1).flatMap((c) => {
-  const s4 = spot(c);
+  const s4 = spot2(c);
   return s4 ? [{ ...s4, lvl: MOBS[c.type].lvl[1] }] : [];
 });
 var opened = (c, i, now) => c?.chests?.[i] > now;
@@ -12842,9 +14785,9 @@ function havens(sim2) {
   }
   return more;
 }
-var crew = (sim2, o, r = 150) => people(sim2).filter((p2) => !p2.dead && dist(p2, o) < r);
+var crew2 = (sim2, o, r = 150) => people(sim2).filter((p2) => !p2.dead && dist(p2, o) < r);
 var crewLvl = (sim2, o) => {
-  const l = crew(sim2, o), a2 = l.length ? l : people(sim2);
+  const l = crew2(sim2, o), a2 = l.length ? l : people(sim2);
   return Math.max(1, Math.round(a2.reduce((s4, p2) => s4 + p2.c.lvl, 0) / (a2.length || 1)));
 };
 function begin2(sim2) {
@@ -12857,7 +14800,7 @@ function begin2(sim2) {
     return m3;
   };
   if (ev.kind === "star") {
-    const l = lvlAt(sim2, ev), type = nearest(CAMPS, ev)?.type ?? "wolf", list3 = [[type, 1], [type], [type], ...crew(sim2, ev).slice(1).map(() => [type])];
+    const l = lvlAt(sim2, ev), type = nearest(CAMPS, ev)?.type ?? "wolf", list3 = [[type, 1], [type], [type], ...crew2(sim2, ev).slice(1).map(() => [type])];
     list3.forEach(([t, elite], i) => {
       const a2 = i / list3.length * 6.28;
       put(t, ev.x + Math.sin(a2) * 6, ev.z + Math.cos(a2) * 6, !!elite, l);
@@ -12865,7 +14808,7 @@ function begin2(sim2) {
     ev.need = list3.length;
   }
   if (ev.kind === "colossus") {
-    const m3 = put("colossus", ev.x, ev.z, false, crewLvl(sim2, ev)), k = 1 + 0.7 * (crew(sim2, ev).length - 1), a2 = sim2.rnd() * 6.28;
+    const m3 = put("colossus", ev.x, ev.z, false, crewLvl(sim2, ev)), k = 1 + 0.7 * (crew2(sim2, ev).length - 1), a2 = sim2.rnd() * 6.28;
     if (k > 1) m3.hp = m3.maxHp = Math.round(m3.maxHp * k);
     ev.need = 1;
     m3.way = [Math.sin(a2), Math.cos(a2)];
@@ -12876,7 +14819,7 @@ function begin2(sim2) {
   }
   if (ev.kind === "invasion") {
     ev.wave = 0;
-    ev.size = 3 + Math.min(6, crew(sim2, ev).length * 2);
+    ev.size = 3 + Math.min(6, crew2(sim2, ev).length * 2);
     ev.need = ev.size * 4;
   }
   if (E2.warn) omen(sim2, "start", ev.name, E2.hold, ev.kind === "storm" ? "thunder" : "horn");
@@ -13306,10 +15249,10 @@ var enter = (sim2, p2, q) => {
   sim2.teleport(p2, q.start.x, q.start.z);
   found(sim2, p2, q.kind, q.id, q.name, q.lvl);
 };
-var list = (sim2, p2, all, arg, to) => {
-  const q = all[(arg | 0) - 1];
+var list = (sim2, p2, all2, arg, to) => {
+  const q = all2[(arg | 0) - 1];
   if (q) return to(q);
-  sim2.say(p2, both2((i) => all.map((o, k) => `${k + 1} ${o.name[i]}`).join(", ")));
+  sim2.say(p2, both2((i) => all2.map((o, k) => `${k + 1} ${o.name[i]}`).join(", ")));
 };
 var places = {
   name: "places",
@@ -13471,7 +15414,7 @@ var gadgets = {
 // src/sim/sites.js
 var rand = rng(5150);
 var taken = [...BOSSES.map((b) => [b.x, b.z, 60]), ...INSIDE.map((q) => [q.x, q.z, 50])];
-function spot2(zone, road, camp, keep2) {
+function spot3(zone, road, camp, keep2) {
   const [cx, cz, rx, rz] = ZONES[zone].at ?? [0, 0, 380, 380];
   let last2 = null;
   for (let i = 0; i < 6e3; i++) {
@@ -13484,8 +15427,8 @@ function spot2(zone, road, camp, keep2) {
   taken.push([last2.x, last2.z, keep2]);
   return last2;
 }
-var LAIRS = LEGENDS.filter((l) => l.zone !== void 0).map((l) => ({ id: l.id, ...spot2(l.zone, 45, 26, 90) }));
-var STONE_AT = STONES.map((s4, i) => ({ i, ...s4.city ?? spot2(s4.zone, 12, 12, 70) }));
+var LAIRS = LEGENDS.filter((l) => l.zone !== void 0).map((l) => ({ id: l.id, ...spot3(l.zone, 45, 26, 90) }));
+var STONE_AT = STONES.map((s4, i) => ({ i, ...s4.city ?? spot3(s4.zone, 12, 12, 70) }));
 
 // src/sim/legends.js
 var undressed = (p2) => ["head", "shoulders", "chest", "hands", "legs", "feet"].every((s4) => !p2.c.eq?.[s4]);
@@ -13494,7 +15437,7 @@ var pip = RABBITS.find((r) => r.id === "pip");
 var king = RABBITS.find((r) => r.id === "longear");
 var sairis = NPCS.find((n) => n.deed === "named");
 var alive = (sim2, id) => [...sim2.mobs.values()].find((m3) => m3.type === id && !m3.dead);
-var fallen = (sim2) => ({ t: "legends", list: Object.fromEntries(Object.entries(sim2.legends).map(([id, l]) => [id, l.by])) });
+var fallen2 = (sim2) => ({ t: "legends", list: Object.fromEntries(Object.entries(sim2.legends).map(([id, l]) => [id, l.by])) });
 var mood = (sim2, m3, id, name, icon, s4, until = sim2.t + 1.5) => {
   const old = m3.buffs.get(id);
   if (old && JSON.stringify(old.s) === JSON.stringify(s4)) old.until = until;
@@ -13692,13 +15635,13 @@ function advance(sim2, p2, ev, id, m3, solo) {
     }
     o.done = 1;
     p2.c.coin += S2.coin * p2.c.lvl;
-    if (S2.relic) relic(sim2, p2, S2.relic, p2.c.lvl);
+    if (S2.relic) relic2(sim2, p2, S2.relic, p2.c.lvl);
     sim2.xp(p2, xpNeed(p2.c.lvl) * S2.xp);
     p2.send({ t: "scen", k: "done", id: key });
     if (key === "mark") clean(sim2, p2);
   }
 }
-function relic(sim2, p2, id, lvl) {
+function relic2(sim2, p2, id, lvl) {
   const it = makeItem(sim2, `relic_${id}`, Math.min(40, lvl, p2.c.lvl), 4, p2.c.cls);
   for (const [k, v] of Object.entries(LEGEND_RELICS[id].s)) it.s[k] = (it.s[k] ?? 0) + v;
   const i = p2.c.bag.indexOf(null);
@@ -13708,9 +15651,9 @@ function relic(sim2, p2, id, lvl) {
 }
 function recall({ c }) {
   if (!c.slain.length || c.scen.bargain) return;
-  const all = c.slain.length >= LEGENDS.length;
-  c.scen.bargain = all ? { s: 1, n: 0 } : { s: 0, n: c.slain.length };
-  if (all) c.scen.burrow ??= { s: 0, n: 0 };
+  const all2 = c.slain.length >= LEGENDS.length;
+  c.scen.bargain = all2 ? { s: 1, n: 0 } : { s: 0, n: c.slain.length };
+  if (all2) c.scen.burrow ??= { s: 0, n: 0 };
 }
 var busy = (sim2, p2) => sim2.t - p2.combat < 5 && (sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]), true);
 var legends = {
@@ -13732,7 +15675,7 @@ var legends = {
     p2.c.lore ??= [];
     p2.c.slain ??= [];
     if (p2.c.slain.includes("leg_hunter")) p2.c.hunt ??= 1;
-    p2.send(fallen(sim2));
+    p2.send(fallen2(sim2));
     if (p2.c.mark && !p2.c.markV && p2.c.slain.includes("leg_hunter")) clean(sim2, p2);
     markBuff(sim2, p2);
     recall(p2);
@@ -13755,7 +15698,7 @@ var legends = {
           begin3(sim2, p2, "bargain");
           advance(sim2, p2, "truth", m3.type);
         }
-        if (first || sim2.rnd() < LEGEND.relic) relic(sim2, p2, L.relic, m3.lvl);
+        if (first || sim2.rnd() < LEGEND.relic) relic2(sim2, p2, L.relic, m3.lvl);
         sim2.xp(p2, mobXp(m3.m, Math.min(m3.lvl, p2.c.lvl)) * LEGEND.xp);
       }
       advance(sim2, p2, "kill", m3.type, m3, solo);
@@ -13775,7 +15718,7 @@ var legends = {
     const l = sim2.legends[m3.type], by = players.map((p2) => p2.c.name);
     if (!l && by.length) {
       sim2.legends[m3.type] = { by, back: sim2.t + LEGEND.back };
-      sim2.all(fallen(sim2));
+      sim2.all(fallen2(sim2));
       sim2.all({ t: "legend", k: "fall", id: m3.type, by });
     } else if (l) l.back = sim2.t + LEGEND.back;
   },
@@ -13879,6 +15822,48 @@ var legends = {
     "stone \u043A\u0430\u043C\u044A\u043A"(sim2, p2, arg) {
       const s4 = STONE_AT[(arg | 0) - 1];
       s4 ? sim2.teleport(p2, s4.x + 2, s4.z + 2) : sim2.say(p2, both2((i) => `${["Stones", "\u041A\u0430\u043C\u044A\u043D\u0438"][i]}: 1-${STONES.length}`));
+    }
+  }
+};
+
+// src/sim/rares.js
+var homes = RARES.map((r) => CAMPS.filter((c) => c.x < INSIDE_X && c.elite === void 0 && Math.hypot(c.x, c.z) > RARE.far && biome(c.x, c.z) === r.zone));
+var span = (sim2, [a2, b]) => sim2.t + a2 + sim2.rnd() * (b - a2);
+var tell4 = (sim2, zone, text2) => {
+  for (const p2 of sim2.players.values()) if (p2.x < INSIDE_X && biome(p2.x, p2.z) === zone) sim2.say(p2, text2);
+};
+function wake(sim2, i, at3) {
+  const r = RARES[i], c = at3 ?? homes[i][sim2.rnd() * homes[i].length | 0], m3 = sim2.spawn(r.mob, c.x, c.z, true, void 0, r.lvl);
+  m3.rare = i;
+  m3.temp = 1;
+  m3.hp = m3.maxHp = Math.round(m3.maxHp * RARE.hp);
+  m3.v++;
+  tell4(sim2, r.zone, [`\u2605 Something rare walks this land: ${r.name[0]}.`, `\u2605 \u041D\u0435\u0449\u043E \u0440\u044F\u0434\u043A\u043E \u0431\u0440\u043E\u0434\u0438 \u0438\u0437 \u0442\u0430\u0437\u0438 \u0437\u0435\u043C\u044F: ${r.name[1]}.`]);
+  return m3;
+}
+var rares = {
+  name: "rares",
+  tick(sim2) {
+    sim2.rares ??= RARES.map(() => span(sim2, RARE.first));
+    for (let i = 0; i < RARES.length; i++) if (sim2.t > sim2.rares[i]) {
+      sim2.rares[i] = Infinity;
+      wake(sim2, i);
+    }
+  },
+  killed(sim2, m3, players) {
+    if (m3.rare === void 0) return;
+    const r = RARES[m3.rare];
+    sim2.rares[m3.rare] = span(sim2, RARE.again);
+    for (const p2 of players) {
+      dropLoot(sim2, p2, m3.x, m3.z, { mats: { [r.mat]: 1 + (sim2.rnd() < 0.35) } });
+      if (sim2.rnd() < RARE.relic) relic2(sim2, p2, r.relic, m3.lvl);
+    }
+    tell4(sim2, r.zone, [`\u2605 ${r.name[0]} has fallen.`, `\u2605 ${r.name[1]} \u043F\u0430\u0434\u043D\u0430.`]);
+  },
+  admin: {
+    "\u0440\u044F\u0434\u044A\u043A"(sim2, p2, arg) {
+      const i = Math.max(1, Math.min(RARES.length, +arg || biome(p2.x, p2.z) + 1)) - 1;
+      wake(sim2, i, { x: p2.x + Math.sin(p2.yaw) * 9, z: p2.z + Math.cos(p2.yaw) * 9 });
     }
   }
 };
@@ -14149,7 +16134,7 @@ function trapUp(o, t) {
 function field(zone) {
   let c;
   for (let i = 0; i < 60; i++) {
-    c = spot2(zone, 30, 24, i < 59 ? 6 : 70);
+    c = spot3(zone, 30, 24, i < 59 ? 6 : 70);
     if (clear(c.x, c.z, 6)) break;
   }
   return c;
@@ -14161,7 +16146,7 @@ var PUZZLE_AT = PUZZLES.map((p2, i) => {
   const parts = Array.from({ length: n }, (_, j) => ({ x: c.x + Math.sin(j / n * 6.2832 + turn2) * r * k, z: c.z + Math.cos(j / n * 6.2832 + turn2) * r * k }));
   return { i, ...p2, q, x: c.x, z: c.z, parts, v: i % 3, sign: { x: c.x, z: c.z + (p2.kind === "head" ? 3 : r + 1.6) * k }, chest: p2.kind === "head" ? { x: c.x + 2.4, z: c.z, yaw: 0 } : { x: c.x, z: c.z, yaw: 0 } };
 });
-var SPOT_AT = Object.fromEntries(Object.entries(SPOTS).map(([id, s4]) => [id, spot2(s4.zone, 20, 24, 40)]));
+var SPOT_AT = Object.fromEntries(Object.entries(SPOTS).map(([id, s4]) => [id, spot3(s4.zone, 20, 24, 40)]));
 
 // src/sim/secrets.js
 var slot = (i) => Number.isInteger(i) && i >= 0 && i < 4;
@@ -14336,7 +16321,7 @@ function tickPuzzles(sim2) {
 var grid = new Grid();
 for (const o of TRAP_AT) grid.add(o);
 var trapKey = (o, p2) => o.k === "darts" && p2.room ? `${o.i}|${p2.room}` : `${o.i}`;
-function spring(sim2, p2, o) {
+function spring2(sim2, p2, o) {
   const until = sim2.t + TRAPS[o.k].rest;
   sim2.sprung.set(trapKey(o, p2), until);
   sim2.near(p2, { t: "trap", i: o.i, until });
@@ -14354,7 +16339,7 @@ function tickTraps(sim2) {
       }
       if (sim2.sprung.get(trapKey(o, p2)) > sim2.t) return;
       p2.trapT = sim2.t + 1;
-      spring(sim2, p2, o);
+      spring2(sim2, p2, o);
       const bleed = (eff, share2, sec) => affect(sim2, null, p2, eff, [sec, share2], { id: "trap", name: T2.why, icon: "trap" }, p2.d.maxHp);
       if (o.k === "darts") return bleed("poison", 0.16, 8);
       sim2.hurt(null, p2, p2.d.maxHp * T2.dmg, { dot: 1, school: "phys", why: T2.why });
@@ -14631,7 +16616,7 @@ var secrets = {
     disarm(sim2, p2, { i }) {
       const o = Number.isInteger(i) && TRAP_AT[i];
       if (o?.k !== "snap" || dist(p2, o) > 2.6 || sim2.sprung.get(String(i)) > sim2.t) return;
-      spring(sim2, p2, o);
+      spring2(sim2, p2, o);
       sim2.near(p2, { t: "work", a: p2.id, k: "loot", x: o.x, z: o.z }, 50);
     },
     dig(sim2, p2) {
@@ -14772,11 +16757,18 @@ var inns = {
 // src/sim/fishing.js
 var RECIPE = RECIPES.find((r) => r.id === "fish");
 var say = (sim2, p2, m3) => sim2.near(p2, { t: "float", a: p2.id, ...m3 }, 60);
-function spot3(p2) {
+function spot4(p2) {
   for (let i = 0; i < 16; i++) for (const r of FISHING.reach) {
     const a2 = p2.yaw + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 8, x = p2.x + Math.sin(a2) * r, z = p2.z + Math.cos(a2) * r;
     if (terrainY(x, z) < -0.6) return { x, z };
   }
+}
+var placeOf = (p2) => FISH_SPOTS.find((s4) => Math.hypot(s4.x - p2.x, s4.z - p2.z) < s4.r);
+function sunk(sim2, p2, at3) {
+  const lvl = Math.min(p2.c.lvl + 2, ZONES[at3.zone].lvl[1]), rnd = () => sim2.rnd(), [a2, b] = FISH_LUCK.coin;
+  dropLoot(sim2, p2, p2.x, p2.z, { coin: Math.round(lvl * (a2 + rnd() * (b - a2))) });
+  dropLoot(sim2, p2, p2.x, p2.z, { item: roll(sim2, { cls: p2.c.cls, lvl, q: rarity(rnd, FISH_LUCK.q) }) });
+  sim2.note(p2, ["A sunken purse came up with the fish!", "\u0421 \u0440\u0438\u0431\u0430\u0442\u0430 \u0438\u0437\u043B\u0435\u0437\u0435 \u0438 \u043F\u043E\u0442\u044A\u043D\u0430\u043B\u0430 \u043A\u0435\u0441\u0438\u044F!"], 0);
 }
 function end3(sim2, p2, note, got = 0) {
   p2.fish = null;
@@ -14787,11 +16779,12 @@ var fishing = {
   name: "fishing",
   castLine(sim2, p2) {
     if (p2.fish) return;
-    const o = p2.y > -0.8 && !p2.cast && spot3(p2);
+    const o = p2.y > -0.8 && !p2.cast && spot4(p2);
     if (!o) return sim2.note(p2, ["Stand on the shore", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u043D\u0430 \u0431\u0440\u0435\u0433\u0430"]);
-    const [min, max] = FISHING.wait;
+    const [min, max] = FISHING.wait, luck = profOf(p2.c, "fishing").l / PROF_MAX, s4 = placeOf(p2), good = s4 && profOf(p2.c, "fishing").l >= s4.lvl;
+    if (s4 && !good) sim2.note(p2, [`The special fish here needs Fishing ${s4.lvl}`, `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0430\u0442\u0430 \u0440\u0438\u0431\u0430 \u0442\u0443\u043A \u0438\u0441\u043A\u0430 \u0420\u0438\u0431\u043E\u043B\u043E\u0432 ${s4.lvl}`]);
     p2.auto = false;
-    p2.fish = { x: p2.x, z: p2.z, bite: sim2.t + min + sim2.rnd() * (max - min), on: 0 };
+    p2.fish = { x: p2.x, z: p2.z, bite: sim2.t + (min + sim2.rnd() * (max - min)) * (1 - FISH_LUCK.wait * luck), late: FISHING.window + FISH_LUCK.window * luck, on: 0, at: good ? s4 : null };
     sim2.near(p2, { t: "work", a: p2.id, k: "fish", x: o.x, z: o.z }, 60);
     say(sim2, p2, { k: "cast", x: o.x, z: o.z });
   },
@@ -14806,15 +16799,17 @@ var fishing = {
       else if (!f.on && sim2.t >= f.bite) {
         f.on = 1;
         say(sim2, p2, { k: "bite" });
-      } else if (f.on && sim2.t > f.bite + FISHING.window) end3(sim2, p2, ["Too slow. The fish got away.", "\u0417\u0430\u043A\u044A\u0441\u043D\u044F. \u0420\u0438\u0431\u0430\u0442\u0430 \u0438\u0437\u0431\u044F\u0433\u0430."]);
+      } else if (f.on && sim2.t > f.bite + f.late) end3(sim2, p2, ["Too slow. The fish got away.", "\u0417\u0430\u043A\u044A\u0441\u043D\u044F. \u0420\u0438\u0431\u0430\u0442\u0430 \u0438\u0437\u0431\u044F\u0433\u0430."]);
     }
   },
   on: {
     reel(sim2, p2) {
       if (!p2.fish || p2.dead) return;
       if (!p2.fish.on) return end3(sim2, p2, ["Too early. You scared the fish.", "\u0418\u0437\u0431\u044A\u0440\u0437\u0430. \u041F\u043E\u0434\u043F\u043B\u0430\u0448\u0438 \u0440\u0438\u0431\u0430\u0442\u0430."]);
+      const at3 = p2.fish.at, chance = ([a2, b]) => sim2.rnd() < a2 + b * profOf(p2.c, "fishing").l / PROF_MAX;
       end3(sim2, p2, null, 1);
-      sim2.give(p2, { [RECIPE.give]: RECIPE.n });
+      sim2.give(p2, { [at3 && chance(FISH_LUCK.fish) ? at3.fish : RECIPE.give]: RECIPE.n });
+      if (at3 && chance(FISH_LUCK.sunk)) sunk(sim2, p2, at3);
       train2(sim2, p2, RECIPE.prof);
       p2.send({ t: "crafted", id: RECIPE.id });
       sim2.emit("used", p2, "craft", RECIPE.id, 1);
@@ -14893,7 +16888,7 @@ var gestures = {
 // src/sim/sim.js
 var VIEW = 95;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, shared, duel, inspect, places, events, chests, mounts, legends, favor, curses, gadgets, inns, secrets, bank, market, daily, gestures, feats];
+var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, inns, secrets, bank, market, daily, gestures, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -15173,7 +17168,7 @@ var Sim = class {
       e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag, ...q.gest ? [q.gest.code] : []]);
     }
     for (const m3 of this.mobs.values()) if (dist(m3, p2) < VIEW && !(m3.dead && now > m3.gone)) {
-      see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
+      see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
       live.add(m3.id);
       e.push([m3.id, r2(m3.x), r2(m3.y), r2(m3.z), r2(m3.yaw), m3.hp, m3.maxHp, m3.dead ? 9 : m3.mv ?? 0, m3.flag]);
     }
@@ -15213,7 +17208,7 @@ var here2 = path2.dirname(fileURLToPath(import.meta.url));
 var FILE = process.env.SAVE || path2.join(here2, "svyat.json");
 var DATA = path2.dirname(FILE);
 var boss2 = process.parentPort;
-var tell4 = (m3) => {
+var tell5 = (m3) => {
   state = m3;
   boss2?.postMessage(m3);
 };
@@ -15376,7 +17371,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "007b07b352") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "bfc888efea") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
@@ -15406,7 +17401,7 @@ server.on("error", (e) => {
   process.exit(1);
 });
 server.listen(PORT, process.env.HOST, () => {
-  tell4({ t: "on" });
+  tell5({ t: "on" });
   console.log(`
 New Land \u0440\u0430\u0431\u043E\u0442\u0438.
 
@@ -15415,7 +17410,7 @@ New Land \u0440\u0430\u0431\u043E\u0442\u0438.
   console.log("\n\u041E\u0441\u0442\u0430\u0432\u0438 \u0442\u043E\u0437\u0438 \u043F\u0440\u043E\u0437\u043E\u0440\u0435\u0446 \u043E\u0442\u0432\u043E\u0440\u0435\u043D, \u0434\u043E\u043A\u0430\u0442\u043E \u0438\u0433\u0440\u0430\u0435\u0442\u0435. Ctrl+C \u0437\u0430\u043F\u0438\u0441\u0432\u0430 \u0438 \u0441\u043F\u0438\u0440\u0430.\n");
   if (process.argv.includes("--open")) openGame(`http://localhost:${PORT}`);
   if (process.env.INVITE) invite().catch((e) => {
-    tell4({ t: "nolink" });
+    tell5({ t: "nolink" });
     console.error("\u041B\u0438\u043D\u043A\u044A\u0442 \u043D\u0435 \u043C\u043E\u0436\u0430 \u0434\u0430 \u0441\u0435 \u043D\u0430\u043F\u0440\u0430\u0432\u0438:", e.message, "\n\u041F\u0440\u043E\u0432\u0435\u0440\u0438 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0430 \u0438 \u043F\u0443\u0441\u043D\u0438 \u0444\u0430\u0439\u043B\u0430 \u043F\u0430\u043A.");
   });
 });
@@ -15423,14 +17418,14 @@ async function invite() {
   const win = process.platform === "win32", local = path2.join(DATA, win ? "cloudflared.exe" : "cloudflared");
   if (win && !fs.existsSync(local)) {
     console.log("\u041F\u044A\u0440\u0432\u043E \u043F\u0443\u0441\u043A\u0430\u043D\u0435: \u0438\u0437\u0442\u0435\u0433\u043B\u044F\u043C cloudflared \u043E\u0442 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u043D\u0430 Cloudflare \u0432 GitHub, \u043E\u043A\u043E\u043B\u043E 55 MB...");
-    tell4({ t: "load" });
+    tell5({ t: "load" });
     const f2 = await fetch("https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe");
     if (!f2.ok) throw Error(`HTTP ${f2.status}`);
     fs.writeFileSync(local + ".tmp", Buffer.from(await f2.arrayBuffer()));
     fs.renameSync(local + ".tmp", local);
   }
   console.log("\u041F\u0440\u0430\u0432\u044F \u043B\u0438\u043D\u043A \u0437\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435...");
-  tell4({ t: "link" });
+  tell5({ t: "link" });
   const note = path2.join(DATA, "tunnel.json"), log = path2.join(DATA, "tunnel.log"), alive2 = (pid) => {
     try {
       process.kill(pid, 0);
@@ -15446,7 +17441,7 @@ async function invite() {
   }
   if (KEY && was?.port === PORT && alive2(was.pid)) {
     for (let i = 0; i < 3; i++) if (await fetch(was.url + "/status", { signal: AbortSignal.timeout(5e3) }).then((r) => r.json()).then((s4) => s4.w === sha(world2).slice(0, 12), () => false)) {
-      tell4({ t: "link", url: was.url });
+      tell5({ t: "link", url: was.url });
       return guard2(was.pid);
     }
     if (win && execFileSync2("tasklist", ["/FI", `PID eq ${was.pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8", windowsHide: true }).includes("cloudflared")) try {
@@ -15458,7 +17453,7 @@ async function invite() {
   fs.closeSync(f);
   t.on("error", (e) => {
     console.error("cloudflared \u043D\u0435 \u0442\u0440\u044A\u0433\u043D\u0430:", e.message);
-    tell4({ t: "nolink" });
+    tell5({ t: "nolink" });
   });
   if (!t.pid) return;
   t.unref();
@@ -15467,7 +17462,7 @@ async function invite() {
     if (!url) return;
     clearInterval(look);
     if (KEY) fs.writeFileSync(note, JSON.stringify({ pid: t.pid, url, port: PORT }));
-    tell4({ t: "link", url });
+    tell5({ t: "link", url });
     console.log(`
   \u041B\u0418\u041D\u041A \u0417\u0410 \u041F\u0420\u0418\u042F\u0422\u0415\u041B\u0418\u0422\u0415:  ${url}
 
@@ -15495,7 +17490,7 @@ async function invite() {
       end4?.();
       process.off("exit", off);
       fs.rmSync(note, { force: true });
-      tell4({ t: "nolink" });
+      tell5({ t: "nolink" });
       console.log("\u0412\u0440\u044A\u0437\u043A\u0430\u0442\u0430 \u0437\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u043F\u0440\u0435\u043A\u044A\u0441\u043D\u0430, \u043F\u0440\u0430\u0432\u044F \u043D\u043E\u0432 \u043B\u0438\u043D\u043A...");
       setTimeout(() => invite().catch(() => {
       }), 1e4);
