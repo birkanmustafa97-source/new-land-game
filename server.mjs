@@ -4631,7 +4631,7 @@ var PUZZLES = [
   { kind: "head", in: "cinderhall" }
 ];
 var CHARM = { breath: 40, name: ["Fisherman's Amulet", "\u0410\u043C\u0443\u043B\u0435\u0442\u044A\u0442 \u043D\u0430 \u0440\u0438\u0431\u0430\u0440\u044F"], desc: ["60 seconds of breath underwater, forever.", "60 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430\u0442\u0430, \u0437\u0430\u0432\u0438\u043D\u0430\u0433\u0438."] };
-var PORTAL = { first: 420, gap: [900, 1500], live: 600, near: [40, 80], heard: 120, range: 4, hits: 12, burn: 0.12, hot: 9, groups: 2, rift: 0.4, name: ["Hidden Portal", "\u0421\u043A\u0440\u0438\u0442 \u043F\u043E\u0440\u0442\u0430\u043B"] };
+var PORTAL = { first: 420, gap: [900, 1500], live: 600, near: [40, 80], heard: 120, rings: [120, 60, 25], range: 4, hits: 12, burn: 0.12, hot: 9, groups: 2, rift: 0.4, name: ["Hidden Portal", "\u0421\u043A\u0440\u0438\u0442 \u043F\u043E\u0440\u0442\u0430\u043B"] };
 var PORTAL_KINDS = {
   cliff: { ask: ["The portal burns at the top of the rock. You need a Climbing Hook.", "\u041F\u043E\u0440\u0442\u0430\u043B\u044A\u0442 \u0433\u043E\u0440\u0438 \u043D\u0430 \u0432\u044A\u0440\u0445\u0430 \u043D\u0430 \u0441\u043A\u0430\u043B\u0430\u0442\u0430. \u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u043A\u0443\u043A\u0430 \u0437\u0430 \u043A\u0430\u0442\u0435\u0440\u0435\u043D\u0435."], verb: ["Climb to the portal", "\u0418\u0437\u043A\u0430\u0447\u0438 \u0441\u0435 \u0434\u043E \u043F\u043E\u0440\u0442\u0430\u043B\u0430"] },
   water: { ask: ["The portal shines on the bottom. Dive to it.", "\u041F\u043E\u0440\u0442\u0430\u043B\u044A\u0442 \u0441\u0432\u0435\u0442\u0438 \u043D\u0430 \u0434\u044A\u043D\u043E\u0442\u043E. \u0413\u043C\u0443\u0440\u043D\u0438 \u0441\u0435 \u0434\u043E \u043D\u0435\u0433\u043E."], verb: ["Enter the portal", "\u0412\u043B\u0435\u0437 \u0432 \u043F\u043E\u0440\u0442\u0430\u043B\u0430"] },
@@ -14909,7 +14909,7 @@ wss.on("connection", (ws, req) => {
       if (ws.readyState !== 1) return;
       p2 = sim.join(char, send, key === admin);
       online.set(key, p2);
-      if (m3.build !== "187ba2edba") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "e2af7b962b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online.get(key) !== p2) return;
         online.delete(key);
