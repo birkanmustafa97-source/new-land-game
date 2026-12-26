@@ -2370,7 +2370,7 @@ var require_websocket = __commonJS({
     var tls = __require("tls");
     var { randomBytes: randomBytes2, createHash: createHash2 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
-    var { URL } = __require("url");
+    var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
     var Receiver2 = require_receiver();
     var Sender2 = require_sender();
@@ -2888,17 +2888,17 @@ var require_websocket = __commonJS({
         );
       }
       let parsedUrl;
-      if (address instanceof URL) {
+      if (address instanceof URL2) {
         parsedUrl = address;
       } else {
         try {
-          parsedUrl = new URL(address);
+          parsedUrl = new URL2(address);
         } catch {
           throw new SyntaxError(`Invalid URL: ${address}`);
         }
       }
       if (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:") {
-        parsedUrl = new URL(parsedUrl);
+        parsedUrl = new URL2(parsedUrl);
         parsedUrl.protocol = parsedUrl.protocol === "http:" ? "ws:" : "wss:";
       }
       websocket._url = parsedUrl.href;
@@ -3050,7 +3050,7 @@ var require_websocket = __commonJS({
           req.abort();
           let addr;
           try {
-            addr = new URL(location, address);
+            addr = new URL2(location, address);
           } catch (e) {
             const err = new SyntaxError(`Invalid URL: ${location}`);
             emitErrorAndClose(websocket, err);
@@ -3862,6 +3862,7 @@ var require_websocket_server = __commonJS({
 });
 
 // src/server.js
+import dns from "node:dns/promises";
 import http from "node:http";
 import fs from "node:fs";
 import path2 from "node:path";
@@ -4759,7 +4760,7 @@ function carve(q, seed) {
   q.rooms = rooms;
   q.deep = rooms[n - 1];
   q.side = side;
-  q.h = 7.5;
+  q.h = 11.5;
 }
 function build(q, flip) {
   const s4 = flip ? -1 : 1, box = (x, z, w, d) => ({ x: x * s4, z, w, d }), hall = (x1, z1, x2, z2) => {
@@ -6681,6 +6682,8 @@ var SCHOOLS = {
 var EFFECTS = {
   stun: { name: ["Stunned", "\u0417\u0430\u0448\u0435\u043C\u0435\u0442\u0435\u043D"], icon: "knocked-out-stars", bad: 1, flag: 4, hold: 1 },
   freeze: { name: ["Frozen", "\u0417\u0430\u043C\u0440\u044A\u0437\u043D\u0430\u043B"], icon: "frozen-block", bad: 1, flag: 32, hold: 1 },
+  humbled: { name: ["Defeated", "\u041F\u043E\u0431\u0435\u0434\u0435\u043D"], icon: "kneeling", bad: 1, pin: 1 },
+  // след загубен дуел
   root: { name: ["Rooted", "\u041F\u0440\u0438\u043A\u043E\u0432\u0430\u043D"], icon: "sticky-boot", bad: 1, flag: 8, pin: 1 },
   slow: { name: ["Slowed", "\u0417\u0430\u0431\u0430\u0432\u0435\u043D"], icon: "snail", bad: 1, flag: 8, s: { speed: -0.5 } },
   mute: { name: ["Silenced", "\u0417\u0430\u043C\u043B\u044A\u043A\u043D\u0430\u043B"], icon: "silenced", bad: 1, mute: 1 },
@@ -11432,7 +11435,7 @@ var curses = {
 };
 
 // src/data/party.js
-var PARTY = { buffs: 7, max: 5, ask: 30, away: 300 };
+var PARTY = { friends: 50, ping: 90, buffs: 7, max: 5, ask: 30, away: 300 };
 var SHARE = { q: 1, sec: 45, range: 70 };
 
 // src/sim/share.js
@@ -11653,7 +11656,7 @@ function setCounts(c) {
   }
   return n;
 }
-var offFits = (main, off) => !main || !off || !BASES2[main.b].two || BASES2[off.b].kind === "quiver" && BASES2[main.b].kind === "bow";
+var offFits = (main, off) => !main || !off || !BASES2[main.b].two || BASES2[off.b].kind === "quiver" && BASES2[main.b].kind === "bow" || BASES2[off.b].kind === "tome" && /staff$/.test(BASES2[main.b].kind);
 function slotFor(c, item, want) {
   const { slot: slot2, kind: kind3, two } = BASES2[item.b], { main, off } = c.eq;
   if (DUAL(c) && kind3 === "bow") return "ranged";
@@ -12169,6 +12172,7 @@ function finish2(p2, d) {
   if (CLASSES[p2.c.cls].mana) {
     d.maxRes = Math.round(MANA.base + MANA.int * d.int);
     d.flow = MANA.regen * d.int;
+    d.heal += clamp(TOTEM.int * (d.int - own.int), 0, TOTEM.max - 1);
   }
   d.lift = clamp(1 + TOTEM.int * (d.int - own.int), 1, TOTEM.max);
   d.armor *= 1 + d.armorPct;
@@ -13006,8 +13010,169 @@ craft.admin.recipes = craft.admin["\u0440\u0435\u0446\u0435\u043F\u0442\u0438"];
 craft.admin.herbs = craft.admin["\u0431\u0438\u043B\u043A\u0438"];
 
 // src/data/duel.js
-var DUEL = { range: 25, ask: 30, count: 3, field: 45 };
+var DUEL = { kneel: 3, range: 25, ask: 30, count: 3, field: 45 };
 DUEL.deal = { shaman: 1.15, warrior: 0.55 };
+
+// src/data/gestures.js
+var GESTURES = {
+  wave: { name: ["Wave", "\u041F\u043E\u043C\u0430\u0445\u0430\u0439"], icon: "hand", cmd: ["wave", "\u043F\u043E\u043C\u0430\u0445\u0430\u0439"], say: ["waves.", "\u043C\u0430\u0445\u0430 \u0441 \u0440\u044A\u043A\u0430."], to: ["waves at", "\u043C\u0430\u0445\u0430 \u043D\u0430"], dur: 2.6, walk: 1 },
+  bow: { name: ["Bow", "\u041F\u043E\u043A\u043B\u043E\u043D"], icon: "person", cmd: ["bow", "\u043F\u043E\u043A\u043B\u043E\u043D"], say: ["bows.", "\u0441\u0435 \u043F\u043E\u043A\u043B\u0430\u043D\u044F."], to: ["bows to", "\u0441\u0435 \u043F\u043E\u043A\u043B\u0430\u043D\u044F \u043D\u0430"], dur: 2.5 },
+  salute: { name: ["Salute", "\u041F\u043E\u0437\u0434\u0440\u0430\u0432"], icon: "mailed-fist", cmd: ["salute", "\u043F\u043E\u0437\u0434\u0440\u0430\u0432"], say: ["salutes with a fist to the chest.", "\u043F\u043E\u0437\u0434\u0440\u0430\u0432\u044F\u0432\u0430 \u0441 \u044E\u043C\u0440\u0443\u043A \u043D\u0430 \u0433\u044A\u0440\u0434\u0438\u0442\u0435."], to: ["salutes", "\u043F\u043E\u0437\u0434\u0440\u0430\u0432\u044F\u0432\u0430"], dur: 2, walk: 1 },
+  yes: { name: ["Yes", "\u0414\u0430"], icon: "thumb-up", cmd: ["yes", "\u0434\u0430"], say: ["nods.", "\u043A\u0438\u043C\u0432\u0430."], to: ["nods at", "\u043A\u0438\u043C\u0432\u0430 \u043D\u0430"], dur: 1.6, walk: 1 },
+  no: { name: ["No", "\u041D\u0435"], icon: "thumb-down", cmd: ["no", "\u043D\u0435"], say: ["shakes their head.", "\u043A\u043B\u0430\u0442\u0438 \u0433\u043B\u0430\u0432\u0430."], to: ["says no to", "\u043A\u0430\u0437\u0432\u0430 \u201E\u043D\u0435\u201C \u043D\u0430"], dur: 1.8, walk: 1 },
+  point: { name: ["Point", "\u041F\u043E\u0441\u043E\u0447\u0438"], icon: "pointing", cmd: ["point", "\u043F\u043E\u0441\u043E\u0447\u0438"], say: ["points ahead.", "\u0441\u043E\u0447\u0438 \u043D\u0430\u043F\u0440\u0435\u0434."], to: ["points at", "\u0441\u043E\u0447\u0438 \u043A\u044A\u043C"], dur: 2.2, walk: 1 },
+  shrug: { name: ["Shrug", "\u0421\u0432\u0438\u0439 \u0440\u0430\u043C\u0435\u043D\u0435"], icon: "shrug", cmd: ["shrug", "\u043D\u0435\u0437\u043D\u0430\u043C"], say: ["shrugs.", "\u0441\u0432\u0438\u0432\u0430 \u0440\u0430\u043C\u0435\u043D\u0435."], to: ["shrugs at", "\u0441\u0432\u0438\u0432\u0430 \u0440\u0430\u043C\u0435\u043D\u0435 \u043A\u044A\u043C"], dur: 1.9 },
+  clap: { name: ["Clap", "\u0420\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430\u0439"], icon: "glowing-hands", cmd: ["clap", "\u0440\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430\u0439"], say: ["claps.", "\u0440\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430."], to: ["claps for", "\u0440\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430 \u043D\u0430"], dur: 3, walk: 1 },
+  cheer: { name: ["Cheer", "\u041B\u0438\u043A\u0443\u0432\u0430\u0439"], icon: "uprising", cmd: ["cheer", "\u043B\u0438\u043A\u0443\u0432\u0430\u0439"], say: ["cheers!", "\u043B\u0438\u043A\u0443\u0432\u0430!"], to: ["cheers for", "\u043B\u0438\u043A\u0443\u0432\u0430 \u0437\u0430"], dur: 2.8 },
+  laugh: { name: ["Laugh", "\u0421\u043C\u0435\u0439 \u0441\u0435"], icon: "imp-laugh", cmd: ["laugh", "\u0441\u043C\u044F\u0445"], say: ["laughs out loud.", "\u0441\u0435 \u0441\u043C\u0435\u0435 \u0441 \u0433\u043B\u0430\u0441."], to: ["laughs with", "\u0441\u0435 \u0441\u043C\u0435\u0435 \u0441"], dur: 3 },
+  flex: { name: ["Show Strength", "\u041F\u043E\u043A\u0430\u0436\u0438 \u043C\u0443\u0441\u043A\u0443\u043B\u0438"], icon: "biceps", cmd: ["flex", "\u043C\u0443\u0441\u043A\u0443\u043B\u0438"], say: ["shows off their strength.", "\u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u043A\u043E\u043B\u043A\u043E \u0435 \u044F\u043A."], to: ["shows off their strength to", "\u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u043C\u0443\u0441\u043A\u0443\u043B\u0438 \u043D\u0430"], dur: 3 },
+  sit: { name: ["Sit", "\u0421\u0435\u0434\u043D\u0438"], icon: "meditation", cmd: ["sit", "\u0441\u0435\u0434\u043D\u0438"], say: ["sits down.", "\u0441\u044F\u0434\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430."], to: ["sits down with", "\u0441\u044F\u0434\u0430 \u043F\u0440\u0438"] },
+  kneel: { name: ["Kneel", "\u041A\u043E\u043B\u0435\u043D\u0438\u0447\u0438"], icon: "kneeling", cmd: ["kneel", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438"], say: ["kneels.", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438."], to: ["kneels before", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438 \u043F\u0440\u0435\u0434"] },
+  horo: { name: ["Horo", "\u0425\u043E\u0440\u043E"], icon: "three-friends", cmd: ["horo", "\u0445\u043E\u0440\u043E"], say: ["dances a horo.", "\u0438\u0433\u0440\u0430\u0435 \u0445\u043E\u0440\u043E."], to: ["dances a horo with", "\u0438\u0433\u0440\u0430\u0435 \u0445\u043E\u0440\u043E \u0441"] },
+  dance: { name: ["Squat Dance", "\u041A\u043B\u0435\u043A\u043D\u0430\u043B \u0442\u0430\u043D\u0446"], icon: "musical-notes", cmd: ["dance", "\u0442\u0430\u043D\u0446"], say: ["kicks up a squat dance.", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u043A\u043B\u0435\u043A\u043D\u0430\u043B \u0438 \u0440\u0438\u0442\u0430 \u0441 \u043A\u0440\u0430\u043A\u0430."], to: ["dances for", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u0437\u0430"] }
+};
+var GESTURE_IDS = Object.keys(GESTURES);
+
+// src/sim/mounts.js
+var riding = (p2) => p2.buffs?.get("mount")?.mount;
+var dismount = (sim2, p2) => {
+  if (riding(p2)) sim2.unbuff(p2, "mount");
+};
+var wet = (sim2, p2) => p2.y < sim2.map.level(p2.x, p2.z) - 0.8;
+var OFF = ["ab", "cast", "gather", "skin", "grave", "gadget"];
+var handsOn = (m3) => OFF.includes(m3.t) || m3.t === "tgt" && m3.auto;
+var onFoot = (sim2, p2, m3) => {
+  if (handsOn(m3)) {
+    dismount(sim2, p2);
+    unwhistle(sim2, p2);
+  }
+};
+var unwhistle = (sim2, p2) => {
+  if (p2.cast?.id === "whistle") stopCast(sim2, p2);
+};
+function mountUp(sim2, p2, id) {
+  const k = MOUNTS[id];
+  p2.auto = false;
+  sim2.buff(p2, { id: "mount", mount: id, name: k.name, icon: k.icon, until: null, bad: false, s: { speed: k.speed } });
+  sim2.emit("used", p2, "mount", id, 1);
+}
+var mounts = {
+  name: "mounts",
+  join(sim2, p2) {
+    p2.c.mounts = (p2.c.mounts ?? []).filter((id) => has(MOUNTS, id));
+    p2.c.mount ??= null;
+  },
+  stats(sim2, p2, d) {
+    if (riding(p2)) d.mount = riding(p2);
+  },
+  struck(sim2, p2, n) {
+    unwhistle(sim2, p2);
+    const k = MOUNTS[riding(p2)];
+    if (k?.hold && n >= p2.d.maxHp * k.hold) {
+      dismount(sim2, p2);
+      sim2.note(p2, ["The blow threw you from the saddle", "\u0423\u0434\u0430\u0440\u044A\u0442 \u0442\u0435 \u0441\u044A\u0431\u043E\u0440\u0438 \u043E\u0442 \u0441\u0435\u0434\u043B\u043E\u0442\u043E"]);
+    }
+  },
+  tick(sim2) {
+    for (const p2 of sim2.players.values()) if (riding(p2) && (wet(sim2, p2) || indoors(p2.x, p2.z) || p2.auto || p2.d.form || p2.d.hex)) dismount(sim2, p2);
+  },
+  // във вода, под земята, при удар и като камък или дърво
+  on: {
+    ride(sim2, p2, m3) {
+      const { c } = p2, id = m3.id ?? c.mount ?? c.mounts.at(-1), now = riding(p2);
+      if (p2.cast?.id === "whistle") return unwhistle(sim2, p2);
+      if (now) {
+        dismount(sim2, p2);
+        if (id === now || !m3.id) return;
+      }
+      if (!id) return sim2.note(p2, ["You have no mount. Eldrun in the village sells them from level 10.", "\u041D\u044F\u043C\u0430\u0448 \u043C\u0430\u0443\u043D\u0442. \u0415\u043B\u0434\u0440\u0443\u043D \u0432 \u0441\u0435\u043B\u043E\u0442\u043E \u0433\u0438 \u043F\u0440\u043E\u0434\u0430\u0432\u0430 \u043E\u0442 \u043D\u0438\u0432\u043E 10."]);
+      if (!c.mounts.includes(id)) return;
+      if (sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
+      if (wet(sim2, p2)) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
+      if (indoors(p2.x, p2.z)) return sim2.note(p2, ["Not underground", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430"]);
+      if (p2.held || p2.pin || p2.cast || p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["You cannot mount now", "\u0421\u0435\u0433\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0435 \u043A\u0430\u0447\u0438\u0448"]);
+      const k = MOUNTS[id], until = sim2.t + CALL;
+      c.mount = id;
+      p2.auto = false;
+      p2.next = null;
+      p2.cast = { id: "whistle", a: {}, x: p2.x, z: p2.z, until, next: until, every: CALL, run: () => mountUp(sim2, p2, id) };
+      sim2.near(p2, { t: "castbar", id: p2.id, ability: [`Calling ${k.name[0]}`, `\u0412\u0438\u043A\u0430\u0448: ${k.name[1]}`], mount: id, dur: CALL }, 60);
+    },
+    buymount(sim2, p2, { id }) {
+      if (!has(MOUNTS, id) || p2.c.mounts.includes(id)) return;
+      const { c } = p2, k = MOUNTS[id], who2 = NPCS.find((n) => n.id === STABLE), price2 = cut(c, STABLE, k.price), [en, bg] = coinText(price2);
+      if (dist(p2, who2) > who2.range + 1) return sim2.note(p2, [`Talk to ${who2.name[0]} in the village`, `\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 ${who2.name[1]} \u0432 \u0441\u0435\u043B\u043E\u0442\u043E`]);
+      if (c.lvl < k.lvl) return sim2.note(p2, [`Requires level ${k.lvl}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${k.lvl}`]);
+      if (c.coin < price2) return sim2.note(p2, [`You need ${en}`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${bg}`]);
+      c.coin -= price2;
+      c.mounts.push(id);
+      c.mount = id;
+      sim2.note(p2, [`New mount: ${k.name[0]}. Press Z to ride.`, `\u041D\u043E\u0432 \u043C\u0430\u0443\u043D\u0442: ${k.name[1]}. \u041D\u0430\u0442\u0438\u0441\u043D\u0438 Z, \u0437\u0430 \u0434\u0430 \u044F\u0437\u0434\u0438\u0448.`], 0);
+      sim2.emit("used", p2, "stable", id, 1);
+      sim2.me(p2);
+    }
+  },
+  admin: {
+    "mounts \u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435"(sim2, p2) {
+      p2.c.mounts = Object.keys(MOUNTS);
+      sim2.say(p2, ["You have every mount. Choose one with U, ride with Z.", "\u0418\u043C\u0430\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435. \u0418\u0437\u0431\u0438\u0440\u0430\u0448 \u0441 U, \u044F\u0437\u0434\u0438\u0448 \u0441\u044A\u0441 Z."]);
+    }
+  }
+};
+
+// src/sim/gestures.js
+var WAIT = 0.8;
+var HEAR = 30;
+var BY_CMD = Object.fromEntries(GESTURE_IDS.flatMap((id) => GESTURES[id].cmd.map((c) => [c, id])));
+var stop = (p2) => {
+  p2.gest = null;
+};
+var drop = (p2, m3) => {
+  if (p2.gest && (handsOn(m3) || m3.t === "ride")) stop(p2);
+};
+function gestureCmd(sim2, p2, text2) {
+  const id = BY_CMD[text2.slice(1).trim().toLowerCase()];
+  if (id) start(sim2, p2, id);
+  return !!id;
+}
+function start(sim2, p2, id) {
+  const g2 = GESTURES[id];
+  if (p2.dead) return;
+  if (p2.gest?.id === id && !g2.dur) return stop(p2);
+  if (sim2.t < (p2.gestT ?? 0)) return;
+  if (p2.y < sim2.map.level(p2.x, p2.z) - 0.8) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
+  if (p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["Not in this form", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432 \u0442\u043E\u0437\u0438 \u043E\u0431\u043B\u0438\u043A"]);
+  if (p2.held || p2.cast) return;
+  if (!g2.walk) dismount(sim2, p2);
+  p2.gestT = sim2.t + WAIT;
+  p2.gestN = (p2.gestN ?? 0) % 999 + 1;
+  p2.gest = { id, code: p2.gestN * 32 + GESTURE_IDS.indexOf(id) + 1, x: p2.x, z: p2.z, until: g2.dur ? sim2.t + g2.dur : Infinity };
+  const at3 = sim2.players.get(p2.target), on = at3 && at3 !== p2 && dist(at3, p2) < HEAR;
+  sim2.near(p2, { t: "chat", text: both2((i) => `${p2.c.name} ${on ? `${g2.to[i]} ${at3.c.name}.` : g2.say[i]}`) }, HEAR);
+}
+function pose(sim2, p2, id, sec) {
+  if (p2.dead || p2.form || p2.d.form || p2.d.hex || p2.y < sim2.map.level(p2.x, p2.z) - 0.8) return;
+  dismount(sim2, p2);
+  p2.gestN = (p2.gestN ?? 0) % 999 + 1;
+  p2.gest = { id, code: p2.gestN * 32 + GESTURE_IDS.indexOf(id) + 1, x: p2.x, z: p2.z, until: sim2.t + sec, soft: sim2.t + 0.6 };
+}
+var gestures = {
+  name: "gestures",
+  on: { gesture(sim2, p2, { id }) {
+    if (has(GESTURES, id)) start(sim2, p2, id);
+  } },
+  struck(sim2, p2) {
+    if (p2.gest && !GESTURES[p2.gest.id].walk) stop(p2);
+  },
+  tick(sim2) {
+    for (const p2 of sim2.players.values()) {
+      const g2 = p2.gest;
+      if (!g2) continue;
+      if (sim2.t < g2.soft) Object.assign(g2, { x: p2.x, z: p2.z });
+      if (sim2.t > g2.until || p2.dead || p2.auto || p2.held || p2.form || p2.d.form || p2.d.hex || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 || !GESTURES[g2.id].walk && Math.hypot(p2.x - g2.x, p2.z - g2.z) > 0.3) stop(p2);
+    }
+  }
+};
 
 // src/sim/duel.js
 var fighting = (sim2, p2, q) => !!p2.duel && p2.duel === q.duel && sim2.t >= p2.duel.at;
@@ -13038,7 +13203,11 @@ function end(sim2, d, won, why) {
     if (!p2.dead) sim2.me(p2);
   });
   if (won) {
-    const lost = won === a2 ? b : a2;
+    const lost = won === a2 ? b : a2, H2 = EFFECTS.humbled;
+    if (!why && !lost.dead) {
+      sim2.buff(lost, { id: "humbled", eff: "humbled", name: H2.name, icon: H2.icon, until: sim2.t + DUEL.kneel, bad: true, s: {} });
+      pose(sim2, lost, "kneel", DUEL.kneel);
+    }
     sim2.near(d, { t: "chat", text: why ? [`${lost.c.name} fled from a duel with ${won.c.name}.`, `${lost.c.name} \u0438\u0437\u0431\u044F\u0433\u0430 \u043E\u0442 \u0434\u0443\u0435\u043B \u0441 ${won.c.name}.`] : [`${won.c.name} defeated ${lost.c.name} in a duel.`, `${won.c.name} \u043F\u043E\u0431\u0435\u0434\u0438 ${lost.c.name} \u0432 \u0434\u0443\u0435\u043B.`] });
   }
 }
@@ -13137,7 +13306,7 @@ var power2 = (p2) => Math.max(p2.d.dmg, p2.d.spell);
 var find2 = (u, eff) => {
   for (const b of u.buffs.values()) if (b.eff === eff) return b;
 };
-var drop = (sim2, u, eff) => {
+var drop2 = (sim2, u, eff) => {
   const b = find2(u, eff);
   if (b) sim2.unbuff(u, b.id);
 };
@@ -13293,7 +13462,7 @@ function hurt(sim2, from, to, n, o = {}) {
     }
     if (me?.edge && !o.plain) {
       x *= 1 + me.edge;
-      while (find2(from, "edge")) drop(sim2, from, "edge");
+      while (find2(from, "edge")) drop2(sim2, from, "edge");
     }
   }
   if (to.dead) return 0;
@@ -13586,7 +13755,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
   const pw = power2(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find2(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
   p2.used[id] = now;
   if (ends) {
-    drop(sim2, p2, "combo");
+    drop2(sim2, p2, "combo");
     proc(sim2, p2, "finish");
   }
   const say2 = (k, more) => sim2.near(p2, { t: "fx", k, cls: c.cls, a: p2.id, ab: id, school: a2.school, x: p2.x, z: p2.z, ...more });
@@ -13608,7 +13777,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
     for (const e in a2.versus) if (find2(m3, e)) x *= a2.versus[e];
     if (a2.eat && find2(m3, a2.eat[0])) {
       x *= a2.eat[1];
-      drop(sim2, m3, a2.eat[0]);
+      drop2(sim2, m3, a2.eat[0]);
     }
     if (a2.zap) {
       const b = find2(m3, "charged");
@@ -13844,7 +14013,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
     },
     form() {
       const same = p2.form === a2.form;
-      drop(sim2, p2, "form");
+      drop2(sim2, p2, "form");
       p2.form = same ? null : a2.form;
       p2.swing = 0;
       p2.v++;
@@ -13938,7 +14107,7 @@ function tickAreas(sim2) {
     if (!good || !(o.heal || o.ally)) continue;
     const up = o.totem ? p2.d.lift : 1, ally = up > 1 ? Object.fromEntries(Object.entries(o.ally ?? {}).map(([k, [d, v]]) => [k, [d, v && typeof v === "object" ? scale(v, up) : v]])) : o.ally;
     for (const u of friends(sim2, q, o.r)) {
-      if (o.heal) heal(sim2, p2, u, o.heal * up, 1);
+      if (o.heal) heal(sim2, p2, u, o.heal, 1);
       for (const k in ally) affect(sim2, p2, u, k, ally[k], a2);
     }
   }
@@ -13969,7 +14138,7 @@ var combat = {
     p2.echo = null;
     for (const id of ["still", "crew", "rune"]) sim2.unbuff(p2, id);
     if (p2.form) {
-      drop(sim2, p2, "form");
+      drop2(sim2, p2, "form");
       p2.form = null;
       refresh(sim2, p2);
     }
@@ -14420,7 +14589,7 @@ function pathDone(sim2, p2, q) {
   sim2.xp(p2, q.xp);
   p2.stale = 1;
 }
-var start = (c, id) => {
+var start2 = (c, id) => {
   c.path = { id, i: 0, n: 0, on: 1 };
 };
 var full = (p2, q) => {
@@ -14478,7 +14647,7 @@ var paths = {
       const { c } = p2, id = want ?? c.path?.id;
       if (p2.dead || !subsOf(c.cls).includes(id) || c.subs.includes(id) || c.lvl < SUB_LVL || sim2.t - p2.combat < RULES.fight || !atTrainer(sim2, p2)) return;
       if (c.path?.id !== id) {
-        start(c, id);
+        start2(c, id);
         p2.send({ t: "taken", title: pathOf(c).title });
       } else if (pathOf(c) === "end" && typeof go === "boolean") {
         delete c.path;
@@ -14496,7 +14665,7 @@ var paths = {
         const id = byName(p2.c.cls, arg);
         if (id && id !== p2.c.sub) {
           p2.c.subs = p2.c.subs.filter((s4) => s4 !== id);
-          start(p2.c, id);
+          start2(p2.c, id);
         }
       } else if (q !== "end") pathDone(sim2, p2, q);
     }
@@ -14669,93 +14838,6 @@ var trade = {
   }
 };
 
-// src/sim/mounts.js
-var riding = (p2) => p2.buffs?.get("mount")?.mount;
-var dismount = (sim2, p2) => {
-  if (riding(p2)) sim2.unbuff(p2, "mount");
-};
-var wet = (sim2, p2) => p2.y < sim2.map.level(p2.x, p2.z) - 0.8;
-var OFF = ["ab", "cast", "gather", "skin", "grave", "gadget"];
-var handsOn = (m3) => OFF.includes(m3.t) || m3.t === "tgt" && m3.auto;
-var onFoot = (sim2, p2, m3) => {
-  if (handsOn(m3)) {
-    dismount(sim2, p2);
-    unwhistle(sim2, p2);
-  }
-};
-var unwhistle = (sim2, p2) => {
-  if (p2.cast?.id === "whistle") stopCast(sim2, p2);
-};
-function mountUp(sim2, p2, id) {
-  const k = MOUNTS[id];
-  p2.auto = false;
-  sim2.buff(p2, { id: "mount", mount: id, name: k.name, icon: k.icon, until: null, bad: false, s: { speed: k.speed } });
-  sim2.emit("used", p2, "mount", id, 1);
-}
-var mounts = {
-  name: "mounts",
-  join(sim2, p2) {
-    p2.c.mounts = (p2.c.mounts ?? []).filter((id) => has(MOUNTS, id));
-    p2.c.mount ??= null;
-  },
-  stats(sim2, p2, d) {
-    if (riding(p2)) d.mount = riding(p2);
-  },
-  struck(sim2, p2, n) {
-    unwhistle(sim2, p2);
-    const k = MOUNTS[riding(p2)];
-    if (k?.hold && n >= p2.d.maxHp * k.hold) {
-      dismount(sim2, p2);
-      sim2.note(p2, ["The blow threw you from the saddle", "\u0423\u0434\u0430\u0440\u044A\u0442 \u0442\u0435 \u0441\u044A\u0431\u043E\u0440\u0438 \u043E\u0442 \u0441\u0435\u0434\u043B\u043E\u0442\u043E"]);
-    }
-  },
-  tick(sim2) {
-    for (const p2 of sim2.players.values()) if (riding(p2) && (wet(sim2, p2) || indoors(p2.x, p2.z) || p2.auto || p2.d.form || p2.d.hex)) dismount(sim2, p2);
-  },
-  // във вода, под земята, при удар и като камък или дърво
-  on: {
-    ride(sim2, p2, m3) {
-      const { c } = p2, id = m3.id ?? c.mount ?? c.mounts.at(-1), now = riding(p2);
-      if (p2.cast?.id === "whistle") return unwhistle(sim2, p2);
-      if (now) {
-        dismount(sim2, p2);
-        if (id === now || !m3.id) return;
-      }
-      if (!id) return sim2.note(p2, ["You have no mount. Eldrun in the village sells them from level 10.", "\u041D\u044F\u043C\u0430\u0448 \u043C\u0430\u0443\u043D\u0442. \u0415\u043B\u0434\u0440\u0443\u043D \u0432 \u0441\u0435\u043B\u043E\u0442\u043E \u0433\u0438 \u043F\u0440\u043E\u0434\u0430\u0432\u0430 \u043E\u0442 \u043D\u0438\u0432\u043E 10."]);
-      if (!c.mounts.includes(id)) return;
-      if (sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
-      if (wet(sim2, p2)) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
-      if (indoors(p2.x, p2.z)) return sim2.note(p2, ["Not underground", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430"]);
-      if (p2.held || p2.pin || p2.cast || p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["You cannot mount now", "\u0421\u0435\u0433\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0435 \u043A\u0430\u0447\u0438\u0448"]);
-      const k = MOUNTS[id], until = sim2.t + CALL;
-      c.mount = id;
-      p2.auto = false;
-      p2.next = null;
-      p2.cast = { id: "whistle", a: {}, x: p2.x, z: p2.z, until, next: until, every: CALL, run: () => mountUp(sim2, p2, id) };
-      sim2.near(p2, { t: "castbar", id: p2.id, ability: [`Calling ${k.name[0]}`, `\u0412\u0438\u043A\u0430\u0448: ${k.name[1]}`], mount: id, dur: CALL }, 60);
-    },
-    buymount(sim2, p2, { id }) {
-      if (!has(MOUNTS, id) || p2.c.mounts.includes(id)) return;
-      const { c } = p2, k = MOUNTS[id], who2 = NPCS.find((n) => n.id === STABLE), price2 = cut(c, STABLE, k.price), [en, bg] = coinText(price2);
-      if (dist(p2, who2) > who2.range + 1) return sim2.note(p2, [`Talk to ${who2.name[0]} in the village`, `\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 ${who2.name[1]} \u0432 \u0441\u0435\u043B\u043E\u0442\u043E`]);
-      if (c.lvl < k.lvl) return sim2.note(p2, [`Requires level ${k.lvl}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${k.lvl}`]);
-      if (c.coin < price2) return sim2.note(p2, [`You need ${en}`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${bg}`]);
-      c.coin -= price2;
-      c.mounts.push(id);
-      c.mount = id;
-      sim2.note(p2, [`New mount: ${k.name[0]}. Press Z to ride.`, `\u041D\u043E\u0432 \u043C\u0430\u0443\u043D\u0442: ${k.name[1]}. \u041D\u0430\u0442\u0438\u0441\u043D\u0438 Z, \u0437\u0430 \u0434\u0430 \u044F\u0437\u0434\u0438\u0448.`], 0);
-      sim2.emit("used", p2, "stable", id, 1);
-      sim2.me(p2);
-    }
-  },
-  admin: {
-    "mounts \u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435"(sim2, p2) {
-      p2.c.mounts = Object.keys(MOUNTS);
-      sim2.say(p2, ["You have every mount. Choose one with U, ride with Z.", "\u0418\u043C\u0430\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435. \u0418\u0437\u0431\u0438\u0440\u0430\u0448 \u0441 U, \u044F\u0437\u0434\u0438\u0448 \u0441\u044A\u0441 Z."]);
-    }
-  }
-};
-
 // src/sim/feats.js
 function check(sim2, p2) {
   const { c } = p2, list3 = FEATS.filter((f) => !c.feats.includes(f.id) && featAt(c, f) >= f.n);
@@ -14839,7 +14921,7 @@ function show4(g2) {
     w.p.send(msg);
   }
 }
-function drop2(sim2, g2, w, text2) {
+function drop3(sim2, g2, w, text2) {
   g2.who.splice(g2.who.indexOf(w), 1);
   if (w.p) {
     w.p.party = null;
@@ -14909,6 +14991,14 @@ var party = {
       q.send({ t: "partyask", id: p2.id, name: p2.c.name, dur: PARTY.ask });
       sim2.note(p2, [`You invited ${q.c.name} to your group`, `\u041F\u043E\u043A\u0430\u043D\u0438 ${q.c.name} \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`], 0);
     },
+    // знак по картата: ping { x, z } слага, без тях маха; получават го той и групата му: ping { id, name, cls, x, z, dur }
+    ping(sim2, p2, { x, z }) {
+      if (sim2.t < (p2.pingT ?? 0)) return;
+      p2.pingT = sim2.t + 0.5;
+      const on = Number.isFinite(x) && Number.isFinite(z) && x > X0 && x < X1 && z > Z0 && z < Z1;
+      const msg = { t: "ping", id: p2.id, name: p2.c.name, cls: p2.c.cls, ...on && { x: Math.round(x), z: Math.round(z), dur: PARTY.ping } };
+      for (const q of p2.party ? here(p2.party) : [p2]) q.send(msg);
+    },
     partyno(sim2, p2, { id }) {
       if (!p2.invite || p2.invite.id !== id) return;
       p2.invite = null;
@@ -14916,13 +15006,13 @@ var party = {
       if (q) sim2.note(q, [`${p2.c.name} declined to join`, `${p2.c.name} \u043E\u0442\u043A\u0430\u0437\u0430 \u0434\u0430 \u0432\u043B\u0435\u0437\u0435 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
     },
     partyleave(sim2, p2) {
-      if (p2.party) drop2(sim2, p2.party, p2.party.who.find((w) => w.p === p2), [`${p2.c.name} left the group`, `${p2.c.name} \u0438\u0437\u043B\u0435\u0437\u0435 \u043E\u0442 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
+      if (p2.party) drop3(sim2, p2.party, p2.party.who.find((w) => w.p === p2), [`${p2.c.name} left the group`, `${p2.c.name} \u0438\u0437\u043B\u0435\u0437\u0435 \u043E\u0442 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
     },
     partykick(sim2, p2, { name }) {
       const g2 = p2.party, w = g2?.who.find((w2) => w2.name === name);
       if (!w || w.p === p2 || g2.lead !== p2.c.name) return;
       const q = w.p;
-      drop2(sim2, g2, w, [`${w.name} was removed from the group`, `${w.name} \u0435 \u043C\u0430\u0445\u043D\u0430\u0442 \u043E\u0442 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
+      drop3(sim2, g2, w, [`${w.name} was removed from the group`, `${w.name} \u0435 \u043C\u0430\u0445\u043D\u0430\u0442 \u043E\u0442 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
       if (q) sim2.note(q, ["You were removed from the group", "\u041C\u0430\u0445\u043D\u0430\u0445\u0430 \u0442\u0435 \u043E\u0442 \u0433\u0440\u0443\u043F\u0430\u0442\u0430"]);
     }
   },
@@ -14935,10 +15025,53 @@ var party = {
           w.p = null;
           w.until = sim2.t + PARTY.away;
         }
-        if (!w.p && sim2.t > w.until && sim2.parties.has(g2)) drop2(sim2, g2, w, [`${w.name} left the group`, `${w.name} \u0438\u0437\u043B\u0435\u0437\u0435 \u043E\u0442 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
+        if (!w.p && sim2.t > w.until && sim2.parties.has(g2)) drop3(sim2, g2, w, [`${w.name} left the group`, `${w.name} \u0438\u0437\u043B\u0435\u0437\u0435 \u043E\u0442 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
       }
       if (sim2.parties.has(g2)) show4(g2);
     }
+  }
+};
+
+// src/sim/friends.js
+var find3 = (sim2, name) => [...sim2.players.values()].find((q) => q.c.name.toLowerCase() === name.toLowerCase());
+var placeOf = (p2) => (townAt(p2.x, p2.z) ?? indoors(p2.x, p2.z) ?? ZONES[biome(p2.x, p2.z)]).name;
+function show5(sim2, p2) {
+  const on = new Map([...sim2.players.values()].map((q) => [q.c.name, q]));
+  const who2 = (p2.c.friends ?? []).map((f) => {
+    const q = on.get(f.name);
+    if (q) f.lvl = q.c.lvl;
+    return { ...f, id: q?.id ?? null, ...q && { place: placeOf(q), party: q.party ? q.party === p2.party ? 1 : 2 : 0 } };
+  });
+  const s4 = JSON.stringify(who2);
+  if (p2.friendsSent === s4) return;
+  p2.friendsSent = s4;
+  p2.send({ t: "friends", who: who2 });
+}
+var friendList = {
+  name: "friendList",
+  on: {
+    friend(sim2, p2, { name, off }) {
+      if (typeof name !== "string" || !(name = name.trim())) return;
+      const l = p2.c.friends ??= [], i = l.findIndex((f) => f.name.toLowerCase() === name.toLowerCase());
+      if (off) {
+        if (i >= 0) l.splice(i, 1);
+        return show5(sim2, p2);
+      }
+      const q = find3(sim2, name);
+      if (i >= 0) return sim2.note(p2, [`${l[i].name} is already your friend`, `${l[i].name} \u0432\u0435\u0447\u0435 \u0435 \u0432 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0442\u0438`]);
+      if (!q) return sim2.note(p2, [`${name.slice(0, 20)} is not online`, `${name.slice(0, 20)} \u043D\u0435 \u0435 \u0432 \u0438\u0433\u0440\u0430\u0442\u0430`]);
+      if (q === p2) return sim2.note(p2, ["That is you", "\u0422\u043E\u0432\u0430 \u0441\u0438 \u0442\u0438"]);
+      if (l.length >= PARTY.friends) return sim2.note(p2, ["Your friends list is full", "\u0421\u043F\u0438\u0441\u044A\u043A\u044A\u0442 \u0441 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0435 \u043F\u044A\u043B\u0435\u043D"]);
+      l.push({ name: q.c.name, cls: q.c.cls, lvl: q.c.lvl });
+      sim2.note(p2, [`${q.c.name} is now in your friends list`, `${q.c.name} \u0435 \u0432 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0442\u0438`], 0);
+      sim2.note(q, [`${p2.c.name} added you as a friend`, `${p2.c.name} \u0442\u0435 \u0434\u043E\u0431\u0430\u0432\u0438 \u0432 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438`], 0);
+      show5(sim2, p2);
+    }
+  },
+  tick(sim2) {
+    if (sim2.t < (sim2.friendT ?? 0)) return;
+    sim2.friendT = sim2.t + 1;
+    for (const p2 of sim2.players.values()) show5(sim2, p2);
   }
 };
 
@@ -15024,9 +15157,9 @@ function pick2(sim2) {
   let r = sim2.rnd() * list3.reduce((a2, [, w]) => a2 + w, 0);
   return list3.find(([, w]) => (r -= w) < 0)[0];
 }
-function start2(sim2, kind3, now = false) {
+function start3(sim2, kind3, now = false) {
   if (sim2.ev) finish5(sim2);
-  const E2 = EVENTS[kind3], t = sim2.t, live = people(sim2).filter((p3) => !p3.dead && !indoors2(p3)), p2 = live[Math.floor(sim2.rnd() * live.length)];
+  const E2 = EVENTS[kind3], t = sim2.t, live2 = people(sim2).filter((p3) => !p3.dead && !indoors2(p3)), p2 = live2[Math.floor(sim2.rnd() * live2.length)];
   if (!p2) return false;
   const from = t + (now ? 0 : E2.warn), ev = { id: sim2.nextId++, kind: kind3, name: E2.name, at: t, from, until: from + E2.dur, spots: [], n: 0, need: 0, by: /* @__PURE__ */ new Map(), mobs: [] };
   if (kind3 === "storm") {
@@ -15142,7 +15275,7 @@ function calendar(sim2) {
   }
   if (seen3 && t >= e.from && ev?.kind !== e.kind && sim2.eclipsed !== e.from) {
     sim2.eclipsed = e.from;
-    if (start2(sim2, e.kind, true)) sim2.ev.until = e.until;
+    if (start3(sim2, e.kind, true)) sim2.ev.until = e.until;
     return;
   }
   if (seen3 && e.from - t < DAY_LEN && e.from > t && sim2.foretold !== e.from) {
@@ -15151,7 +15284,7 @@ function calendar(sim2) {
   }
   if (!ev && t >= sim2.evAt && sim2.players.size && e.from - t > 560) {
     sim2.evAt = t + 60;
-    start2(sim2, pick2(sim2));
+    start3(sim2, pick2(sim2));
     return;
   }
   if (ev && !ev.on && t >= ev.from) {
@@ -15464,7 +15597,7 @@ for (const [en, bg, kind3] of [["storm", "\u0431\u0443\u0440\u044F", "storm"], [
   events.admin[`${en} ${bg}`] = (sim2, p2) => {
     if (kind3 === "solar") sim2.sky(0.5);
     if (kind3 === "lunar") sim2.sky(0.93);
-    if (!start2(sim2, kind3)) return;
+    if (!start3(sim2, kind3)) return;
     const ev = sim2.ev, k = Math.max(0, ev.from - sim2.t - 10);
     ev.from -= k;
     ev.until -= k;
@@ -16156,11 +16289,11 @@ var goods = (to, l) => {
   if (l.item) to.items.push(l.item);
   else to.mats[l.mat] = (to.mats[l.mat] ?? 0) + l.n;
 };
-var show5 = (sim2, p2) => p2.send({ t: "market", list: sim2.market.list, post: sim2.market.post.get(p2.c.name) ?? NOTHING });
+var show6 = (sim2, p2) => p2.send({ t: "market", list: sim2.market.list, post: sim2.market.post.get(p2.c.name) ?? NOTHING });
 var showAll = (sim2) => {
-  for (const p2 of sim2.players.values()) if (atKeeper(p2)) show5(sim2, p2);
+  for (const p2 of sim2.players.values()) if (atKeeper(p2)) show6(sim2, p2);
 };
-var find3 = (sim2, id) => sim2.market.list.findIndex((l) => l.id === id);
+var find4 = (sim2, id) => sim2.market.list.findIndex((l) => l.id === id);
 var named2 = (sim2, name) => [...sim2.players.values()].find((p2) => p2.c.name === name);
 var market = {
   name: "market",
@@ -16189,7 +16322,7 @@ var market = {
   },
   on: {
     market(sim2, p2) {
-      if (atKeeper(p2)) show5(sim2, p2);
+      if (atKeeper(p2)) show6(sim2, p2);
     },
     msell(sim2, p2, m3) {
       const { c } = p2, { list: list3 } = sim2.market;
@@ -16211,11 +16344,11 @@ var market = {
       showAll(sim2);
     },
     mbuy(sim2, p2, m3) {
-      const { c } = p2, i = find3(sim2, m3.id), l = sim2.market.list[i];
+      const { c } = p2, i = find4(sim2, m3.id), l = sim2.market.list[i];
       if (!keeperNear(sim2, p2)) return;
       if (!l) {
         sim2.note(p2, ["Someone was faster", "\u041D\u044F\u043A\u043E\u0439 \u0442\u0435 \u0438\u0437\u043F\u0440\u0435\u0432\u0430\u0440\u0438"]);
-        return show5(sim2, p2);
+        return show6(sim2, p2);
       }
       if (l.by === c.name) return;
       if (c.coin < l.price) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
@@ -16231,7 +16364,7 @@ var market = {
       showAll(sim2);
     },
     mback(sim2, p2, m3) {
-      const i = find3(sim2, m3.id), l = sim2.market.list[i];
+      const i = find4(sim2, m3.id), l = sim2.market.list[i];
       if (l?.by !== p2.c.name || !keeperNear(sim2, p2)) return;
       sim2.market.list.splice(i, 1);
       goods(postOf(sim2, l.by), l);
@@ -16252,7 +16385,7 @@ var market = {
       if (b.items.length) sim2.note(p2, ["Your bag is full, the rest will wait", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430, \u043E\u0441\u0442\u0430\u043D\u0430\u043B\u043E\u0442\u043E \u0449\u0435 \u0442\u0435 \u0447\u0430\u043A\u0430"]);
       else sim2.market.post.delete(c.name);
       sim2.me(p2);
-      show5(sim2, p2);
+      show6(sim2, p2);
     }
   }
 };
@@ -17040,7 +17173,7 @@ function spot4(p2) {
     if (terrainY(x, z) < -0.6) return { x, z };
   }
 }
-var placeOf = (p2) => FISH_SPOTS.find((s4) => Math.hypot(s4.x - p2.x, s4.z - p2.z) < s4.r);
+var placeOf2 = (p2) => FISH_SPOTS.find((s4) => Math.hypot(s4.x - p2.x, s4.z - p2.z) < s4.r);
 function sunk(sim2, p2, at3) {
   const lvl = Math.min(p2.c.lvl + 2, ZONES[at3.zone].lvl[1]), rnd = () => sim2.rnd(), [a2, b] = FISH_LUCK.coin;
   dropLoot(sim2, p2, p2.x, p2.z, { coin: Math.round(lvl * (a2 + rnd() * (b - a2))) });
@@ -17058,7 +17191,7 @@ var fishing = {
     if (p2.fish) return;
     const o = p2.y > -0.8 && !p2.cast && spot4(p2);
     if (!o) return sim2.note(p2, ["Stand on the shore", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u043D\u0430 \u0431\u0440\u0435\u0433\u0430"]);
-    const [min, max] = FISHING.wait, luck = profOf(p2.c, "fishing").l / PROF_MAX, s4 = placeOf(p2), good = s4 && profOf(p2.c, "fishing").l >= s4.lvl;
+    const [min, max] = FISHING.wait, luck = profOf(p2.c, "fishing").l / PROF_MAX, s4 = placeOf2(p2), good = s4 && profOf(p2.c, "fishing").l >= s4.lvl;
     if (s4 && !good) sim2.note(p2, [`The special fish here needs Fishing ${s4.lvl}`, `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0430\u0442\u0430 \u0440\u0438\u0431\u0430 \u0442\u0443\u043A \u0438\u0441\u043A\u0430 \u0420\u0438\u0431\u043E\u043B\u043E\u0432 ${s4.lvl}`]);
     p2.auto = false;
     p2.fish = { x: p2.x, z: p2.z, bite: sim2.t + (min + sim2.rnd() * (max - min)) * (1 - FISH_LUCK.wait * luck), late: FISHING.window + FISH_LUCK.window * luck, on: 0, at: good ? s4 : null };
@@ -17095,73 +17228,6 @@ var fishing = {
   }
 };
 
-// src/data/gestures.js
-var GESTURES = {
-  wave: { name: ["Wave", "\u041F\u043E\u043C\u0430\u0445\u0430\u0439"], icon: "hand", cmd: ["wave", "\u043F\u043E\u043C\u0430\u0445\u0430\u0439"], say: ["waves.", "\u043C\u0430\u0445\u0430 \u0441 \u0440\u044A\u043A\u0430."], to: ["waves at", "\u043C\u0430\u0445\u0430 \u043D\u0430"], dur: 2.6, walk: 1 },
-  bow: { name: ["Bow", "\u041F\u043E\u043A\u043B\u043E\u043D"], icon: "person", cmd: ["bow", "\u043F\u043E\u043A\u043B\u043E\u043D"], say: ["bows.", "\u0441\u0435 \u043F\u043E\u043A\u043B\u0430\u043D\u044F."], to: ["bows to", "\u0441\u0435 \u043F\u043E\u043A\u043B\u0430\u043D\u044F \u043D\u0430"], dur: 2.5 },
-  salute: { name: ["Salute", "\u041F\u043E\u0437\u0434\u0440\u0430\u0432"], icon: "mailed-fist", cmd: ["salute", "\u043F\u043E\u0437\u0434\u0440\u0430\u0432"], say: ["salutes with a fist to the chest.", "\u043F\u043E\u0437\u0434\u0440\u0430\u0432\u044F\u0432\u0430 \u0441 \u044E\u043C\u0440\u0443\u043A \u043D\u0430 \u0433\u044A\u0440\u0434\u0438\u0442\u0435."], to: ["salutes", "\u043F\u043E\u0437\u0434\u0440\u0430\u0432\u044F\u0432\u0430"], dur: 2, walk: 1 },
-  yes: { name: ["Yes", "\u0414\u0430"], icon: "thumb-up", cmd: ["yes", "\u0434\u0430"], say: ["nods.", "\u043A\u0438\u043C\u0432\u0430."], to: ["nods at", "\u043A\u0438\u043C\u0432\u0430 \u043D\u0430"], dur: 1.6, walk: 1 },
-  no: { name: ["No", "\u041D\u0435"], icon: "thumb-down", cmd: ["no", "\u043D\u0435"], say: ["shakes their head.", "\u043A\u043B\u0430\u0442\u0438 \u0433\u043B\u0430\u0432\u0430."], to: ["says no to", "\u043A\u0430\u0437\u0432\u0430 \u201E\u043D\u0435\u201C \u043D\u0430"], dur: 1.8, walk: 1 },
-  point: { name: ["Point", "\u041F\u043E\u0441\u043E\u0447\u0438"], icon: "pointing", cmd: ["point", "\u043F\u043E\u0441\u043E\u0447\u0438"], say: ["points ahead.", "\u0441\u043E\u0447\u0438 \u043D\u0430\u043F\u0440\u0435\u0434."], to: ["points at", "\u0441\u043E\u0447\u0438 \u043A\u044A\u043C"], dur: 2.2, walk: 1 },
-  shrug: { name: ["Shrug", "\u0421\u0432\u0438\u0439 \u0440\u0430\u043C\u0435\u043D\u0435"], icon: "shrug", cmd: ["shrug", "\u043D\u0435\u0437\u043D\u0430\u043C"], say: ["shrugs.", "\u0441\u0432\u0438\u0432\u0430 \u0440\u0430\u043C\u0435\u043D\u0435."], to: ["shrugs at", "\u0441\u0432\u0438\u0432\u0430 \u0440\u0430\u043C\u0435\u043D\u0435 \u043A\u044A\u043C"], dur: 1.9 },
-  clap: { name: ["Clap", "\u0420\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430\u0439"], icon: "glowing-hands", cmd: ["clap", "\u0440\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430\u0439"], say: ["claps.", "\u0440\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430."], to: ["claps for", "\u0440\u044A\u043A\u043E\u043F\u043B\u044F\u0441\u043A\u0430 \u043D\u0430"], dur: 3, walk: 1 },
-  cheer: { name: ["Cheer", "\u041B\u0438\u043A\u0443\u0432\u0430\u0439"], icon: "uprising", cmd: ["cheer", "\u043B\u0438\u043A\u0443\u0432\u0430\u0439"], say: ["cheers!", "\u043B\u0438\u043A\u0443\u0432\u0430!"], to: ["cheers for", "\u043B\u0438\u043A\u0443\u0432\u0430 \u0437\u0430"], dur: 2.8 },
-  laugh: { name: ["Laugh", "\u0421\u043C\u0435\u0439 \u0441\u0435"], icon: "imp-laugh", cmd: ["laugh", "\u0441\u043C\u044F\u0445"], say: ["laughs out loud.", "\u0441\u0435 \u0441\u043C\u0435\u0435 \u0441 \u0433\u043B\u0430\u0441."], to: ["laughs with", "\u0441\u0435 \u0441\u043C\u0435\u0435 \u0441"], dur: 3 },
-  flex: { name: ["Show Strength", "\u041F\u043E\u043A\u0430\u0436\u0438 \u043C\u0443\u0441\u043A\u0443\u043B\u0438"], icon: "biceps", cmd: ["flex", "\u043C\u0443\u0441\u043A\u0443\u043B\u0438"], say: ["shows off their strength.", "\u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u043A\u043E\u043B\u043A\u043E \u0435 \u044F\u043A."], to: ["shows off their strength to", "\u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u043C\u0443\u0441\u043A\u0443\u043B\u0438 \u043D\u0430"], dur: 3 },
-  sit: { name: ["Sit", "\u0421\u0435\u0434\u043D\u0438"], icon: "meditation", cmd: ["sit", "\u0441\u0435\u0434\u043D\u0438"], say: ["sits down.", "\u0441\u044F\u0434\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430."], to: ["sits down with", "\u0441\u044F\u0434\u0430 \u043F\u0440\u0438"] },
-  kneel: { name: ["Kneel", "\u041A\u043E\u043B\u0435\u043D\u0438\u0447\u0438"], icon: "kneeling", cmd: ["kneel", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438"], say: ["kneels.", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438."], to: ["kneels before", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438 \u043F\u0440\u0435\u0434"] },
-  horo: { name: ["Horo", "\u0425\u043E\u0440\u043E"], icon: "three-friends", cmd: ["horo", "\u0445\u043E\u0440\u043E"], say: ["dances a horo.", "\u0438\u0433\u0440\u0430\u0435 \u0445\u043E\u0440\u043E."], to: ["dances a horo with", "\u0438\u0433\u0440\u0430\u0435 \u0445\u043E\u0440\u043E \u0441"] },
-  dance: { name: ["Squat Dance", "\u041A\u043B\u0435\u043A\u043D\u0430\u043B \u0442\u0430\u043D\u0446"], icon: "musical-notes", cmd: ["dance", "\u0442\u0430\u043D\u0446"], say: ["kicks up a squat dance.", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u043A\u043B\u0435\u043A\u043D\u0430\u043B \u0438 \u0440\u0438\u0442\u0430 \u0441 \u043A\u0440\u0430\u043A\u0430."], to: ["dances for", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u0437\u0430"] }
-};
-var GESTURE_IDS = Object.keys(GESTURES);
-
-// src/sim/gestures.js
-var WAIT = 0.8;
-var HEAR = 30;
-var BY_CMD = Object.fromEntries(GESTURE_IDS.flatMap((id) => GESTURES[id].cmd.map((c) => [c, id])));
-var stop = (p2) => {
-  p2.gest = null;
-};
-var drop3 = (p2, m3) => {
-  if (p2.gest && (handsOn(m3) || m3.t === "ride")) stop(p2);
-};
-function gestureCmd(sim2, p2, text2) {
-  const id = BY_CMD[text2.slice(1).trim().toLowerCase()];
-  if (id) start3(sim2, p2, id);
-  return !!id;
-}
-function start3(sim2, p2, id) {
-  const g2 = GESTURES[id];
-  if (p2.dead) return;
-  if (p2.gest?.id === id && !g2.dur) return stop(p2);
-  if (sim2.t < (p2.gestT ?? 0)) return;
-  if (p2.y < sim2.map.level(p2.x, p2.z) - 0.8) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
-  if (p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["Not in this form", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432 \u0442\u043E\u0437\u0438 \u043E\u0431\u043B\u0438\u043A"]);
-  if (p2.held || p2.cast) return;
-  if (!g2.walk) dismount(sim2, p2);
-  p2.gestT = sim2.t + WAIT;
-  p2.gestN = (p2.gestN ?? 0) % 999 + 1;
-  p2.gest = { id, code: p2.gestN * 32 + GESTURE_IDS.indexOf(id) + 1, x: p2.x, z: p2.z, until: g2.dur ? sim2.t + g2.dur : Infinity };
-  const at3 = sim2.players.get(p2.target), on = at3 && at3 !== p2 && dist(at3, p2) < HEAR;
-  sim2.near(p2, { t: "chat", text: both2((i) => `${p2.c.name} ${on ? `${g2.to[i]} ${at3.c.name}.` : g2.say[i]}`) }, HEAR);
-}
-var gestures = {
-  name: "gestures",
-  on: { gesture(sim2, p2, { id }) {
-    if (has(GESTURES, id)) start3(sim2, p2, id);
-  } },
-  struck(sim2, p2) {
-    if (p2.gest && !GESTURES[p2.gest.id].walk) stop(p2);
-  },
-  tick(sim2) {
-    for (const p2 of sim2.players.values()) {
-      const g2 = p2.gest;
-      if (!g2) continue;
-      if (sim2.t > g2.until || p2.dead || p2.auto || p2.held || p2.form || p2.d.form || p2.d.hex || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 || !GESTURES[g2.id].walk && Math.hypot(p2.x - g2.x, p2.z - g2.z) > 0.3) stop(p2);
-    }
-  }
-};
-
 // src/sim/sim.js
 var VIEW = 95;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
@@ -17170,7 +17236,7 @@ var shownIn = (c, list3) => {
   const all2 = [...c.bag, ...Object.values(c.eq), ...c.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c.inv, x) && c.inv[x] > 0 ? { mat: x } : null : structuredClone(all2.find((i) => i && i.u === x) ?? null));
   return out2.includes(null) ? null : out2;
 };
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, feats];
+var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -17352,7 +17418,7 @@ var Sim = class {
     if (m3.t === "mv") this.move(p2, m3);
     else if (typeof m3.t === "string") {
       onFoot(this, p2, m3);
-      drop3(p2, m3);
+      drop(p2, m3);
       ON2[m3.t]?.(this, p2, m3);
     }
   }
@@ -17447,18 +17513,18 @@ var Sim = class {
         fresh2.push(desc());
       }
     };
-    const now = this.t, live = /* @__PURE__ */ new Set();
+    const now = this.t, live2 = /* @__PURE__ */ new Set();
     for (const q of this.players.values()) if (dist(q, p2) < VIEW) {
       see(q, () => ({ id: q.id, name: q.c.name, cls: q.c.cls, lvl: q.c.lvl, ...lookOf(q.c, q.close), light: lightOf(q.c), ...q.c.title && { role: titleOf(q.c) }, ...q.form && { form: q.form }, ...Object.fromEntries(SHOW.filter((k) => q.d[k]).map((k) => [k, q.d[k]])) }));
-      live.add(q.id);
+      live2.add(q.id);
       e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag, ...q.gest ? [q.gest.code] : []]);
     }
     for (const m3 of this.mobs.values()) if (dist(m3, p2) < VIEW && !(m3.dead && now > m3.gone)) {
       see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
-      live.add(m3.id);
+      live2.add(m3.id);
       e.push([m3.id, r2(m3.x), r2(m3.y), r2(m3.z), r2(m3.yaw), m3.hp, m3.maxHp, m3.dead ? 9 : m3.mv ?? 0, m3.flag, ...m3.aim && !m3.dead ? [m3.aim] : []]);
     }
-    for (const id of p2.seen.keys()) if (!live.has(id)) p2.seen.delete(id);
+    for (const id of p2.seen.keys()) if (!live2.has(id)) p2.seen.delete(id);
     if (fresh2.length) p2.send({ t: "desc", list: fresh2 });
     const foe = this.mobs.get(p2.target) ?? this.players.get(p2.target);
     p2.send({ t: "s", time: r2(now), res: Math.round(p2.res), sta: Math.round(p2.sta), target: p2.target, auto: p2.auto, e, ...p2.air < p2.airMax && { air: [r2(p2.air), p2.airMax] }, ...foe?.buffs.size && { tbuffs: [...foe.buffs.values()].map(shown) } });
@@ -17657,7 +17723,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "49954aa897") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "d3057ac2aa") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
@@ -17700,6 +17766,22 @@ New Land \u0440\u0430\u0431\u043E\u0442\u0438.
     console.error("\u041B\u0438\u043D\u043A\u044A\u0442 \u043D\u0435 \u043C\u043E\u0436\u0430 \u0434\u0430 \u0441\u0435 \u043D\u0430\u043F\u0440\u0430\u0432\u0438:", e.message, "\n\u041F\u0440\u043E\u0432\u0435\u0440\u0438 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0430 \u0438 \u043F\u0443\u0441\u043D\u0438 \u0444\u0430\u0439\u043B\u0430 \u043F\u0430\u043A.");
   });
 });
+async function live(host, gone) {
+  let r;
+  const end4 = Date.now() + 12e4;
+  while (!gone() && Date.now() < end4) {
+    try {
+      if (!r) {
+        const [ns] = await dns.resolveNs("trycloudflare.com"), q = new dns.Resolver({ timeout: 3e3, tries: 1 });
+        q.setServers(await dns.resolve4(ns));
+        r = q;
+      }
+      if ((await r.resolve4(host)).length) return;
+    } catch {
+    }
+    await new Promise((ok) => setTimeout(ok, 2e3));
+  }
+}
 async function invite() {
   const win = process.platform === "win32", local = path2.join(DATA, win ? "cloudflared.exe" : "cloudflared");
   if (win && !fs.existsSync(local)) {
@@ -17743,22 +17825,28 @@ async function invite() {
   });
   if (!t.pid) return;
   t.unref();
-  const look = setInterval(() => {
+  let gone = false;
+  const look = setInterval(async () => {
     const url = /https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/.exec(fs.readFileSync(log, "utf8"))?.[0];
     if (!url) return;
     clearInterval(look);
     if (KEY) fs.writeFileSync(note, JSON.stringify({ pid: t.pid, url, port: PORT }));
+    await live(new URL(url).hostname, () => gone);
+    if (gone) return;
     tell5({ t: "link", url });
     console.log(`
   \u041B\u0418\u041D\u041A \u0417\u0410 \u041F\u0420\u0418\u042F\u0422\u0415\u041B\u0418\u0422\u0415:  ${url}
 
-\u041F\u0440\u0430\u0442\u0438 \u0438\u043C \u0433\u043E${win ? " (\u0432\u0435\u0447\u0435 \u0435 \u043A\u043E\u043F\u0438\u0440\u0430\u043D, \u0441\u0430\u043C\u043E \u0433\u043E \u043F\u043E\u0441\u0442\u0430\u0432\u0438)" : ""}. \u041E\u0442\u0432\u0430\u0440\u044F \u0441\u0435 \u0432 \u0431\u0440\u0430\u0443\u0437\u044A\u0440\u0430 \u0441\u043B\u0435\u0434 \u043D\u044F\u043A\u043E\u043B\u043A\u043E \u0441\u0435\u043A\u0443\u043D\u0434\u0438.
+\u041F\u0440\u0430\u0442\u0438 \u0438\u043C \u0433\u043E${win ? " (\u0432\u0435\u0447\u0435 \u0435 \u043A\u043E\u043F\u0438\u0440\u0430\u043D, \u0441\u0430\u043C\u043E \u0433\u043E \u043F\u043E\u0441\u0442\u0430\u0432\u0438)" : ""}. \u041E\u0442\u0432\u0430\u0440\u044F \u0441\u0435 \u0432 \u0431\u0440\u0430\u0443\u0437\u044A\u0440\u0430.
 \u041F\u0440\u0438 \u0432\u0441\u044F\u043A\u043E \u043F\u0443\u0441\u043A\u0430\u043D\u0435 \u043B\u0438\u043D\u043A\u044A\u0442 \u0435 \u043D\u043E\u0432.
 `);
     if (win) spawn2("clip", { stdio: ["pipe", "ignore", "ignore"], windowsHide: true }).on("error", () => {
     }).stdin.end(url);
   }, 300);
-  guard2(t.pid, () => clearInterval(look));
+  guard2(t.pid, () => {
+    gone = true;
+    clearInterval(look);
+  });
   function guard2(pid, end4) {
     const off = () => {
       if (!keep) {
