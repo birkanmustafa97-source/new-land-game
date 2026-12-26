@@ -12205,6 +12205,7 @@ var curses = {
 // src/data/party.js
 var PARTY = { friends: 50, notes: 40, noteLen: 28, ping: 90, buffs: 7, max: 5, ask: 30, away: 300 };
 var SHARE = { q: 1, sec: 45, range: 70 };
+var NOTE_COLORS = ["#7dffc4", "#ff5a4a", "#ffd24a", "#5ab4ff", "#d08aff", "#ffffff"];
 
 // src/sim/share.js
 var SHARED = "*";
@@ -15878,18 +15879,18 @@ var party = {
       q.send({ t: "partyask", id: p2.id, name: p2.c.name, dur: PARTY.ask });
       sim2.note(p2, [`You invited ${q.c.name} to your group`, `\u041F\u043E\u043A\u0430\u043D\u0438 ${q.c.name} \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`], 0);
     },
-    // свои бележки по картата (c.marks, само за него): mapnote { x, z, text } слага, { i, text } преименува, { i } маха
-    mapnote(sim2, p2, { i, x, z, text: text2 }) {
-      const l = p2.c.marks ??= [], s4 = (typeof text2 === "string" ? text2 : "").replace(/\s+/g, " ").trim().slice(0, PARTY.noteLen);
+    // свои бележки по картата (c.marks, само за него): mapnote { x, z, text, c } слага, { i, text, c } променя, { i } маха; c: кой цвят, с него текстът може и да липсва
+    mapnote(sim2, p2, { i, x, z, text: text2, c }) {
+      const l = p2.c.marks ??= [], s4 = (typeof text2 === "string" ? text2 : "").replace(/\s+/g, " ").trim().slice(0, PARTY.noteLen), hue = Number.isInteger(c) && c >= 0 && c < NOTE_COLORS.length ? { c } : null;
       if (i !== void 0) {
         if (!Number.isInteger(i) || !l[i]) return;
-        if (s4) l[i].text = s4;
+        if (s4 || hue) Object.assign(l[i], { text: s4 }, hue);
         else l.splice(i, 1);
         return sim2.me(p2);
       }
-      if (!s4 || !(Number.isFinite(x) && Number.isFinite(z) && x > X0 && x < X1 && z > Z0 && z < Z1)) return;
+      if (!s4 && !hue || !(Number.isFinite(x) && Number.isFinite(z) && x > X0 && x < X1 && z > Z0 && z < Z1)) return;
       if (l.length >= PARTY.notes) return sim2.note(p2, ["Too many notes on the map. Remove one first.", "\u0422\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u0431\u0435\u043B\u0435\u0436\u043A\u0438 \u043F\u043E \u043A\u0430\u0440\u0442\u0430\u0442\u0430. \u041C\u0430\u0445\u043D\u0438 \u043D\u044F\u043A\u043E\u044F."]);
-      l.push({ x: Math.round(x), z: Math.round(z), text: s4 });
+      l.push({ x: Math.round(x), z: Math.round(z), text: s4, ...hue });
       sim2.me(p2);
     },
     // знак по картата: ping { x, z } слага, без тях маха; получават го той и групата му: ping { id, name, cls, x, z, dur }
@@ -18629,7 +18630,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "d666be49a5") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "a33a8928ba") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
