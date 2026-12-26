@@ -3935,6 +3935,7 @@ var CLASSES = {
   },
   mage: {
     name: ["Rune Mage", "\u0420\u0443\u043D\u0435\u043D \u043C\u0430\u0433"],
+    mana: 1,
     res: ["Mana", "\u041C\u0430\u043D\u0430"],
     color: "#6aaef5",
     hp: 100,
@@ -3980,6 +3981,7 @@ var CLASSES = {
   },
   shaman: {
     name: ["Shaman", "\u0428\u0430\u043C\u0430\u043D"],
+    mana: 1,
     res: ["Mana", "\u041C\u0430\u043D\u0430"],
     color: "#45d0c4",
     hp: 112,
@@ -4001,9 +4003,10 @@ var CLASSES = {
     bar: ["crushing_blow", "healing_waters", "shockwave", "flame_totem"]
   },
   druid: {
-    // sap: сокът расте толкова пъти по-бързо, докато стои, и още толкова до дърво наблизо (до r метра)
+    // sap: маната расте толкова пъти по-бързо, докато стои, и още толкова до дърво наблизо (до r метра)
     name: ["Oakspeaker", "\u0414\u044A\u0431\u043E\u0441\u043B\u043E\u0432"],
-    res: ["Sap", "\u0421\u043E\u043A"],
+    mana: 1,
+    res: ["Mana", "\u041C\u0430\u043D\u0430"],
     color: "#c98be8",
     hp: 106,
     hpLvl: 18,
@@ -4019,7 +4022,7 @@ var CLASSES = {
     attr: { str: [4, 0.4], agi: [6, 0.6], int: [12, 1.4], vit: [9, 0.9] },
     dodge: 0.03,
     block: 0.03,
-    desc: ["Speaks with trees. Sap rises while standing still, faster beside a tree. Seeds heal when they bloom and prick when they grow wild.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0434\u044A\u0440\u0432\u0435\u0442\u0430\u0442\u0430. \u0421\u043E\u043A\u044A\u0442 \u043C\u0443 \u0440\u0430\u0441\u0442\u0435, \u0434\u043E\u043A\u0430\u0442\u043E \u0441\u0442\u043E\u0438, \u0430 \u0434\u043E \u0434\u044A\u0440\u0432\u043E \u043F\u043E-\u0431\u044A\u0440\u0437\u043E. \u0421\u0435\u043C\u0435\u043D\u0430\u0442\u0430 \u043C\u0443 \u043B\u0435\u043A\u0443\u0432\u0430\u0442, \u0449\u043E\u043C \u0440\u0430\u0437\u0446\u044A\u0444\u043D\u0430\u0442, \u0438 \u0431\u043E\u0434\u0430\u0442, \u0449\u043E\u043C \u0438\u0437\u0431\u0443\u044F\u0442."],
+    desc: ["Speaks with trees. Mana rises faster while standing still, faster beside a tree. Seeds heal when they bloom and prick when they grow wild.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0434\u044A\u0440\u0432\u0435\u0442\u0430\u0442\u0430. \u041C\u0430\u043D\u0430\u0442\u0430 \u043C\u0443 \u0440\u0430\u0441\u0442\u0435 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E, \u0434\u043E\u043A\u0430\u0442\u043E \u0441\u0442\u043E\u0438, \u0430 \u0434\u043E \u0434\u044A\u0440\u0432\u043E \u043E\u0449\u0435 \u043F\u043E\u0432\u0435\u0447\u0435. \u0421\u0435\u043C\u0435\u043D\u0430\u0442\u0430 \u043C\u0443 \u043B\u0435\u043A\u0443\u0432\u0430\u0442, \u0449\u043E\u043C \u0440\u0430\u0437\u0446\u044A\u0444\u043D\u0430\u0442, \u0438 \u0431\u043E\u0434\u0430\u0442, \u0449\u043E\u043C \u0438\u0437\u0431\u0443\u044F\u0442."],
     weapons: ["livestaff", "mace"],
     spells: ["healing_sap", "plant_seed", "mossbed", "root_walk", "old_oak", "walking_saplings", "whole_forest"],
     bar: ["thorn_shot", "healing_sap", "plant_seed", "grasping_roots"]
@@ -4066,6 +4069,8 @@ var WEAPONS = {
   // с голи ръце
 };
 var early = (v, l) => v + (1 - v) * Math.min(1, (l - 1) / (RULES.early.to - 1));
+var MANA = { base: 120, int: 2, regen: 6e-3, rest: 2.5 };
+var TOTEM = { int: 5e-3, max: 1.4 };
 var ATTR = { str: { dmg: 6e-3 }, agi: { dmg: 4e-3, crit: 1e-3, dodge: 5e-4 }, int: { spell: 7e-3 }, vit: { hp: 8e-3 } };
 var RULES = {
   near: [3, 5],
@@ -4212,6 +4217,7 @@ __export(items_exports, {
   coinText: () => coinText,
   gradeLvl: () => gradeLvl,
   gradeOf: () => gradeOf,
+  isTrash: () => isTrash,
   modest: () => modest,
   oldSlots: () => oldSlots,
   priceOf: () => priceOf,
@@ -5678,6 +5684,7 @@ function priceOf(thing) {
   return Math.max(BASES[thing.b]?.price ?? Math.round((2 + thing.l * 1.5) * GEAR_QUALITY[thing.q]) * 4, thing.worth ?? 0);
 }
 var sellPrice = (it) => Math.max(1, Math.floor(priceOf(it) * SELL_SHARE));
+var isTrash = (it) => !!it && !it.q && !it.e && !it.r && !it.g?.length && !!BASES[it.b] && BASES[it.b].slot !== "bag" && !["torch", "lantern"].includes(BASES[it.b].kind);
 var RICH = 1e9;
 var BUYBACK = 8;
 var she = (color, main, second) => ({ f: 1, pal: { 6: color, 0: main, 1: second } });
@@ -5934,7 +5941,7 @@ var NPCS = [
     { armor: 2, weapon: 3, pal: { 6: "#8a9a6a" } },
     ["When the dead rose, everyone ran. I sat down under the oak to think it over. By the time I had decided, spring had come and the oak had an opinion.", "\u041A\u043E\u0433\u0430\u0442\u043E \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0441\u0442\u0430\u043D\u0430\u0445\u0430, \u0432\u0441\u0438\u0447\u043A\u0438 \u0445\u0443\u043A\u043D\u0430\u0445\u0430. \u0410\u0437 \u0441\u0435\u0434\u043D\u0430\u0445 \u043F\u043E\u0434 \u0434\u044A\u0431\u0430 \u0434\u0430 \u0433\u043E \u043E\u0431\u043C\u0438\u0441\u043B\u044F. \u0414\u043E\u043A\u0430\u0442\u043E \u0440\u0435\u0448\u0430, \u0434\u043E\u0439\u0434\u0435 \u043F\u0440\u043E\u043B\u0435\u0442, \u0430 \u0434\u044A\u0431\u044A\u0442 \u0432\u0435\u0447\u0435 \u0438\u043C\u0430\u0448\u0435 \u043C\u043D\u0435\u043D\u0438\u0435."],
     ["Hespra sang to the forest. I only listened. It turns out that nobody had ever tried that.", "\u0425\u0435\u0441\u043F\u0440\u0430 \u043F\u0435\u0435\u0448\u0435 \u043D\u0430 \u0433\u043E\u0440\u0430\u0442\u0430. \u0410\u0437 \u0441\u0430\u043C\u043E \u0441\u043B\u0443\u0448\u0430\u0445. \u041E\u043A\u0430\u0437\u0430 \u0441\u0435, \u0447\u0435 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u043E \u0435 \u043F\u0440\u043E\u0431\u0432\u0430\u043B."],
-    ["Stand still. The sap does not rise in people who run.", "\u041F\u043E\u0441\u0442\u043E\u0439 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u0421\u043E\u043A\u044A\u0442 \u043D\u0435 \u0440\u0430\u0441\u0442\u0435 \u0443 \u0445\u043E\u0440\u0430, \u043A\u043E\u0438\u0442\u043E \u0442\u0438\u0447\u0430\u0442."]
+    ["Stand still. Mana does not rise in people who run.", "\u041F\u043E\u0441\u0442\u043E\u0439 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u041C\u0430\u043D\u0430\u0442\u0430 \u043D\u0435 \u0440\u0430\u0441\u0442\u0435 \u0443 \u0445\u043E\u0440\u0430, \u043A\u043E\u0438\u0442\u043E \u0442\u0438\u0447\u0430\u0442."]
   ),
   trainer(
     "rogue",
@@ -7560,8 +7567,8 @@ A(
   "\u041E\u0433\u043D\u0435\u043D \u0442\u043E\u0442\u0435\u043C",
   "totem-head",
   { kind: "zone", own: 1, school: "fire", cost: 24, cd: 16, area: { r: 10, dur: 12, every: 1.5, mult: 0.6, one: 1, totem: 1 } },
-  "A totem burns a nearby enemy every {every} sec for {amult%} fire damage.",
-  "\u0422\u043E\u0442\u0435\u043C \u0433\u043E\u0440\u0438 \u0432\u0440\u0430\u0433 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u0430 \u0432\u0441\u0435\u043A\u0438 {every} \u0441\u0435\u043A \u0437\u0430 {amult%} \u0449\u0435\u0442\u0438 \u043E\u0442 \u043E\u0433\u044A\u043D."
+  "A totem burns a nearby enemy every {every} sec for {amult%} fire damage. Grows with your spell power.",
+  "\u0422\u043E\u0442\u0435\u043C \u0433\u043E\u0440\u0438 \u0432\u0440\u0430\u0433 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u0430 \u0432\u0441\u0435\u043A\u0438 {every} \u0441\u0435\u043A \u0437\u0430 {amult%} \u0449\u0435\u0442\u0438 \u043E\u0442 \u043E\u0433\u044A\u043D. \u0420\u0430\u0441\u0442\u0435 \u0441\u044A\u0441 \u0441\u0438\u043B\u0430\u0442\u0430 \u043D\u0430 \u043C\u0430\u0433\u0438\u0438\u0442\u0435 \u0442\u0438."
 );
 A(
   "stone_totem",
@@ -7569,8 +7576,8 @@ A(
   "\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0442\u043E\u0442\u0435\u043C",
   "totem",
   { kind: "zone", own: 1, cost: 20, cd: 28, area: { r: 9, dur: 14, every: 1, totem: 1, ally: { shield: [1.6, { taken: -0.25 }] } } },
-  "Allies near the totem take {shield.taken} less damage.",
-  "\u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E \u0442\u043E\u0442\u0435\u043C\u0430 \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438."
+  "Allies near the totem take {shield.taken} less damage, and even less the more intellect you have.",
+  "\u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E \u0442\u043E\u0442\u0435\u043C\u0430 \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438, \u0430 \u0441 \u043F\u043E\u0432\u0435\u0447\u0435 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u043E\u0449\u0435 \u043F\u043E-\u043C\u0430\u043B\u043A\u043E."
 );
 A(
   "call_rain",
@@ -8244,8 +8251,8 @@ A(
   "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0434\u044A\u0431",
   "oak",
   { kind: "zone", own: 1, school: "nature", cost: 32, cd: 30, area: { r: 10, dur: 15, every: 1, totem: 1, tree: 1, quiet: 1, heal: 0.014, ally: { shield: [1.6, { taken: -0.1 }] } } },
-  "An oak grows beside you for {dur} sec. Allies within {r} m take {shield.taken} less damage and regain {aheal%} health each second. Your sap rises faster next to it.",
-  "\u0414\u043E \u0442\u0435\u0431 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0431 \u0437\u0430 {dur} \u0441\u0435\u043A. \u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0414\u043E \u043D\u0435\u0433\u043E \u0441\u043E\u043A\u044A\u0442 \u0442\u0438 \u0440\u0430\u0441\u0442\u0435 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+  "An oak grows beside you for {dur} sec. Allies within {r} m take {shield.taken} less damage and regain {aheal%} health each second. Your mana rises faster next to it. Stronger with more intellect.",
+  "\u0414\u043E \u0442\u0435\u0431 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0431 \u0437\u0430 {dur} \u0441\u0435\u043A. \u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0414\u043E \u043D\u0435\u0433\u043E \u043C\u0430\u043D\u0430\u0442\u0430 \u0442\u0438 \u0440\u0430\u0441\u0442\u0435 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E. \u041F\u043E-\u0441\u0438\u043B\u0435\u043D \u0435 \u0441 \u043F\u043E\u0432\u0435\u0447\u0435 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442."
 );
 A(
   "walking_saplings",
@@ -8949,7 +8956,7 @@ var pot = (en, bg, fx, den, dbg, more) => ({ name: [en, bg], fx, desc: [den, dbg
 var POTIONS = {
   antidote_weak: pot("Minor Antidote", "\u041B\u0435\u043A \u0430\u043D\u0442\u0438\u0434\u043E\u0442", { cure: "weak" }, "Removes a mild poison.", "\u041C\u0430\u0445\u0430 \u043B\u0435\u043A\u0430 \u043E\u0442\u0440\u043E\u0432\u0430.", { in: ["chamomile", "chamomile"], skill: 1 }),
   antidote_strong: pot("Greater Antidote", "\u0421\u0438\u043B\u0435\u043D \u0430\u043D\u0442\u0438\u0434\u043E\u0442", { cure: "strong" }, "Removes a strong poison.", "\u041C\u0430\u0445\u0430 \u0441\u0438\u043B\u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430.", { in: ["dittany", "chamomile", "stjohnwort"], skill: 25 }),
-  manapot: pot("Mana Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u043C\u0430\u043D\u0430", { res: 50 }, "Restores 50 resource.", "\u0412\u0440\u044A\u0449\u0430 50 \u0440\u0435\u0441\u0443\u0440\u0441.", { in: ["thyme", "champignon"], skill: 5 }),
+  manapot: pot("Mana Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u043C\u0430\u043D\u0430", { res: 50 }, "Restores half of your mana, rage or energy.", "\u0412\u0440\u044A\u0449\u0430 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u0442\u0438 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438\u043B\u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F.", { in: ["thyme", "champignon"], skill: 5 }),
   hastepot: pot("Potion of Swiftness", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u0431\u044A\u0440\u0437\u0438\u043D\u0430", { dur: 60, s: { speed: 0.3 } }, "Move 30% faster for 1 min.", "30% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435 1 \u043C\u0438\u043D.", { in: ["thyme", "chanterelle"], skill: 10 }),
   nightpot: pot("Night Vision Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u043D\u043E\u0449\u043D\u043E \u0437\u0440\u0435\u043D\u0438\u0435", { dur: 600, s: { nightSight: 1 } }, "See in the dark for 10 min.", "\u0412\u0438\u0436\u0434\u0430\u0448 \u0432 \u0442\u044A\u043C\u043D\u043E\u0442\u043E 10 \u043C\u0438\u043D.", { in: ["belladonna", "thyme"], skill: 15 }),
   warmpot: pot("Winterfire Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u0442\u0443\u0434", { dur: 600, s: { coldWard: 1 } }, "For 10 min frost hurts you 40% less, and slows and freezes you for half as long.", "10 \u043C\u0438\u043D \u043B\u0435\u0434\u044A\u0442 \u0442\u0435 \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E, \u0430 \u0437\u0430\u0431\u0430\u0432\u044F \u0438 \u0441\u043A\u043E\u0432\u0430\u0432\u0430 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u043F\u043E-\u043A\u0440\u0430\u0442\u043A\u043E.", { in: ["stjohnwort", "stjohnwort", "thyme"], skill: 18 }),
@@ -11425,7 +11432,7 @@ var curses = {
 };
 
 // src/data/party.js
-var PARTY = { max: 5, ask: 30, away: 300 };
+var PARTY = { buffs: 7, max: 5, ask: 30, away: 300 };
 var SHARE = { q: 1, sec: 45, range: 70 };
 
 // src/sim/share.js
@@ -11939,6 +11946,17 @@ var items = {
         p2.send({ t: "gain", text: [`+${en2}`, `+${bg2}`] });
         return sim2.me(p2);
       }
+      if (Array.isArray(m3.trash)) {
+        const { c } = p2, list3 = [...new Set(m3.trash.slice(0, c.bag.length))].filter((i) => index(c, i) && isTrash(c.bag[i]));
+        if (p2.dead || !list3.length || !shopNear(sim2, p2, m3.shop)) return;
+        const items2 = list3.map((i) => c.bag[i]).sort((a2, b) => sellPrice(b) - sellPrice(a2)), price3 = items2.reduce((n, it) => n + sellPrice(it), 0), [en2, bg2] = coinText(price3);
+        for (const i of list3) c.bag[i] = null;
+        c.coin += price3;
+        c.sold.unshift(...items2);
+        c.sold.length = Math.min(BUYBACK, c.sold.length);
+        p2.send({ t: "gain", text: [`+${en2}`, `+${bg2}`] });
+        return sim2.me(p2);
+      }
       if (p2.dead || !index(p2.c, m3.i) || !p2.c.bag[m3.i] || !shopNear(sim2, p2, m3.shop)) return;
       const item = p2.c.bag[m3.i], price2 = sellPrice(item), [en, bg] = coinText(price2);
       p2.c.bag[m3.i] = null;
@@ -12133,6 +12151,7 @@ function base(p2) {
     armorPct: 0,
     chain: 0,
     resRegen: 0,
+    flow: 0,
     gather: 0,
     petDmg: 0,
     petHp: 0,
@@ -12147,6 +12166,11 @@ function finish2(p2, d) {
   d.dmg = Math.max(1, raw * (1 + s4.dmg));
   d.spell = Math.max(1, (raw + d.spell) * (1 + s4.spell));
   d.maxHp = Math.max(1, Math.round(d.maxHp * (1 + s4.hp) * (1 + d.hp)));
+  if (CLASSES[p2.c.cls].mana) {
+    d.maxRes = Math.round(MANA.base + MANA.int * d.int);
+    d.flow = MANA.regen * d.int;
+  }
+  d.lift = clamp(1 + TOTEM.int * (d.int - own.int), 1, TOTEM.max);
   d.armor *= 1 + d.armorPct;
   d.haste = Math.max(-0.5, d.haste);
   d.crit = Math.min(cap2.crit, d.crit + s4.crit);
@@ -12469,8 +12493,10 @@ function tickMob(sim2, m3, dt) {
     m3.buffs.clear();
     refresh(sim2, m3);
     m3.hit = null;
+    m3.aim = null;
     return;
   }
+  m3.aim = foe.id;
   if (m3.cast) {
     m3.mv = 0;
     if (m3.cast.s.leap && !m3.cast.air && !m3.pin) jump(sim2, m3, m3.cast);
@@ -12748,7 +12774,7 @@ function effect(sim2, p2, id, thing) {
     sim2.unbuff(p2, fx.stop);
   }
   if (fx.heal) p2.hp = Math.min(p2.d.maxHp, p2.hp + Math.round(p2.d.maxHp * fx.heal));
-  if (fx.res) p2.res = Math.min(100, p2.res + fx.res);
+  if (fx.res) p2.res = Math.min(p2.d.maxRes, p2.res + fx.res / 100 * p2.d.maxRes);
   if (fx.regen) p2.regen = { rate: fx.regen, until: sim2.t + fx.dur };
   if (fx.dur) sim2.buff(p2, { id: fx.group ?? `herb_${id}`, name: thing.name, icon: thing.icon, until: sim2.t + fx.dur, bad: false, s: fx.s ?? { regen: fx.regen } });
 }
@@ -13195,7 +13221,7 @@ function proc(sim2, p2, on, foe) {
     if (!q || !(q.on === on || q.on.includes?.(on)) || (p2.procs[t.id] ?? 0) > sim2.t) continue;
     if (q.cd) p2.procs[t.id] = sim2.t + q.cd;
     const by = ([d, v]) => [d, typeof v === "object" ? scale(v, r) : v * r];
-    if (q.res) p2.res = Math.min(100, p2.res + q.res * r);
+    if (q.res) p2.res = Math.min(p2.d.maxRes, p2.res + q.res * r);
     if (q.heal) heal(sim2, p2, p2, q.heal * r, 1);
     for (const k in q.self) affect(sim2, p2, p2, k, by(q.self[k]), t);
     if (foe) for (const k in q.fx) affect(sim2, p2, foe, k, by(q.fx[k]), t, power2(p2));
@@ -13228,7 +13254,7 @@ function lands(sim2, from, to, o) {
 function turned(sim2, from, to, g2) {
   sim2.unbuff(to, g2.id);
   to.react = sim2.t;
-  to.res = Math.min(100, to.res + 15);
+  to.res = Math.min(to.d.maxRes, to.res + 15);
   points(sim2, to, 2);
   sim2.near(to, { t: "miss", id: to.id, by: from.owner ?? from.id, k: "parry" }, 50);
   const cd = Math.max(0, (to.cds.deflect ?? 0) - sim2.t - 4);
@@ -13307,7 +13333,7 @@ function hurt(sim2, from, to, n, o = {}) {
   to.hp = to.defy ? Math.max(1, to.hp - dmg) : to.hp - dmg;
   sim2.near(to, { t: "num", id: to.id, n: dmg, k: to.c ? "hurt" : crit ? "crit" : "hit", by: from?.owner ?? from?.id }, 50);
   if (to.c && !dot) {
-    to.res = Math.min(100, to.res + CLASSES[to.c.cls].onHurt * (1 + to.d.resRegen));
+    to.res = Math.min(to.d.maxRes, to.res + CLASSES[to.c.cls].onHurt * (1 + to.d.resRegen));
     reveal(sim2, to);
     sim2.emit("struck", to, dmg);
   }
@@ -13546,7 +13572,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
   if (want && !sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
   if (!again) {
     if (poor(sim2, p2, a2)) return;
-    p2.res = Math.min(100, p2.res - price(p2, a2) + (a2.gain ?? 0));
+    p2.res = Math.min(p2.d.maxRes, p2.res - price(p2, a2) + (a2.gain ?? 0));
     if (a2.pay) {
       const n = Math.min(p2.hp - 1, Math.round(d.maxHp * a2.pay));
       p2.hp -= n;
@@ -13768,7 +13794,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
       say2("heal", { b: q.id });
       q.dead = false;
       q.hp = Math.round(sim2.stats(q).maxHp * a2.raise);
-      q.res = 50;
+      q.res = q.d.maxRes / 2;
       q.combat = now;
       sim2.teleport(q, q.x, q.z);
       sim2.emit("respawn", q);
@@ -13909,9 +13935,11 @@ function tickAreas(sim2) {
       if (o.mult && !hurt(sim2, p2, m3, q.pw * o.mult, { school: a2.school, heavy: a2.heavy })) continue;
       for (const k in o.fx) affect(sim2, p2, m3, k, o.fx[k], a2, q.pw);
     }
-    if (good && (o.heal || o.ally)) for (const u of friends(sim2, q, o.r)) {
-      if (o.heal) heal(sim2, p2, u, o.heal, 1);
-      for (const k in o.ally) affect(sim2, p2, u, k, o.ally[k], a2);
+    if (!good || !(o.heal || o.ally)) continue;
+    const up = o.totem ? p2.d.lift : 1, ally = up > 1 ? Object.fromEntries(Object.entries(o.ally ?? {}).map(([k, [d, v]]) => [k, [d, v && typeof v === "object" ? scale(v, up) : v]])) : o.ally;
+    for (const u of friends(sim2, q, o.r)) {
+      if (o.heal) heal(sim2, p2, u, o.heal * up, 1);
+      for (const k in ally) affect(sim2, p2, u, k, ally[k], a2);
     }
   }
 }
@@ -14020,7 +14048,7 @@ function sap(sim2, p2, S2) {
     tree ||= sim2.areas.some((q) => q.a.area.tree && dist(q, p2) < S2.r);
   }
   const n = still ? tree ? 2 : 1 : 0;
-  if (n !== (p2.buffs.get("sap")?.n ?? 0)) n ? sim2.buff(p2, { id: "sap", eff: "aim", name: n > 1 ? ["Beside a tree: sap rises fast", "\u0414\u043E \u0434\u044A\u0440\u0432\u043E: \u0441\u043E\u043A\u044A\u0442 \u0440\u0430\u0441\u0442\u0435 \u0431\u044A\u0440\u0437\u043E"] : ["Standing still: sap rises", "\u041D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E: \u0441\u043E\u043A\u044A\u0442 \u0440\u0430\u0441\u0442\u0435"], icon: n > 1 ? "oak" : "sprout", until: null, bad: false, s: {}, n }) : sim2.unbuff(p2, "sap");
+  if (n !== (p2.buffs.get("sap")?.n ?? 0)) n ? sim2.buff(p2, { id: "sap", eff: "aim", name: n > 1 ? ["Beside a tree: mana rises fast", "\u0414\u043E \u0434\u044A\u0440\u0432\u043E: \u043C\u0430\u043D\u0430\u0442\u0430 \u0440\u0430\u0441\u0442\u0435 \u0431\u044A\u0440\u0437\u043E"] : ["Standing still: mana rises", "\u041D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E: \u043C\u0430\u043D\u0430\u0442\u0430 \u0440\u0430\u0441\u0442\u0435"], icon: n > 1 ? "oak" : "sprout", until: null, bad: false, s: {}, n }) : sim2.unbuff(p2, "sap");
   return p2.sapUp = still ? S2.still * (tree ? S2.tree : 1) : 1;
 }
 function crew(sim2, p2, S2) {
@@ -14048,7 +14076,7 @@ function tickPlayer(sim2, p2, dt) {
     p2.next = null;
     use(sim2, p2, q.id, q.at);
   }
-  p2.res = clamp2(p2.res + (k.regen > 0 ? k.regen * (1 + d.resRegen) * (k.sap ? sap(sim2, p2, k.sap) : 1) : fight ? 0 : k.regen) * dt, 0, 100);
+  p2.res = clamp2(p2.res + (k.regen > 0 ? k.regen * (1 + d.resRegen + d.flow) * (k.mana && !fight ? MANA.rest : 1) * (k.sap ? sap(sim2, p2, k.sap) : 1) : fight ? 0 : k.regen) * dt, 0, d.maxRes);
   p2.sta = clamp2(was + (p2.an === 2 ? -S2.sprint : S2.regen) * dt, 0, S2.max);
   if (!fight && !d.noRegen) p2.hp = Math.min(d.maxHp, p2.hp + d.maxHp * (sim2.station(p2, "fire") ? RULES.fire : RULES.rest) * dt);
   const m3 = target(sim2, p2) ?? sim2.mobs.get(p2.target);
@@ -14065,7 +14093,7 @@ function tickPlayer(sim2, p2, dt) {
     p2.swing = now + d.swing / (1 + d.haste);
     sim2.near(p2, { t: "fx", k: "auto", cls: p2.c.cls, a: p2.id, b: m3.id, school: w.school });
     if (hurt(sim2, p2, m3, (w.school === "phys" ? d.dmg : power2(p2)) * w.auto, { school: w.school, spread: w.spread })) {
-      p2.res = Math.min(100, p2.res + k.onHit * (1 + d.resRegen));
+      p2.res = Math.min(p2.d.maxRes, p2.res + k.onHit * (1 + d.resRegen));
       train(sim2, p2, m3);
     }
   }
@@ -14804,7 +14832,7 @@ var tell2 = (sim2, g2, text2) => {
   for (const p2 of here(g2)) sim2.note(p2, text2, 0);
 };
 function show4(g2) {
-  const msg = { t: "party", lead: g2.lead, who: g2.who.map(({ name, p: p2, c }) => ({ id: p2?.id ?? null, name, cls: c.cls, lvl: c.lvl, hp: p2 ? Math.ceil(p2.hp) : 0, max: p2?.d.maxHp ?? 1, x: Math.round(p2?.x ?? 0), z: Math.round(p2?.z ?? 0), dead: !!p2?.dead })) };
+  const msg = { t: "party", lead: g2.lead, who: g2.who.map(({ name, p: p2, c }) => ({ id: p2?.id ?? null, name, cls: c.cls, lvl: c.lvl, hp: p2 ? Math.ceil(p2.hp) : 0, max: p2?.d.maxHp ?? 1, res: Math.round(p2?.res ?? 0), maxRes: p2?.d.maxRes ?? 100, buffs: p2 && !p2.dead ? [...p2.buffs.values()].map(shown).sort((a2, b) => !!b.bad - !!a2.bad).slice(0, PARTY.buffs) : [], x: Math.round(p2?.x ?? 0), z: Math.round(p2?.z ?? 0), dead: !!p2?.dead })) };
   const s4 = JSON.stringify(msg);
   for (const w of g2.who) if (w.p && w.sent !== s4) {
     w.sent = s4;
@@ -17200,13 +17228,14 @@ var Sim = class {
   }
   // ---------- играчи ----------
   join(c, send, admin2 = false) {
-    const p2 = { admin: admin2, id: "p" + this.nextId++, c, send, x: c.x, z: c.z, y: terrainY(c.x, c.z), yaw: 0, an: 0, res: CLASSES[c.cls].regen < 0 ? 0 : 100, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
+    const p2 = { admin: admin2, id: "p" + this.nextId++, c, send, x: c.x, z: c.z, y: terrainY(c.x, c.z), yaw: 0, an: 0, res: 0, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
     p2.y = this.map.floatAt(p2.x, p2.z, p2.y + 4);
     this.players.set(p2.id, p2);
     send({ t: "hi", id: p2.id, adm: admin2, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()], gone: [...this.map.gone] });
     if (clock.fix !== null) send({ t: "sky", h: clock.fix });
     this.emit("join", p2);
     this.stats(p2);
+    p2.res = CLASSES[c.cls].regen < 0 ? 0 : p2.d.maxRes;
     p2.hp = c.hp > 0 ? Math.min(c.hp, p2.d.maxHp) : p2.d.maxHp;
     this.me(p2);
     this.sendGraves(p2);
@@ -17301,7 +17330,7 @@ var Sim = class {
       if (!p2.dead) return;
       p2.dead = false;
       p2.hp = this.stats(p2).maxHp;
-      p2.res = CLASSES[p2.c.cls].regen < 0 ? 0 : 100;
+      p2.res = CLASSES[p2.c.cls].regen < 0 ? 0 : p2.d.maxRes;
       p2.sta = 100;
       const h2 = this.home(p2);
       this.teleport(p2, h2.x, h2.z);
@@ -17427,7 +17456,7 @@ var Sim = class {
     for (const m3 of this.mobs.values()) if (dist(m3, p2) < VIEW && !(m3.dead && now > m3.gone)) {
       see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
       live.add(m3.id);
-      e.push([m3.id, r2(m3.x), r2(m3.y), r2(m3.z), r2(m3.yaw), m3.hp, m3.maxHp, m3.dead ? 9 : m3.mv ?? 0, m3.flag]);
+      e.push([m3.id, r2(m3.x), r2(m3.y), r2(m3.z), r2(m3.yaw), m3.hp, m3.maxHp, m3.dead ? 9 : m3.mv ?? 0, m3.flag, ...m3.aim && !m3.dead ? [m3.aim] : []]);
     }
     for (const id of p2.seen.keys()) if (!live.has(id)) p2.seen.delete(id);
     if (fresh2.length) p2.send({ t: "desc", list: fresh2 });
@@ -17628,7 +17657,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "421fe75de6") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "49954aa897") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
