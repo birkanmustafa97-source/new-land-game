@@ -8861,20 +8861,25 @@ var WEAPON_ABILITIES = {
 };
 var SPELL_AT = [1, 4, 8, 13, 19, 26, 34];
 var SPELL_PRICE = [0, 60, 250, 900, 2500, 7e3, 18e3];
-var WARD_LOOK = { rune_ward: 1, ice_barrier: 2, water_bubble: 3, bark_skin: 4, memory_keeper: 5, living_hedge: 6 };
+var LOOKS = { rune_ward: ["ward", 1], ice_barrier: ["ward", 2], water_bubble: ["ward", 3], bark_skin: ["ward", 4], memory_keeper: ["ward", 5], living_hedge: ["ward", 6], bristle: ["shield", 8], heartwood: ["shield", 9], healing_sap: ["regen", 10] };
 var rankOf = (a2, lvl) => 1 + Math.max(0, Math.floor((lvl - (a2.lvl ?? 1)) / RULES.rank.every));
 var rankUp = (a2, lvl) => 1 + (rankOf(a2, lvl) - 1) * RULES.rank.up;
 var spellsOf = (cls, sub) => CLASSES[cls].spells.map((id, i) => SUBCLASSES[sub]?.swap[SPELL_AT[i]] ?? id);
 for (const [weapon, list3] of Object.entries(WEAPON_ABILITIES)) list3.forEach((id, i) => Object.assign(ABILITIES[id], { weapon, skill: weapon in { wolf: 1, bear: 1 } ? 0 : SKILL_AT[i] }));
 for (const [cls, k] of Object.entries(CLASSES)) for (const sub of [null, ...subsOf(cls)]) spellsOf(cls, sub).forEach((id, i) => Object.assign(ABILITIES[id], { cls, lvl: SPELL_AT[i], price: SPELL_PRICE[i] }));
+var HITS = ["mult", "amult", "spend", "ripe"];
 var CHAIN = [(n, p2) => ` Within 4 sec after ${n}: +${p2}% damage.`, (n, p2) => ` \u0414\u043E 4 \u0441\u0435\u043A \u0441\u043B\u0435\u0434 \u201E${n}\u201C: +${p2}% \u0449\u0435\u0442\u0438.`];
 var nice = (n, i) => i ? String(+n.toFixed(2)).replace(".", ",") : String(+n.toFixed(2));
-for (const a2 of Object.values(ABILITIES)) {
-  const all2 = { ...a2.area, amult: a2.area?.mult, aheal: a2.area?.heal, ...a2 }, fx = { ...a2.area?.fx, ...a2.area?.ally, ...a2.fx, ...a2.self };
-  a2.desc = a2.desc.map((t, i) => t.replace(/\{(\w+)(%|\.\w+)?\}/g, (_, k, more) => {
-    const e = fx[k], v = more === "%" ? e ? e[1] : all2[k] : more ? e[1][more.slice(1)] : e ? e[0] : all2[k];
+function describe(a2) {
+  const up = a2.power ?? 1, all2 = { ...a2.area, amult: a2.area?.mult, aheal: a2.area?.heal, ...a2 }, fx = { ...a2.area?.fx, ...a2.area?.ally, ...a2.fx, ...a2.self };
+  return a2.say.map((t, i) => t.replace(/\{(\w+)(%|\.\w+)?\}/g, (_, k, more) => {
+    const e = fx[k], v = more === "%" ? (e ? e[1] : all2[k]) * (HITS.includes(k) || EFFECTS[k]?.dot ? up : 1) : more ? e[1][more.slice(1)] : e ? e[0] : all2[k];
     return more ? nice(Math.abs(v) * 100, i) + "%" : nice(v, i);
   }) + Object.entries(a2.after ?? {}).map(([id, m3]) => CHAIN[i](ABILITIES[id].name[i], Math.round(m3 * 100 - 100))).join(""));
+}
+for (const a2 of Object.values(ABILITIES)) {
+  a2.say = a2.desc;
+  a2.desc = describe(a2);
 }
 for (const k of Object.values(CLASSES)) k.abilities = [.../* @__PURE__ */ new Set([...k.bar, ...k.spells])].map((id) => ABILITIES[id]);
 for (const k of Object.values(CLASSES)) Object.assign(k, { range: WEAPONS[k.weapons[0]].range, swing: WEAPONS[k.weapons[0]].swing });
@@ -9265,7 +9270,23 @@ var branch = ([tree, list3]) => list3.map(([id, en, bg, icon, what], k) => {
 });
 var TALENTS = Object.fromEntries(Object.entries(TREE).map(([cls, t]) => [cls, t.flatMap(branch)]));
 var SUB_TALENTS = Object.fromEntries(Object.entries(SUB).map(([sub, t]) => [sub, branch(t)]));
-var ALL = Object.fromEntries(Object.keys(CLASSES).flatMap((cls) => [[cls, TALENTS[cls]], ...Object.keys(SUBCLASSES).filter((s4) => SUBCLASSES[s4].cls === cls).map((s4) => [s4, [...TALENTS[cls].slice(0, -6), ...SUB_TALENTS[s4]]])]));
+function moves(a2, m3) {
+  const dot = Object.keys({ ...a2.fx, ...a2.area?.fx }).some((k) => EFFECTS[k]?.dot), hits = a2.mult || a2.spend || a2.area?.mult || a2.burst || a2.blast || a2.kind === "sow" || dot, timed = Object.values({ ...a2.fx, ...a2.self }).some((e) => e[0]);
+  const on = { mult: hits || a2.self?.coat, crit: hits, leech: hits, heal: a2.heal && a2.kind !== "recall" || a2.area?.heal || a2.self?.ward || a2.self?.regen, dur: timed || a2.area?.dur, radius: a2.radius || a2.area, cd: a2.cd, cast: a2.cast, cost: a2.cost };
+  return Object.keys(on).filter((k) => m3[k] && on[k]);
+}
+function moved(t, cls, sub) {
+  const from = spellsOf(cls), to = spellsOf(cls, sub), ids = [].concat(t.ab?.id ?? []), left2 = ids.filter((id) => !from.includes(id) || to.includes(id));
+  if (left2.length === ids.length) return t;
+  let ab = { ...t.ab, id: left2 };
+  if (!left2.length) {
+    const old = ABILITIES[ids[0]], a2 = ABILITIES[to[from.indexOf(ids[0])]];
+    ab = { id: a2.id };
+    for (const k of moves(a2, t.ab)) ab[k] = k === "cd" ? +(t.ab.cd * a2.cd / old.cd).toFixed(1) : t.ab[k];
+  }
+  return { ...t, ab, desc: [text({ ab }, t.max, 0), text({ ab }, t.max, 1)] };
+}
+var ALL = Object.fromEntries(Object.keys(CLASSES).flatMap((cls) => [[cls, TALENTS[cls]], ...Object.keys(SUBCLASSES).filter((s4) => SUBCLASSES[s4].cls === cls).map((s4) => [s4, [...TALENTS[cls].slice(0, -6).map((t) => moved(t, cls, s4)), ...SUB_TALENTS[s4]]])]));
 var talentsOf = ({ cls, sub }) => ALL[sub] ?? ALL[cls];
 var respecPrice = (lvl) => lvl * 40;
 
@@ -13795,6 +13816,10 @@ function tuned(p2, id) {
     if (a2.area) a2.area = { ...a2.area, r: a2.area.r + radius * r, dur: a2.area.dur * (1 + dur * r), heal: a2.area.heal && a2.area.heal * (1 + heal2 * r) };
     a2.fx = each(a2.fx, (k, d, v) => [d && d * (1 + dur * r), WHOLE.includes(k) ? v * (1 + dur * r) : v]);
     a2.self = each(a2.self, (k, d, v) => [d && d * (1 + dur * r), (WHOLE.includes(k) ? v * (1 + dur * r) : v) * (SHIELD.includes(k) ? 1 + heal2 * r : 1) || v]);
+    if (mult && a2.self?.coat) {
+      const [d, v] = a2.self.coat;
+      a2.self.coat = [d, typeof v === "number" ? v * (1 + mult * r) : v];
+    }
     a2.crit = (a2.crit ?? 0) + (m3.crit ?? 0) * r;
     a2.leech = (a2.leech ?? 0) + (m3.leech ?? 0) * r;
   }
@@ -13837,7 +13862,7 @@ function subclass(sim2, p2, id = null) {
   const { c } = p2;
   if (id === c.sub || id && !(has(SUBCLASSES, id) && SUBCLASSES[id].cls === c.cls)) return false;
   const from = spellsOf(c.cls, c.sub), to = spellsOf(c.cls, id), swap = (x) => to[from.indexOf(x)] ?? x, keep2 = talentsOf({ ...c, sub: id });
-  for (const t of talentsOf(c)) if (c.tal[t.id] && !keep2.includes(t)) {
+  for (const t of talentsOf(c)) if (c.tal[t.id] && !keep2.some((k) => k.id === t.id)) {
     c.tp += c.tal[t.id];
     delete c.tal[t.id];
   }
@@ -14739,7 +14764,8 @@ var mounts = {
       if (sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
       if (wet(sim2, p2)) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
       if (under2(p2)) return sim2.note(p2, ["Not underground", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430"]);
-      if (p2.held || p2.pin || p2.cast || p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["You cannot mount now", "\u0421\u0435\u0433\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0435 \u043A\u0430\u0447\u0438\u0448"]);
+      if (p2.held || p2.pin || p2.cast || p2.d.form && !p2.form || p2.d.hex) return sim2.note(p2, ["You cannot mount now", "\u0421\u0435\u0433\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0435 \u043A\u0430\u0447\u0438\u0448"]);
+      unshape(sim2, p2);
       const k = MOUNTS[id], until = sim2.t + CALL;
       c.mount = id;
       p2.auto = false;
@@ -14970,6 +14996,15 @@ var drop2 = (sim2, u, eff) => {
   const b = find2(u, eff);
   if (b) sim2.unbuff(u, b.id);
 };
+var unshape = (sim2, p2) => {
+  if (p2.form) {
+    drop2(sim2, p2, "form");
+    p2.form = null;
+    p2.swing = 0;
+    p2.v++;
+    refresh(sim2, p2);
+  }
+};
 var shown = ({ eff, by, hit, hot, next, left: left2, ...b }) => b;
 function refresh(sim2, u) {
   const mod = {}, is = { flag: 0, held: false, pin: false, mute: false, immune: false, defy: false, hidden: false, lost: false };
@@ -14986,7 +15021,8 @@ function refresh(sim2, u) {
       is.lost ||= !!e.lost;
     }
     if (b.eff === "regen") is.flag |= 8192;
-    else if (b.eff === "ward") is.flag = is.flag & ~(7 << 14) | (WARD_LOOK[b.id.split("_ward_p")[0]] ?? 7) << 14;
+    const own = LOOKS[b.id.split("_" + b.eff)[0]], look = own && own[0] === b.eff ? own[1] : b.eff === "ward" ? 7 : 0;
+    if (look) is.flag |= 1 << 13 + look;
     for (const [k, v] of Object.entries(b.s ?? {})) mod[k] = typeof v === "number" ? (mod[k] ?? 0) + v : v;
   }
   is.hidden ||= !!mod.invisible || !!mod.form || !!mod.cart;
@@ -15827,11 +15863,7 @@ var combat = {
   subclass(sim2, p2) {
     p2.echo = null;
     for (const id of ["still", "crew", "rune"]) sim2.unbuff(p2, id);
-    if (p2.form) {
-      drop2(sim2, p2, "form");
-      p2.form = null;
-      refresh(sim2, p2);
-    }
+    unshape(sim2, p2);
     const m3 = pet(sim2, p2);
     if (m3) sim2.mobs.delete(m3.id);
     if (p2.c.sub !== "warden") delete p2.c.pet;
@@ -19759,7 +19791,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "01f50c8c33") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "61112c855d") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
