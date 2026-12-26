@@ -16640,6 +16640,16 @@ var party = {
         tell2(sim2, g2, [`${p2.c.name} joined the group`, `${p2.c.name} \u0432\u043B\u0435\u0437\u0435 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
         return show4(g2);
       }
+      if (p2.wants?.id === q.id && p2.wants.until > sim2.t) {
+        const g2 = p2.party;
+        p2.wants = null;
+        if (g2?.lead !== p2.c.name || q.party) return sim2.note(p2, ["This request is no longer valid", "\u041C\u043E\u043B\u0431\u0430\u0442\u0430 \u0432\u0435\u0447\u0435 \u043D\u0435 \u0432\u0430\u0436\u0438"]);
+        if (g2.who.length >= PARTY.max) return sim2.note(p2, ["The group is full", "\u0413\u0440\u0443\u043F\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
+        q.invite = null;
+        add2(sim2, g2, q);
+        tell2(sim2, g2, [`${q.c.name} joined the group`, `${q.c.name} \u0432\u043B\u0435\u0437\u0435 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
+        return show4(g2);
+      }
       if (q.party) return sim2.note(p2, q.party === p2.party ? [`${q.c.name} is already in your group`, `${q.c.name} \u0432\u0435\u0447\u0435 \u0435 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430 \u0442\u0438`] : [`${q.c.name} is in another group`, `${q.c.name} \u0435 \u0432 \u0434\u0440\u0443\u0433\u0430 \u0433\u0440\u0443\u043F\u0430`]);
       if (p2.party && p2.party.lead !== p2.c.name) return sim2.note(p2, ["Only the group leader can invite", "\u0421\u0430\u043C\u043E \u0432\u043E\u0434\u0430\u0447\u044A\u0442 \u043D\u0430 \u0433\u0440\u0443\u043F\u0430\u0442\u0430 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043A\u0430\u043D\u0438"]);
       if (p2.party?.who.length >= PARTY.max) return sim2.note(p2, ["The group is full", "\u0413\u0440\u0443\u043F\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
@@ -16647,6 +16657,17 @@ var party = {
       q.invite = { id: p2.id, until: sim2.t + PARTY.ask };
       q.send({ t: "partyask", id: p2.id, name: p2.c.name, dur: PARTY.ask });
       sim2.note(p2, [`You invited ${q.c.name} to your group`, `\u041F\u043E\u043A\u0430\u043D\u0438 ${q.c.name} \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`], 0);
+    },
+    partyreq(sim2, p2, { id }) {
+      const g2 = sim2.players.get(id)?.party, w = g2?.who.find((w2) => w2.name === g2.lead), q = w?.p;
+      if (!g2 || g2 === p2.party) return;
+      if (p2.party) return sim2.note(p2, ["Leave your group first", "\u041F\u044A\u0440\u0432\u043E \u0438\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0432\u043E\u044F\u0442\u0430 \u0433\u0440\u0443\u043F\u0430"]);
+      if (g2.who.length >= PARTY.max) return sim2.note(p2, ["The group is full", "\u0413\u0440\u0443\u043F\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
+      if (!q) return sim2.note(p2, ["The group leader is offline", "\u0412\u043E\u0434\u0430\u0447\u044A\u0442 \u043D\u0430 \u0433\u0440\u0443\u043F\u0430\u0442\u0430 \u0433\u043E \u043D\u044F\u043C\u0430"]);
+      if (q.wants?.until > sim2.t) return sim2.note(p2, [`${w.name} has not answered a request yet`, `${w.name} \u043E\u0449\u0435 \u043D\u0435 \u0435 \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438\u043B \u043D\u0430 \u043C\u043E\u043B\u0431\u0430`]);
+      q.wants = { id: p2.id, until: sim2.t + PARTY.ask };
+      q.send({ t: "partyask", id: p2.id, name: p2.c.name, dur: PARTY.ask, join: true });
+      sim2.note(p2, [`You asked ${w.name} to join the group`, `\u041F\u043E\u043C\u043E\u043B\u0438 ${w.name} \u0434\u0430 \u0432\u043B\u0435\u0437\u0435\u0448 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`], 0);
     },
     // свои бележки по картата (c.marks, само за него): mapnote { x, z, text, c } слага, { i, text, c } променя, { i } маха; c: кой цвят, с него текстът може и да липсва
     mapnote(sim2, p2, { i, x, z, text: text2, c }) {
@@ -16671,9 +16692,14 @@ var party = {
       for (const q of p2.party ? here(p2.party) : [p2]) q.send(msg);
     },
     partyno(sim2, p2, { id }) {
+      const q = sim2.players.get(id);
+      if (p2.wants?.id === id) {
+        p2.wants = null;
+        if (q) sim2.note(q, [`${p2.c.name} declined your request`, `${p2.c.name} \u043E\u0442\u043A\u0430\u0437\u0430 \u043C\u043E\u043B\u0431\u0430\u0442\u0430 \u0442\u0438`]);
+        return;
+      }
       if (!p2.invite || p2.invite.id !== id) return;
       p2.invite = null;
-      const q = sim2.players.get(id);
       if (q) sim2.note(q, [`${p2.c.name} declined to join`, `${p2.c.name} \u043E\u0442\u043A\u0430\u0437\u0430 \u0434\u0430 \u0432\u043B\u0435\u0437\u0435 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`]);
     },
     partyleave(sim2, p2) {
@@ -19388,7 +19414,7 @@ var Sim = class {
     for (const q of this.players.values()) if (dist(q, p2) < (indoors(q.x, q.z) || indoors(p2.x, p2.z) ? VIEW : FAR)) {
       see(q, () => ({ id: q.id, name: q.c.name, cls: q.c.cls, lvl: q.c.lvl, ...lookOf(q.c, q.close), light: lightOf(q.c), ...q.c.title && { role: titleOf(q.c) }, ...q.form && { form: q.form }, ...Object.fromEntries(SHOW.filter((k) => q.d[k]).map((k) => [k, q.d[k]])) }));
       live2.add(q.id);
-      e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag | (q.c.held ? 1024 : 0), ...q.gest ? [q.gest.code] : []]);
+      e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag | (q.c.held ? 1024 : 0) | (q.party ? 2048 : 0), ...q.gest ? [q.gest.code] : []]);
     }
     for (const m3 of this.mobs.values()) if (dist(m3, p2) < VIEW && !(m3.dead && now > m3.gone)) {
       see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
@@ -19594,7 +19620,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "aeb7be5686") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "0ccf80e533") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
