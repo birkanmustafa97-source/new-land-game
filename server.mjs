@@ -12922,6 +12922,10 @@ var DUEL = { range: 25, ask: 30, count: 3, field: 45 };
 
 // src/sim/duel.js
 var fighting = (sim2, p2, q) => !!p2.duel && p2.duel === q.duel && sim2.t >= p2.duel.at;
+function meddles(sim2, from, to) {
+  const who2 = (u) => u?.owner ? sim2.players.get(u.owner) : u, p2 = who2(to), q = who2(from);
+  return !!p2?.duel && !!q?.c && q !== p2;
+}
 function beaten(sim2, from, to) {
   const d = to.duel;
   if (!d || sim2.t < d.at) return false;
@@ -12964,6 +12968,7 @@ var duel = {
         const d = { who: [q, p2], hp: [q.hp, p2.hp], at: sim2.t + DUEL.count, x: (p2.x + q.x) / 2, z: (p2.z + q.z) / 2, room: p2.room };
         d.who.forEach((a2, i) => {
           const b = d.who[1 - i];
+          for (const x of [...a2.buffs.values()]) if (!x.bad && sim2.players.has(x.by) && x.by !== a2.id) sim2.unbuff(a2, x.id);
           a2.duel = d;
           a2.target = b.id;
           a2.auto = false;
@@ -13017,7 +13022,7 @@ var nameOf = (u) => u.c ? [u.c.name, u.c.name] : u.m.name;
 var fat = (u) => u.m?.legend ? 2.8 : u.m?.boss ? 1.5 : 0;
 function rival(sim2, p2, q) {
   const on = (u) => u.c.mad?.until > sim2.t && u.c.mad.armed <= sim2.t;
-  return !!p2?.c && !!q?.c && p2 !== q && !p2.dead && !q.dead && (fighting(sim2, p2, q) || (on(p2) || on(q)) && ![p2, q].some((u) => inTown(u) || u.c.lvl < MAD.lvl));
+  return !!p2?.c && !!q?.c && p2 !== q && !p2.dead && !q.dead && (fighting(sim2, p2, q) || !p2.duel && !q.duel && (on(p2) || on(q)) && ![p2, q].some((u) => inTown(u) || u.c.lvl < MAD.lvl));
 }
 function foes(sim2, o, r, by) {
   const out2 = [];
@@ -13074,7 +13079,7 @@ function refresh(sim2, u) {
 }
 function affect(sim2, from, to, key, [dur, v, chance], a2, pw = 0) {
   const e = EFFECTS[key], now = sim2.t;
-  if (to.dead || chance && sim2.rnd() >= chance) return;
+  if (to.dead || !e.bad && meddles(sim2, from, to) || chance && sim2.rnd() >= chance) return;
   if (e.bad) {
     if (to.immune || to.god || (e.hold || e.pin) && to.m?.boss) return;
     if (e.hold || e.pin) {
@@ -13267,7 +13272,7 @@ function hurt(sim2, from, to, n, o = {}) {
   return dmg;
 }
 function heal(sim2, from, to, share2, quiet) {
-  if (to.dead) return 0;
+  if (to.dead || meddles(sim2, from, to)) return 0;
   const n = Math.round(Math.min(maxOf(to) - to.hp, maxOf(to) * share2 * (1 + (from?.d?.heal ?? 0))));
   if (from?.c && !quiet) proc(sim2, from, "heal");
   if (n < 1) return 0;
@@ -13397,6 +13402,7 @@ function use(sim2, p2, id, at3) {
   }
   if (a2.kind === "heal" && !a2.own) {
     const f = unit(sim2, p2.target);
+    if (f && !rival(sim2, p2, f) && meddles(sim2, p2, f)) return sim2.note(p2, ["They are in a duel: no one may help", "\u0412 \u0434\u0443\u0435\u043B \u0435: \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u043E\u043C\u0430\u0433\u0430"]);
     if (f && f !== p2 && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range && !sim2.map.sees(p2, f)) return sim2.note(p2, HIDDEN);
   }
   const no = NO[a2.kind]?.(sim2, p2, foe, a2);
@@ -14520,6 +14526,7 @@ var trade = {
     trade(sim2, p2, m3) {
       const q = sim2.players.get(m3.id);
       if (!q || q === p2 || p2.trade) return;
+      if (p2.duel || q.duel) return sim2.note(p2, ["Not during a duel", "\u041D\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0434\u0443\u0435\u043B"]);
       if (q.dead || dist(p2, q) > TRADE_RANGE) return sim2.note(p2, [`${q.c.name} is too far away`, `${q.c.name} \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u0434\u0430\u043B\u0435\u0447`]);
       if (q.trade) return sim2.note(p2, [`${q.c.name} is already trading`, `${q.c.name} \u0432\u0435\u0447\u0435 \u0440\u0430\u0437\u043C\u0435\u043D\u044F \u0441 \u0434\u0440\u0443\u0433`]);
       if (q.ask?.id === p2.id && q.ask.until > sim2.t) {
@@ -17541,7 +17548,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "5d5c0f7791") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "da98546ab2") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
