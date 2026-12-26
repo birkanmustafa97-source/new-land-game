@@ -4766,7 +4766,7 @@ function carve(q, seed) {
 function build(q, flip) {
   const s4 = flip ? -1 : 1, box = (x, z, w, d) => ({ x: x * s4, z, w, d }), hall = (x1, z1, x2, z2) => {
     const v = x1 === x2;
-    return { x: (x1 + x2) / 2 * s4, z: (z1 + z2) / 2, w: v ? 2.5 : Math.abs(x2 - x1) / 2, d: v ? Math.abs(z2 - z1) / 2 : 2.5 };
+    return { x: (x1 + x2) / 2 * s4, z: (z1 + z2) / 2, w: v ? 2.5 : Math.abs(x2 - x1) / 2 + 2, d: v ? Math.abs(z2 - z1) / 2 + 2 : 2.5 };
   };
   q.rooms = [box(0, 0, 7, 7), box(0, -36, 11, 10), box(36, -36, 9, 11), box(0, -78, 12, 11), box(-36, -78, 8, 8), box(0, -126, 18, 18)];
   q.parts = [...q.rooms, hall(0, -6, 0, -27), hall(10, -36, 28, -36), hall(0, -45, 0, -68), hall(-11, -78, -29, -78), hall(0, -88, 0, -109)];
@@ -11337,7 +11337,7 @@ var STORMS = {
 };
 var STORM_OF = { spring: "thunder", summer: "thunder", autumn: "ash", winter: "blizzard" };
 var STORM = { hurt: [4e-3, 5e-4, 0.03], r: 7, hit: 0.14, ward: 0.35 };
-var FLOOD = { high: 7.2, home: 3.2 / 7.2, calm: [62, 125], rise: 90, fall: 60, hurt: 0.01 };
+var FLOOD = { high: 7.2, home: 2.2 / 7.2, calm: [75, 140], rise: 90, fall: 60, hurt: 0.01 };
 function reach(x, z) {
   const [a2, b] = FLOOD.calm, k = Math.min(1, Math.max(0, (Math.hypot(x, z) - a2) / (b - a2)));
   return FLOOD.home + (1 - FLOOD.home) * k * k * (3 - 2 * k);
@@ -13980,7 +13980,9 @@ function pose(sim2, p2, id, sec) {
 }
 var gestures = {
   name: "gestures",
-  on: { gesture(sim2, p2, { id }) {
+  on: { hold(sim2, p2, { on }) {
+    p2.c.held = !!on;
+  }, gesture(sim2, p2, { id }) {
     if (has(GESTURES, id)) start(sim2, p2, id);
   } },
   struck(sim2, p2) {
@@ -18424,7 +18426,7 @@ var Sim = class {
     for (const q of this.players.values()) if (dist(q, p2) < (indoors(q.x, q.z) || indoors(p2.x, p2.z) ? VIEW : FAR)) {
       see(q, () => ({ id: q.id, name: q.c.name, cls: q.c.cls, lvl: q.c.lvl, ...lookOf(q.c, q.close), light: lightOf(q.c), ...q.c.title && { role: titleOf(q.c) }, ...q.form && { form: q.form }, ...Object.fromEntries(SHOW.filter((k) => q.d[k]).map((k) => [k, q.d[k]])) }));
       live2.add(q.id);
-      e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag, ...q.gest ? [q.gest.code] : []]);
+      e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag | (q.c.held ? 1024 : 0), ...q.gest ? [q.gest.code] : []]);
     }
     for (const m3 of this.mobs.values()) if (dist(m3, p2) < VIEW && !(m3.dead && now > m3.gone)) {
       see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
@@ -18630,7 +18632,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "a33a8928ba") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "d319d27225") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
