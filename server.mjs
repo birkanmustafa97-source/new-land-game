@@ -11310,7 +11310,7 @@ var find = (c, u) => {
 };
 var atAltar = (sim2, p2) => ALTARS.some((a2) => dist(p2, a2) < a2.range) || void sim2.note(p2, ["Stand by the Rune Altar", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440"]);
 var work = (sim2, p2) => {
-  sim2.near(p2, { t: "work", a: p2.id, k: "craft" }, 50);
+  sim2.near(p2, { t: "work", a: p2.id, k: "inscription" }, 50);
   p2.v++;
   sim2.me(p2);
 };
@@ -11652,13 +11652,19 @@ function slotFor(c, item, want) {
   if (DUAL(c) && kind3 === "bow") return "ranged";
   if (DUAL(c) && slot2 === "main" && !two) return want === "main" || want === "off" ? want : main && !off && !BASES2[main.b].two ? "off" : "main";
   if (slot2 !== "ring") return slot2;
-  return want === "ring1" || want === "ring2" ? want : !c.eq.ring1 ? "ring1" : !c.eq.ring2 ? "ring2" : "ring1";
+  return want === "ring1" || want === "ring2" ? want : !c.eq.ring1 ? "ring1" : !c.eq.ring2 || worth2(c.cls, c.eq.ring2) < worth2(c.cls, c.eq.ring1) ? "ring2" : "ring1";
 }
 function replaced(c, item, slot2 = slotFor(c, item)) {
   const out2 = c.eq[slot2] ? [slot2] : [];
   if (slot2 === "main" && !offFits(item, c.eq.off)) out2.push("off");
   if (slot2 === "off" && !offFits(c.eq.main, item)) out2.push("main");
   return out2;
+}
+function worth2(cls, item) {
+  const pool = CLASS_GEAR[cls].pool;
+  let n = 0;
+  for (const [k, v] of Object.entries(item.s)) n += v * (POWER2.worth[k] ?? (k === pool[0] ? POWER2.worth.main : pool.includes(k) ? PERCENT.includes(k) ? POWER2.worth.percent : 1 : 0));
+  return n;
 }
 function canWear(c, item) {
   const b = BASES2[item.b];
@@ -12652,6 +12658,7 @@ function step(sim2, m3, tx, tz, speed, dt, ghost) {
 var STATION = { bench: ["workbench", "\u0440\u0430\u0431\u043E\u0442\u043D\u0430 \u043C\u0430\u0441\u0430"], fire: ["campfire", "\u043E\u0433\u043D\u0438\u0449\u0435"], forge: ["forge", "\u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], water: ["water", "\u0432\u043E\u0434\u0430"] };
 var BY_ID = new Map(RECIPES.map((r) => [r.id, r]));
 var profOf = (c, id) => c.prof?.[id] ?? { l: 1, x: 0 };
+var jobOf = (r) => r.at === "fire" ? "cook" : ["cooking", "woodcutting", "mining", "herbalism", void 0].includes(r.prof) ? "craft" : r.prof;
 var knows = (c, id) => !PROFESSIONS[id].main || !!c.prof?.[id];
 function train2(sim2, p2, id) {
   if (!knows(p2.c, id)) return;
@@ -12896,7 +12903,7 @@ var craft = {
       if (!r.learn) train2(sim2, p2, r.prof);
       if (made.length) p2.v++;
       p2.send({ t: "crafted", id: r.id });
-      sim2.near(p2, { t: "work", a: p2.id, k: r.at === "fire" ? "cook" : "craft" }, 50);
+      sim2.near(p2, { t: "work", a: p2.id, k: jobOf(r) }, 50);
       sim2.emit("used", p2, "craft", r.id, 1);
       sim2.me(p2);
     }
@@ -12974,6 +12981,7 @@ craft.admin.herbs = craft.admin["\u0431\u0438\u043B\u043A\u0438"];
 
 // src/data/duel.js
 var DUEL = { range: 25, ask: 30, count: 3, field: 45 };
+DUEL.deal = { shaman: 1.15, warrior: 0.55 };
 
 // src/sim/duel.js
 var fighting = (sim2, p2, q) => !!p2.duel && p2.duel === q.duel && sim2.t >= p2.duel.at;
@@ -13275,6 +13283,7 @@ function hurt(sim2, from, to, n, o = {}) {
   if (me) x *= 1 + (SUBCLASSES[from.c.sub]?.low ?? 0) * (1 - clamp2(from.hp / me.maxHp, 0, 1));
   if (me && (from.d.midnight || isNight(now))) x *= 1 + (SUBCLASSES[from.c.sub]?.moon ?? 0);
   if (from?.m && !from.owner && isNight(now)) x *= RULES.night;
+  if (to.c && man && man !== to && man.duel && man.duel === to.duel) x *= DUEL.deal[man.c.cls] ?? 1;
   const wide = o.spread ?? RULES.spread;
   x *= 1 - wide + sim2.rnd() * wide * 2;
   for (const b of [...to.buffs.values()]) if (b.left && x > 0) {
@@ -13330,9 +13339,12 @@ function heal(sim2, from, to, share2, quiet) {
   if (to.dead || meddles(sim2, from, to)) return 0;
   const n = Math.round(Math.min(maxOf(to) - to.hp, maxOf(to) * share2 * (1 + (from?.d?.heal ?? 0))));
   if (from?.c && !quiet) proc(sim2, from, "heal");
-  if (n < 1) return 0;
+  if (n < 1) {
+    if (from?.c && !quiet && to !== from) from.send({ t: "num", id: to.id, n: 0, k: "heal", by: from.id });
+    return 0;
+  }
   to.hp += n;
-  sim2.near(to, { t: "num", id: to.id, n, k: "heal" });
+  sim2.near(to, { t: "num", id: to.id, n, k: "heal", by: from?.id });
   if (from?.c) {
     for (const m3 of sim2.mobs.values()) if (m3.threat.has(to.id)) addThreat(sim2, m3, from, n * RULES.heal);
   }
@@ -13428,6 +13440,7 @@ function poor(sim2, p2, a2) {
   sim2.note(p2, [`Not enough ${en.toLowerCase()}`, `\u041D\u044F\u043C\u0430 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E: ${bg.toLowerCase()}`]);
   return true;
 }
+var NO_TARGET = ["No target", "\u041D\u044F\u043C\u0430 \u0446\u0435\u043B"];
 var HIDDEN = ["Target is not in line of sight", "\u041D\u0435 \u0432\u0438\u0436\u0434\u0430\u0448 \u0446\u0435\u043B\u0442\u0430: \u043D\u0435\u0449\u043E \u043F\u0440\u0435\u0447\u0438"];
 function use(sim2, p2, id, at3) {
   const now = sim2.t, { d } = p2;
@@ -13443,12 +13456,10 @@ function use(sim2, p2, id, at3) {
   if (p2.held && !a2.free) return;
   if (p2.mute && (a2.cast || a2.school !== "phys")) return sim2.note(p2, ["You are silenced", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043A\u0430\u0441\u0442\u0432\u0430\u0448"]);
   if (a2.needs && !p2.form) return sim2.note(p2, ["Only in beast form", "\u0421\u0430\u043C\u043E \u0432 \u043E\u0431\u043B\u0438\u043A \u043D\u0430 \u0437\u0432\u044F\u0440"]);
-  let foe = target(sim2, p2);
+  const foe = target(sim2, p2);
   if (FOE_KINDS.includes(a2.kind) || a2.behind) {
     const reach3 = a2.range ?? d.range;
-    foe ??= closest(foes(sim2, p2, reach3).filter((m3) => sim2.map.sees(p2, m3)), p2);
-    if (!foe) return sim2.note(p2, ["Pick a target with Tab", "\u0418\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433 \u0441 Tab"]);
-    p2.target = foe.id;
+    if (!foe) return sim2.note(p2, NO_TARGET);
     if (a2.kind !== "tame") p2.auto = true;
     const q = dist(p2, foe) - fat(foe);
     if (q > reach3) return sim2.note(p2, ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"]);
@@ -13489,7 +13500,7 @@ var NO = {
   echo(sim2, p2) {
     if (!p2.echo) return ["No spell to repeat yet", "\u041E\u0449\u0435 \u043D\u044F\u043C\u0430 \u043A\u0430\u043A\u0432\u043E \u0434\u0430 \u0441\u0435 \u043F\u043E\u0432\u0442\u043E\u0440\u0438"];
     const a2 = tuned(p2, p2.echo.id), foe = wants(a2) && target(sim2, p2);
-    return !wants(a2) ? null : !foe ? ["Pick a target with Tab", "\u0418\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433 \u0441 Tab"] : dist(p2, foe) - fat(foe) > a2.range ? ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"] : sim2.map.sees(p2, foe) ? null : HIDDEN;
+    return !wants(a2) ? null : !foe ? NO_TARGET : dist(p2, foe) - fat(foe) > a2.range ? ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"] : sim2.map.sees(p2, foe) ? null : HIDDEN;
   },
   tame: (sim2, p2, m3) => !m3.m?.tame || m3.elite ? ["This one cannot be tamed", "\u0422\u043E\u0437\u0438 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u043E\u043F\u0438\u0442\u043E\u043C\u0438"] : m3.lvl > p2.c.lvl ? ["It is too strong for you", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0441\u0438\u043B\u0435\u043D \u0435 \u0437\u0430 \u0442\u0435\u0431"] : m3.hp > m3.maxHp / 2 ? ["Weaken it below half health first", "\u041F\u044A\u0440\u0432\u043E \u0433\u043E \u0441\u0432\u0430\u043B\u0438 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D \u0436\u0438\u0432\u043E\u0442"] : null
 };
@@ -14823,6 +14834,13 @@ function add2(sim2, g2, p2) {
   g2.who.push({ name: p2.c.name, p: p2, c: p2.c });
   p2.party = g2;
 }
+function inviteCmd(sim2, p2, name) {
+  if (!name) return sim2.note(p2, ["Type /invite and a name", "\u041D\u0430\u043F\u0438\u0448\u0438 /invite \u0438 \u0438\u043C\u0435"]);
+  const q = [...sim2.players.values()].find((q2) => q2.c.name.toLowerCase() === name.toLowerCase());
+  if (!q) return sim2.note(p2, [`${name} is not online`, `${name} \u043D\u0435 \u0435 \u0432 \u0438\u0433\u0440\u0430\u0442\u0430`]);
+  if (q === p2) return sim2.note(p2, ["You cannot invite yourself", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043F\u043E\u043A\u0430\u043D\u0438\u0448 \u0441\u0435\u0431\u0435 \u0441\u0438"]);
+  party.on.party(sim2, p2, { id: q.id });
+}
 var party = {
   name: "party",
   load(sim2) {
@@ -14897,7 +14915,7 @@ var party = {
 };
 
 // src/sim/inspect.js
-var SEE = 40;
+var SEE = 12;
 var inspect = {
   name: "inspect",
   on: {
@@ -15611,7 +15629,7 @@ var gadgets = {
         c.inv[id]--;
         box[k] = withRune(id, box[k]);
         sim2.note(p2, [`${RUNES[id].name[0]} burns into the item`, `${RUNES[id].name[1]} \u0441\u0435 \u0432\u0440\u044F\u0437\u0430 \u0432 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u0430`], 0);
-        sim2.near(p2, { t: "work", a: p2.id, k: "craft" }, 50);
+        sim2.near(p2, { t: "work", a: p2.id, k: "engineering" }, 50);
         sim2.emit("used", p2, "rune", id, 1);
         return sim2.me(p2);
       }
@@ -17119,6 +17137,11 @@ var gestures = {
 // src/sim/sim.js
 var VIEW = 95;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
+var shownIn = (c, list3) => {
+  if (!Array.isArray(list3) || !list3.length || list3.length > 3) return null;
+  const all2 = [...c.bag, ...Object.values(c.eq), ...c.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c.inv, x) && c.inv[x] > 0 ? { mat: x } : null : structuredClone(all2.find((i) => i && i.u === x) ?? null));
+  return out2.includes(null) ? null : out2;
+};
 var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
@@ -17287,10 +17310,12 @@ var Sim = class {
     if (m3.t === "chat") {
       const text2 = String(m3.text ?? "").trim().slice(0, 160);
       if (text2[0] === "/" && gestureCmd(this, p2, text2)) return;
+      if (/^\/(invite|inv|покани)(\s|$)/i.test(text2)) return inviteCmd(this, p2, text2.replace(/^\S+\s*/, ""));
       if (text2[0] === "/") return p2.admin ? this.admin(p2, text2) : this.note(p2, ["Only the administrator can use commands", "\u041A\u043E\u043C\u0430\u043D\u0434\u0438\u0442\u0435 \u0441\u0430 \u0441\u0430\u043C\u043E \u0437\u0430 \u0430\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440\u0430"]);
       if (text2 && this.t - p2.chatT > 0.7) {
         p2.chatT = this.t;
-        this.all({ t: "chat", from: p2.c.name, text: text2 });
+        const links = shownIn(p2.c, m3.links);
+        this.all({ t: "chat", from: p2.c.name, text: text2, ...links && { links } });
       }
       return;
     }
@@ -17603,7 +17628,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "9bcc084bab") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "421fe75de6") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
