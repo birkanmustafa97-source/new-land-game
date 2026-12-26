@@ -3890,7 +3890,7 @@ var CLASSES = {
   warrior: {
     name: ["Warrior", "\u0412\u043E\u0438\u043D"],
     res: ["Rage", "\u042F\u0440\u043E\u0441\u0442"],
-    color: "#d8703f",
+    color: "#f08a55",
     hp: 130,
     hpLvl: 24,
     dmg: 9,
@@ -3912,7 +3912,7 @@ var CLASSES = {
   ranger: {
     name: ["Ranger", "\u041B\u043E\u0432\u0435\u0446"],
     res: ["Focus", "\u0424\u043E\u043A\u0443\u0441"],
-    color: "#7faa3c",
+    color: "#9bd04a",
     hp: 108,
     hpLvl: 18,
     dmg: 9,
@@ -3936,7 +3936,7 @@ var CLASSES = {
   mage: {
     name: ["Rune Mage", "\u0420\u0443\u043D\u0435\u043D \u043C\u0430\u0433"],
     res: ["Mana", "\u041C\u0430\u043D\u0430"],
-    color: "#4f8fd0",
+    color: "#6aaef5",
     hp: 100,
     hpLvl: 15,
     dmg: 10,
@@ -3958,7 +3958,7 @@ var CLASSES = {
   rogue: {
     name: ["Rogue", "\u0420\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u043A"],
     res: ["Energy", "\u0415\u043D\u0435\u0440\u0433\u0438\u044F"],
-    color: "#d9b53c",
+    color: "#f2d357",
     hp: 105,
     hpLvl: 18,
     dmg: 9,
@@ -3981,7 +3981,7 @@ var CLASSES = {
   shaman: {
     name: ["Shaman", "\u0428\u0430\u043C\u0430\u043D"],
     res: ["Mana", "\u041C\u0430\u043D\u0430"],
-    color: "#3fa8a0",
+    color: "#45d0c4",
     hp: 112,
     hpLvl: 20,
     dmg: 9.5,
@@ -4004,7 +4004,7 @@ var CLASSES = {
     // sap: сокът расте толкова пъти по-бързо, докато стои, и още толкова до дърво наблизо (до r метра)
     name: ["Oakspeaker", "\u0414\u044A\u0431\u043E\u0441\u043B\u043E\u0432"],
     res: ["Sap", "\u0421\u043E\u043A"],
-    color: "#6fae5c",
+    color: "#c98be8",
     hp: 106,
     hpLvl: 18,
     dmg: 9.7,
@@ -4201,6 +4201,7 @@ __export(items_exports, {
   SHOPS: () => SHOPS,
   SLOTS: () => SLOTS,
   SLOT_NAMES: () => SLOT_NAMES,
+  START: () => START,
   STAT_NAMES: () => STAT_NAMES,
   TRADE_ASK: () => TRADE_ASK,
   TRADE_RANGE: () => TRADE_RANGE,
@@ -4211,6 +4212,7 @@ __export(items_exports, {
   coinText: () => coinText,
   gradeLvl: () => gradeLvl,
   gradeOf: () => gradeOf,
+  modest: () => modest,
   oldSlots: () => oldSlots,
   priceOf: () => priceOf,
   sellPrice: () => sellPrice,
@@ -4675,7 +4677,13 @@ var PUZZLES = [
   { kind: "head", in: "cinderhall" }
 ];
 var CHARM = { breath: 40, name: ["Fisherman's Amulet", "\u0410\u043C\u0443\u043B\u0435\u0442\u044A\u0442 \u043D\u0430 \u0440\u0438\u0431\u0430\u0440\u044F"], desc: ["60 seconds of breath underwater, forever.", "60 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430\u0442\u0430, \u0437\u0430\u0432\u0438\u043D\u0430\u0433\u0438."] };
-var PORTAL = { first: 420, gap: [900, 1500], live: 600, near: [40, 80], heard: 120, rings: [120, 60, 25], range: 4, hits: 12, burn: 0.12, hot: 9, groups: 2, rift: 0.4, name: ["Hidden Portal", "\u0421\u043A\u0440\u0438\u0442 \u043F\u043E\u0440\u0442\u0430\u043B"] };
+var PORTAL = { first: 420, gap: [900, 1500], live: 600, near: [40, 80], heard: 120, rings: [120, 60, 25], range: 4.5, hits: 12, burn: 0.12, hot: 9, groups: 2, rift: 0.4, name: ["Hidden Portal", "\u0421\u043A\u0440\u0438\u0442 \u043F\u043E\u0440\u0442\u0430\u043B"] };
+var PORTAL_ROCKS = {
+  cliff: [[0, 0.6, 0, 3.1, 0.8], [0.3, 3, -0.2, 2.7, 0.85], [-0.2, 5.3, 0.1, 2.4, 0.9], [2.7, 0.4, 1.2, 1.2, 0.9], [-2.6, 0.3, 1.6, 1, 0.9], [-1.2, 0.4, -2.9, 1.3, 0.8]],
+  plug: [[0, 1.3, 0.2, 1.7, 1.15]],
+  mountain: [[-2.5, 1.2, -0.7, 1.9, 1.2], [2.5, 1.1, -0.8, 1.8, 1.3], [0, 1.6, -2.6, 2.5, 1.1], [0, 4.2, -1, 2, 0.6], [-3.6, 0.3, 0.8, 0.9, 0.9], [3.4, 0.3, 0.9, 0.8, 0.9]]
+};
+var portalRocks = (o) => [...PORTAL_ROCKS[o?.kind] ?? [], ...o?.kind === "mountain" && o.hits ? PORTAL_ROCKS.plug : []].filter((k) => k[1] < 2).map(([x, , z, r]) => ({ x: o.x + x, z: o.z + z, r }));
 var PORTAL_KINDS = {
   cliff: { ask: ["The portal burns at the top of the rock. You need a Climbing Hook.", "\u041F\u043E\u0440\u0442\u0430\u043B\u044A\u0442 \u0433\u043E\u0440\u0438 \u043D\u0430 \u0432\u044A\u0440\u0445\u0430 \u043D\u0430 \u0441\u043A\u0430\u043B\u0430\u0442\u0430. \u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u043A\u0443\u043A\u0430 \u0437\u0430 \u043A\u0430\u0442\u0435\u0440\u0435\u043D\u0435."], verb: ["Climb to the portal", "\u0418\u0437\u043A\u0430\u0447\u0438 \u0441\u0435 \u0434\u043E \u043F\u043E\u0440\u0442\u0430\u043B\u0430"] },
   water: { ask: ["The portal shines on the bottom. Dive to it.", "\u041F\u043E\u0440\u0442\u0430\u043B\u044A\u0442 \u0441\u0432\u0435\u0442\u0438 \u043D\u0430 \u0434\u044A\u043D\u043E\u0442\u043E. \u0413\u043C\u0443\u0440\u043D\u0438 \u0441\u0435 \u0434\u043E \u043D\u0435\u0433\u043E."], verb: ["Enter the portal", "\u0412\u043B\u0435\u0437 \u0432 \u043F\u043E\u0440\u0442\u0430\u043B\u0430"] },
@@ -5607,6 +5615,12 @@ var POWER = {
   // цена на точка при сравнение; под 3% разлика е „почти същото“
 };
 var DROP_SLOTS = ["main", "main", "off", "head", "shoulders", "chest", "chest", "hands", "belt", "legs", "legs", "feet", "back", "neck", "ring"];
+var START = { lvl: 10, blue: 0.7 };
+var modest = (q, lvl) => {
+  if (lvl > START.lvl) return q;
+  const blue = q[2] * START.blue;
+  return [q[0], q[1] + q[2] - blue + q[3] + q[4], blue];
+};
 var LOOT = {
   normal: { items: 1, chance: 0.12, q: [70, 25, 4.5, 0.5, 0], coin: [0.6, 2, 4], set: 0 },
   elite: { items: 1, chance: 0.6, q: [0, 60, 32, 7.5, 0.5], coin: [1, 8, 16], set: 0.04 },
@@ -6643,6 +6657,7 @@ var edge = (own, foe) => {
   return d > 0 ? Math.sqrt(RULES.gap.grow ** d * power(own) / power(own + d)) : 1;
 };
 var mobXp = (m3, l) => Math.round((14 + l * 9) * early(RULES.early.xp, l) * (m3.boss ? 6 : 1));
+var sight = (m3, elite) => m3.aggro ?? (elite ? 7 : 0);
 
 // src/data/abilities.js
 var SCHOOLS = {
@@ -10561,7 +10576,7 @@ var HEXES = {
 // src/data/events.js
 var EVENTS = {
   storm: { warn: 90, dur: 150, w: 3, say: ["Reach a glowing shelter, the village or a roof with a fire", "\u0421\u0442\u0438\u0433\u043D\u0438 \u0434\u043E \u0441\u0432\u0435\u0442\u0435\u0449 \u0437\u0430\u0441\u043B\u043E\u043D, \u0434\u043E \u0441\u0435\u043B\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E\u0434 \u043F\u043E\u043A\u0440\u0438\u0432 \u0441 \u043E\u0433\u044A\u043D"], hold: ["Stay in shelter until it passes", "\u0421\u0442\u043E\u0439 \u043D\u0430 \u0437\u0430\u0432\u0435\u0442, \u0434\u043E\u043A\u0430\u0442\u043E \u043E\u0442\u043C\u0438\u043D\u0435"] },
-  flood: { warn: 60, dur: 300, w: { spring: 3, summer: 1, autumn: 2, winter: 0 }, name: ["Flood", "\u041D\u0430\u0432\u043E\u0434\u043D\u0435\u043D\u0438\u0435"], say: ["The sea is rising. Climb, or touch a blue runestone to return to the village", "\u041C\u043E\u0440\u0435\u0442\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430. \u041A\u0430\u0447\u0438 \u0441\u0435 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A, \u0437\u0430 \u0434\u0430 \u0441\u0435 \u043F\u0440\u0438\u0431\u0435\u0440\u0435\u0448"], hold: ["Stay on high ground or touch a blue runestone", "\u0421\u0442\u043E\u0439 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A"] },
+  flood: { warn: 60, dur: 300, w: { spring: 3, summer: 1, autumn: 2, winter: 0 }, name: ["Flood", "\u041D\u0430\u0432\u043E\u0434\u043D\u0435\u043D\u0438\u0435"], say: ["The sea is rising. Run to a town, climb, or touch a blue runestone", "\u041C\u043E\u0440\u0435\u0442\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430. \u0411\u044F\u0433\u0430\u0439 \u0432 \u0433\u0440\u0430\u0434, \u043A\u0430\u0447\u0438 \u0441\u0435 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A"], hold: ["Stay in a town, on high ground, or touch a blue runestone", "\u0421\u0442\u043E\u0439 \u0432 \u0433\u0440\u0430\u0434, \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A"] },
   invasion: { warn: 45, dur: 260, w: 2, name: ["The Dead March", "\u041F\u043E\u0445\u043E\u0434\u044A\u0442 \u043D\u0430 \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435"], say: ["The dead are marching on the village", "\u041C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0438\u0434\u0432\u0430\u0442 \u043A\u044A\u043C \u0441\u0435\u043B\u043E\u0442\u043E"], hold: ["Defend the village", "\u0417\u0430\u0449\u0438\u0442\u0438 \u0441\u0435\u043B\u043E\u0442\u043E"] },
   star: { warn: 20, dur: 420, w: 2, name: ["Fallen Star", "\u041F\u0430\u0434\u043D\u0430\u043B\u0430 \u0437\u0432\u0435\u0437\u0434\u0430"], say: ["A star is falling. Look for the golden light", "\u041F\u0430\u0434\u0430 \u0437\u0432\u0435\u0437\u0434\u0430. \u0422\u044A\u0440\u0441\u0438 \u0437\u043B\u0430\u0442\u043D\u0430\u0442\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430"], hold: ["Defeat the guardians of the star", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043F\u0430\u0437\u0430\u0447\u0438\u0442\u0435 \u043D\u0430 \u0437\u0432\u0435\u0437\u0434\u0430\u0442\u0430"] },
   colossus: { warn: 30, dur: 480, w: 1.5, name: ["The Wandering Colossus", "\u0411\u0440\u043E\u0434\u0435\u0449\u0438\u044F\u0442 \u0438\u0441\u043F\u043E\u043B\u0438\u043D"], say: ["The ground is shaking. Something huge is coming", "\u0417\u0435\u043C\u044F\u0442\u0430 \u0442\u0440\u0435\u043F\u0435\u0440\u0438. \u0418\u0434\u0432\u0430 \u043D\u0435\u0449\u043E \u043E\u0433\u0440\u043E\u043C\u043D\u043E"], hold: ["Bring down the colossus before it leaves", "\u041F\u043E\u0432\u0430\u043B\u0438 \u0438\u0441\u043F\u043E\u043B\u0438\u043D\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0435"] },
@@ -10577,7 +10592,7 @@ var STORMS = {
 };
 var STORM_OF = { spring: "thunder", summer: "thunder", autumn: "ash", winter: "blizzard" };
 var STORM = { hurt: [4e-3, 5e-4, 0.03], r: 7, hit: 0.14, ward: 0.35 };
-var FLOOD = { high: 7.2, home: 4.6 / 7.2, calm: [62, 125], rise: 90, fall: 60, hurt: 0.01 };
+var FLOOD = { high: 7.2, home: 3.2 / 7.2, calm: [62, 125], rise: 90, fall: 60, hurt: 0.01 };
 function reach(x, z) {
   const [a2, b] = FLOOD.calm, k = Math.min(1, Math.max(0, (Math.hypot(x, z) - a2) / (b - a2)));
   return FLOOD.home + (1 - FLOOD.home) * k * k * (3 - 2 * k);
@@ -10752,7 +10767,19 @@ var NPC = {
   role: ["Keeper of the last ember", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B\u043A\u0430 \u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0436\u0430\u0440"],
   lines: [["Come closer to the ember. It is small, but it has outlived thirty winters.", "\u0415\u043B\u0430 \u043F\u043E-\u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0436\u0430\u0440\u0442\u0430. \u041C\u0430\u043B\u043A\u0430 \u0435, \u043D\u043E \u043D\u0430\u0434\u0436\u0438\u0432\u044F \u0442\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438."], ["Everyone who came to this fire came from somewhere colder. Sit. Nobody here will ask.", "\u0412\u0441\u0435\u043A\u0438, \u043A\u043E\u0439\u0442\u043E \u0435 \u0434\u043E\u0448\u044A\u043B \u043F\u0440\u0438 \u0442\u043E\u0437\u0438 \u043E\u0433\u044A\u043D, \u0438\u0434\u0432\u0430 \u043E\u0442 \u043F\u043E-\u0441\u0442\u0443\u0434\u0435\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u0421\u0435\u0434\u043D\u0438. \u0422\u0443\u043A \u043D\u0438\u043A\u043E\u0439 \u043D\u044F\u043C\u0430 \u0434\u0430 \u0442\u0435 \u0440\u0430\u0437\u043F\u0438\u0442\u0432\u0430."]]
 };
-var town = (t) => ({ ...t, safe: t.r + 3, houses: t.houses.map(([model, dx, dz, rot = Math.atan2(-dx, -dz), tint = 0, s4 = 1]) => {
+var FENCE = { fence: [1.9, 0.12], hedge: [2.1, 0.4] };
+var fences = (t) => {
+  const out2 = (t.stuff ?? []).filter((o) => FENCE[o[0]]).map(([k, x, z, rot]) => [k, x, z, rot]);
+  if (t.wood) {
+    const n = Math.round(t.r * 1.75);
+    for (let i = 0; i < n; i++) {
+      const a2 = (i + 0.5) / n * Math.PI * 2, x = Math.cos(a2) * t.r, z = Math.sin(a2) * t.r;
+      if (Math.abs(x) > 4.6) out2.push(["fence", x, z, -a2 + Math.PI / 2, 1]);
+    }
+  }
+  return out2.map(([k, x, z, rot, ring3]) => ({ x: t.x + x, z: t.z + z, rot, w: FENCE[k][0], d: FENCE[k][1], ring: ring3 }));
+};
+var town = (t) => ({ ...t, safe: t.r + 3, fences: fences(t), houses: t.houses.map(([model, dx, dz, rot = Math.atan2(-dx, -dz), tint = 0, s4 = 1]) => {
   const [w, d, h2] = SIZE[model];
   return { model, x: t.x + dx, z: t.z + dz, rot, tint, s: s4, h: h2 * s4, ...d ? { w: w * s4, d: d * s4, r: Math.hypot(w, d) * s4 } : { r: w * s4 } };
 }) });
@@ -11084,7 +11111,8 @@ var MapState = class {
     return !hid;
   }
   /** Премества тяло в (x,z) и го изтласква от препятствия. */
-  collide(x, z, y, r) {
+  /** from: откъде идва играчът [x, z]; само с него важат оградите, и остава от своята страна, колкото и бързо да тича. */
+  collide(x, z, y, r, from) {
     const out2 = [x, z];
     const circle2 = (cx, cz, cr) => {
       const dx = out2[0] - cx, dz = out2[1] - cz, d = Math.hypot(dx, dz), m3 = cr + r;
@@ -11113,6 +11141,15 @@ var MapState = class {
         else b = b < 0 ? -d : d;
         out2[0] = v.x + a2 * c + b * s4;
         out2[1] = v.z - a2 * s4 + b * c;
+      }
+    }
+    if (t && from) {
+      for (const v of t.fences) if (Math.abs(v.x - out2[0]) < 4 && Math.abs(v.z - out2[1]) < 4) {
+        const c = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z, a2 = dx * c - dz * s4, b = dx * s4 + dz * c, side = (from[0] - v.x) * s4 + (from[1] - v.z) * c < 0 ? -1 : 1, d = (v.d + r) * side;
+        if (Math.abs(a2) < v.w + r * 0.5 && b * side < v.d + r && y < terrainY(v.x, v.z) + 2.5) {
+          out2[0] = v.x + a2 * c + d * s4;
+          out2[1] = v.z - a2 * s4 + d * c;
+        }
       }
     }
     for (const a2 of ALTARS) circle2(a2.x, a2.z, 0.9);
@@ -11725,8 +11762,8 @@ function mobMats(sim2, type) {
 function spill(sim2, p2, table, lvl, x, z, mats = {}, who2) {
   const t = LOOT[table], rnd = () => sim2.rnd();
   if (rnd() < t.coin[0]) dropLoot(sim2, p2, x, z, { coin: Math.max(1, Math.round(lvl * (t.coin[1] + rnd() * (t.coin[2] - t.coin[1])))) }, who2);
-  for (let i = 0; i < t.items; i++) if (rnd() < t.chance) dropLoot(sim2, p2, x, z, { item: roll(sim2, { cls: p2.c.cls, lvl, q: rarity(rnd, t.q) }) }, who2);
-  if (t.set && rnd() < t.set) {
+  for (let i = 0; i < t.items; i++) if (rnd() < t.chance) dropLoot(sim2, p2, x, z, { item: roll(sim2, { cls: p2.c.cls, lvl, q: rarity(rnd, modest(t.q, lvl)) }) }, who2);
+  if (t.set && lvl > START.lvl && rnd() < t.set) {
     const item = rollSet(sim2, p2.c.cls, lvl);
     if (item) dropLoot(sim2, p2, x, z, { item }, who2);
   }
@@ -12385,7 +12422,7 @@ function tickMob(sim2, m3, dt) {
     if (close?.c.mark && m3.lvl < close.c.lvl && !m3.elite && !m3.m.boss && cd < MARK.flee && home < 30) return step(sim2, m3, m3.x * 2 - close.x, m3.z * 2 - close.z, speed * 0.8, dt);
     const hexed = HEXES[close?.d.hex];
     const meek = (o) => close.c.lvl - o.lvl >= RULES.meek.gap;
-    const sees = (m3.m.aggro ?? (m3.elite ? 7 : 0)) * (isNight(now) && !m3.m.boss ? 1.3 : 1) * (hexed?.shy ?? 1), aggro = close && meek(m3) ? Math.min(sees, RULES.meek.near) : sees;
+    const sees = sight(m3.m, m3.elite) * (isNight(now) && !m3.m.boss ? 1.3 : 1) * (hexed?.shy ?? 1), aggro = close && meek(m3) ? Math.min(sees, RULES.meek.near) : sees;
     if (close && cd < aggro && !m3.lost && !hexed?.kin.includes(m3.type) && !townAt(close.x, close.z)) {
       addThreat(sim2, m3, close, 1);
       for (const o of sim2.mobs.values()) if (o !== m3 && o.type === m3.type && !o.dead && !o.owner && o.state === "idle" && dist(o, m3) < 4.5 && (!meek(o) || dist(o, close) < RULES.meek.near)) addThreat(sim2, o, close, 1);
@@ -12640,7 +12677,8 @@ function needTool(c, type) {
   const [en, bg] = TOOLS[id].name;
   return [`You need a ${en}. Trader Brondo sells it.`, `\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 ${bg.toLowerCase()}. \u041F\u0440\u043E\u0434\u0430\u0432\u0430 \u044F \u0411\u0440\u043E\u043D\u0434\u043E.`];
 }
-var herbName = (c, id) => c.tried?.[id] ? HERBS[id].name : UNKNOWN[HERBS[id].type];
+var tintOf = (fx) => fx.poison || fx.mad ? "harm" : fx.heal || fx.regen || fx.cure || fx.stop || fx.res ? "heal" : "buff";
+var herbName = (c, id) => c?.tried?.[id] ? HERBS[id].name : UNKNOWN[HERBS[id].type];
 var matName = (c, k) => Object.hasOwn(HERBS, k) ? herbName(c, k) : MATS[k];
 function pickHerb(sim2, x, z, type) {
   const list3 = herbsAt(ZONES[biome(x, z)].herbs, isNight(sim2.t), sim2.season ?? seasonAt(sim2.t)).filter((id) => !type || HERBS[id].type === type);
@@ -12783,7 +12821,7 @@ var craft = {
       c.inv[m3.id]--;
       if (herb) c.tried[m3.id] = 1;
       effect(sim2, p2, m3.id, thing);
-      sim2.note(p2, [`${thing.name[0]}: ${thing.desc[0]}`, `${thing.name[1]}: ${thing.desc[1]}`], thing.fx.poison ? 1 : 0);
+      sim2.note(p2, [`${thing.name[0]}: ${thing.desc[0]}`, `${thing.name[1]}: ${thing.desc[1]}`], thing.fx.poison ? 1 : 0, tintOf(thing.fx));
       sim2.emit("used", p2, "taste", m3.id, 1);
       sim2.me(p2);
     },
@@ -16555,7 +16593,7 @@ function openPortal(sim2, want, who2) {
   if (!s4) return false;
   closePortal(sim2);
   const x = s4.x + (kind3 === "water" ? 5 : 0), o = sim2.portal = { id: sim2.nextId++, kind: kind3, x, z: s4.z, y: Math.round(terrainY(x, s4.z) * 100) / 100, hits: kind3 === "mountain" ? PORTAL.hits : 0, until: sim2.t + PORTAL.live, q: pick4(sim2, SECRET) };
-  if (kind3 === "cliff" || kind3 === "mountain") sim2.map.rocks = [{ x: o.x, z: o.z, r: kind3 === "cliff" ? 2.7 : 2 }];
+  sim2.map.rocks = portalRocks(o);
   sim2.near(o, { t: "chat", text: ["Somewhere near you the air begins to ring.", "\u041D\u044F\u043A\u044A\u0434\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0432\u044A\u0437\u0434\u0443\u0445\u044A\u0442 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u0434\u0430 \u0437\u0432\u044A\u043D\u0438."] }, PORTAL.heard);
   return true;
 }
@@ -16820,7 +16858,7 @@ var secrets = {
       p2.digT = sim2.t + 0.8;
       o.hits--;
       sim2.near(p2, { t: "dig", a: p2.id, x: o.x, z: o.z, left: o.hits }, 70);
-      if (!o.hits) sim2.map.rocks = [];
+      sim2.map.rocks = portalRocks(o);
       sim2.secretT = 0;
     },
     portal(sim2, p2) {
@@ -16960,7 +16998,7 @@ var placeOf = (p2) => FISH_SPOTS.find((s4) => Math.hypot(s4.x - p2.x, s4.z - p2.
 function sunk(sim2, p2, at3) {
   const lvl = Math.min(p2.c.lvl + 2, ZONES[at3.zone].lvl[1]), rnd = () => sim2.rnd(), [a2, b] = FISH_LUCK.coin;
   dropLoot(sim2, p2, p2.x, p2.z, { coin: Math.round(lvl * (a2 + rnd() * (b - a2))) });
-  dropLoot(sim2, p2, p2.x, p2.z, { item: roll(sim2, { cls: p2.c.cls, lvl, q: rarity(rnd, FISH_LUCK.q) }) });
+  dropLoot(sim2, p2, p2.x, p2.z, { item: roll(sim2, { cls: p2.c.cls, lvl, q: rarity(rnd, modest(FISH_LUCK.q, lvl)) }) });
   sim2.note(p2, ["A sunken purse came up with the fish!", "\u0421 \u0440\u0438\u0431\u0430\u0442\u0430 \u0438\u0437\u043B\u0435\u0437\u0435 \u0438 \u043F\u043E\u0442\u044A\u043D\u0430\u043B\u0430 \u043A\u0435\u0441\u0438\u044F!"], 0);
 }
 function end3(sim2, p2, note, got = 0) {
@@ -17171,9 +17209,10 @@ var Sim = class {
   sys(text2) {
     this.all({ t: "chat", text: text2 });
   }
-  note(p2, text2, bad = 1) {
-    p2.send({ t: "note", text: text2, bad });
+  note(p2, text2, bad = 1, tint) {
+    p2.send({ t: "note", text: text2, bad, tint });
   }
+  // tint: harm, heal или buff; такъв надпис стои по-дълго
   say(p2, text2) {
     p2.send({ t: "chat", text: text2 });
   }
@@ -17564,7 +17603,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "c3e488b690") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "9bcc084bab") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
