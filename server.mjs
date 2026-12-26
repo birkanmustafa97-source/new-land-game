@@ -8244,7 +8244,7 @@ A(
   "Root Walk",
   "\u041F\u0440\u0435\u0437 \u043A\u043E\u0440\u0435\u043D\u0438\u0442\u0435",
   "root-tip",
-  { kind: "blink", dist: 14, burst: [5, 1.1], school: "nature", cost: 20, cd: 18, fx: { root: [2] } },
+  { kind: "blink", dist: 14, under: 0.95, burst: [5, 1.1], school: "nature", cost: 20, cd: 18, fx: { root: [2] } },
   "You sink into the ground and come up {dist} m ahead. Roots hold everyone around the place you left for {root} sec.",
   "\u041F\u043E\u0442\u044A\u0432\u0430\u0448 \u0432 \u0437\u0435\u043C\u044F\u0442\u0430 \u0438 \u0438\u0437\u043B\u0438\u0437\u0430\u0448 {dist} \u043C \u043D\u0430\u043F\u0440\u0435\u0434. \u041A\u043E\u0440\u0435\u043D\u0438 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u0432\u0430\u0442 \u0437\u0430 {root} \u0441\u0435\u043A \u0432\u0441\u0438\u0447\u043A\u0438 \u043E\u043A\u043E\u043B\u043E \u043C\u044F\u0441\u0442\u043E\u0442\u043E, \u043E\u0442 \u043A\u043E\u0435\u0442\u043E \u0442\u0440\u044A\u0433\u043D\u0430."
 );
@@ -13875,12 +13875,16 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
     },
     blink() {
       const was = { x: p2.x, z: p2.z, room: p2.room };
-      say2("leap");
+      if (!a2.under) say2("leap");
+      else {
+        slide(p2.yaw, a2.dist, a2.under);
+        say2("leap", { x: was.x, z: was.z, tx: p2.x, tz: p2.z, dur: a2.under });
+      }
       if (a2.behind) {
         const q = 1.9 + fat(foe);
         dash(foe.x - Math.sin(foe.yaw) * q, foe.z - Math.cos(foe.yaw) * q);
         p2.yaw = foe.yaw;
-      } else slide(p2.yaw, a2.dist);
+      } else if (!a2.under) slide(p2.yaw, a2.dist);
       if (a2.burst) {
         sim2.near(was, { t: "fx", k: "pulse", ab: id, school: a2.school, x: was.x, z: was.z, r: a2.burst[0] });
         for (const m3 of foes2(sim2, was, a2.burst[0])) hit(m3, a2.burst[1]);
@@ -17723,7 +17727,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "d3057ac2aa") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "20b83120a2") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
