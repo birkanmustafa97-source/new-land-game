@@ -4074,6 +4074,10 @@ var MANA = { base: 120, int: 2, regen: 6e-3, rest: 2.5 };
 var TOTEM = { int: 5e-3, max: 1.4 };
 var ATTR = { str: { dmg: 6e-3 }, agi: { dmg: 4e-3, crit: 1e-3, dodge: 5e-4 }, int: { spell: 7e-3 }, vit: { hp: 8e-3 } };
 var RULES = {
+  rank: { every: 2, up: 0.01 },
+  // през толкова нива всяко умение и обикновеният удар вдигат ранг: по толкова повече щети и лечение
+  pool: { pw: 2.7, base: 35, lvl: 9.5, to: 10 },
+  // лечителската сила на Маг, Шаман и Дъбослов в точки живот: pw по силата на магиите + base + lvl на ниво до to. Излиза колкото средния живот на шестте класа
   near: [3, 5],
   // ловецът: врагът до толкова метра = оръжие за близък бой, отвъд второто = пак лък
   rush: 26,
@@ -4240,8 +4244,8 @@ var E = PI / 2;
 var W = -PI / 2;
 var DIR = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 var SIZE = {
-  house1: [4.2, 0, 4.8],
-  house2: [4.2, 0, 4.8],
+  house1: [3.2, 2.6, 4.8],
+  house2: [3.2, 2.6, 4.8],
   house_barn: [3, 3.5, 5],
   house_mill: [2.7, 0, 9.5],
   house_coast: [2.3, 2.8, 6.5],
@@ -4281,6 +4285,19 @@ var square = (half) => {
   const out2 = [];
   for (const [g2, [dx, dz]] of Object.entries(DIR)) for (let t = -half + 5; t <= half - 5 + 0.01; t += 6) if (g2 === "s" || abs(t) > 7.5) out2.push(["wall_stone", dx * half + dz * t, dz * half + dx * t, atan2(dx, dz)]);
   return [...out2, ...[-1, 1].flatMap((a2) => [-1, 1].map((b) => ["tower_stone", a2 * half, b * half, 0]))];
+};
+var DOORS = { house1: [0, 0.35, 2.38], house2: [0, 0.35, 2.38], house_coast: [-0.9, 0.35, 2.84], house_stone: [0, 0.35, 2.63], house_red: [0, 0.35, 2.99], house_ice: [0, 0.35, 3.79], house_keep: [0, 0.3, 4.5, 1.75], house_lodge: [0, 0.3, 4.98, 1.5], house_hall: [0, 0.15, 5.54, 1.75], house_ash: [0, 0.2, 3.1, 1.15], house_furnace: [0, 0.25, 5, 1.9], house_reed: [0, 1.4, 2.34], house_reedhall: [0, 1.95, 3.36, 1.25] };
+var ROOF = { house1: [2.95, 3.1, 2.85, 2, 1], house2: [3, 2.95, 2.86, 2.05, 0], house_barn: [3.35, 3.85, 3.05, 2.5, 0], house_coast: [2.6, 3.1, 4.82, 3, 0], house_stone: [3.55, 3.25, 4.57, 2.65, 0], house_lodge: [3.9, 5.5, 2.77, 4.1, 0], house_ice: [3.35, 4.3, 1.65, 3.95, 0], house_ash: [2.55, 2.55, 4.1, 0, 0] };
+var LADDERS = 3;
+var OPEN = { home: [0, 2], gullhaven: [0, 1], reedhollow: [0, 1], stonewatch: [0, 52], crimsonrest: [1, 2], rimegate: [0, 5], cinderfall: [0, 1] };
+var GROW = {
+  home: [1.5, 1.1, 1.5, 1.3, 1.3, 1, 1.25, 1.2, 1.1, 1.2, 1.3, 1.05, 1.25, 1.15],
+  gullhaven: [1.5, 1.5, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1, 1.15, 1.3, 1.3],
+  reedhollow: [1.5, 1.5, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1, 1, 1],
+  stonewatch: [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 1.3, 1.25, 1.3, 1.3, 1.3, 1.3, 1.25, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1, 1, 1, 1],
+  crimsonrest: [1, 1.5, 1.5, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1, 1, 1, 1, 1],
+  rimegate: [1.5, 1.25, 1.3, 1.3, 1.25, 1.5, 1.2, 1.3, 1.3, 1.2, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1, 1, 1.3, 1.3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  cinderfall: [1.5, 1.5, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 };
 var LAYOUT = {
   // село с дървена ограда, ниви, хамбари и мелница
@@ -4337,7 +4354,7 @@ var LAYOUT = {
     gate: "gate",
     spot: { trainer: [4, -11], tool: [-13, -4], weapon: [12, -5], armor: [14, 5], cloth: [-12, 8], potion: [-4, 14], inn: [-4, -6], bank: [5, 11], board: [15, -13] },
     street: [],
-    paths: [...roads("wne", 54), [0, 0, 0, 27], [0, 20, -27, 31], [0, 20, 27, 31], [20, 0, 24, -30], [-20, 0, -24, -30]],
+    paths: [...roads("wne", 54), [0, 0, 0, 27], [0, 20, -27, 31], [0, 20, 27, 31], [20, 0, 24, -30], [-23, 0, -26, -30]],
     houses: [["house_reedhall", 0, 36, N], ["house_reed", -17, -15], ["house_reed", 25, -13], ["house_mound", -23, 13], ["house_mound", 22, 13], ["house_reed", -36, -11, 0.8, 1], ["house_reed", 38, 12, -2, 1], ["house_mound", 37, -13, -1], ["house_reed", -38, 14, 2, 2], ["house_reed", -13, 33, 2.6, 1], ["house_mound", 14, 34, -2.6], ["house_reed", -30, 36, 2.4], ["house_reed", 30, 37, -2.5, 2], ["house_mound", -30, -31, 0.9], ["house_reed", 17, -32, 0.9, 2], ["house_reed", -16, -36, -0.7], ["house_mound", 32, -33, -1.2], ["house_mound", 9, -21, -0.5], ["bigtree", -42, -27, 0, 0, 0.75], ["bigtree", 44, 26, 1, 0, 0.8], ["bigtree", 0, 49, 2, 0, 0.8]],
     stuff: [...ring("logs", 14, 53, "wne"), ...along("lantern", "wne", [14, 26, 38, 51], 2.6), ["lantern", -2.4, 24, 0], ["lantern", 2.4, 24, N], ["pool", -8, -29, 0], ["pool", 28, 0 + 23, 2], ["pool", -29, 23, 4], ["pool", 27, -23, 1], ["pool", -31, -20, 3], ["pool", 8, 45, 5, 1.1], ["pool", 45, 3 + 8, 2.2, 0.8], ["barrel", 11, 28, 0], ["hay", -20, 25, 0.6], ["boat", -36, 25, 0.8, 0.8], ["nets", 20, 38, -0.6], ["logs", -9, 28, 0.3], ["well", -8, -15, 0.4]]
   },
@@ -5498,7 +5515,7 @@ var RARE_SCROLL = 0.2;
 var RARE_GOODS = {
   // по вид на търговеца (sells): [какво, колко]
   tool: [["silver", 5], ["gem", 2], ["essence", 3], ["frost", 5], ["coal", 10], ["fang", 6], ["cloth", 10], ["resin", 10]],
-  potion: [["elixir", 1], ["moonflower", 3], ["essence", 3], ["hastepot", 2], ["nightpot", 2], ["warmpot", 2], ["coolpot", 2]],
+  potion: [["elixir", 1], ["moonflower", 3], ["essence", 3], ["hastepot", 2], ["nightpot", 2], ["warmpot", 2], ["coolpot", 2], ["stormpot", 2], ["thornpot", 2], ["shadepot", 2]],
   food: [["feast", 1], ["feast", 2], ["mossycap", 2], ["blossom", 5], ["sunherb", 5], ["mushroom", 5], ["snowdrop", 5]]
 };
 var keeper = (id, en, bg, x, z, look, pal, ...lines) => ({ id, name: [en, bg], x, z, range: 4, look: { ...look, ...pal && { f: 1, pal: { 6: pal[0], 0: pal[1], 1: pal[2] } } }, lines, bank: 1, role: ["Bank and market", "\u0411\u0430\u043D\u043A\u0430 \u0438 \u043F\u0430\u0437\u0430\u0440"] });
@@ -5881,9 +5898,9 @@ var SET_SPELLS = {
   night_double: { name: ["Shadow Double", "\u0414\u0432\u043E\u0439\u043D\u0438\u043A \u043E\u0442 \u0441\u0435\u043D\u043A\u0438"], desc: ["A double repeats your strikes at half damage for 10 sec.", "\u0414\u0432\u043E\u0439\u043D\u0438\u043A \u043F\u043E\u0432\u0442\u0430\u0440\u044F \u0443\u0434\u0430\u0440\u0438\u0442\u0435 \u0442\u0438 \u0441 \u043F\u043E\u043B\u043E\u0432\u0438\u043D \u0449\u0435\u0442\u0438 10 \u0441\u0435\u043A."], cd: 90 },
   viper_dance: { name: ["Viper Dance", "\u0422\u0430\u043D\u0446 \u043D\u0430 \u0443\u0441\u043E\u0439\u043D\u0438\u0446\u0430\u0442\u0430"], desc: ["Leap between up to 5 enemies, poisoning each one.", "\u041F\u0440\u0435\u0441\u043A\u0430\u0447\u0430\u0448 \u043C\u0435\u0436\u0434\u0443 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E 5 \u0432\u0440\u0430\u0433\u0430 \u0438 \u0442\u0440\u043E\u0432\u0438\u0448 \u0432\u0441\u0435\u043A\u0438."], cd: 45 },
   storm_totem: { name: ["Thunder Totem", "\u0413\u0440\u044A\u043C\u043E\u0432\u0435\u043D \u0442\u043E\u0442\u0435\u043C"], desc: ["A totem strikes a nearby enemy with lightning every second for 12 sec.", "\u0422\u043E\u0442\u0435\u043C \u0443\u0434\u0440\u044F \u0432\u0440\u0430\u0433 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441 \u043C\u044A\u043B\u043D\u0438\u044F \u0432\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 12 \u0441\u0435\u043A."], cd: 60 },
-  grove_heart: { name: ["Heart of the Grove", "\u0421\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0430 \u0433\u043E\u0440\u0438\u0447\u043A\u0430\u0442\u0430"], desc: ["For 8 sec you and allies within 9 m regain 4.5% health each second.", "8 \u0441\u0435\u043A \u0442\u0438 \u0438 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 9 \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 \u043F\u043E 4,5% \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."], cd: 90 },
+  grove_heart: { name: ["Heart of the Grove", "\u0421\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0430 \u0433\u043E\u0440\u0438\u0447\u043A\u0430\u0442\u0430"], desc: ["For 8 sec you and allies within 9 m regain 4.5% of your healing power each second.", "8 \u0441\u0435\u043A \u0442\u0438 \u0438 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 9 \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 \u043F\u043E 4,5% \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."], cd: 90 },
   root_quake: { name: ["Rootquake", "\u041A\u043E\u0440\u0435\u043D\u043E\u0442\u0440\u044A\u0441"], desc: ["The roots under the ground rise: enemies within 9 m take heavy damage and are held for 2.5 sec.", "\u041A\u043E\u0440\u0435\u043D\u0438\u0442\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430 \u0441\u0435 \u043D\u0430\u0434\u0438\u0433\u0430\u0442: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0434\u043E 9 \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0442\u0435\u0436\u043A\u0438 \u0449\u0435\u0442\u0438 \u0438 \u0441\u0430 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0438 2,5 \u0441\u0435\u043A."], cd: 60 },
-  ancestor_call: { name: ["Ancestral Call", "\u0417\u043E\u0432 \u043D\u0430 \u043F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435"], desc: ["Instantly restores 40% health to you and allies within 10 m.", "\u0412\u0435\u0434\u043D\u0430\u0433\u0430 \u0432\u0440\u044A\u0449\u0430 40% \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0442\u0435\u0431 \u0438 \u043D\u0430 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 10 \u043C."], cd: 120 }
+  ancestor_call: { name: ["Ancestral Call", "\u0417\u043E\u0432 \u043D\u0430 \u043F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435"], desc: ["Instantly restores 40% of your healing power to you and allies within 10 m.", "\u0412\u0435\u0434\u043D\u0430\u0433\u0430 \u0432\u0440\u044A\u0449\u0430 40% \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0442\u0435\u0431 \u0438 \u043D\u0430 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 10 \u043C."], cd: 120 }
 };
 var SETS = {};
 var EARLY = ["head", "chest", "hands", "feet"];
@@ -6096,8 +6113,8 @@ var SHOPS = [
     "kalina",
     "Jeweller Orsinda",
     "\u0411\u0438\u0436\u0443\u0442\u0435\u0440\u043A\u0430\u0442\u0430 \u041E\u0440\u0441\u0438\u043D\u0434\u0430",
-    -19.9,
-    7,
+    -21,
+    5.8,
     "jewel",
     "mage",
     3,
@@ -6196,8 +6213,8 @@ var NPCS = [
     "eldrun",
     "Eldrun of the Empty Stalls",
     "\u0415\u043B\u0434\u0440\u0443\u043D \u043E\u0442 \u041F\u0440\u0430\u0437\u043D\u0438\u0442\u0435 \u044F\u0441\u043B\u0438",
-    -14.5,
-    -15.2,
+    -12,
+    -18.4,
     { cls: "ranger", armor: 2, weapon: 0, ...she("#a8553a", "#6f5236", "#3d5a4a") },
     ["The night the dead got up, I opened every stall in the Jarl's stable. Forty animals ran into the snow. Four came back to me on their own.", "\u0412 \u043D\u043E\u0449\u0442\u0430, \u043A\u043E\u0433\u0430\u0442\u043E \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0441\u0442\u0430\u043D\u0430\u0445\u0430, \u043E\u0442\u0432\u043E\u0440\u0438\u0445 \u0432\u0441\u0438\u0447\u043A\u0438 \u044F\u0441\u043B\u0438 \u0432 \u043A\u043E\u043D\u044E\u0448\u043D\u044F\u0442\u0430 \u043D\u0430 \u044F\u0440\u043B\u0430. \u0427\u0435\u0442\u0438\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0436\u0438\u0432\u043E\u0442\u043D\u0438 \u0438\u0437\u0431\u044F\u0433\u0430\u0445\u0430 \u0432 \u0441\u043D\u0435\u0433\u0430. \u0427\u0435\u0442\u0438\u0440\u0438 \u0441\u0435 \u0432\u044A\u0440\u043D\u0430\u0445\u0430 \u043F\u0440\u0438 \u043C\u0435\u043D \u0441\u0430\u043C\u0438."],
     ["Ulfarn fed the hounds, I fed everything they were afraid of.", "\u0423\u043B\u0444\u0430\u0440\u043D \u0445\u0440\u0430\u043D\u0435\u0448\u0435 \u0445\u0440\u044A\u0442\u043A\u0438\u0442\u0435, \u0430 \u0430\u0437 \u0432\u0441\u0438\u0447\u043A\u043E, \u043E\u0442 \u043A\u043E\u0435\u0442\u043E \u0442\u0435 \u0441\u0435 \u0431\u043E\u044F\u0445\u0430."],
@@ -7028,7 +7045,7 @@ var bulk = (l) => {
   const [a2, x] = B2[i - 1], [b, y] = B2[i];
   return x + (y - x) * (l - a2) / (b - a2);
 };
-var mobHp = (m3, l) => Math.round((34 + l * 17 + l * l * 1.5) * m3.hp * early(RULES.early.mob, l) * (m3.boss || m3.legend ? 1 : bulk(l)));
+var mobHp = (m3, l) => Math.round((34 + l * 17 + l * l * 1.5) * m3.hp * early(RULES.early.mob, l) * (m3.boss || m3.legend ? 1 + Math.floor((l - 1) / RULES.rank.every) * RULES.rank.up : bulk(l)));
 var mobDmg = (m3, l) => (4 + l * 1.8) * m3.dmg * early(RULES.early.bite, l);
 var power = (l) => mobHp({ hp: 1 }, l) * mobDmg({ dmg: 1 }, l);
 var edge = (own, foe) => {
@@ -7500,8 +7517,8 @@ A(
   "\u041B\u0435\u0434\u0435\u043D\u0430 \u0431\u0440\u043E\u043D\u044F",
   "ice-shield",
   { kind: "buff", school: "frost", cost: 28, cd: 24, self: { ward: [15, 0.25] } },
-  "Ice absorbs damage equal to {ward%} of your health for {ward} sec.",
-  "\u041B\u0435\u0434 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0442\u0438 \u0437\u0430 {ward} \u0441\u0435\u043A."
+  "Ice absorbs damage equal to {ward%} of your healing power for {ward} sec.",
+  "\u041B\u0435\u0434 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0437\u0430 {ward} \u0441\u0435\u043A."
 );
 A(
   "absolute_zero",
@@ -7536,8 +7553,8 @@ A(
   "\u041B\u0435\u043A\u043E\u0432\u0438\u0442 \u0438\u0437\u0432\u043E\u0440",
   "fountain",
   { kind: "zone", own: 1, school: "water", cost: 34, cd: 22, area: { r: 6, dur: 8, every: 1, heal: 0.03, mult: 0.25, fx: { wet: [3] } } },
-  "A spring rises at your feet for {dur} sec: it heals allies for {aheal%} each second, and hurts and soaks enemies.",
-  "\u0412 \u043A\u0440\u0430\u043A\u0430\u0442\u0430 \u0442\u0438 \u0438\u0437\u0431\u043B\u0438\u043A\u0432\u0430 \u0438\u0437\u0432\u043E\u0440 \u0437\u0430 {dur} \u0441\u0435\u043A: \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0441 {aheal%} \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0440\u0430\u043D\u0438 \u0438 \u043C\u043E\u043A\u0440\u0438."
+  "A spring rises at your feet for {dur} sec: it heals allies for {aheal%} of your healing power each second, and hurts and soaks enemies.",
+  "\u0412 \u043A\u0440\u0430\u043A\u0430\u0442\u0430 \u0442\u0438 \u0438\u0437\u0431\u043B\u0438\u043A\u0432\u0430 \u0438\u0437\u0432\u043E\u0440 \u0437\u0430 {dur} \u0441\u0435\u043A: \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0441 {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0440\u0430\u043D\u0438 \u0438 \u043C\u043E\u043A\u0440\u0438."
 );
 A(
   "geyser",
@@ -7554,8 +7571,8 @@ A(
   "\u0412\u043E\u0434\u0435\u043D \u043C\u0435\u0445\u0443\u0440",
   "bubbles",
   { kind: "buff", school: "water", cost: 28, cd: 26, self: { ward: [12, 0.18], regen: [8, 0.12] } },
-  "A bubble absorbs damage equal to {ward%} of your health and heals you for {regen%} over {regen} sec.",
-  "\u041C\u0435\u0445\u0443\u0440 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0442\u0438 \u0438 \u0442\u0435 \u043B\u0435\u043A\u0443\u0432\u0430 \u0441 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+  "A bubble absorbs damage equal to {ward%} of your healing power and heals you for {regen%} over {regen} sec.",
+  "\u041C\u0435\u0445\u0443\u0440 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u0442\u0435 \u043B\u0435\u043A\u0443\u0432\u0430 \u0441 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
 A(
   "maelstrom",
@@ -7640,12 +7657,12 @@ A(
 );
 A(
   "rain_cloud",
-  "Rain Cloud",
-  "\u0414\u044A\u0436\u0434\u043E\u0432\u0435\u043D \u043E\u0431\u043B\u0430\u043A",
+  "Lightning Cloud",
+  "\u0413\u0440\u044A\u043C\u043E\u043D\u043E\u0441\u0435\u043D \u043E\u0431\u043B\u0430\u043A",
   "raining",
   { kind: "zone", range: 25, school: "nature", cost: 22, cd: 18, area: { r: 7, dur: 9, every: 1, mult: 0.12, fx: { wet: [4], slow: [1.5, { speed: -0.25 }] } } },
-  "Rain soaks enemies for {dur} sec. Lightning hits soaked enemies much harder.",
-  "\u0414\u044A\u0436\u0434 \u043C\u043E\u043A\u0440\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 {dur} \u0441\u0435\u043A. \u041C\u044A\u043B\u043D\u0438\u0438\u0442\u0435 \u0443\u0434\u0440\u044F\u0442 \u043C\u043E\u043A\u0440\u0438\u0442\u0435 \u043C\u043D\u043E\u0433\u043E \u043F\u043E-\u0441\u0438\u043B\u043D\u043E."
+  "A storm cloud soaks and shocks enemies for {dur} sec. Lightning hits soaked enemies much harder.",
+  "\u0411\u0443\u0440\u0435\u043D\u043E\u0441\u0435\u043D \u043E\u0431\u043B\u0430\u043A \u043C\u043E\u043A\u0440\u0438 \u0438 \u0443\u0434\u0440\u044F \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0441 \u0442\u043E\u043A {dur} \u0441\u0435\u043A. \u041C\u044A\u043B\u043D\u0438\u0438\u0442\u0435 \u0443\u0434\u0440\u044F\u0442 \u043C\u043E\u043A\u0440\u0438\u0442\u0435 \u043C\u043D\u043E\u0433\u043E \u043F\u043E-\u0441\u0438\u043B\u043D\u043E."
 );
 A(
   "static_field",
@@ -7806,8 +7823,8 @@ A(
   "\u041B\u0435\u043A\u043E\u0432\u0438\u0442\u0430 \u0440\u0443\u043D\u0430",
   "healing",
   { kind: "heal", range: 25, heal: 0.35, school: "nature", cost: 30, cd: 9 },
-  "Heals the selected player, or yourself, for {heal%} of maximum health.",
-  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430."
+  "Heals the selected player, or yourself, for {heal%} of your healing power.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430."
 );
 A(
   "frost_ring",
@@ -7833,8 +7850,8 @@ A(
   "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435",
   "heart-plus",
   { kind: "heal", range: 25, school: "nature", cost: 20, cd: 10, self: { regen: [10, 0.35] } },
-  "The selected player, or you, regains {regen%} health over {regen} sec.",
-  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 {regen%} \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 {regen} \u0441\u0435\u043A."
+  "The selected player, or you, regains {regen%} of your healing power over {regen} sec.",
+  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 {regen%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
 A(
   "rune_ward",
@@ -7842,8 +7859,8 @@ A(
   "\u0420\u0443\u043D\u0435\u043D \u0449\u0438\u0442",
   "magic-shield",
   { kind: "heal", range: 25, school: "holy", cost: 25, cd: 14, self: { ward: [15, 0.22] } },
-  "A rune absorbs damage equal to {ward%} of maximum health for {ward} sec.",
-  "\u0420\u0443\u043D\u0430 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0437\u0430 {ward} \u0441\u0435\u043A."
+  "A rune absorbs damage equal to {ward%} of your healing power for {ward} sec.",
+  "\u0420\u0443\u043D\u0430 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0437\u0430 {ward} \u0441\u0435\u043A."
 );
 A(
   "circle_of_life",
@@ -7851,8 +7868,8 @@ A(
   "\u041A\u0440\u044A\u0433 \u043D\u0430 \u0436\u0438\u0432\u043E\u0442\u0430",
   "fairy-wand",
   { kind: "zone", own: 1, school: "nature", cost: 45, cd: 38, area: { r: 8, dur: 8, every: 1, heal: 0.055 } },
-  "Everyone inside the circle regains {aheal%} health each second for {dur} sec.",
-  "\u0412\u0441\u0438\u0447\u043A\u0438 \u0432 \u043A\u0440\u044A\u0433\u0430 \u0432\u0440\u044A\u0449\u0430\u0442 \u043F\u043E {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0437\u0430 {dur} \u0441\u0435\u043A."
+  "Everyone inside the circle regains {aheal%} of your healing power each second for {dur} sec.",
+  "\u0412\u0441\u0438\u0447\u043A\u0438 \u0432 \u043A\u0440\u044A\u0433\u0430 \u0432\u0440\u044A\u0449\u0430\u0442 \u043F\u043E {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0437\u0430 {dur} \u0441\u0435\u043A."
 );
 A(
   "rune_surge",
@@ -7932,8 +7949,8 @@ A(
   "\u041B\u0435\u043A\u043E\u0432\u0438\u0442\u0438 \u0432\u043E\u0434\u0438",
   "healing",
   { kind: "heal", range: 25, heal: 0.32, school: "nature", cast: 1.4, cost: 26, cd: 4 },
-  "Heals the selected player, or yourself, for {heal%} of maximum health.",
-  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430."
+  "Heals the selected player, or yourself, for {heal%} of your healing power.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430."
 );
 A(
   "flame_totem",
@@ -7959,8 +7976,8 @@ A(
   "\u0417\u043E\u0432 \u0437\u0430 \u0434\u044A\u0436\u0434",
   "heavy-rain",
   { kind: "zone", range: 20, school: "nature", cost: 22, cd: 20, area: { r: 8, dur: 10, every: 1, heal: 0.015, mult: 0.1, fx: { wet: [4] } } },
-  "Rain soaks enemies and heals allies for {aheal%} each second.",
-  "\u0414\u044A\u0436\u0434 \u043C\u043E\u043A\u0440\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0441 {aheal%} \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
+  "Rain soaks enemies and heals allies for {aheal%} of your healing power each second.",
+  "\u0414\u044A\u0436\u0434 \u043C\u043E\u043A\u0440\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0441 {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
 );
 A(
   "chain_heal",
@@ -7968,8 +7985,8 @@ A(
   "\u0412\u0435\u0440\u0438\u0436\u043D\u043E \u043B\u0435\u0447\u0435\u043D\u0438\u0435",
   "linked-rings",
   { kind: "heal", range: 25, heal: 0.34, chain: 2, jump: 12, fall: 0.7, school: "nature", cast: 1.5, cost: 34, cd: 7 },
-  "Heals for {heal%} and jumps to {chain} more allies.",
-  "\u041B\u0435\u043A\u0443\u0432\u0430 {heal%} \u0438 \u043F\u0440\u0435\u0441\u043A\u0430\u0447\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438."
+  "Heals for {heal%} of your healing power and jumps to {chain} more allies.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043F\u0440\u0435\u0441\u043A\u0430\u0447\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438."
 );
 A(
   "bloodlust",
@@ -8256,8 +8273,8 @@ A(
   "\u041F\u0440\u0435\u0434\u0438 \u043C\u0430\u043B\u043A\u043E",
   "backward-time",
   { kind: "heal", range: 25, heal: 0.15, rewind: 0.5, school: "holy", cost: 26, cd: 14 },
-  "The selected player, or you, gets back the health from 5 sec ago: at least {heal%}, at most {rewind%}.",
-  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430 \u0436\u0438\u0432\u043E\u0442\u0430 \u043E\u0442\u043F\u0440\u0435\u0434\u0438 5 \u0441\u0435\u043A: \u043F\u043E\u043D\u0435 {heal%}, \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E {rewind%}."
+  "The selected player, or you, gets back the health from 5 sec ago: at least {heal%} of your healing power, at most {rewind%}.",
+  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430 \u0436\u0438\u0432\u043E\u0442\u0430 \u043E\u0442\u043F\u0440\u0435\u0434\u0438 5 \u0441\u0435\u043A: \u043F\u043E\u043D\u0435 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430, \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E {rewind%}."
 );
 A(
   "time_echo",
@@ -8319,8 +8336,8 @@ A(
   "\u0421\u043F\u043E\u043C\u0435\u043D \u043F\u0430\u0437\u0438\u0442\u0435\u043B",
   "ghost-ally",
   { kind: "heal", range: 25, school: "holy", cost: 24, cd: 11, self: { ward: [20, 0.2], regen: [8, 0.16] } },
-  "A fallen friend stands by the selected player, or you: absorbs {ward%} of their health in damage and heals {regen%} over {regen} sec.",
-  "\u041F\u0430\u0434\u043D\u0430\u043B \u043F\u0440\u0438\u044F\u0442\u0435\u043B \u0437\u0430\u0441\u0442\u0430\u0432\u0430 \u0434\u043E \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0434\u043E \u0442\u0435\u0431: \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+  "A fallen friend stands by the selected player, or you: absorbs {ward%} of your healing power in damage and heals {regen%} over {regen} sec.",
+  "\u041F\u0430\u0434\u043D\u0430\u043B \u043F\u0440\u0438\u044F\u0442\u0435\u043B \u0437\u0430\u0441\u0442\u0430\u0432\u0430 \u0434\u043E \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0434\u043E \u0442\u0435\u0431: \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
 A(
   "the_river",
@@ -8328,8 +8345,8 @@ A(
   "\u0420\u0435\u043A\u0430",
   "river",
   { kind: "zone", range: 20, school: "water", cost: 36, cd: 20, area: { r: 7, dur: 10, every: 1, heal: 0.035 } },
-  "A quiet river flows for {dur} sec and heals everyone in it for {aheal%} each second.",
-  "\u0422\u0438\u0445\u0430 \u0440\u0435\u043A\u0430 \u0442\u0435\u0447\u0435 {dur} \u0441\u0435\u043A \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0432 \u043D\u0435\u044F \u0441 {aheal%} \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
+  "A quiet river flows for {dur} sec and heals everyone in it for {aheal%} of your healing power each second.",
+  "\u0422\u0438\u0445\u0430 \u0440\u0435\u043A\u0430 \u0442\u0435\u0447\u0435 {dur} \u0441\u0435\u043A \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0432 \u043D\u0435\u044F \u0441 {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
 );
 A(
   "their_cry",
@@ -8337,8 +8354,8 @@ A(
   "\u0412\u0438\u043A\u044A\u0442 \u0438\u043C",
   "three-friends",
   { kind: "heal", own: 1, heal: 0.28, party: 20, cast: 1.6, school: "nature", cost: 40, cd: 14 },
-  "The fallen cry out with you: you and all allies within {party} m regain {heal%} health.",
-  "\u041F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0432\u0438\u043A\u0430\u0442 \u0437\u0430\u0435\u0434\u043D\u043E \u0441 \u0442\u0435\u0431: \u0442\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0432\u0440\u044A\u0449\u0430\u0442\u0435 {heal%} \u0436\u0438\u0432\u043E\u0442."
+  "The fallen cry out with you: you and all allies within {party} m regain {heal%} of your healing power.",
+  "\u041F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0432\u0438\u043A\u0430\u0442 \u0437\u0430\u0435\u0434\u043D\u043E \u0441 \u0442\u0435\u0431: \u0442\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0432\u0440\u044A\u0449\u0430\u0442\u0435 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430."
 );
 A(
   "come_back",
@@ -8436,8 +8453,8 @@ A(
   "\u041F\u0430\u0440\u043D\u0430 \u0437\u0430\u0432\u0435\u0441\u0430",
   "steam",
   { kind: "zone", own: 1, school: "water", cost: 28, cd: 28, area: { r: 7, dur: 8, every: 1, mult: 0.2, heal: 0.022, fx: { blind: [1.6] }, ally: { shield: [1.6, { taken: -0.15 }] } } },
-  "Hot steam for {dur} sec: enemies inside miss half their attacks, allies take {shield.taken} less damage and regain {aheal%} health each second.",
-  "\u0413\u043E\u0440\u0435\u0449\u0430 \u043F\u0430\u0440\u0430 \u0437\u0430 {dur} \u0441\u0435\u043A: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0432 \u043D\u0435\u044F \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u0442 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u0441\u0438 \u0443\u0434\u0430\u0440\u0438, \u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
+  "Hot steam for {dur} sec: enemies inside miss half their attacks, allies take {shield.taken} less damage and regain {aheal%} of your healing power each second.",
+  "\u0413\u043E\u0440\u0435\u0449\u0430 \u043F\u0430\u0440\u0430 \u0437\u0430 {dur} \u0441\u0435\u043A: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0432 \u043D\u0435\u044F \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u0442 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u0441\u0438 \u0443\u0434\u0430\u0440\u0438, \u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."
 );
 A(
   "hailfall",
@@ -8553,8 +8570,8 @@ A(
   "\u0420\u0430\u0437\u0446\u044A\u0444\u0432\u0430\u043D\u0435",
   "lotus",
   { kind: "bloom", range: 45, mult: 1.1, heal: 0.05, school: "nature", cost: 24, cd: 14 },
-  "All your seeds burst open at once: each heals allies around it for {heal%} and deals {mult%} damage to enemies.",
-  "\u0412\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0441\u0435\u043C\u0435\u043D\u0430 \u0441\u0435 \u043E\u0442\u0432\u0430\u0440\u044F\u0442 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436: \u0432\u0441\u044F\u043A\u043E \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043E\u043A\u043E\u043B\u043E \u0441\u0435\u0431\u0435 \u0441\u0438 \u0441 {heal%} \u0438 \u043D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435."
+  "All your seeds burst open at once: each heals allies around it for {heal%} of your healing power and deals {mult%} damage to enemies.",
+  "\u0412\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0441\u0435\u043C\u0435\u043D\u0430 \u0441\u0435 \u043E\u0442\u0432\u0430\u0440\u044F\u0442 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436: \u0432\u0441\u044F\u043A\u043E \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043E\u043A\u043E\u043B\u043E \u0441\u0435\u0431\u0435 \u0441\u0438 \u0441 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435."
 );
 A(
   "autumn_wind",
@@ -8571,8 +8588,8 @@ A(
   "\u041A\u043E\u0440\u0430",
   "tree-face",
   { kind: "buff", school: "nature", cost: 26, cd: 26, self: { ward: [12, 0.2], regen: [8, 0.1] } },
-  "Bark absorbs damage equal to {ward%} of your health. You regain {regen%} over {regen} sec.",
-  "\u041A\u043E\u0440\u0430 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0442\u0438. \u0412\u0440\u044A\u0449\u0430\u0448 \u0441\u0438 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+  "Bark absorbs damage equal to {ward%} of your healing power. You regain {regen%} over {regen} sec.",
+  "\u041A\u043E\u0440\u0430 \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430. \u0412\u0440\u044A\u0449\u0430\u0448 \u0441\u0438 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
 A(
   "sudden_forest",
@@ -8589,8 +8606,8 @@ A(
   "\u0426\u0435\u043B\u0435\u0431\u0435\u043D \u0441\u043E\u043A",
   "droplets",
   { kind: "heal", range: 25, heal: 0.26, school: "nature", cast: 1.4, cost: 24, cd: 4, self: { regen: [6, 0.06] } },
-  "Heals the selected player, or yourself, for {heal%} of maximum health and {regen%} more over {regen} sec.",
-  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438 \u043E\u0449\u0435 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+  "Heals the selected player, or yourself, for {heal%} of your healing power and {regen%} more over {regen} sec.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043E\u0449\u0435 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
 A(
   "plant_seed",
@@ -8598,8 +8615,8 @@ A(
   "\u041F\u043E\u0441\u0435\u0439 \u0441\u0435\u043C\u0435",
   "plant-seed",
   { kind: "zone", range: 24, school: "nature", cost: 20, cd: 5, area: { r: 4.5, dur: 15, every: 1, keep: 3, quiet: 1, seed: [2, 8], heal: 0.01, mult: 0.42, fx: { slow: [1.5, { speed: -0.4 }] } } },
-  "A seed blooms after 2 sec and heals allies within {r} m for {aheal%} each second. After 8 sec it grows wild: enemies take {amult%} damage each second and walk slower. Three can grow at once.",
-  "\u0421\u0435\u043C\u0435\u0442\u043E \u0440\u0430\u0437\u0446\u044A\u0444\u0432\u0430 \u0441\u043B\u0435\u0434 2 \u0441\u0435\u043A \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u0441 {aheal%} \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0421\u043B\u0435\u0434 8 \u0441\u0435\u043A \u0438\u0437\u0431\u0443\u044F\u0432\u0430: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0438 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u041C\u043E\u0436\u0435 \u0434\u0430 \u0440\u0430\u0441\u0442\u0430\u0442 \u0442\u0440\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436."
+  "A seed blooms after 2 sec and heals allies within {r} m for {aheal%} of your healing power each second. After 8 sec it grows wild: enemies take {amult%} damage each second and walk slower. Three can grow at once.",
+  "\u0421\u0435\u043C\u0435\u0442\u043E \u0440\u0430\u0437\u0446\u044A\u0444\u0432\u0430 \u0441\u043B\u0435\u0434 2 \u0441\u0435\u043A \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u0441 {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0421\u043B\u0435\u0434 8 \u0441\u0435\u043A \u0438\u0437\u0431\u0443\u044F\u0432\u0430: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0438 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u041C\u043E\u0436\u0435 \u0434\u0430 \u0440\u0430\u0441\u0442\u0430\u0442 \u0442\u0440\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436."
 );
 A(
   "mossbed",
@@ -8607,8 +8624,8 @@ A(
   "\u041C\u044A\u0445\u043E\u0432\u0430 \u043F\u043E\u0441\u0442\u0435\u043B\u044F",
   "curled-leaf",
   { kind: "heal", range: 25, school: "nature", cost: 20, cd: 9, self: { regen: [12, 0.28] } },
-  "The selected player, or you, regains {regen%} health over {regen} sec.",
-  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 {regen%} \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 {regen} \u0441\u0435\u043A."
+  "The selected player, or you, regains {regen%} of your healing power over {regen} sec.",
+  "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 {regen%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
 A(
   "root_walk",
@@ -8625,8 +8642,8 @@ A(
   "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0434\u044A\u0431",
   "oak",
   { kind: "zone", own: 1, school: "nature", cost: 32, cd: 30, area: { r: 10, dur: 15, every: 1, totem: 1, tree: 1, quiet: 1, heal: 0.014, ally: { shield: [1.6, { taken: -0.1 }] } } },
-  "An oak grows beside you for {dur} sec. Allies within {r} m take {shield.taken} less damage and regain {aheal%} health each second. Your mana rises faster next to it. Stronger with more intellect.",
-  "\u0414\u043E \u0442\u0435\u0431 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0431 \u0437\u0430 {dur} \u0441\u0435\u043A. \u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0414\u043E \u043D\u0435\u0433\u043E \u043C\u0430\u043D\u0430\u0442\u0430 \u0442\u0438 \u0440\u0430\u0441\u0442\u0435 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E. \u041F\u043E-\u0441\u0438\u043B\u0435\u043D \u0435 \u0441 \u043F\u043E\u0432\u0435\u0447\u0435 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442."
+  "An oak grows beside you for {dur} sec. Allies within {r} m take {shield.taken} less damage and regain {aheal%} of your healing power each second. Your mana rises faster next to it. Stronger with more intellect.",
+  "\u0414\u043E \u0442\u0435\u0431 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0431 \u0437\u0430 {dur} \u0441\u0435\u043A. \u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430. \u0414\u043E \u043D\u0435\u0433\u043E \u043C\u0430\u043D\u0430\u0442\u0430 \u0442\u0438 \u0440\u0430\u0441\u0442\u0435 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E. \u041F\u043E-\u0441\u0438\u043B\u0435\u043D \u0435 \u0441 \u043F\u043E\u0432\u0435\u0447\u0435 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442."
 );
 A(
   "walking_saplings",
@@ -8643,8 +8660,8 @@ A(
   "\u0426\u044F\u043B\u0430\u0442\u0430 \u0433\u043E\u0440\u0430",
   "three-leaves",
   { kind: "zone", own: 1, school: "nature", cost: 50, cd: 75, area: { r: 11, dur: 10, every: 1, heal: 0.028, mult: 0.55, trees: 12, fx: { slow: [1.5, { speed: -0.4 }] } } },
-  "The forest answers for {dur} sec: allies within {r} m regain {aheal%} health each second, enemies take {amult%} damage and walk slower.",
-  "\u0413\u043E\u0440\u0430\u0442\u0430 \u043E\u0442\u0433\u043E\u0432\u0430\u0440\u044F \u0437\u0430 {dur} \u0441\u0435\u043A: \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 {amult%} \u0449\u0435\u0442\u0438 \u0438 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E."
+  "The forest answers for {dur} sec: allies within {r} m regain {aheal%} of your healing power each second, enemies take {amult%} damage and walk slower.",
+  "\u0413\u043E\u0440\u0430\u0442\u0430 \u043E\u0442\u0433\u043E\u0432\u0430\u0440\u044F \u0437\u0430 {dur} \u0441\u0435\u043A: \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {r} \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442 {aheal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043F\u043E\u0435\u043C\u0430\u0442 {amult%} \u0449\u0435\u0442\u0438 \u0438 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E."
 );
 A(
   "golden_acorn",
@@ -8652,8 +8669,8 @@ A(
   "\u0417\u043B\u0430\u0442\u0435\u043D \u0436\u044A\u043B\u044A\u0434",
   "acorn",
   { kind: "heal", range: 28, heal: 0.24, chain: 2, jump: 12, fall: 0.75, school: "nature", cast: 1.3, cost: 32, cd: 7 },
-  "Heals for {heal%} and rolls on to {chain} more allies.",
-  "\u041B\u0435\u043A\u0443\u0432\u0430 {heal%} \u0438 \u0441\u0435 \u0442\u044A\u0440\u043A\u0443\u043B\u0432\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438."
+  "Heals for {heal%} of your healing power and rolls on to {chain} more allies.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u0441\u0435 \u0442\u044A\u0440\u043A\u0443\u043B\u0432\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438."
 );
 A(
   "seed_rain",
@@ -8670,8 +8687,8 @@ A(
   "\u0417\u0435\u043B\u0435\u043D \u0434\u044A\u0445",
   "zigzag-leaf",
   { kind: "heal", own: 1, party: 20, heal: 0.11, school: "nature", cost: 38, cd: 24, self: { regen: [8, 0.12] } },
-  "You and all allies within {party} m regain {heal%} health at once and {regen%} more over {regen} sec.",
-  "\u0422\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 \u0432\u0435\u0434\u043D\u0430\u0433\u0430 {heal%} \u0436\u0438\u0432\u043E\u0442 \u0438 \u043E\u0449\u0435 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
+  "You and all allies within {party} m regain {heal%} of your healing power at once and {regen%} more over {regen} sec.",
+  "\u0422\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 \u0432\u0435\u0434\u043D\u0430\u0433\u0430 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043E\u0449\u0435 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
 A(
   "from_the_root",
@@ -8706,8 +8723,8 @@ A(
   "\u0416\u0438\u0432 \u043F\u043B\u0435\u0442",
   "vines",
   { kind: "buff", school: "nature", cost: 30, cd: 28, party: 15, self: { ward: [12, 0.16], thorns: [12, { thorns: 0.15 }] } },
-  "Thorns grow around you and all allies within {party} m: absorb damage equal to {ward%} of health and prick whoever strikes.",
-  "\u041E\u043A\u043E\u043B\u043E \u0442\u0435\u0431 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430\u0442 \u0442\u0440\u044A\u043D\u0438: \u043F\u043E\u0435\u043C\u0430\u0442 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438 \u0431\u043E\u0434\u0430\u0442 \u043A\u043E\u0439\u0442\u043E \u0443\u0434\u0430\u0440\u0438."
+  "Thorns grow around you and all allies within {party} m: absorb damage equal to {ward%} of your healing power and prick whoever strikes.",
+  "\u041E\u043A\u043E\u043B\u043E \u0442\u0435\u0431 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0434\u043E {party} \u043C \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430\u0442 \u0442\u0440\u044A\u043D\u0438: \u043F\u043E\u0435\u043C\u0430\u0442 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u0431\u043E\u0434\u0430\u0442 \u043A\u043E\u0439\u0442\u043E \u0443\u0434\u0430\u0440\u0438."
 );
 A(
   "heartwood",
@@ -8844,6 +8861,9 @@ var WEAPON_ABILITIES = {
 };
 var SPELL_AT = [1, 4, 8, 13, 19, 26, 34];
 var SPELL_PRICE = [0, 60, 250, 900, 2500, 7e3, 18e3];
+var WARD_LOOK = { rune_ward: 1, ice_barrier: 2, water_bubble: 3, bark_skin: 4, memory_keeper: 5, living_hedge: 6 };
+var rankOf = (a2, lvl) => 1 + Math.max(0, Math.floor((lvl - (a2.lvl ?? 1)) / RULES.rank.every));
+var rankUp = (a2, lvl) => 1 + (rankOf(a2, lvl) - 1) * RULES.rank.up;
 var spellsOf = (cls, sub) => CLASSES[cls].spells.map((id, i) => SUBCLASSES[sub]?.swap[SPELL_AT[i]] ?? id);
 for (const [weapon, list3] of Object.entries(WEAPON_ABILITIES)) list3.forEach((id, i) => Object.assign(ABILITIES[id], { weapon, skill: weapon in { wolf: 1, bear: 1 } ? 0 : SKILL_AT[i] }));
 for (const [cls, k] of Object.entries(CLASSES)) for (const sub of [null, ...subsOf(cls)]) spellsOf(cls, sub).forEach((id, i) => Object.assign(ABILITIES[id], { cls, lvl: SPELL_AT[i], price: SPELL_PRICE[i] }));
@@ -8888,6 +8908,7 @@ var BUFF_STATS = {
   defy: ["Cannot fall", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u0430\u0434\u043D\u0435"],
   guard: ["The next blow goes back", "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0443\u0434\u0430\u0440 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430"],
   immune: ["Immune", "\u041D\u0435\u0443\u044F\u0437\u0432\u0438\u043C"],
+  bleed: ["You lose health every 2 sec", "\u0413\u0443\u0431\u0438\u0448 \u0436\u0438\u0432\u043E\u0442 \u043D\u0430 \u0432\u0441\u0435\u043A\u0438 2 \u0441\u0435\u043A"],
   breath: ["Seconds of breath underwater", "\u0421\u0435\u043A\u0443\u043D\u0434\u0438 \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430"],
   ghosts: ["Hallucinations", "\u0425\u0430\u043B\u044E\u0446\u0438\u043D\u0430\u0446\u0438\u0438"],
   size: ["Size", "\u0420\u0430\u0437\u043C\u0435\u0440"],
@@ -9314,17 +9335,17 @@ var HERBS = {
 var CLOUDS = {
   spores: { id: "spores", kind: "zone", school: "nature", range: 16, cloud: "#e8dfc4", area: { r: 4.5, dur: 8, every: 0.5, quiet: 1, fx: { spores: [1.2] } } }
 };
-var WARDS = { frost: "coldWard", fire: "heatWard" };
+var WARDS = { frost: "coldWard", fire: "heatWard", storm: "stormWard", nature: "thornWard", shadow: "shadeWard" };
 var WARD = { hurt: 0.4, dur: 0.5 };
 var VENOM = { mult: 0.15, were: 3 };
 var EAT_WAIT = 10;
 var UNKNOWN = { mushroom: ["Unknown mushroom", "\u041D\u0435\u043F\u043E\u0437\u043D\u0430\u0442\u0430 \u0433\u044A\u0431\u0430"], herb: ["Unknown herb", "\u041D\u0435\u043F\u043E\u0437\u043D\u0430\u0442\u0430 \u0431\u0438\u043B\u043A\u0430"] };
 var HERB_CHANCE = { wood: 0.2, berry: 0.7, mob: 0.05 };
 var POISONS = {
-  weak: { id: "poison_weak", name: ["Mild Poison", "\u041B\u0435\u043A\u0430 \u043E\u0442\u0440\u043E\u0432\u0430"], icon: "poison-bottle", s: {}, dps: 0 },
-  bleed: { id: "bleed", name: ["Bleeding", "\u041A\u044A\u0440\u0432\u0435\u043D\u0435"], icon: "bleeding-wound", s: { bleed: 1 }, dps: 0, every: 2, hit: 0.03 },
+  weak: { id: "poison_weak", name: ["Mild Poison", "\u041B\u0435\u043A\u0430 \u043E\u0442\u0440\u043E\u0432\u0430"], say: ["It passes in 3 min, and health recovers half as fast. Chamomile or a minor antidote removes it at once.", "\u041C\u0438\u043D\u0430\u0432\u0430 \u0437\u0430 3 \u043C\u0438\u043D, \u0430 \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u041B\u0430\u0439\u043A\u0430 \u0438\u043B\u0438 \u043B\u0435\u043A \u0430\u043D\u0442\u0438\u0434\u043E\u0442 \u044F \u043C\u0430\u0445\u0430 \u0432\u0435\u0434\u043D\u0430\u0433\u0430."], lasts: 180, rest: 0.5, icon: "poison-bottle", s: {}, dps: 0 },
+  bleed: { id: "bleed", name: ["Bleeding", "\u041A\u044A\u0440\u0432\u0435\u043D\u0435"], say: ["You ate Bloodthorn. It passes in 45 sec, and health recovers three times slower. Yarrow stops it at once.", "\u041E\u0442 \u0438\u0437\u044F\u0434\u0435\u043D \u043A\u044A\u0440\u0432\u0430\u0432 \u0442\u0440\u044A\u043D. \u041C\u0438\u043D\u0430\u0432\u0430 \u0437\u0430 45 \u0441\u0435\u043A, \u0430 \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u0442\u0440\u0438 \u043F\u044A\u0442\u0438 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u0411\u044F\u043B \u0440\u0430\u0432\u043D\u0435\u0446 \u0433\u043E \u0441\u043F\u0438\u0440\u0430 \u0432\u0435\u0434\u043D\u0430\u0433\u0430."], lasts: 45, rest: 1 / 3, icon: "bleeding-wound", s: { bleed: 1 }, dps: 0, every: 2, hit: 0.03 },
   // hit: дял от живота на всеки every сек
-  strong: { id: "poison_strong", name: ["Strong Poison", "\u0421\u0438\u043B\u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430"], icon: "death-juice", s: { speed: -0.4 }, dps: 0.01 }
+  strong: { id: "poison_strong", name: ["Strong Poison", "\u0421\u0438\u043B\u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430"], say: ["It passes in 90 sec, and health recovers three times slower. A greater antidote removes it at once.", "\u041C\u0438\u043D\u0430\u0432\u0430 \u0437\u0430 90 \u0441\u0435\u043A, \u0430 \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u0442\u0440\u0438 \u043F\u044A\u0442\u0438 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u0421\u0438\u043B\u0435\u043D \u0430\u043D\u0442\u0438\u0434\u043E\u0442 \u044F \u043C\u0430\u0445\u0430 \u0432\u0435\u0434\u043D\u0430\u0433\u0430."], lasts: 90, rest: 1 / 3, icon: "death-juice", s: { speed: -0.4 }, dps: 0.01 }
   // дял от живота в секунда
 };
 var POISON_FLOOR = 0.2;
@@ -9337,9 +9358,11 @@ var BREWS = {
   elixir_mind: brew("Elixir of Insight", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043F\u0440\u043E\u0437\u0440\u0435\u043D\u0438\u0435\u0442\u043E", 14, { goldenroot: 1, thyme: 1 }, "elixir_mind", 0, { int: 5 }, "+5 Intellect", "+5 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
   elixir_iron: brew("Ironhide Elixir", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0436\u0435\u043B\u044F\u0437\u043D\u0430\u0442\u0430 \u043A\u043E\u0436\u0430", 25, { mandrake: 2 }, "elixir_iron", 0, { vit: 8 }, "+8 Stamina", "+8 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
   elixir_edge: brew("Elixir of the Keen Eye", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043E\u0441\u0442\u0440\u043E\u0442\u043E \u043E\u043A\u043E", 40, { frostlily: 2, mandrake: 1 }, "elixir_edge", 0, { crit: 0.04 }, "+4% Critical Strike", "+4% \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"),
+  elixir_spring: brew("Elixir of the Clear Spring", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0431\u0438\u0441\u0442\u0440\u0438\u044F \u0438\u0437\u0432\u043E\u0440", 30, { frostlily: 1, thyme: 2 }, "elixir_spring", 0, { resRegen: 0.25 }, "25% faster mana, rage and energy recovery", "25% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
   flask_titan: brew("Flask of the Titan", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0442\u0438\u0442\u0430\u043D\u0430", 55, { stonebloom: 3, essence: 1 }, "flask_titan", 1, { str: 12, vit: 6 }, "+12 Strength, +6 Stamina", "+12 \u0441\u0438\u043B\u0430, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
   flask_hunt: brew("Flask of the Hunt", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043B\u043E\u0432\u0430", 60, { bloodpetal: 3, essence: 1 }, "flask_hunt", 1, { agi: 12, vit: 6 }, "+12 Agility, +6 Stamina", "+12 \u043B\u043E\u0432\u043A\u043E\u0441\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
   flask_sage: brew("Flask of the Sage", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043C\u044A\u0434\u0440\u0435\u0446\u0430", 60, { frostlily: 3, essence: 1 }, "flask_sage", 1, { int: 12, vit: 6 }, "+12 Intellect, +6 Stamina", "+12 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  flask_well: brew("Flask of the Deep Well", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0434\u044A\u043B\u0431\u043E\u043A\u0438\u044F \u043A\u043B\u0430\u0434\u0435\u043D\u0435\u0446", 65, { frostlily: 2, moonflower: 1, essence: 1 }, "flask_well", 1, { int: 6, resRegen: 0.4 }, "+6 Intellect and 40% faster mana, rage and energy recovery", "+6 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
   flask_winter: brew("Flask of Endless Winter", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0432\u0435\u0447\u043D\u0430\u0442\u0430 \u0437\u0438\u043C\u0430", 80, { icethistle: 3, essence: 2 }, "flask_winter", 1, { vit: 20, coldWard: 1 }, "+20 Stamina and 40% less frost damage", "+20 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043B\u0435\u0434"),
   flask_ember: brew("Flask of the Last Ember", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0436\u0430\u0440", 80, { emberbloom: 3, essence: 2 }, "flask_ember", 1, { str: 10, agi: 10, int: 10, heatWard: 1 }, "+10 to all attributes and 40% less fire damage", "+10 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043E\u0433\u044A\u043D")
 };
@@ -9352,6 +9375,9 @@ var POTIONS = {
   nightpot: pot("Night Vision Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u043D\u043E\u0449\u043D\u043E \u0437\u0440\u0435\u043D\u0438\u0435", { dur: 600, s: { nightSight: 1 } }, "See in the dark for 10 min.", "\u0412\u0438\u0436\u0434\u0430\u0448 \u0432 \u0442\u044A\u043C\u043D\u043E\u0442\u043E 10 \u043C\u0438\u043D.", { in: ["belladonna", "thyme"], skill: 15 }),
   warmpot: pot("Winterfire Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u0442\u0443\u0434", { dur: 600, s: { coldWard: 1 } }, "For 10 min frost hurts you 40% less, and slows and freezes you for half as long.", "10 \u043C\u0438\u043D \u043B\u0435\u0434\u044A\u0442 \u0442\u0435 \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E, \u0430 \u0437\u0430\u0431\u0430\u0432\u044F \u0438 \u0441\u043A\u043E\u0432\u0430\u0432\u0430 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u043F\u043E-\u043A\u0440\u0430\u0442\u043A\u043E.", { in: ["stjohnwort", "stjohnwort", "thyme"], skill: 18 }),
   coolpot: pot("Frostcool Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043F\u0440\u043E\u0442\u0438\u0432 \u0436\u0435\u0433\u0430", { dur: 600, s: { heatWard: 1 } }, "For 10 min fire hurts you 40% less, and burns you for half as long.", "10 \u043C\u0438\u043D \u043E\u0433\u044A\u043D\u044F\u0442 \u0442\u0435 \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0438 \u0433\u043E\u0440\u0438\u0448 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u043F\u043E-\u043A\u0440\u0430\u0442\u043A\u043E.", { in: ["marigold", "marigold", "yarrow"], skill: 18 }),
+  stormpot: pot("Stillair Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043F\u0440\u043E\u0442\u0438\u0432 \u043C\u044A\u043B\u043D\u0438\u0438", { dur: 600, s: { stormWard: 1 } }, "For 10 min lightning and storm magic hurt you 40% less, and their effects last half as long.", "10 \u043C\u0438\u043D \u043C\u044A\u043B\u043D\u0438\u0438\u0442\u0435 \u0438 \u0431\u0443\u0440\u0438\u0442\u0435 \u0442\u0435 \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430\u0442 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E, \u0430 \u0435\u0444\u0435\u043A\u0442\u0438\u0442\u0435 \u0438\u043C \u0442\u0440\u0430\u044F\u0442 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430.", { in: ["thyme", "thyme", "yarrow"], skill: 20 }),
+  thornpot: pot("Rootbane Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043F\u0440\u043E\u0442\u0438\u0432 \u043E\u0442\u0440\u043E\u0432\u043D\u0438 \u043C\u0430\u0433\u0438\u0438", { dur: 600, s: { thornWard: 1 } }, "For 10 min nature and poison magic hurts you 40% less, and its effects last half as long. It does not cure an eaten poison.", "10 \u043C\u0438\u043D \u043C\u0430\u0433\u0438\u0438\u0442\u0435 \u043D\u0430 \u043F\u0440\u0438\u0440\u043E\u0434\u0430\u0442\u0430 \u0438 \u043E\u0442\u0440\u043E\u0432\u0430\u0442\u0430 \u0442\u0435 \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430\u0442 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E, \u0430 \u0435\u0444\u0435\u043A\u0442\u0438\u0442\u0435 \u0438\u043C \u0442\u0440\u0430\u044F\u0442 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430. \u0418\u0437\u044F\u0434\u0435\u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430 \u043D\u0435 \u043B\u0435\u043A\u0443\u0432\u0430.", { in: ["chamomile", "yarrow", "thyme"], skill: 20 }),
+  shadepot: pot("Daylight Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u044F\u043D\u043A\u0430", { dur: 600, s: { shadeWard: 1 } }, "For 10 min shadow magic hurts you 40% less, and its effects last half as long.", "10 \u043C\u0438\u043D \u043C\u0430\u0433\u0438\u0438\u0442\u0435 \u043D\u0430 \u0441\u044F\u043D\u043A\u0430\u0442\u0430 \u0442\u0435 \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430\u0442 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E, \u0430 \u0435\u0444\u0435\u043A\u0442\u0438\u0442\u0435 \u0438\u043C \u0442\u0440\u0430\u044F\u0442 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430.", { in: ["marigold", "stjohnwort", "dittany"], skill: 24 }),
   venom: pot("Wolfsbane Venom", "\u041E\u0442\u0440\u043E\u0432\u0430 \u0437\u0430 \u043E\u0440\u044A\u0436\u0438\u0435", { dur: 600, s: { venom: 1 } }, "Coats your weapon with poison for 10 min. Three times as strong against werewolves.", "\u041C\u0430\u0436\u0435 \u043E\u0440\u044A\u0436\u0438\u0435\u0442\u043E \u0441 \u043E\u0442\u0440\u043E\u0432\u0430 \u0437\u0430 10 \u043C\u0438\u043D. \u0421\u0440\u0435\u0449\u0443 \u0432\u044A\u0440\u043A\u043E\u043B\u0430\u0446\u0438 \u0435 \u0442\u0440\u0438 \u043F\u044A\u0442\u0438 \u043F\u043E-\u0441\u0438\u043B\u043D\u0430.", { in: ["monkshood", "monkshood"], skill: 22 }),
   invispot: pot("Invisibility Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u0437\u0430 \u043D\u0435\u0432\u0438\u0434\u0438\u043C\u043E\u0441\u0442", { dur: 20, s: { invisible: 1 } }, "Enemies do not see you for 20 sec.", "\u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043D\u0435 \u0442\u0435 \u0432\u0438\u0436\u0434\u0430\u0442 20 \u0441\u0435\u043A.", { in: ["belladonna", "belladonna", "dittany"], skill: 35 }),
   owlsight: pot("Elixir of the Owl", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0431\u0443\u0445\u0430\u043B\u0430", { dur: 900, s: { int: 8, nightSight: 1 } }, "Intellect and night sight for 15 min.", "\u0418\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 \u043D\u043E\u0449\u043D\u043E \u0437\u0440\u0435\u043D\u0438\u0435 \u0437\u0430 15 \u043C\u0438\u043D.", { in: ["belladonna", "chamomile", "parasol"], skill: 10, secret: 1 }),
@@ -12146,26 +12172,25 @@ var fences = (t) => {
   }
   return out2.map(([k, x, z, rot, ring3]) => ({ x: t.x + x, z: t.z + z, rot, w: FENCE[k][0], d: FENCE[k][1], ring: ring3 }));
 };
-var town = (t) => ({ ...t, safe: t.r + 3, fences: fences(t), houses: t.houses.map(([model, dx, dz, rot = Math.atan2(-dx, -dz), tint = 0, s4 = 1]) => {
+var grown = (v, k) => {
+  const back = (v.d ?? v.r) * (k - 1);
+  return { ...v, x: v.x - Math.sin(v.rot) * back, z: v.z - Math.cos(v.rot) * back, s: v.s * k, h: v.h * k, r: v.r * k, ...v.d && { w: v.w * k, d: v.d * k } };
+};
+var town = (t) => ({ ...t, safe: t.r + 3, fences: fences(t), houses: t.houses.map(([model, dx, dz, rot = Math.atan2(-dx, -dz), tint = 0, s4 = 1], i) => {
   const [w, d, h2] = SIZE[model];
-  return { model, x: t.x + dx, z: t.z + dz, rot, tint, s: s4, h: h2 * s4, ...d ? { w: w * s4, d: d * s4, r: Math.hypot(w, d) * s4 } : { r: w * s4 } };
+  return grown({ model, x: t.x + dx, z: t.z + dz, rot, tint, s: s4, h: h2 * s4, ...d ? { w: w * s4, d: d * s4, r: Math.hypot(w, d) * s4 } : { r: w * s4 } }, GROW[t.id]?.[i] ?? 1);
 }) });
 var TOWNS = [{ id: "home", name: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440"], x: 0, z: 0, ...LAYOUT.home }, ...NEW_TOWNS].map(town);
 var VILLAGE = TOWNS.flatMap((t) => t.houses);
 var doorOf = (v) => {
-  const d = (v.d ?? v.r) + 1.1;
-  return { x: v.x + Math.sin(v.rot) * d, z: v.z + Math.cos(v.rot) * d };
+  const d = (v.d ?? v.r) + 1.1, a2 = (DOORS[v.model]?.[0] ?? 0) * v.s;
+  return { x: v.x + Math.sin(v.rot) * d + Math.cos(v.rot) * a2, z: v.z + Math.cos(v.rot) * d - Math.sin(v.rot) * a2 };
 };
 for (const q of HOMES) {
-  const t = TOWNS.find((t2) => t2.id === q.town), big = /reedhall|keep|lodge|hall|furnace/, taken2 = HOMES.filter((o) => o !== q && o.town === q.town && o.house).map((o) => o.house);
-  const ok = t.houses.filter((v) => /^house/.test(v.model) && !/mill|light|barn|boat|mound|kiln/.test(v.model) && !taken2.includes(v) && t.houses.every((o) => {
-    const d2 = doorOf(v);
-    return o === v || Math.hypot(o.x - d2.x, o.z - d2.z) > o.r + 1.4;
-  }));
-  const far = (v) => Math.hypot(v.x - t.x, v.z - t.z) - (big.test(v.model) ? q.id.startsWith("guild") ? 200 : -200 : 0);
+  const t = TOWNS.find((t2) => t2.id === q.town);
   q.zone = biome(t.x, t.z);
   q.lvl = ZONES[q.zone].lvl;
-  q.house = ok.sort((a2, b) => far(a2) - far(b))[0];
+  q.house = t.houses[OPEN[q.town][+q.id.startsWith("hearth")]];
   const d = doorOf(q.house);
   Object.assign(q, { x: d.x, z: d.z, yaw: q.house.rot, out: { x: d.x + Math.sin(q.house.rot) * 1.1, z: d.z + Math.cos(q.house.rot) * 1.1 } });
 }
@@ -12334,6 +12359,36 @@ var CAMPS = [];
     NODE_LIST.push({ i: NODE_LIST.length, type: RICH_NODES[b].herb, x, z, y: terrainY(x, z), s: 1.5 + own() * 0.5, rot: own() * 6.28, r: 0, gone: false });
   }
 }
+var CLIMBS = TOWNS.flatMap((t) => {
+  const out2 = [], inside = (v, x, z, m3) => {
+    if (!v.w) return Math.hypot(v.x - x, v.z - z) < v.r + m3;
+    const c = Math.cos(v.rot), s4 = Math.sin(v.rot), a2 = x - v.x, b = z - v.z;
+    return Math.abs(a2 * c - b * s4) < v.w + m3 && Math.abs(a2 * s4 + b * c) < v.d + m3;
+  };
+  for (const v of [...t.houses].sort((a2, b) => Math.hypot(a2.x - t.x, a2.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z))) {
+    const R2 = ROOF[v.model];
+    if (!R2 || out2.length >= LADDERS) continue;
+    const [w, d, y, up, side] = R2.map((n, i) => i < 4 ? n * v.s : n), c = Math.cos(v.rot), s4 = Math.sin(v.rot), off = Math.max(w, side ? v.d : v.w) + 0.12;
+    for (const [k, l] of [[1, 0], [-1, 0], [1, 0.5], [-1, 0.5], [1, -0.5], [-1, -0.5]]) {
+      if (side && k > 0) continue;
+      const a2 = side ? l * d : k * off, b = side ? k * off : l * d, at4 = (m3) => {
+        const q = side ? [a2, b + k * m3] : [a2 + k * m3, b];
+        return [v.x + q[0] * c + q[1] * s4, v.z - q[0] * s4 + q[1] * c];
+      };
+      const [x, z] = at4(0), foot = at4(1);
+      if ([[x, z], foot].some(([x2, z2]) => t.houses.some((o) => o !== v && inside(o, x2, z2, 0.7)) || t.fences.some((o) => Math.hypot(o.x - x2, o.z - z2) < 2.2) || t.stuff.some((o) => Math.hypot(t.x + o[1] - x2, t.z + o[2] - z2) < 1.3) || (t.shops ?? []).some((o) => Math.hypot(o.x - x2, o.z - z2) < 3) || NODE_LIST.some((o) => o.r && Math.hypot(o.x - x2, o.z - z2) < o.r + 0.8) || Math.abs(terrainY(x2, z2) - terrainY(v.x, v.z)) > 1)) continue;
+      v.top = [w, d, y, up, side];
+      out2.push({ x, z, yaw: Math.atan2(v.x - x + (side ? a2 * c : b * s4), v.z - z + (side ? -a2 * s4 : b * c)), y1: terrainY(v.x, v.z) + y, v });
+      break;
+    }
+  }
+  return out2;
+});
+var roofAt = (v, x, z) => {
+  if (!v.top) return -Infinity;
+  const [w, d, y, up, side] = v.top, c = Math.cos(v.rot), s4 = Math.sin(v.rot), p2 = x - v.x, q = z - v.z, a2 = Math.abs(side ? p2 * s4 + q * c : p2 * c - q * s4), b = Math.abs(side ? p2 * c - q * s4 : p2 * s4 + q * c);
+  return a2 > w || b > d ? -Infinity : terrainY(v.x, v.z) + y + up * (1 - a2 / w);
+};
 var Grid = class {
   constructor() {
     this.m = /* @__PURE__ */ new Map();
@@ -12499,6 +12554,12 @@ var MapState = class {
       } else return;
       if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
     });
+    if (y > 2 && x < INSIDE_X) {
+      for (const o of CLIMBS) if (Math.abs(o.v.x - x) < 9 && Math.abs(o.v.z - z) < 9) {
+        const top2 = roofAt(o.v, x, z);
+        if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
+      }
+    }
     return g2;
   }
   /** Вижда ли a към b ({ x, y, z } в краката): къщи, стени, скали, хълмове и стените под земята скриват; дървета, огради и ниски неща не. */
@@ -12517,6 +12578,7 @@ var MapState = class {
     }
     for (let i = 1; i < n; i++) if (terrainY(a2.x + dx * i / n, a2.z + dz * i / n) > ay + (by - ay) * i / n + 0.2) return false;
     for (const t of TOWNS) if (ball(t.x, t.z, t.safe + 8, 1e9)) for (const v of t.houses) {
+      if (v.top && [a2, b].some((o2) => (o2.y ?? 0) > roofAt(v, o2.x, o2.z) - 0.8 && roofAt(v, o2.x, o2.z) > 0)) continue;
       const top2 = terrainY(v.x, v.z) + v.h;
       if (!ball(v.x, v.z, v.r, top2)) continue;
       if (!v.w) return false;
@@ -12570,7 +12632,8 @@ var MapState = class {
     }
     const t = townAt(x, z, 8);
     if (t) {
-      for (const v of t.houses) if (!v.w) circle2(v.x, v.z, v.r);
+      for (const v of t.houses) if (v.top && y > roofAt(v, x, z) - 0.8 && y > terrainY(v.x, v.z) + v.top[2] - 0.8) continue;
+      else if (!v.w) circle2(v.x, v.z, v.r);
       else if (Math.abs(v.x - out2[0]) < v.r + r && Math.abs(v.z - out2[1]) < v.r + r) {
         const c = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z;
         let a2 = dx * c - dz * s4, b = dx * s4 + dz * c;
@@ -12868,6 +12931,14 @@ var curses = {
 var PARTY = { friends: 50, notes: 40, noteLen: 28, ping: 90, buffs: 7, max: 5, ask: 30, away: 300 };
 var SHARE = { q: 1, sec: 45, range: 70 };
 var NOTE_COLORS = ["#7dffc4", "#ff5a4a", "#ffd24a", "#5ab4ff", "#d08aff", "#ffffff"];
+var SIGNS = [
+  [["Star", "\u0417\u0432\u0435\u0437\u0434\u0430"], "#ffe14a", "M12 1.5l3.2 6.9 7.4.9-5.5 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.4 9.3l7.4-.9z"],
+  [["Circle", "\u041A\u0440\u044A\u0433"], "#ff9a2e", "M12 2a10 10 0 1 0 .01 0zM12 7.5a4.5 4.5 0 1 1-.01 0z"],
+  [["Diamond", "\u0420\u043E\u043C\u0431"], "#d06bff", "M12 1l8 11-8 11-8-11z"],
+  [["Square", "\u041A\u0432\u0430\u0434\u0440\u0430\u0442"], "#3fa8ff", "M3 3h18v18H3z"],
+  [["Triangle", "\u0422\u0440\u0438\u044A\u0433\u044A\u043B\u043D\u0438\u043A"], "#4fe05a", "M12 2.5L22.5 21h-21z"]
+];
+var SIGN_RANGE = 80;
 
 // src/sim/share.js
 var SHARED = "*";
@@ -13216,10 +13287,10 @@ function dropLoot(sim2, p2, x, z, what, who2) {
   }
   return e;
 }
-var OPEN = "";
+var OPEN2 = "";
 function dropOpen(sim2, p2, what) {
   const r2 = (n) => Math.round(n * 100) / 100, e = { id: sim2.nextId++, x: r2(p2.x + Math.sin(p2.yaw ?? 0) * 1.2), z: r2(p2.z + Math.cos(p2.yaw ?? 0) * 1.2), at: sim2.t + LOOT_TTL, by: p2.c.name, ...what };
-  ground(sim2, OPEN).push(e);
+  ground(sim2, OPEN2).push(e);
   for (const q of sim2.players.values()) q.send({ t: "drop", list: [e] });
 }
 var seasonOf = (sim2) => SEASONS[sim2.season] ?? SEASONS[seasonAt(sim2.t)];
@@ -13283,7 +13354,7 @@ var items = {
   name: "items",
   join(sim2, p2) {
     migrate(sim2, p2.c);
-    const list3 = [...sim2.loot?.get(p2.c.name) ?? [], ...sim2.loot?.get(OPEN) ?? []];
+    const list3 = [...sim2.loot?.get(p2.c.name) ?? [], ...sim2.loot?.get(OPEN2) ?? []];
     if (list3.length) p2.send({ t: "drop", list: list3 });
   },
   stats(sim2, p2, d) {
@@ -13377,7 +13448,7 @@ var items = {
       const c = p2.c, mat = typeof m3.mat === "string" && has2(c.inv, m3.mat) ? m3.mat : null;
       if (p2.dead || (mat ? !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c.inv[mat] : !index(c, m3.i) || !c.bag[m3.i])) return;
       if (!mat && c.bag[m3.i].fav) return sim2.note(p2, FAV);
-      if ((sim2.loot?.get(OPEN) ?? []).filter((e) => e.by === c.name).length >= LOOT_MAX) return sim2.note(p2, ["Too many things lie on the ground already", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0449\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430"]);
+      if ((sim2.loot?.get(OPEN2) ?? []).filter((e) => e.by === c.name).length >= LOOT_MAX) return sim2.note(p2, ["Too many things lie on the ground already", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0449\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430"]);
       if (mat) {
         c.inv[mat] -= m3.n;
         dropOpen(sim2, p2, { mats: { [mat]: m3.n } });
@@ -13391,7 +13462,7 @@ var items = {
     },
     loot(sim2, p2, m3) {
       if (p2.dead) return;
-      const list3 = [p2.c.name, OPEN, SHARED].map((n) => sim2.loot?.get(n)).find((l) => l?.some((e2) => e2.id === m3.id && (!e2.who || e2.who.includes(p2.c.name))));
+      const list3 = [p2.c.name, OPEN2, SHARED].map((n) => sim2.loot?.get(n)).find((l) => l?.some((e2) => e2.id === m3.id && (!e2.who || e2.who.includes(p2.c.name))));
       if (!list3) return;
       const k = list3.findIndex((e2) => e2.id === m3.id);
       const e = list3[k];
@@ -13402,6 +13473,9 @@ var items = {
       if (e.item) {
         p2.c.bag[p2.c.bag.indexOf(null)] = e.item;
         p2.send({ t: "got", it: e.item });
+        if (p2.party && !e.by) {
+          for (const { p: q } of p2.party.who) if (q && q !== p2) q.send({ t: "got", it: e.item, who: p2.c.name });
+        }
       }
       if (e.coin) for (const [q, n] of e.who ? split(sim2, p2, e) : [[p2, e.coin]]) {
         q.c.coin += n;
@@ -13515,7 +13589,7 @@ var items = {
     sim2.lootT = sim2.t + 5;
     for (const [name, list3] of sim2.loot) for (let i = list3.length; i--; ) if (list3[i].at < sim2.t) {
       const [e] = list3.splice(i, 1);
-      for (const p2 of sim2.players.values()) if (name === OPEN || p2.c.name === name || e.who?.includes(p2.c.name)) p2.send({ t: "took", id: e.id, by: null });
+      for (const p2 of sim2.players.values()) if (name === OPEN2 || p2.c.name === name || e.who?.includes(p2.c.name)) p2.send({ t: "took", id: e.id, by: null });
     }
   },
   save(sim2, out2) {
@@ -13674,6 +13748,8 @@ function finish2(p2, d) {
   if (CLASSES[p2.c.cls].mana) {
     d.maxRes = Math.round(MANA.base + MANA.int * d.int);
     d.flow = MANA.regen * d.int;
+    const P = RULES.pool;
+    d.pool = P.pw * Math.max(d.dmg, d.spell) + P.base + P.lvl * Math.min(p2.c.lvl, P.to);
     d.heal += clamp(TOTEM.int * (d.int - own.int), 0, TOTEM.max - 1);
   }
   d.lift = clamp(1 + TOTEM.int * (d.int - own.int), 1, TOTEM.max);
@@ -13696,10 +13772,18 @@ var each = (o, f) => o && Object.fromEntries(Object.entries(o).map(([k, [d, v, c
 var listed = (want, is) => want === void 0 || want === 1 || [].concat(want).includes(is);
 var fits = (a2, m3) => listed(m3.id, a2.id) && listed(m3.school, a2.school) && listed(m3.kind, a2.kind) && (!m3.weapon || a2.weapon && listed(m3.weapon, a2.weapon)) && (!m3.has || a2.fx?.[m3.has] || m3.has === "poison" && a2.self?.coat) && (!m3.casts || a2.cast) && (!m3.spends || a2.spend) && (!m3.totem || a2.area?.totem);
 function tuned(p2, id) {
+  if (p2.tunedAt !== p2.c.lvl) {
+    p2.tuned = null;
+    p2.tunedAt = p2.c.lvl;
+  }
   p2.tuned ??= /* @__PURE__ */ new Map();
   let a2 = p2.tuned.get(id);
   if (a2) return a2;
-  a2 = { ...ABILITIES[id], power: 1 };
+  a2 = { ...ABILITIES[id] };
+  const up = a2.power = rankUp(a2, p2.c.lvl);
+  if (a2.heal && a2.kind !== "recall") a2.heal *= up;
+  if (a2.area?.heal) a2.area = { ...a2.area, heal: a2.area.heal * up };
+  a2.self = each(a2.self, (k, d, v) => [d, SHIELD.includes(k) ? v * up : v]);
   for (const { t: { ab: m3 }, r } of talents(p2)) if (m3 && fits(a2, m3)) {
     const { mult = 0, heal: heal2 = 0, dur = 0, radius = 0 } = m3;
     a2.power *= 1 + mult * r;
@@ -14155,7 +14239,7 @@ function tickPet(sim2, m3, dt) {
     if (now < m3.swing) return;
     m3.swing = now + PET.every;
     sim2.near(m3, { t: "fx", k: "bite", a: m3.id, b: foe.id }, 50);
-    hurt(sim2, m3, foe, Math.max(p2.d.dmg, p2.d.spell) * m3.mult * (1 + p2.d.petDmg));
+    hurt(sim2, m3, foe, Math.max(p2.d.dmg, p2.d.spell) * m3.mult * rankUp({}, p2.c.lvl) * (1 + p2.d.petDmg));
   } else {
     m3.hp = Math.min(m3.maxHp, m3.hp + Math.ceil(m3.maxHp * PET.rest * dt));
     if (gap > PET.near && !m3.decoy) step(sim2, m3, p2.x, p2.z, Math.min(10, gap * 1.6), dt);
@@ -14250,12 +14334,14 @@ function gatherHerb(sim2, p2, from, bonus) {
   p2.send({ t: "gain", text: [`+1 ${en}`, `+1 ${bg}`], item: id });
 }
 function poisonOn(sim2, p2, k, herb) {
-  const P = POISONS[k];
-  sim2.buff(p2, { id: P.id, name: P.name, icon: P.icon, until: null, bad: true, s: { ...P.s, ...HERBS[herb].fx.s } });
+  const P = POISONS[k], T2 = p2.c.poisonT ??= {};
+  if (!(T2[k] <= sim2.t + P.lasts)) T2[k] = sim2.t + P.lasts;
+  sim2.buff(p2, { id: P.id, name: P.name, icon: P.icon, until: T2[k], bad: true, say: P.say, s: { ...P.s, ...HERBS[herb].fx.s } });
 }
 function cure(sim2, p2, k) {
   if (!p2.c.poison?.[k]) return;
   delete p2.c.poison[k];
+  delete p2.c.poisonT?.[k];
   sim2.unbuff(p2, POISONS[k].id);
 }
 var madOn = (sim2, p2) => sim2.buff(p2, { id: "mad", name: MAD.name, icon: MAD.icon, until: p2.c.mad.until, armed: p2.c.mad.armed, bad: true, s: { mad: 1, ghosts: 1 } });
@@ -14286,6 +14372,7 @@ function effect(sim2, p2, id, thing) {
   if (fx.cloud) return sim2.emit("cloud", p2, fx.cloud);
   if (fx.poison) {
     (p2.c.poison ??= {})[fx.poison] = id;
+    delete p2.c.poisonT?.[fx.poison];
     return poisonOn(sim2, p2, fx.poison, id);
   }
   if (fx.cure) cure(sim2, p2, fx.cure);
@@ -14517,6 +14604,7 @@ var craft = {
         if (sim2.t < p2.regen.until) p2.hp = Math.min(p2.d.maxHp, p2.hp + p2.d.maxHp * p2.regen.rate * dt);
         else p2.regen = null;
       }
+      for (const k of Object.keys(p2.c.poison ?? {})) if (sim2.t >= p2.c.poisonT?.[k]) cure(sim2, p2, k);
       const floor = p2.d.maxHp * POISON_FLOOR, hurt2 = (part2) => {
         if (p2.hp > floor) p2.hp = Math.max(floor, p2.hp - p2.d.maxHp * part2);
       };
@@ -14545,26 +14633,26 @@ craft.admin.herbs = craft.admin["\u0431\u0438\u043B\u043A\u0438"];
 
 // src/data/duel.js
 var DUEL = { kneel: 3, range: 25, ask: 30, count: 3, field: 45 };
-Object.assign(DUEL, { soft: 0.36, heal: 0.5, cap: 0.2 });
+Object.assign(DUEL, { soft: 0.33, heal: 0.5, cap: 0.2 });
 DUEL.deal = {
-  warrior: 0.58,
+  warrior: 0.61,
   ranger: 1.65,
-  mage: 0.89,
+  mage: 0.82,
   rogue: 1.05,
-  shaman: 0.76,
-  druid: 0.9,
+  shaman: 0.82,
+  druid: 0.94,
   knight: 0.5,
   bannerheart: 0.48,
   thornhide: 0.38,
-  moonbloom: 0.79,
-  seedbearer: 1.08,
-  twinrune: 0.68,
-  blackmage: 1.17,
-  hourthief: 1.12,
+  moonbloom: 0.82,
+  seedbearer: 1.12,
+  twinrune: 0.63,
+  blackmage: 1.09,
+  hourthief: 1.04,
   shadow: 1.12,
-  werewolf: 0.82,
-  thunderherd: 0.84,
-  remembrancer: 0.87,
+  werewolf: 0.88,
+  thunderherd: 0.9,
+  remembrancer: 0.93,
   warden: 1.45,
   snarewright: 1.65,
   farglint: 1.33
@@ -14874,6 +14962,7 @@ var turn = (a2, b) => {
 };
 var were = (u) => !!(u.m?.were || u.form && u.c?.sub === "werewolf");
 var power2 = (p2) => Math.max(p2.d.dmg, p2.d.spell);
+var might = (p2, to, a2) => p2?.d?.pool && a2?.kind ? p2.d.pool / maxOf(to) : 1;
 var find2 = (u, eff) => {
   for (const b of u.buffs.values()) if (b.eff === eff) return b;
 };
@@ -14896,6 +14985,8 @@ function refresh(sim2, u) {
       is.hidden ||= !!e.hide;
       is.lost ||= !!e.lost;
     }
+    if (b.eff === "regen") is.flag |= 8192;
+    else if (b.eff === "ward") is.flag = is.flag & ~(7 << 14) | (WARD_LOOK[b.id.split("_ward_p")[0]] ?? 7) << 14;
     for (const [k, v] of Object.entries(b.s ?? {})) mod[k] = typeof v === "number" ? (mod[k] ?? 0) + v : v;
   }
   is.hidden ||= !!mod.invisible || !!mod.form || !!mod.cart;
@@ -14924,6 +15015,7 @@ function affect(sim2, from, to, key, [dur, v, chance], a2, pw = 0) {
   const id = e.name ? key + (e.dot && to.m ? "_" + from?.id : "") : `${a2.id}_${key}${e.hot || e.ward ? "_" + from?.id : ""}`, old = to.buffs.get(id);
   if (old?.until === null && dur !== null) return;
   const n = e.stack ? Math.min(e.stack, (old?.n ?? 0) + 1) : 1;
+  if (e.hot || e.ward) v *= might(from, to, a2);
   const s4 = v && typeof v === "object" ? v : e.hot ? { regen: v / dur } : e.s ?? (e.dot || e.ward || v === void 0 ? {} : { [key]: v });
   const b = { id, eff: key, name: e.name ?? a2.name, icon: e.icon ?? a2.icon, until: dur === null ? null : now + dur, bad: !!e.bad, s: n > 1 ? scale(s4, n) : s4, n, by: from?.id };
   if (e.dot || e.hot) {
@@ -14955,7 +15047,7 @@ function reveal(sim2, u) {
     for (const b of [...u.buffs.values()]) if (EFFECTS[b.eff]?.hide || b.s?.form || b.s?.invisible) sim2.unbuff(u, b.id);
   }
 }
-var flash = (sim2, p2, t) => sim2.buff(p2, { id: "tal_" + t.id, name: t.name, icon: t.icon, until: sim2.t + 5, bad: false, say: t.desc ?? ["Your talent is working", "\u0422\u0430\u043B\u0430\u043D\u0442\u044A\u0442 \u0442\u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0430"] });
+var flash = (sim2, p2, t, until = sim2.t + 5) => sim2.buff(p2, { id: "tal_" + t.id, name: t.name, icon: t.icon, until, bad: false, say: t.desc ?? ["Your talent is working", "\u0422\u0430\u043B\u0430\u043D\u0442\u044A\u0442 \u0442\u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0430"] });
 function proc(sim2, p2, on, foe) {
   for (const { t, r } of talents(p2)) {
     const q = t.proc;
@@ -15339,7 +15431,10 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
   const chain = Object.entries(a2.after ?? {}).filter(([k]) => now - (p2.used[k] ?? -99) <= RULES.chain + d.chain).map(([, m3]) => m3);
   const pw = power2(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find2(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
   p2.used[id] = now;
-  for (const { t } of talents(p2)) if (t.show && t.ab.id === id) flash(sim2, p2, t);
+  for (const { t } of talents(p2)) if (t.show && t.ab.id === id) {
+    flash(sim2, p2, t, Math.max(now + 5, p2.cds[id] ?? 0));
+    sim2.note(p2, t.name, 0);
+  }
   if (ends) {
     drop2(sim2, p2, "combo");
     proc(sim2, p2, "finish");
@@ -15484,9 +15579,10 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
         const u = friends(sim2, all2.at(-1), a2.jump).filter((u2) => !all2.includes(u2)).sort((x, y) => x.hp / maxOf(x) - y.hp / maxOf(y))[0];
         if (u) all2.push(u);
       }
+      for (let i = 1; i < all2.length; i++) say2("chain", { b: all2[i].id, from: all2[i - 1].id, n: i });
       if (a2.party) all2.push(...friends(sim2, p2, a2.party).filter((u) => u !== p2));
       for (const u of all2) {
-        if (k) heal(sim2, p2, u, a2.rewind && u.past?.length ? clamp2((u.past[0] - u.hp) / maxOf(u), k, a2.rewind) : k);
+        if (k) heal(sim2, p2, u, a2.rewind && u.past?.length ? Math.max(k * might(p2, u, a2), Math.min(a2.rewind, (u.past[0] - u.hp) / maxOf(u))) : k * might(p2, u, a2));
         k *= a2.party ? 1 : a2.fall ?? 1;
         bless(u, a2.self);
       }
@@ -15501,7 +15597,7 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
         }
         refresh(sim2, p2);
       }
-      if (a2.heal) sim2.later(0.05, () => heal(sim2, p2, p2, a2.heal));
+      if (a2.heal) sim2.later(0.05, () => heal(sim2, p2, p2, a2.heal * might(p2, p2, a2)));
     },
     zone() {
       let [x, z] = place2();
@@ -15530,7 +15626,7 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
         sim2.areas = sim2.areas.filter((z) => z !== q);
         sim2.near(q, { t: "areaend", id: q.id });
         sim2.near(q, { t: "fx", k: "pulse", ab: id, school: a2.school, x: q.x, z: q.z, r: q.r });
-        for (const u of friends(sim2, q, q.r)) heal(sim2, p2, u, a2.heal, 1);
+        for (const u of friends(sim2, q, q.r)) heal(sim2, p2, u, a2.heal * might(p2, u, a2), 1);
         for (const m3 of foes2(sim2, q, q.r)) hurt(sim2, p2, m3, pw * mult, { school: a2.school });
       }));
     },
@@ -15697,7 +15793,7 @@ function tickAreas(sim2) {
     if (!good || !(o.heal || o.ally)) continue;
     const up = o.totem ? p2.d.lift : 1, ally = up > 1 ? Object.fromEntries(Object.entries(o.ally ?? {}).map(([k, [d, v]]) => [k, [d, v && typeof v === "object" ? scale(v, up) : v]])) : o.ally;
     for (const u of friends(sim2, q, o.r)) {
-      if (o.heal) heal(sim2, p2, u, o.heal, 1);
+      if (o.heal) heal(sim2, p2, u, o.heal * might(p2, u, a2), 1);
       for (const k in ally) affect(sim2, p2, u, k, ally[k], a2);
     }
   }
@@ -15848,7 +15944,7 @@ function tickPlayer(sim2, p2, dt) {
   }
   p2.res = clamp2(p2.res + (k.regen > 0 ? k.regen * (1 + d.resRegen + d.flow) * (k.mana && !fight ? MANA.rest : 1) * (k.sap ? sap(sim2, p2, k.sap) : 1) : fight ? 0 : k.regen) * dt, 0, d.maxRes);
   p2.sta = clamp2(was + (p2.an === 2 ? -S2.sprint : p2.restT > now ? 0 : S2.regen) * dt, 0, S2.max);
-  if (!fight && !d.noRegen) p2.hp = Math.min(d.maxHp, p2.hp + d.maxHp * (sim2.station(p2, "fire") ? RULES.fire : RULES.rest) * dt);
+  if (!fight && !d.noRegen) p2.hp = Math.min(d.maxHp, p2.hp + d.maxHp * (sim2.station(p2, "fire") ? RULES.fire : RULES.rest) * Math.min(1, ...Object.keys(p2.c.poison ?? {}).map((k2) => POISONS[k2].rest)) * dt);
   const m3 = target(sim2, p2) ?? sim2.mobs.get(p2.target);
   draw(sim2, p2, m3);
   if (!m3 || m3.dead) {
@@ -15862,7 +15958,7 @@ function tickPlayer(sim2, p2, dt) {
     const w = WEAPONS[kindOf(p2)];
     p2.swing = now + d.swing / (1 + d.haste);
     sim2.near(p2, { t: "fx", k: "auto", cls: p2.c.cls, a: p2.id, b: m3.id, school: w.school });
-    if (hurt(sim2, p2, m3, (w.school === "phys" ? d.dmg : power2(p2)) * w.auto, { school: w.school, spread: w.spread })) {
+    if (hurt(sim2, p2, m3, (w.school === "phys" ? d.dmg : power2(p2)) * w.auto * rankUp(w, p2.c.lvl), { school: w.school, spread: w.spread })) {
       p2.res = Math.min(p2.d.maxRes, p2.res + k.onHit * (1 + d.resRegen));
       train(sim2, p2, m3);
     }
@@ -16608,6 +16704,18 @@ function add2(sim2, g2, p2) {
   g2.who.push({ name: p2.c.name, p: p2, c: p2.c });
   p2.party = g2;
 }
+function signs(sim2, p2) {
+  const o = (p2.party ?? p2).signs;
+  for (const m3 in o) {
+    const u = sim2.mobs.get(o[m3]) ?? sim2.players.get(o[m3]);
+    if (!u || u.m && u.dead) delete o[m3];
+  }
+  const s4 = JSON.stringify(o ?? {});
+  if (s4 !== (p2.signSent ?? "{}")) {
+    p2.signSent = s4;
+    p2.send({ t: "signs", o: JSON.parse(s4) });
+  }
+}
 function inviteCmd(sim2, p2, name) {
   if (!name) return sim2.note(p2, ["Type /invite and a name", "\u041D\u0430\u043F\u0438\u0448\u0438 /invite \u0438 \u0438\u043C\u0435"]);
   const q = [...sim2.players.values()].find((q2) => q2.c.name.toLowerCase() === name.toLowerCase());
@@ -16698,6 +16806,16 @@ var party = {
       const msg = { t: "ping", id: p2.id, name: p2.c.name, cls: p2.c.cls, ...on && { x: Math.round(x), z: Math.round(z), dur: PARTY.ping } };
       for (const q of p2.party ? here(p2.party) : [p2]) q.send(msg);
     },
+    // знак над враг или играч: sign { id, m } слага знак m (SIGNS), същият знак върху същия го маха; signs { o } към групата
+    sign(sim2, p2, { id, m: m3 }) {
+      const u = sim2.mobs.get(id) ?? sim2.players.get(id);
+      if (!Number.isInteger(m3) || !SIGNS[m3] || !u || u.m && u.dead || Math.hypot(u.x - p2.x, u.z - p2.z) > SIGN_RANGE) return;
+      const o = (p2.party ?? p2).signs ??= {}, off = o[m3] === id;
+      for (const k in o) if (o[k] === id) delete o[k];
+      if (off) delete o[m3];
+      else o[m3] = id;
+      for (const q of p2.party ? here(p2.party) : [p2]) signs(sim2, q);
+    },
     partyno(sim2, p2, { id }) {
       const q = sim2.players.get(id);
       if (p2.wants?.id === id) {
@@ -16723,6 +16841,7 @@ var party = {
   tick(sim2) {
     if (sim2.t < (sim2.partyT ?? 0)) return;
     sim2.partyT = sim2.t + 0.5;
+    for (const p2 of sim2.players.values()) signs(sim2, p2);
     for (const g2 of [...sim2.parties]) {
       for (const w of [...g2.who]) {
         if (w.p && !sim2.players.has(w.p.id)) {
@@ -19147,6 +19266,18 @@ for (const part2 of PARTS2) {
   for (const [names, run2] of Object.entries(part2.admin ?? {})) for (const n of names.split(" ")) ADMIN[n] = run2;
 }
 ADMIN.items = ADMIN["\u0435\u043A\u0438\u043F"];
+function whisper(sim2, p2, line, refs) {
+  const [, cmd, rest = ""] = /^\/(\S+)\s*(.*)$/s.exec(line), low2 = rest.toLowerCase(), re = /^(r|reply|о)$/i.test(cmd), all2 = [...sim2.players.values()];
+  const q = re ? all2.find((q2) => q2.c.name === p2.wfrom) : all2.filter((q2) => low2 === q2.c.name.toLowerCase() || low2.startsWith(q2.c.name.toLowerCase() + " ")).sort((a2, b) => b.c.name.length - a2.c.name.length)[0], text2 = re ? rest : q ? rest.slice(q.c.name.length).trim() : "";
+  if (!q) return sim2.note(p2, re ? ["Nobody to reply to", "\u041D\u044F\u043C\u0430 \u043D\u0430 \u043A\u043E\u0433\u043E \u0434\u0430 \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438\u0448"] : ["No such player in the game. Type /w name text", "\u041D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432 \u0438\u0433\u0440\u0430\u0447 \u0432 \u0438\u0433\u0440\u0430\u0442\u0430. \u041F\u0438\u0448\u0438 /w \u0438\u043C\u0435 \u0442\u0435\u043A\u0441\u0442"]);
+  if (q === p2) return sim2.note(p2, ["You cannot whisper to yourself", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043F\u0438\u0448\u0435\u0448 \u043D\u0430 \u0441\u0435\u0431\u0435 \u0441\u0438"]);
+  if (!text2 || sim2.t - p2.chatT <= 0.7) return;
+  p2.chatT = sim2.t;
+  q.wfrom = p2.c.name;
+  const links = shownIn(p2.c, refs), more = links && { links };
+  q.send({ t: "chat", w: 1, from: [`${p2.c.name} whispers`, `${p2.c.name} \u0442\u0438 \u043F\u0438\u0448\u0435`], text: text2, ...more });
+  p2.send({ t: "chat", w: 2, from: [`To ${q.c.name}`, `\u0414\u043E ${q.c.name}`], text: text2, ...more });
+}
 var Sim = class {
   /** rnd: откъде идва случайното, за да може да се тества */
   constructor(save2, rnd = Math.random) {
@@ -19310,6 +19441,7 @@ var Sim = class {
       const text2 = String(m3.text ?? "").trim().slice(0, 160);
       if (text2[0] === "/" && gestureCmd(this, p2, text2)) return;
       if (/^\/(invite|inv|покани)(\s|$)/i.test(text2)) return inviteCmd(this, p2, text2.replace(/^\S+\s*/, ""));
+      if (/^\/(w|whisper|tell|r|reply|шепни|лс|о)(\s|$)/i.test(text2)) return whisper(this, p2, text2, m3.links);
       if (text2[0] === "/") return p2.admin ? this.admin(p2, text2) : this.note(p2, ["Only the administrator can use commands", "\u041A\u043E\u043C\u0430\u043D\u0434\u0438\u0442\u0435 \u0441\u0430 \u0441\u0430\u043C\u043E \u0437\u0430 \u0430\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440\u0430"]);
       if (text2 && this.t - p2.chatT > 0.7) {
         p2.chatT = this.t;
@@ -19627,7 +19759,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "39633b3584") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "01f50c8c33") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
