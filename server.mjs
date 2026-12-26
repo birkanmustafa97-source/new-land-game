@@ -4199,6 +4199,7 @@ __export(items_exports, {
   OLD_DMG: () => OLD_DMG,
   OLD_SPLIT: () => OLD_SPLIT,
   PERCENT: () => PERCENT,
+  PILES: () => PILES,
   POWER: () => POWER,
   PRICE: () => PRICE,
   RARITY: () => RARITY,
@@ -6007,6 +6008,7 @@ function priceOf(thing) {
   return Math.max(BASES[thing.b]?.price ?? Math.round((2 + thing.l * 1.5) * GEAR_QUALITY[thing.q]) * 4, thing.worth ?? 0);
 }
 var sellPrice = (it) => Math.max(1, Math.floor(priceOf(it) * SELL_SHARE));
+var PILES = 9;
 var FAV = ["That is a favourite. Remove its star first", "\u041B\u044E\u0431\u0438\u043C \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0435. \u041F\u044A\u0440\u0432\u043E \u043C\u0430\u0445\u043D\u0438 \u0437\u0432\u0435\u0437\u0434\u0430\u0442\u0430 \u043C\u0443"];
 var isTrash = (it) => !!it && !it.fav && !it.q && !it.e && !it.r && !it.g?.length && !!BASES[it.b] && BASES[it.b].slot !== "bag" && !["torch", "lantern"].includes(BASES[it.b].kind);
 var RICH = 1e9;
@@ -12948,6 +12950,18 @@ var ri = (rnd, a2, b) => a2 + Math.floor(rnd() * (b - a2 + 1));
 var pick = (rnd, list3) => list3[Math.floor(rnd() * list3.length)];
 var index = (c, i) => Number.isInteger(i) && i >= 0 && i < c.bag.length;
 var NO_ROOM = ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"];
+function pilesOf(c, k) {
+  const l = has2(c.piles ?? {}, k) ? [...c.piles[k]] : [], all2 = has2(c.inv, k) ? c.inv[k] : 0;
+  while (l.length && l.reduce((a2, b) => a2 + b, 0) >= all2) l.pop();
+  return l;
+}
+function tidyPiles(c) {
+  for (const k in c.piles) {
+    const l = pilesOf(c, k);
+    if (l.length) c.piles[k] = l;
+    else delete c.piles[k];
+  }
+}
 function rarity(rnd, weights) {
   let r = rnd() * weights.reduce((a2, b) => a2 + b, 0);
   for (let q = 0; q < weights.length; q++) if ((r -= weights[q]) < 0) return q;
@@ -13318,6 +13332,25 @@ var items = {
       if (p2.dead || !index(p2.c, m3.a) || !index(p2.c, m3.b) || m3.a === m3.b) return;
       const bag = p2.c.bag;
       [bag[m3.a], bag[m3.b]] = [bag[m3.b], bag[m3.a]];
+      sim2.me(p2);
+    },
+    /** Купчини в раницата: n отделя толкова от купчина i (без i от първата), без n купчина i се събира в първата. */
+    pile(sim2, p2, { mat, i, n }) {
+      const c = p2.c;
+      if (p2.dead || !has2(c.inv, mat)) return;
+      const l = pilesOf(c, mat), one2 = i === void 0;
+      if (!one2 && !(Number.isInteger(i) && i >= 0 && i < l.length)) return;
+      if (n === void 0) {
+        if (one2) return;
+        l.splice(i, 1);
+      } else {
+        const from = one2 ? c.inv[mat] - l.reduce((a2, b) => a2 + b, 0) : l[i];
+        if (!Number.isInteger(n) || n < 1 || n >= from) return;
+        if (l.length >= PILES) return sim2.note(p2, ["That is enough piles of one thing", "\u0421\u0442\u0438\u0433\u0430 \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u043A\u0443\u043F\u0447\u0438\u043D\u0438 \u043E\u0442 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E"]);
+        if (!one2) l[i] -= n;
+        l.push(n);
+      }
+      (c.piles ??= {})[mat] = l;
       sim2.me(p2);
     },
     /** Подрежда раницата: любимите първи, после по цвят от сиво нагоре, а в един цвят по вид и ниво. */
@@ -19182,6 +19215,7 @@ var Sim = class {
     const { x, z, hp, bank: bank2, ...c } = p2.c;
     this.stats(p2);
     p2.stale = 0;
+    if (p2.c.piles) tidyPiles(p2.c);
     const known = knownOf(p2), bar = barOf(p2, known);
     p2.send({ t: "me", c: { ...c, ...lookOf(p2.c, p2.close), known, bar }, d: p2.d, buffs: [...p2.buffs.values()].map(shown) });
   }
@@ -19536,7 +19570,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "0e932292a7") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "f0e180f1d0") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
