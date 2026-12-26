@@ -5498,7 +5498,7 @@ var OTHER = {
   ring: { name: ["Ring", "\u041F\u0440\u044A\u0441\u0442\u0435\u043D"], slot: "ring", mat: "gem", icon: "ring" },
   back: { name: ["Cloak", "\u041D\u0430\u043C\u0435\u0442\u0430\u043B\u043E"], slot: "back", mat: "cloth", icon: "cape" }
 };
-var ICONS = { head: "crested-helmet", shoulders: "shoulder-armor", chest: "chest-armor", hands: "gauntlet", belt: "belt", legs: "leg-armor", feet: "leg-boot" };
+var ICONS = { head: "crested-helmet", shoulders: "shoulder-armor", chest: "chest-armor", hands: "gauntlet", belt: "belt", legs: "legs", feet: "leg-boot" };
 var named = (mat, noun) => {
   const [en, bg] = Array.isArray(noun) ? noun : noun.split(":");
   return [`${mat[0]} ${en}`, `${bg} \u043E\u0442 ${mat[1]}`];
@@ -8883,7 +8883,9 @@ var SUN = { lat: 42.7, lon: 25, dark: -4 };
 function sunHour(ms) {
   const R = Math.PI / 180, d = ms / 864e5, at3 = (d + SUN.lon / 360) % 1, tilt = -23.44 * R * Math.cos((d - 10957 + 10) / 365.25 * 2 * Math.PI), lat = SUN.lat * R;
   const half = Math.acos((Math.sin(SUN.dark * R) - Math.sin(lat) * Math.sin(tilt)) / (Math.cos(lat) * Math.cos(tilt))) / (2 * Math.PI), x = at3 - 0.5;
-  return Math.abs(x) <= half ? 0.49 + x / half * 0.29 : (0.78 + (x - half + 1) % 1 / (1 - 2 * half) * 0.42) % 1;
+  if (Math.abs(x) <= half) return 0.49 + x / half * 0.29;
+  const n = (x - half + 1) % 1, dusk = 1 / 32;
+  return (n < dusk ? 0.78 + n / dusk * 0.08 : 0.86 + (n - dusk) / (1 - 2 * half - dusk) * 0.34) % 1;
 }
 var hourOf = (t) => clock.real ? clock.fix ?? sunHour(Date.now()) : t / DAY_LEN % 1;
 var nightOf = (t) => Math.floor(clock.real ? Date.now() / 864e5 + SUN.lon / 360 - 0.5 : t / DAY_LEN + 0.5);
@@ -9186,6 +9188,7 @@ var TOOLS = {
   rod: tool("Fishing Rod", "\u0412\u044A\u0434\u0438\u0446\u0430", "fishing-pole", 10, "fish")
 };
 var START_COIN = 25;
+var CRAFT_TIME = 1.8;
 var SKIN_TIME = 30;
 var SKIN_RANGE = 4;
 var RECIPES = [];
@@ -12889,9 +12892,10 @@ var craft = {
       } else sim2.note(p2, ["The brew boils away", "\u041E\u0442\u0432\u0430\u0440\u0430\u0442\u0430 \u0438\u0437\u043A\u0438\u043F\u044F\u0432\u0430 \u0438 \u043D\u0435 \u0441\u0442\u0430\u0432\u0430 \u043D\u0438\u0449\u043E"]);
       sim2.me(p2);
     },
-    craft(sim2, p2, m3) {
+    /** Изработка: проверява се в началото и пак в края на лентата (done); съставките се вземат чак накрая. Свитъкът се научава веднага. */
+    craft(sim2, p2, m3, done3) {
       const r = BY_ID.get(m3.id), c = p2.c;
-      if (p2.dead || !r) return;
+      if (p2.dead || !r || !done3 && p2.cast) return;
       if (!r.open && !knows(c, r.prof)) return sim2.note(p2, [`You need ${PROFESSIONS[r.prof].name[0]}`, `\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F: ${PROFESSIONS[r.prof].name[1]}`]);
       if (Object.keys(r.cost).some((k) => Object.hasOwn(HERBS, k) && !c.tried[k])) return sim2.note(p2, ["You do not know these herbs yet", "\u041E\u0449\u0435 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0448 \u0442\u0435\u0437\u0438 \u0431\u0438\u043B\u043A\u0438"]);
       if (r.rare && !c.recipes.includes(r.id)) return sim2.note(p2, ["You have not learned this recipe", "\u041D\u0435 \u0441\u0438 \u043D\u0430\u0443\u0447\u0438\u043B \u0442\u0430\u0437\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]);
@@ -12916,6 +12920,12 @@ var craft = {
       if (r.gear && crafted(c, r)) return sim2.note(p2, ["You already have something as good or better", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0441\u044A\u0449\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E"]);
       const free2 = c.bag.reduce((a2, x, i) => (x || a2.push(i), a2), []);
       if (made.length > free2.length) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
+      if (!r.learn && done3 !== CRAFT_TIME) {
+        const until = sim2.t + CRAFT_TIME;
+        p2.cast = { id: "craft", a: {}, x: p2.x, z: p2.z, until, next: until, every: CRAFT_TIME, run: () => craft.on.craft(sim2, p2, { id: r.id }, CRAFT_TIME) };
+        sim2.near(p2, { t: "castbar", id: p2.id, ability: r.gear ? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"] : r.name ?? (r.make ? BASES[r.make.b].name : MATS[r.give]) ?? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"], dur: CRAFT_TIME, craft: 1 }, 60);
+        return sim2.near(p2, { t: "work", a: p2.id, k: jobOf(r) }, 50);
+      }
       for (const [k, n] of Object.entries(r.cost)) c.inv[k] -= n;
       if (r.make) for (const it of made) it.worth = worth(r.cost);
       made.forEach((it, k) => {
@@ -12933,7 +12943,6 @@ var craft = {
       if (!r.learn) train2(sim2, p2, r.prof);
       if (made.length) p2.v++;
       p2.send({ t: "crafted", id: r.id });
-      sim2.near(p2, { t: "work", a: p2.id, k: jobOf(r) }, 50);
       sim2.emit("used", p2, "craft", r.id, 1);
       sim2.me(p2);
     }
@@ -17727,7 +17736,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "20b83120a2") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "ea82c7a126") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
