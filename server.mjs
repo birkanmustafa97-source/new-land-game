@@ -4812,11 +4812,11 @@ var HEARTH = {
   stations: { fire: [-2.4, -4] }
 };
 var MASTERS = [
-  { teach: ["blacksmithing", "mining"], role: ["Teaches Blacksmithing and Mining", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u0434\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-4.2, -15.6], look: { cls: "warrior", armor: 2, weapon: 1 }, say: ["Every blade starts as a stone nobody wanted. Dig first, hammer second.", "\u0412\u0441\u044F\u043A\u043E \u043E\u0441\u0442\u0440\u0438\u0435 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u043A\u0430\u0442\u043E \u043A\u0430\u043C\u044A\u043A, \u043A\u043E\u0439\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0435 \u0438\u0441\u043A\u0430\u043B. \u041F\u044A\u0440\u0432\u043E \u043A\u043E\u043F\u0430\u0439, \u043F\u043E\u0441\u043B\u0435 \u043A\u043E\u0432\u0438."] },
-  { teach: ["leatherworking", "tailoring"], role: ["Teaches Leatherworking and Tailoring", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0436\u0430\u0440\u0441\u0442\u0432\u043E \u0438 \u0448\u0438\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E"], at: [5.2, -15.4], look: { cls: "ranger", armor: 2, weapon: 0 }, say: ["Skin it clean and the hide forgives you. Tear it, and nothing will.", "\u041E\u0434\u0435\u0440\u0435\u0448 \u043B\u0438 \u0447\u0438\u0441\u0442\u043E, \u043A\u043E\u0436\u0430\u0442\u0430 \u0442\u0438 \u043F\u0440\u043E\u0449\u0430\u0432\u0430. \u0421\u043A\u044A\u0441\u0430\u0448 \u043B\u0438 \u044F, \u043D\u0438\u0449\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u043F\u043E\u043C\u043E\u0433\u043D\u0435."] },
-  { teach: ["alchemy", "herbalism"], role: ["Teaches Alchemy and Herbalism", "\u0423\u0447\u0438 \u043D\u0430 \u0430\u043B\u0445\u0438\u043C\u0438\u044F \u0438 \u0431\u0438\u043B\u043A\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-5.3, -2.6], look: { cls: "mage", armor: 1, weapon: 0 }, say: ["Taste before you brew. If you are still standing, write it down.", "\u041E\u043F\u0438\u0442\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0432\u0430\u0440\u0438\u0448. \u0410\u043A\u043E \u043E\u0449\u0435 \u0441\u0438 \u043D\u0430 \u043A\u0440\u0430\u043A\u0430, \u0437\u0430\u043F\u0438\u0448\u0438 \u0433\u043E."] },
+  { teach: ["blacksmithing", "mining"], also: ["woodcutting"], role: ["Teaches Blacksmithing and Mining", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u0434\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-4.2, -15.6], look: { cls: "warrior", armor: 2, weapon: 1 }, say: ["Every blade starts as a stone nobody wanted. Dig first, hammer second.", "\u0412\u0441\u044F\u043A\u043E \u043E\u0441\u0442\u0440\u0438\u0435 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u043A\u0430\u0442\u043E \u043A\u0430\u043C\u044A\u043A, \u043A\u043E\u0439\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0435 \u0438\u0441\u043A\u0430\u043B. \u041F\u044A\u0440\u0432\u043E \u043A\u043E\u043F\u0430\u0439, \u043F\u043E\u0441\u043B\u0435 \u043A\u043E\u0432\u0438."] },
+  { teach: ["leatherworking", "tailoring"], also: ["skinning"], role: ["Teaches Leatherworking and Tailoring", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0436\u0430\u0440\u0441\u0442\u0432\u043E \u0438 \u0448\u0438\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E"], at: [5.2, -15.4], look: { cls: "ranger", armor: 2, weapon: 0 }, say: ["Skin it clean and the hide forgives you. Tear it, and nothing will.", "\u041E\u0434\u0435\u0440\u0435\u0448 \u043B\u0438 \u0447\u0438\u0441\u0442\u043E, \u043A\u043E\u0436\u0430\u0442\u0430 \u0442\u0438 \u043F\u0440\u043E\u0449\u0430\u0432\u0430. \u0421\u043A\u044A\u0441\u0430\u0448 \u043B\u0438 \u044F, \u043D\u0438\u0449\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u043F\u043E\u043C\u043E\u0433\u043D\u0435."] },
+  { teach: ["alchemy", "herbalism"], also: ["cooking"], role: ["Teaches Alchemy and Herbalism", "\u0423\u0447\u0438 \u043D\u0430 \u0430\u043B\u0445\u0438\u043C\u0438\u044F \u0438 \u0431\u0438\u043B\u043A\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-5.3, -2.6], look: { cls: "mage", armor: 1, weapon: 0 }, say: ["Taste before you brew. If you are still standing, write it down.", "\u041E\u043F\u0438\u0442\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0432\u0430\u0440\u0438\u0448. \u0410\u043A\u043E \u043E\u0449\u0435 \u0441\u0438 \u043D\u0430 \u043A\u0440\u0430\u043A\u0430, \u0437\u0430\u043F\u0438\u0448\u0438 \u0433\u043E."] },
   { teach: ["jewelcrafting", "inscription"], role: ["Teaches Jewelcrafting and Runescribing", "\u0423\u0447\u0438 \u043D\u0430 \u0431\u0438\u0436\u0443\u0442\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u043D\u043E\u043F\u0438\u0441"], at: [5.3, -2.6], look: { cls: "mage", armor: 2, weapon: 0 }, say: ["A stone and a rune are the same thing: something small that refuses to be quiet.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u0438 \u0440\u0443\u043D\u0430\u0442\u0430 \u0441\u0430 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E: \u043D\u0435\u0449\u043E \u043C\u0430\u043B\u043A\u043E, \u043A\u043E\u0435\u0442\u043E \u043D\u0435 \u0449\u0435 \u0434\u0430 \u043C\u044A\u043B\u0447\u0438."] },
-  { teach: ["engineering", "cartography"], role: ["Teaches Engineering and Cartography", "\u0423\u0447\u0438 \u043D\u0430 \u0438\u043D\u0436\u0435\u043D\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F"], at: [0, -15.4], look: { cls: "rogue", armor: 1, weapon: 0 }, say: ["It will not explode. If it does, stand further back next time.", "\u041D\u044F\u043C\u0430 \u0434\u0430 \u0433\u0440\u044A\u043C\u043D\u0435. \u0410\u043A\u043E \u0433\u0440\u044A\u043C\u043D\u0435, \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F \u043F\u044A\u0442 \u0441\u0442\u043E\u0439 \u043F\u043E-\u043D\u0430\u0437\u0430\u0434."] }
+  { teach: ["engineering", "cartography"], also: ["fishing"], role: ["Teaches Engineering and Cartography", "\u0423\u0447\u0438 \u043D\u0430 \u0438\u043D\u0436\u0435\u043D\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F"], at: [0, -15.4], look: { cls: "rogue", armor: 1, weapon: 0 }, say: ["It will not explode. If it does, stand further back next time.", "\u041D\u044F\u043C\u0430 \u0434\u0430 \u0433\u0440\u044A\u043C\u043D\u0435. \u0410\u043A\u043E \u0433\u0440\u044A\u043C\u043D\u0435, \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F \u043F\u044A\u0442 \u0441\u0442\u043E\u0439 \u043F\u043E-\u043D\u0430\u0437\u0430\u0434."] }
 ];
 var NAMES = {
   // по пет имена на град, в реда на MASTERS
@@ -4842,7 +4842,7 @@ var HOMES = Object.keys(TOWN).flatMap((town2, t) => [GUILD, HEARTH].map((plan, k
   const [en, bg] = TOWN[town2], ox = HOME_X + t * HOME_STEP, oz = k * HOME_STEP, id = `${k ? "hearth" : "guild"}_${town2}`, at4 = ([x, z]) => ({ x: ox + x, z: oz + z }), box = ([x, z, w, d]) => ({ ...at4([x, z]), w, d });
   const host = HOSTS[town2], who2 = k ? [{ id: host[0], name: host[1], role: host[2], ...at4([-0.2, -2.6]), lines: [host[3], host[4]], look: host[5] }] : MASTERS.map((m3, i) => {
     const [ne, nb, f] = NAMES[town2][i];
-    return { id: `master_${town2}${i}`, name: [ne, nb], role: m3.role, teach: m3.teach, hello: m3.say, lines: [m3.say], ...at4(m3.at), look: { ...m3.look, ...f && { f: 1 }, pal: { 6: ["#3a2a1e", "#a5632a", "#c9a96a", "#5a5048", "#1f1d24"][(t + i * 2) % 5], 0: ["#7a4a2c", "#4a5a6a", "#5d6a3a", "#6a3a4a", "#8a6a34"][(t * 2 + i) % 5] } } };
+    return { id: `master_${town2}${i}`, name: [ne, nb], role: m3.role, teach: m3.teach, also: m3.also ?? [], hello: m3.say, lines: [m3.say], ...at4(m3.at), look: { ...m3.look, ...f && { f: 1 }, pal: { 6: ["#3a2a1e", "#a5632a", "#c9a96a", "#5a5048", "#1f1d24"][(t + i * 2) % 5], 0: ["#7a4a2c", "#4a5a6a", "#5d6a3a", "#6a3a4a", "#8a6a34"][(t * 2 + i) % 5] } } };
   });
   return {
     id,
@@ -9563,6 +9563,7 @@ var PROFESSIONS = {
 };
 var MAIN_MAX = 4;
 var LEARN_PRICE = [100, 500, 2e3, 5e3];
+var MASTER_STEPS = [25, 50, 75];
 var PROF_MAX = 100;
 var profNeed = (l) => 4 + l;
 var UNTAUGHT = 0.5;
@@ -14192,13 +14193,26 @@ var BY_ID = new Map(RECIPES.map((r) => [r.id, r]));
 var profOf = (c, id) => c.prof?.[id] ?? { l: 1, x: 0 };
 var jobOf = (r) => r.at === "fire" ? "cook" : ["cooking", "woodcutting", "mining", "herbalism", void 0].includes(r.prof) ? "craft" : r.prof;
 var knows = (c, id) => !PROFESSIONS[id].main || !!c.prof?.[id];
+var capped = (c, id) => {
+  const s4 = c.prof?.[id];
+  return !!s4 && MASTER_STEPS.includes(s4.l) && (s4.m ?? 0) < s4.l;
+};
+var lifts = (n) => [...n.teach ?? [], ...n.also ?? []];
+var masterNear = (p2, id) => NPCS.some((n) => lifts(n).includes(id) && Math.hypot(p2.x - n.x, p2.z - n.z) < n.range + 0.5);
+var goSee = (sim2, p2, id) => {
+  p2.capT = sim2.t + 60;
+  const [en, bg] = PROFESSIONS[id].name;
+  sim2.note(p2, [`${en} stops at ${p2.c.prof[id].l}: see its master in any Crafters' Guild`, `${bg} \u0441\u043F\u0438\u0440\u0430 \u043D\u0430 ${p2.c.prof[id].l}: \u0438\u0434\u0438 \u043F\u0440\u0438 \u043C\u0430\u0439\u0441\u0442\u043E\u0440\u0430 \u0432 \u043A\u043E\u044F \u0434\u0430 \u0435 \u0433\u0438\u043B\u0434\u0438\u044F`]);
+};
 function train2(sim2, p2, id) {
   if (!knows(p2.c, id)) return;
   const s4 = (p2.c.prof ??= {})[id] ??= { l: 1, x: 0 };
+  if (capped(p2.c, id)) return p2.capT > sim2.t ? void 0 : goSee(sim2, p2, id);
   if (s4.l >= PROF_MAX || ++s4.x < profNeed(s4.l)) return;
   s4.l++;
   s4.x = 0;
   sim2.note(p2, [`${PROFESSIONS[id].name[0]} is now ${s4.l}`, `${PROFESSIONS[id].name[1]}: \u043D\u0438\u0432\u043E ${s4.l}`], 0);
+  if (capped(p2.c, id)) goSee(sim2, p2, id);
 }
 function nearWater(p2) {
   if (indoors(p2.x, p2.z)) return false;
@@ -14299,6 +14313,16 @@ var craft = {
     if (p2.c.mad?.until > sim2.t) madOn(sim2, p2);
   },
   on: {
+    /** Майсторът пуска професията над 25, 50 или 75. */
+    rank(sim2, p2, { id }) {
+      if (p2.dead || typeof id !== "string" || !Object.hasOwn(PROFESSIONS, id) || !capped(p2.c, id)) return;
+      if (!masterNear(p2, id)) return sim2.note(p2, ["Find its master in a Crafters' Guild", "\u041D\u0430\u043C\u0435\u0440\u0438 \u043C\u0430\u0439\u0441\u0442\u043E\u0440\u0430 \u045D \u0432 \u0437\u0430\u043D\u0430\u044F\u0442\u0447\u0438\u0439\u0441\u043A\u0430 \u0433\u0438\u043B\u0434\u0438\u044F"]);
+      const s4 = p2.c.prof[id], [en, bg] = PROFESSIONS[id].name;
+      s4.m = s4.l;
+      p2.capT = 0;
+      sim2.note(p2, [`${en} can grow again`, `${bg} \u043F\u0430\u043A \u043C\u043E\u0436\u0435 \u0434\u0430 \u0440\u0430\u0441\u0442\u0435`], 0);
+      sim2.me(p2);
+    },
     // учене и забравяне на основна професия (засега при търговеца)
     prof(sim2, p2, m3) {
       const c = p2.c;
@@ -19570,7 +19594,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "f0e180f1d0") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "aeb7be5686") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
