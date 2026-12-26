@@ -14660,7 +14660,7 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
       for (let i = 0; i < (a2.chain ?? 0); i++) {
         const m3 = closest(foes2(sim2, seen3.at(-1), a2.jump).filter((m4) => !seen3.includes(m4)), seen3.at(-1));
         if (!m3) break;
-        say2("chain", { b: m3.id, from: seen3.at(-1).id });
+        say2("chain", { b: m3.id, from: seen3.at(-1).id, n: i + 1 });
         seen3.push(m3);
         hit(m3, k *= a2.fall);
       }
@@ -18135,6 +18135,7 @@ var fishing = {
 
 // src/sim/sim.js
 var VIEW = 95;
+var FAR = 300;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex"];
 var shownIn = (c, list3) => {
   if (!Array.isArray(list3) || !list3.length || list3.length > 3) return null;
@@ -18419,7 +18420,7 @@ var Sim = class {
       }
     };
     const now = this.t, live2 = /* @__PURE__ */ new Set();
-    for (const q of this.players.values()) if (dist(q, p2) < VIEW) {
+    for (const q of this.players.values()) if (dist(q, p2) < (indoors(q.x, q.z) || indoors(p2.x, p2.z) ? VIEW : FAR)) {
       see(q, () => ({ id: q.id, name: q.c.name, cls: q.c.cls, lvl: q.c.lvl, ...lookOf(q.c, q.close), light: lightOf(q.c), ...q.c.title && { role: titleOf(q.c) }, ...q.form && { form: q.form }, ...Object.fromEntries(SHOW.filter((k) => q.d[k]).map((k) => [k, q.d[k]])) }));
       live2.add(q.id);
       e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag, ...q.gest ? [q.gest.code] : []]);
@@ -18603,7 +18604,7 @@ wss.on("connection", (ws, req) => {
   let p2 = null, key, busy2 = false, count3 = 0;
   const ip = /127\.0\.0\.1$|^::1$/.test(req.socket.remoteAddress) && req.headers["cf-connecting-ip"] || req.socket.remoteAddress;
   const send = (m3) => {
-    if (ws.readyState === 1 && ws.bufferedAmount < 1e6) ws.send(JSON.stringify(m3));
+    if (ws.readyState === 1 && ws.bufferedAmount < (m3.t === "s" ? 1e6 : 2e7)) ws.send(JSON.stringify(m3));
   };
   const timer = setInterval(() => {
     count3 = 0;
@@ -18628,7 +18629,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "1d2a919885") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "d666be49a5") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
