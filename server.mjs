@@ -17119,7 +17119,7 @@ var Sim = class {
     const p2 = { admin: admin2, id: "p" + this.nextId++, c, send, x: c.x, z: c.z, y: terrainY(c.x, c.z), yaw: 0, an: 0, res: CLASSES[c.cls].regen < 0 ? 0 : 100, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
     p2.y = this.map.floatAt(p2.x, p2.z, p2.y + 4);
     this.players.set(p2.id, p2);
-    send({ t: "hi", id: p2.id, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()], gone: [...this.map.gone] });
+    send({ t: "hi", id: p2.id, adm: admin2, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()], gone: [...this.map.gone] });
     if (clock.fix !== null) send({ t: "sky", h: clock.fix });
     this.emit("join", p2);
     this.stats(p2);
@@ -17541,7 +17541,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "b382205b19") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "daaef4ee83") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
