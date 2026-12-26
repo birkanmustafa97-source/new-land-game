@@ -4182,6 +4182,7 @@ __export(items_exports, {
   BUYBACK: () => BUYBACK,
   CLASS_GEAR: () => CLASS_GEAR,
   DROP_SLOTS: () => DROP_SLOTS,
+  FAV: () => FAV,
   GEAR_QUALITY: () => GEAR_QUALITY,
   GRADES: () => GRADES,
   INFUSE: () => INFUSE,
@@ -6006,7 +6007,8 @@ function priceOf(thing) {
   return Math.max(BASES[thing.b]?.price ?? Math.round((2 + thing.l * 1.5) * GEAR_QUALITY[thing.q]) * 4, thing.worth ?? 0);
 }
 var sellPrice = (it) => Math.max(1, Math.floor(priceOf(it) * SELL_SHARE));
-var isTrash = (it) => !!it && !it.q && !it.e && !it.r && !it.g?.length && !!BASES[it.b] && BASES[it.b].slot !== "bag" && !["torch", "lantern"].includes(BASES[it.b].kind);
+var FAV = ["That is a favourite. Remove its star first", "\u041B\u044E\u0431\u0438\u043C \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0435. \u041F\u044A\u0440\u0432\u043E \u043C\u0430\u0445\u043D\u0438 \u0437\u0432\u0435\u0437\u0434\u0430\u0442\u0430 \u043C\u0443"];
+var isTrash = (it) => !!it && !it.fav && !it.q && !it.e && !it.r && !it.g?.length && !!BASES[it.b] && BASES[it.b].slot !== "bag" && !["torch", "lantern"].includes(BASES[it.b].kind);
 var RICH = 1e9;
 var BUYBACK = 8;
 var she = (color, main, second) => ({ f: 1, pal: { 6: color, 0: main, 1: second } });
@@ -6076,8 +6078,8 @@ var SHOPS = [
     "neda",
     "Seamstress Viltra",
     "\u0428\u0438\u0432\u0430\u0447\u043A\u0430\u0442\u0430 \u0412\u0438\u043B\u0442\u0440\u0430",
-    -8.2,
-    -5.7,
+    -9.2,
+    -2.5,
     "cloth",
     "mage",
     2,
@@ -6108,8 +6110,8 @@ var SHOPS = [
     "bilyana",
     "Herbalist Moirenn",
     "\u0411\u0438\u043B\u043A\u0430\u0440\u043A\u0430\u0442\u0430 \u041C\u043E\u0439\u0440\u0435\u043D",
-    -9.2,
-    6.5,
+    -6.6,
+    8.7,
     "potion",
     "mage",
     1,
@@ -8855,6 +8857,7 @@ for (const a2 of Object.values(ABILITIES)) {
 for (const k of Object.values(CLASSES)) k.abilities = [.../* @__PURE__ */ new Set([...k.bar, ...k.spells])].map((id) => ABILITIES[id]);
 for (const k of Object.values(CLASSES)) Object.assign(k, { range: WEAPONS[k.weapons[0]].range, swing: WEAPONS[k.weapons[0]].swing });
 A("hearthstone", "Hearthstone", "\u041A\u0430\u043C\u044A\u043A \u0437\u0430 \u0434\u043E\u043C\u0430", "viking-longhouse", { kind: "home", school: "holy", cast: 8, cd: 900 }, "Takes you to the inn that is your home. A blow or a step breaks it. Talk to an innkeeper to change your home.", "\u0412\u0440\u044A\u0449\u0430 \u0442\u0435 \u0432 \u0445\u0430\u043D\u0430, \u043A\u043E\u0439\u0442\u043E \u0435 \u0442\u0432\u043E\u0439 \u0434\u043E\u043C. \u0423\u0434\u0430\u0440 \u0438\u043B\u0438 \u043A\u0440\u0430\u0447\u043A\u0430 \u0433\u043E \u043F\u0440\u0435\u043A\u044A\u0441\u0432\u0430. \u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0445\u0430\u043D\u0434\u0436\u0438\u044F, \u0437\u0430 \u0434\u0430 \u0441\u043C\u0435\u043D\u0438\u0448 \u0434\u043E\u043C\u0430 \u0441\u0438.");
+A("ride", "Ride", "\u042F\u0437\u0434\u0438", "horse-head", { kind: "ride", school: "phys" }, "Calls your mount: in 2 seconds you are in the saddle. Press it again to get off. Choose the mount with U.", "\u0412\u0438\u043A\u0430 \u0436\u0438\u0432\u043E\u0442\u043D\u043E\u0442\u043E \u0442\u0438: \u0441\u043B\u0435\u0434 2 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0441\u0438 \u043D\u0430 \u0441\u0435\u0434\u043B\u043E\u0442\u043E. \u041D\u0430\u0442\u0438\u0441\u043D\u0438 \u043F\u0430\u043A, \u0437\u0430 \u0434\u0430 \u0441\u043B\u0435\u0437\u0435\u0448. \u041A\u043E\u0435 \u0434\u0430 \u0435, \u0438\u0437\u0431\u0438\u0440\u0430\u0448 \u0441 U.");
 for (const m3 of Object.values(MOBS)) for (const s4 of m3.skills ?? []) ABILITIES[s4.id] ??= { id: s4.id, name: s4.name, icon: s4.icon, school: s4.school ?? "phys", mob: 1 };
 
 // src/data/talents.js
@@ -9030,7 +9033,7 @@ var TREE = {
       ["h_pour", "Downpour", "\u041F\u043E\u0440\u043E\u0439", "heavy-rain", { ab: { id: ["call_rain", "rain_cloud"], dur: 0.12 } }],
       ["h_over", "Overload", "\u041F\u0440\u0435\u0442\u043E\u0432\u0430\u0440\u0432\u0430\u043D\u0435", "electric", { s: { crit: 0.015 } }],
       ["h_static", "Static Charge", "\u0421\u0442\u0430\u0442\u0438\u0447\u0435\u043D \u0437\u0430\u0440\u044F\u0434", "lightning-frequency", { proc: { on: "crit", res: 3 } }],
-      ["h_thunder", "Thunder Lord", "\u0413\u043E\u0441\u043F\u043E\u0434\u0430\u0440 \u043D\u0430 \u0433\u0440\u044A\u043C\u043E\u0442\u0435\u0432\u0438\u0446\u0438\u0442\u0435", "thunder-struck", { ab: { id: "thunderstorm", cd: -10, mult: 0.15 } }]
+      ["h_thunder", "Thunder Lord", "\u0413\u043E\u0441\u043F\u043E\u0434\u0430\u0440 \u043D\u0430 \u0433\u0440\u044A\u043C\u043E\u0442\u0435\u0432\u0438\u0446\u0438\u0442\u0435", "thunder-struck", { ab: { id: "thunderstorm", cd: -10, mult: 0.15 }, show: 1 }]
     ]],
     [["Stone", "\u041A\u0430\u043C\u044A\u043A"], [
       ["h_stone", "Stoneblood", "\u041A\u0430\u043C\u0435\u043D\u043D\u0430 \u043A\u0440\u044A\u0432", "heart-armor", { s: { hp: 0.02 } }],
@@ -12754,6 +12757,7 @@ var enchant = {
       const [box, k] = find(p2.c, u) ?? [];
       if (p2.dead || box !== p2.c.bag) return;
       const it = box[k], got = yields(it, p2.c.lvl);
+      if (it.fav) return sim2.note(p2, FAV);
       if (!got) return sim2.note(p2, ["Nothing useful would remain of it", "\u041E\u0442 \u0442\u043E\u0432\u0430 \u043D\u044F\u043C\u0430 \u0434\u0430 \u043E\u0441\u0442\u0430\u043D\u0435 \u043D\u0438\u0449\u043E \u043F\u043E\u043B\u0435\u0437\u043D\u043E"]);
       for (const [id] of it.g ?? []) got[id] = (got[id] ?? 0) + 1;
       box[k] = null;
@@ -13047,6 +13051,7 @@ function combinePreview(c, a2, m3 = {}) {
   if (!Array.isArray(a2) || a2.length < 1 || a2.length > 3 || new Set(a2).size !== a2.length || !a2.every((i) => index(c, i) && c.bag[i])) return none;
   if (!m3 || typeof m3 !== "object" || !Object.keys(m3).every((k) => has2(MATS, k) && count(m3[k]))) return none;
   const list3 = a2.map((i) => c.bag[i]);
+  if (list3.some((x) => x.fav)) return { error: FAV };
   if (list3.some((x) => BASES2[x.b].set || BASES2[x.b].slot === "bag")) return { error: ["Set items and bags cannot be combined", "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u0438 \u043E\u0442 \u0441\u0435\u0442 \u0438 \u0447\u0430\u043D\u0442\u0438 \u043D\u0435 \u0441\u0435 \u043A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0442"] };
   if (list3.length > 1 && list3.some((x) => x.g?.length || x.e)) return { error: ["Enchanted items and items with gems cannot be combined", "\u041E\u043C\u0430\u0433\u044C\u043E\u0441\u0430\u043D \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0441 \u043A\u0430\u043C\u044A\u043D\u0438 \u043D\u0435 \u0441\u0435 \u043A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0442"] };
   const r = match(c, list3, m3);
@@ -13315,9 +13320,29 @@ var items = {
       [bag[m3.a], bag[m3.b]] = [bag[m3.b], bag[m3.a]];
       sim2.me(p2);
     },
+    /** Подрежда раницата: любимите първи, после по цвят от сиво нагоре, а в един цвят по вид и ниво. */
+    sortbag(sim2, p2) {
+      if (p2.dead) return;
+      const { bag } = p2.c, key = (x) => [x.fav ? 0 : 1, x.q ?? 0, BASES2[x.b]?.slot ?? "", BASES2[x.b]?.kind ?? "", x.l ?? 0, x.b], cmp = (a2, b) => {
+        const A2 = key(a2), B2 = key(b), i = A2.findIndex((v, k) => v !== B2[k]);
+        return i < 0 ? 0 : A2[i] < B2[i] ? -1 : 1;
+      };
+      const l = bag.filter(Boolean).sort(cmp);
+      for (let i = 0; i < bag.length; i++) bag[i] = l[i] ?? null;
+      sim2.me(p2);
+    },
+    /** Звезда върху предмет: любимият не се пуска, продава, разглобява, комбинира и разменя, докато я има. */
+    fav(sim2, p2, { u }) {
+      const it = Number.isInteger(u) && p2.c.bag.find((x) => x?.u === u);
+      if (!it) return;
+      if (it.fav) delete it.fav;
+      else it.fav = 1;
+      sim2.me(p2);
+    },
     drop(sim2, p2, m3) {
       const c = p2.c, mat = typeof m3.mat === "string" && has2(c.inv, m3.mat) ? m3.mat : null;
       if (p2.dead || (mat ? !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c.inv[mat] : !index(c, m3.i) || !c.bag[m3.i])) return;
+      if (!mat && c.bag[m3.i].fav) return sim2.note(p2, FAV);
       if ((sim2.loot?.get(OPEN) ?? []).filter((e) => e.by === c.name).length >= LOOT_MAX) return sim2.note(p2, ["Too many things lie on the ground already", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0449\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430"]);
       if (mat) {
         c.inv[mat] -= m3.n;
@@ -13401,6 +13426,7 @@ var items = {
         return sim2.me(p2);
       }
       if (p2.dead || !index(p2.c, m3.i) || !p2.c.bag[m3.i] || !shopNear(sim2, p2, m3.shop)) return;
+      if (p2.c.bag[m3.i].fav) return sim2.note(p2, FAV);
       const item = p2.c.bag[m3.i], price2 = sellPrice(item), [en, bg] = coinText(price2);
       p2.c.bag[m3.i] = null;
       p2.c.coin += price2;
@@ -13542,14 +13568,14 @@ function migrate2(c) {
   c.skill ??= { [k.weapons[0]]: { l: clamp(Math.max(c.lvl, ...had.map((id) => ABILITIES[id].skill ?? 1)), 1, SKILL_MAX), x: 0 } };
   c.bar ??= k.bar.map(code);
   for (let i = 0; i < BAR; i++) c.bar[i] ??= null;
-  for (const id of [...c.known, "hearthstone"]) place(c, id);
+  for (const id of [...c.known, "hearthstone", ...c.mounts?.length ? ["ride"] : []]) place(c, id);
 }
 var code = (id) => {
   const w = ABILITIES[id].weapon;
   return w ? "w" + WEAPON_ABILITIES[w].indexOf(id) : id;
 };
 function place(c, id) {
-  const k = code(id), i = c.bar.indexOf(null);
+  const k = code(id), i = c.bar.findIndex((x, j) => x === null && !c.quick?.[j]);
   if (!c.off?.includes(k) && !c.bar.includes(k) && i >= 0 && i < FREE) c.bar[i] = k;
 }
 var kindOf = (p2) => p2.form ?? (p2.mod?.hex ? "fist" : null) ?? BASES[p2.c.eq?.[bowOut(p2.c, p2.close) ? "ranged" : "main"]?.b]?.kind ?? "fist";
@@ -13560,7 +13586,7 @@ var reach2 = (p2, kind3) => {
 };
 function knownOf(p2) {
   const kind3 = kindOf(p2);
-  return [...(WEAPON_ABILITIES[kind3] ?? []).filter((id, i) => i < reach2(p2, kind3) && skillOf(p2.c, kind3) >= ABILITIES[id].skill), ...p2.c.known, ...p2.d?.setSpells ?? [], "hearthstone"];
+  return [...(WEAPON_ABILITIES[kind3] ?? []).filter((id, i) => i < reach2(p2, kind3) && skillOf(p2.c, kind3) >= ABILITIES[id].skill), ...p2.c.known, ...p2.d?.setSpells ?? [], "hearthstone", ...p2.c.mounts?.length ? ["ride"] : []];
 }
 function barOf(p2, known) {
   const w = WEAPON_ABILITIES[kindOf(p2)] ?? [];
@@ -13723,6 +13749,7 @@ function xp(sim2, p2, n) {
 }
 function setLevel(sim2, p2, l) {
   const { c } = p2, i = SPELL_AT.indexOf(l), id = spellsOf(c.cls, c.sub)[i];
+  for (const it of c.bag ?? []) if (it?.fav && it.l > c.lvl && it.l <= l) sim2.note(p2, both2((i2) => `${["You can now wear", "\u0412\u0435\u0447\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u043B\u043E\u0436\u0438\u0448"][i2]}: ${BASES[it.b].name[i2]}`), 0);
   c.tp += l - c.lvl;
   c.lvl = l;
   p2.v++;
@@ -14589,7 +14616,8 @@ var mounts = {
       c.coin -= price2;
       c.mounts.push(id);
       c.mount = id;
-      sim2.note(p2, [`New mount: ${k.name[0]}. Press Z to ride.`, `\u041D\u043E\u0432 \u043C\u0430\u0443\u043D\u0442: ${k.name[1]}. \u041D\u0430\u0442\u0438\u0441\u043D\u0438 Z, \u0437\u0430 \u0434\u0430 \u044F\u0437\u0434\u0438\u0448.`], 0);
+      place(c, "ride");
+      sim2.note(p2, [`New mount: ${k.name[0]}. Ride is on your bar, or in Abilities (K).`, `\u041D\u043E\u0432 \u043C\u0430\u0443\u043D\u0442: ${k.name[1]}. \u201E\u042F\u0437\u0434\u0438\u201C \u0435 \u043D\u0430 \u043B\u0435\u043D\u0442\u0430\u0442\u0430 \u0442\u0438 \u0438\u043B\u0438 \u0432 \u0423\u043C\u0435\u043D\u0438\u044F (K).`], 0);
       sim2.emit("used", p2, "stable", id, 1);
       sim2.me(p2);
     }
@@ -14597,7 +14625,9 @@ var mounts = {
   admin: {
     "mounts \u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435"(sim2, p2) {
       p2.c.mounts = Object.keys(MOUNTS);
-      sim2.say(p2, ["You have every mount. Choose one with U, ride with Z.", "\u0418\u043C\u0430\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435. \u0418\u0437\u0431\u0438\u0440\u0430\u0448 \u0441 U, \u044F\u0437\u0434\u0438\u0448 \u0441\u044A\u0441 Z."]);
+      place(p2.c, "ride");
+      sim2.me(p2);
+      sim2.say(p2, ["You have every mount. Choose one with U, ride with the Ride ability.", "\u0418\u043C\u0430\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u043C\u0430\u0443\u043D\u0442\u043E\u0432\u0435. \u0418\u0437\u0431\u0438\u0440\u0430\u0448 \u0441 U, \u044F\u0437\u0434\u0438\u0448 \u0441 \u0443\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u201E\u042F\u0437\u0434\u0438\u201C."]);
     }
   }
 };
@@ -14868,6 +14898,7 @@ function reveal(sim2, u) {
     for (const b of [...u.buffs.values()]) if (EFFECTS[b.eff]?.hide || b.s?.form || b.s?.invisible) sim2.unbuff(u, b.id);
   }
 }
+var flash = (sim2, p2, t) => sim2.buff(p2, { id: "tal_" + t.id, name: t.name, icon: t.icon, until: sim2.t + 5, bad: false, say: t.desc ?? ["Your talent is working", "\u0422\u0430\u043B\u0430\u043D\u0442\u044A\u0442 \u0442\u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0430"] });
 function proc(sim2, p2, on, foe) {
   for (const { t, r } of talents(p2)) {
     const q = t.proc;
@@ -14876,6 +14907,7 @@ function proc(sim2, p2, on, foe) {
     const by = ([d, v]) => [d, typeof v === "object" ? scale(v, r) : v * r];
     if (q.res) p2.res = Math.min(p2.d.maxRes, p2.res + q.res * r);
     if (q.heal) heal(sim2, p2, p2, q.heal * r, 1);
+    if (!q.self) flash(sim2, p2, t);
     for (const k in q.self) affect(sim2, p2, p2, k, by(q.self[k]), t);
     if (foe) for (const k in q.fx) affect(sim2, p2, foe, k, by(q.fx[k]), t, power2(p2));
   }
@@ -15136,6 +15168,7 @@ function use(sim2, p2, id, at4) {
   const now = sim2.t, { d } = p2;
   if (typeof id !== "string" || !knownOf(p2).includes(id)) return;
   if (d.hex) return sim2.note(p2, ["An animal cannot do that", "\u0416\u0438\u0432\u043E\u0442\u043D\u043E \u043D\u0435 \u043C\u043E\u0436\u0435 \u0442\u043E\u0432\u0430"]);
+  if (id === "ride") return;
   if (id === "hearthstone") return sim2.emit("homeward", p2);
   const a2 = tuned(p2, id), wait = Math.max(p2.gcd, p2.cds[id] ?? 0, p2.cast && !p2.cast.run ? p2.cast.until : 0) - now;
   if ((FOE_KINDS.includes(a2.kind) || a2.behind) && a2.kind !== "tame" && target(sim2, p2)) p2.auto = true;
@@ -15249,6 +15282,7 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
   const chain = Object.entries(a2.after ?? {}).filter(([k]) => now - (p2.used[k] ?? -99) <= RULES.chain + d.chain).map(([, m3]) => m3);
   const pw = power2(p2) * a2.power * Math.max(1, ...chain), ends = a2.spend || a2.spendFx, pts = ends ? find2(p2, "combo")?.n ?? 0 : 0, mult = (a2.mult ?? 0) + (a2.spend ?? 0) * pts;
   p2.used[id] = now;
+  for (const { t } of talents(p2)) if (t.show && t.ab.id === id) flash(sim2, p2, t);
   if (ends) {
     drop2(sim2, p2, "combo");
     proc(sim2, p2, "finish");
@@ -16344,7 +16378,7 @@ function finish4(sim2, d) {
 function read(c, m3) {
   if (!Array.isArray(m3.items) || m3.items.length > TRADE_SLOTS || new Set(m3.items).size !== m3.items.length) return null;
   const items2 = m3.items.map((u) => c.bag.find((x) => x && x.u === u)), mats = Object.entries(m3.mats ?? {});
-  if (items2.includes(void 0) || mats.length > TRADE_SLOTS || !mats.every(([k, n]) => has(c.inv, k) && Number.isInteger(n) && n > 0 && n <= c.inv[k])) return null;
+  if (items2.includes(void 0) || items2.some((x) => x.fav) || mats.length > TRADE_SLOTS || !mats.every(([k, n]) => has(c.inv, k) && Number.isInteger(n) && n > 0 && n <= c.inv[k])) return null;
   if (!Number.isInteger(m3.coin) || m3.coin < 0 || m3.coin > c.coin) return null;
   return { items: items2, mats: Object.fromEntries(mats), coin: m3.coin };
 }
@@ -17927,6 +17961,7 @@ var market = {
       } else {
         const i = c.bag.findIndex((x) => x && x.u === m3.u);
         if (i < 0) return;
+        if (c.bag[i].fav) return sim2.note(p2, FAV);
         l.item = c.bag[i];
         c.bag[i] = null;
       }
@@ -19501,7 +19536,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "6dc64949c9") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "0e932292a7") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
