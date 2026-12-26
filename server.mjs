@@ -758,24 +758,24 @@ var require_validation = __commonJS({
       return code2 >= 1e3 && code2 <= 1014 && code2 !== 1004 && code2 !== 1005 && code2 !== 1006 || code2 >= 3e3 && code2 <= 4999;
     }
     function _isValidUTF8(buf) {
-      const len = buf.length;
+      const len2 = buf.length;
       let i = 0;
-      while (i < len) {
+      while (i < len2) {
         if ((buf[i] & 128) === 0) {
           i++;
         } else if ((buf[i] & 224) === 192) {
-          if (i + 1 === len || (buf[i + 1] & 192) !== 128 || (buf[i] & 254) === 192) {
+          if (i + 1 === len2 || (buf[i + 1] & 192) !== 128 || (buf[i] & 254) === 192) {
             return false;
           }
           i += 2;
         } else if ((buf[i] & 240) === 224) {
-          if (i + 2 >= len || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || buf[i] === 224 && (buf[i + 1] & 224) === 128 || // Overlong
+          if (i + 2 >= len2 || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || buf[i] === 224 && (buf[i + 1] & 224) === 128 || // Overlong
           buf[i] === 237 && (buf[i + 1] & 224) === 160) {
             return false;
           }
           i += 3;
         } else if ((buf[i] & 248) === 240) {
-          if (i + 3 >= len || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || (buf[i + 3] & 192) !== 128 || buf[i] === 240 && (buf[i + 1] & 240) === 128 || // Overlong
+          if (i + 3 >= len2 || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || (buf[i + 3] & 192) !== 128 || buf[i] === 240 && (buf[i + 1] & 240) === 128 || // Overlong
           buf[i] === 244 && buf[i + 1] > 143 || buf[i] > 244) {
             return false;
           }
@@ -2365,7 +2365,7 @@ var require_websocket = __commonJS({
     var EventEmitter = __require("events");
     var https = __require("https");
     var http2 = __require("http");
-    var net = __require("net");
+    var net2 = __require("net");
     var querystring = __require("querystring");
     var tls = __require("tls");
     var { randomBytes: randomBytes2, createHash: createHash2 } = __require("crypto");
@@ -3150,12 +3150,12 @@ var require_websocket = __commonJS({
     }
     function netConnect(options) {
       options.path = options.socketPath;
-      return net.connect(options);
+      return net2.connect(options);
     }
     function tlsConnect(options) {
       options.path = void 0;
       if (!options.servername && options.servername !== "") {
-        options.servername = net.isIP(options.host) ? "" : options.host;
+        options.servername = net2.isIP(options.host) ? "" : options.host;
       }
       return tls.connect(options);
     }
@@ -4105,6 +4105,8 @@ var RULES = {
   block: { shield: 0.6, bare: 0.35 },
   // дял спрени щети с щит и без щит
   sta: { max: 100, regen: 20, sprint: 13 },
+  roll: { cost: 25, len: 4.2, dur: 0.45, safe: 0.4, cd: 1.2, rest: 2.5 },
+  // претъркаляне: стамина, метри, сек движение, сек без удари и магии, най-малко между две, колко сек след него стамината не расте
   dr: 15,
   // второ зашеметяване до толкова сек трае наполовина, трето четвърт, после нищо
   armor: { base: 45, lvl: 9, magic: 0.5 },
@@ -4263,16 +4265,16 @@ var SIZE = {
   statue: [1, 1, 3]
 };
 var both = (list3) => list3.flatMap(([m3, x, z, r, ...o]) => [[m3, x, z, r, ...o], [m3, -x, z, r === void 0 ? r : -r, ...o]]);
-var ring = (model, len, R, gates, ok = () => true) => {
-  const n = round(2 * PI * R / len), out2 = [];
+var ring = (model, len2, R2, gates, ok = () => true) => {
+  const n = round(2 * PI * R2 / len2), out2 = [];
   for (let i = 0; i < n; i++) {
-    const a2 = (i + 0.5) / n * 2 * PI, x = sin(a2) * R, z = cos(a2) * R;
-    if (ok(x, z) && ![...gates].some((g2) => x * DIR[g2][0] + z * DIR[g2][1] > 0 && abs(x * DIR[g2][1] + z * DIR[g2][0]) < 3.7 + len / 2)) out2.push([model, x, z, a2]);
+    const a2 = (i + 0.5) / n * 2 * PI, x = sin(a2) * R2, z = cos(a2) * R2;
+    if (ok(x, z) && ![...gates].some((g2) => x * DIR[g2][0] + z * DIR[g2][1] > 0 && abs(x * DIR[g2][1] + z * DIR[g2][0]) < 3.7 + len2 / 2)) out2.push([model, x, z, a2]);
   }
   return out2;
 };
 var along = (model, gates, at4, off) => [...gates].flatMap((g2) => at4.flatMap((d) => [-1, 1].map((s4) => [model, DIR[g2][0] * d + DIR[g2][1] * s4 * off, DIR[g2][1] * d + DIR[g2][0] * s4 * off, s4 * PI / 2 * (DIR[g2][0] ? 1 : -1)])));
-var roads = (gates, R, w = 0) => [...gates].map((g2) => [0, 0, DIR[g2][0] * R, DIR[g2][1] * R, w]);
+var roads = (gates, R2, w = 0) => [...gates].map((g2) => [0, 0, DIR[g2][0] * R2, DIR[g2][1] * R2, w]);
 var square = (half) => {
   const out2 = [];
   for (const [g2, [dx, dz]] of Object.entries(DIR)) for (let t = -half + 5; t <= half - 5 + 0.01; t += 6) if (g2 === "s" || abs(t) > 7.5) out2.push(["wall_stone", dx * half + dz * t, dz * half + dx * t, atan2(dx, dz)]);
@@ -4895,20 +4897,20 @@ function wallDist(q, x, z) {
   return d;
 }
 function carve(q, seed) {
-  const R = rng(seed), rooms = [{ x: 0, z: 0, r: 6 }], n = 5 + (R() * 2 | 0);
-  let a2 = Math.PI + (R() - 0.5) * 0.6;
+  const R2 = rng(seed), rooms = [{ x: 0, z: 0, r: 6 }], n = 5 + (R2() * 2 | 0);
+  let a2 = Math.PI + (R2() - 0.5) * 0.6;
   const add3 = (from, ang, r) => {
-    const d = from.r + r + 5 + R() * 7, o = { x: from.x + Math.sin(ang) * d, z: from.z + Math.cos(ang) * d, r };
-    q.parts.push({ x: from.x, z: from.z, x2: o.x, z2: o.z, r: 2.6 + R() });
+    const d = from.r + r + 5 + R2() * 7, o = { x: from.x + Math.sin(ang) * d, z: from.z + Math.cos(ang) * d, r };
+    q.parts.push({ x: from.x, z: from.z, x2: o.x, z2: o.z, r: 2.6 + R2() });
     rooms.push(o);
     return o;
   };
   let last2 = rooms[0];
   for (let i = 1; i < n; i++) {
-    a2 += (R() - 0.5) * 1.5;
-    last2 = add3(last2, a2, i === n - 1 ? 12 : 7.5 + R() * 3);
+    a2 += (R2() - 0.5) * 1.5;
+    last2 = add3(last2, a2, i === n - 1 ? 12 : 7.5 + R2() * 3);
   }
-  const side = add3(rooms[2], a2 + (R() < 0.5 ? 1.7 : -1.7), 7.5);
+  const side = add3(rooms[2], a2 + (R2() < 0.5 ? 1.7 : -1.7), 7.5);
   q.parts.push(...rooms.map((r) => ({ ...r })));
   q.rooms = rooms;
   q.deep = rooms[n - 1];
@@ -4928,8 +4930,8 @@ function build(q, flip) {
   q.h = 9;
 }
 function buildLong(q) {
-  const R = [[0, 0, 7, 7], [0, -34, 11, 9], [-38, -34, 13, 13], [-38, -76, 10, 11], [0, -76, 14, 13], [40, -76, 11, 10], [40, -118, 13, 14], [0, -118, 11, 10], [-40, -118, 14, 13], [-40, -160, 10, 11], [4, -160, 20, 18]];
-  q.rooms = R.map(([x, z, w, d]) => ({ x, z, w, d }));
+  const R2 = [[0, 0, 7, 7], [0, -34, 11, 9], [-38, -34, 13, 13], [-38, -76, 10, 11], [0, -76, 14, 13], [40, -76, 11, 10], [40, -118, 13, 14], [0, -118, 11, 10], [-40, -118, 14, 13], [-40, -160, 10, 11], [4, -160, 20, 18]];
+  q.rooms = R2.map(([x, z, w, d]) => ({ x, z, w, d }));
   q.parts = [...q.rooms, ...q.rooms.slice(1).map((b, i) => {
     const a2 = q.rooms[i], side = Math.abs(a2.x - b.x) > Math.abs(a2.z - b.z);
     if (side) {
@@ -5026,11 +5028,11 @@ function keepIn(q, out2, r) {
     }
   }
   for (let i = 0; i < 5; i++) {
-    const [x, z] = out2, over = wallDist(q, x, z) + r + 0.25;
-    if (over <= 0) return;
+    const [x, z] = out2, over2 = wallDist(q, x, z) + r + 0.25;
+    if (over2 <= 0) return;
     const gx = wallDist(q, x + 0.1, z) - wallDist(q, x - 0.1, z), gz = wallDist(q, x, z + 0.1) - wallDist(q, x, z - 0.1), l = Math.hypot(gx, gz) || 1;
-    out2[0] -= gx / l * over;
-    out2[1] -= gz / l * over;
+    out2[0] -= gx / l * over2;
+    out2[1] -= gz / l * over2;
   }
   if (wallDist(q, out2[0], out2[1]) > 0) {
     out2[0] = q.start.x;
@@ -5634,6 +5636,76 @@ var INNKEEPERS = NEW_TOWNS.map((t) => {
 });
 var BOARDS = [[-6.5, -8.5, 0, 0], ...NEW_TOWNS.map((t) => [t.x + t.spot.board[0], t.z + t.spot.board[1], t.x, t.z])].map(([x, z, cx, cz]) => ({ x, z, yaw: Math.atan2(cx - x, cz - z), range: 4, name: ["Notice Board", "\u0414\u044A\u0441\u043A\u0430 \u0441 \u043F\u043E\u0440\u044A\u0447\u043A\u0438"] }));
 
+// src/data/caravan.js
+var CARAVAN = { speed: 18, pace: 4, fee: 15, perM: 0.16 };
+var DRIVERS = {
+  home: [
+    [0, 0],
+    "wagoner_orvek",
+    "Orvek Longroad",
+    "\u041E\u0440\u0432\u0435\u043A \u0414\u044A\u043B\u0433\u043E\u043F\u044A\u0442",
+    { cls: "ranger", armor: 1, weapon: 0 },
+    ["She has crossed the ice nine times, this wagon. I have crossed it eight. Once she came home without me.", "\u0422\u0430\u0437\u0438 \u043A\u0430\u0440\u0443\u0446\u0430 \u0435 \u043C\u0438\u043D\u0430\u043B\u0430 \u043B\u0435\u0434\u0430 \u0434\u0435\u0432\u0435\u0442 \u043F\u044A\u0442\u0438. \u0410\u0437 \u043E\u0441\u0435\u043C. \u0412\u0435\u0434\u043D\u044A\u0436 \u0441\u0435 \u043F\u0440\u0438\u0431\u0440\u0430 \u0431\u0435\u0437 \u043C\u0435\u043D."]
+  ],
+  gullhaven: [
+    [0, -1],
+    "wagoner_tessaly",
+    "Tessaly Wheelsong",
+    "\u0422\u0435\u0441\u0430\u043B\u0438 \u041A\u043E\u043B\u043E\u043F\u0435\u0441\u043A\u0430",
+    { cls: "rogue", armor: 1, weapon: 0 },
+    ["Salt on the axle, sand in the bread. Climb up, it is worse on foot.", "\u0421\u043E\u043B \u043F\u043E \u043E\u0441\u0442\u0430, \u043F\u044F\u0441\u044A\u043A \u0432 \u0445\u043B\u044F\u0431\u0430. \u041A\u0430\u0447\u0432\u0430\u0439 \u0441\u0435, \u043F\u0435\u0448\u0430 \u0435 \u043F\u043E-\u0437\u043B\u0435."]
+  ],
+  reedhollow: [
+    [1, -1],
+    "wagoner_mudge",
+    "Old Mudge",
+    "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u041C\u044A\u0434\u0436",
+    { cls: "rogue", armor: 1, weapon: 0 },
+    ["The road floats a little in spring. Do not look down and it will not notice you.", "\u041D\u0430\u043F\u0440\u043E\u043B\u0435\u0442 \u043F\u044A\u0442\u044F\u0442 \u043C\u0430\u043B\u043A\u043E \u043F\u043B\u0430\u0432\u0430. \u041D\u0435 \u0433\u043B\u0435\u0434\u0430\u0439 \u043D\u0430\u0434\u043E\u043B\u0443 \u0438 \u043D\u044F\u043C\u0430 \u0434\u0430 \u0442\u0435 \u0437\u0430\u0431\u0435\u043B\u0435\u0436\u0438."]
+  ],
+  stonewatch: [
+    [3, -1],
+    "wagoner_brannoc",
+    "Brannoc Hillhorn",
+    "\u0411\u0440\u0430\u043D\u043E\u043A \u0425\u044A\u043B\u043C\u043E\u0440\u043E\u0433",
+    { cls: "warrior", armor: 1, weapon: 0 },
+    ["Uphill the horse pulls. Downhill we pray. Both cost the same.", "\u041D\u0430\u0433\u043E\u0440\u0435 \u043A\u043E\u043D\u044F\u0442 \u0442\u0435\u0433\u043B\u0438. \u041D\u0430\u0434\u043E\u043B\u0443 \u0441\u0435 \u043C\u043E\u043B\u0438\u043C. \u0426\u0435\u043D\u0430\u0442\u0430 \u0435 \u0435\u0434\u043D\u0430."]
+  ],
+  crimsonrest: [
+    [4, -1],
+    "wagoner_liriel",
+    "Liriel Redrein",
+    "\u041B\u0438\u0440\u0438\u0435\u043B \u0427\u0435\u0440\u0432\u0435\u043D\u043E\u044E\u0437\u0434\u0430",
+    { cls: "ranger", armor: 1, weapon: 0 },
+    ["The leaves get into the wagon. By evening I carry more forest than people.", "\u041B\u0438\u0441\u0442\u0430\u0442\u0430 \u0432\u043B\u0438\u0437\u0430\u0442 \u0432 \u043A\u0430\u0440\u0443\u0446\u0430\u0442\u0430. \u0414\u043E \u0432\u0435\u0447\u0435\u0440\u0442\u0430 \u0432\u043E\u0437\u044F \u043F\u043E\u0432\u0435\u0447\u0435 \u0433\u043E\u0440\u0430, \u043E\u0442\u043A\u043E\u043B\u043A\u043E\u0442\u043E \u0445\u043E\u0440\u0430."]
+  ],
+  rimegate: [
+    [7, -1],
+    "wagoner_hjolm",
+    "Hjolm Icewheel",
+    "\u0425\u044C\u043E\u043B\u043C \u041B\u0435\u0434\u0435\u043D\u043E\u0442\u043E \u043A\u043E\u043B\u0435\u043B\u043E",
+    { cls: "warrior", armor: 2, weapon: 0 },
+    ["There are furs under the seat. There is also a badger. We do not discuss the badger.", "\u041F\u043E\u0434 \u0441\u0435\u0434\u0430\u043B\u043A\u0430\u0442\u0430 \u0438\u043C\u0430 \u043A\u043E\u0436\u0438. \u0418\u043C\u0430 \u0438 \u044F\u0437\u043E\u0432\u0435\u0446. \u0417\u0430 \u044F\u0437\u043E\u0432\u0435\u0446\u0430 \u043D\u0435 \u0433\u043E\u0432\u043E\u0440\u0438\u043C."]
+  ],
+  cinderfall: [
+    [8, -1],
+    "wagoner_sabrak",
+    "Sabrak Ashwagon",
+    "\u0421\u0430\u0431\u0440\u0430\u043A \u041F\u0435\u043F\u0435\u043B\u043E\u043A\u043E\u043B\u0430",
+    { cls: "rogue", armor: 1, weapon: 0 },
+    ["I wet the wheels every hour. If you smell smoke, it is usually not us.", "\u041C\u043E\u043A\u0440\u044F \u043A\u043E\u043B\u0435\u043B\u0430\u0442\u0430 \u043D\u0430 \u0432\u0441\u0435\u043A\u0438 \u0447\u0430\u0441. \u0410\u043A\u043E \u0442\u0438 \u0437\u0430\u043C\u0438\u0440\u0438\u0448\u0435 \u043D\u0430 \u0434\u0438\u043C, \u043E\u0431\u0438\u043A\u043D\u043E\u0432\u0435\u043D\u043E \u043D\u0435 \u0441\u043C\u0435 \u043D\u0438\u0435."]
+  ]
+};
+var SIDE = { reedhollow: -1 };
+var STOPS = [{ id: "home", name: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440"], x: 0, z: 0 }, ...NEW_TOWNS].map((t) => {
+  const [r, end4] = DRIVERS[t.id][0], l = ROADS[r], a2 = l.at(end4), b = end4 ? l.at(-2) : l[1], d = Math.hypot(b[0] - a2[0], b[1] - a2[1]), ux = (b[0] - a2[0]) / d, uz = (b[1] - a2[1]) / d, s4 = SIDE[t.id] ?? 1;
+  return { id: t.id, name: t.name, cx: t.x, cz: t.z, x: a2[0], z: a2[1], stand: [a2[0] + ux * 5 - uz * 4.4 * s4, a2[1] + uz * 5 + ux * 4.4 * s4], park: [a2[0] + ux * 9 - uz * 5.6 * s4, a2[1] + uz * 9 + ux * 5.6 * s4], yaw: Math.atan2(ux, uz) };
+});
+var WAGONERS = STOPS.map((s4) => {
+  const [, id, en, bg, look, ...lines] = DRIVERS[s4.id];
+  return { id, name: [en, bg], x: s4.stand[0], z: s4.stand[1], range: 4, look, lines, caravan: s4.id, role: ["Caravans", "\u041A\u0430\u0440\u0430\u0432\u0430\u043D\u0438"], face: [s4.x, s4.z] };
+});
+
 // src/data/items.js
 var MAX_ILVL = 40;
 var BAG_BASE = 20;
@@ -6208,7 +6280,7 @@ var NPCS = [
   )
 ];
 SHOPS.push(...TOWN_SHOPS);
-NPCS.push(...TOWN_TRAINERS, ...RABBITS, ...KEEPERS, ...INNKEEPERS, ...VALE_FOLK, ...HOME_FOLK);
+NPCS.push(...TOWN_TRAINERS, ...RABBITS, ...KEEPERS, ...INNKEEPERS, ...VALE_FOLK, ...HOME_FOLK, ...WAGONERS);
 var INNS = [{ ...SHOPS.find((s4) => s4.inn), town: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440"], cx: 0, cz: 0 }, ...INNKEEPERS];
 var teaches = (n, cls) => [].concat(n.trains ?? []).includes(cls);
 var trainerOf = (cls, at4) => {
@@ -9176,8 +9248,8 @@ var DAY_LEN = 720;
 var clock = { real: false, fix: null };
 var SUN = { lat: 42.7, lon: 25, dark: -4 };
 function sunHour(ms) {
-  const R = Math.PI / 180, d = ms / 864e5, at4 = (d + SUN.lon / 360) % 1, tilt = -23.44 * R * Math.cos((d - 10957 + 10) / 365.25 * 2 * Math.PI), lat = SUN.lat * R;
-  const half = Math.acos((Math.sin(SUN.dark * R) - Math.sin(lat) * Math.sin(tilt)) / (Math.cos(lat) * Math.cos(tilt))) / (2 * Math.PI), x = at4 - 0.5;
+  const R2 = Math.PI / 180, d = ms / 864e5, at4 = (d + SUN.lon / 360) % 1, tilt = -23.44 * R2 * Math.cos((d - 10957 + 10) / 365.25 * 2 * Math.PI), lat = SUN.lat * R2;
+  const half = Math.acos((Math.sin(SUN.dark * R2) - Math.sin(lat) * Math.sin(tilt)) / (Math.cos(lat) * Math.cos(tilt))) / (2 * Math.PI), x = at4 - 0.5;
   if (Math.abs(x) <= half) return 0.49 + x / half * 0.29;
   const n = (x - half + 1) % 1, dusk = 1 / 32;
   return (n < dusk ? 0.78 + n / dusk * 0.08 : 0.86 + (n - dusk) / (1 - 2 * half - dusk) * 0.34) % 1;
@@ -10848,7 +10920,7 @@ var TOWN_QUESTS = Object.fromEntries(Object.entries(Q).map(([town2, list3]) => [
 var TOWN_PREY = new Set(Object.values(TOWN_QUESTS).flat().filter((q) => q.ev === "kill").flatMap((q) => q.id));
 function townQuest(c, town2) {
   const s4 = c.towns?.[town2], q = TOWN_QUESTS[town2][s4?.i ?? 0];
-  return q ? { town: town2, q, on: s4?.on ?? 0, n: Math.min(q.n, q.ev === "kill" ? c.slain?.[q.id[0]] ?? 0 : s4?.n ?? 0) } : null;
+  return q ? { town: town2, q, on: s4?.on ?? 0, n: Math.min(q.n, q.ev === "kill" ? c.prey?.[q.id[0]] ?? 0 : s4?.n ?? 0) } : null;
 }
 
 // src/data/mounts.js
@@ -12425,13 +12497,13 @@ var MapState = class {
   }
   /** Вижда ли a към b ({ x, y, z } в краката): къщи, стени, скали, хълмове и стените под земята скриват; дървета, огради и ниски неща не. */
   sees(a2, b) {
-    const ay = (a2.y ?? b.y) + EYE, by = (b.y ?? a2.y) + EYE, dx = b.x - a2.x, dz = b.z - a2.z, len = Math.hypot(dx, dz);
-    if (len < 0.5) return true;
+    const ay = (a2.y ?? b.y) + EYE, by = (b.y ?? a2.y) + EYE, dx = b.x - a2.x, dz = b.z - a2.z, len2 = Math.hypot(dx, dz);
+    if (len2 < 0.5) return true;
     const ball = (x, z, r, top2) => {
-      const t = Math.min(1, Math.max(0, ((x - a2.x) * dx + (z - a2.z) * dz) / (len * len)));
+      const t = Math.min(1, Math.max(0, ((x - a2.x) * dx + (z - a2.z) * dz) / (len2 * len2)));
       return Math.hypot(a2.x + dx * t - x, a2.z + dz * t - z) < r - 0.2 && ay + (by - ay) * t < top2;
     };
-    const q = indoors(a2.x, a2.z), n = Math.ceil(len / (q ? 0.5 : 1.5));
+    const q = indoors(a2.x, a2.z), n = Math.ceil(len2 / (q ? 0.5 : 1.5));
     if (q) {
       if (q.pillars.some((p2) => ball(p2.x, p2.z, p2.r, 1e9))) return false;
       for (let i = 1; i < n; i++) if (wallDist(q, a2.x + dx * i / n, a2.z + dz * i / n) > 0.3) return false;
@@ -12458,7 +12530,7 @@ var MapState = class {
     for (const { mound: m3 } of INSIDE) if (ball(m3.x, m3.z, m3.r, terrainY(m3.x, m3.z) + m3.r)) return false;
     for (const o of this.rocks) if (ball(o.x, o.z, o.r, terrainY(o.x, o.z) + o.r * 1.5)) return false;
     let hid = false;
-    this.pieces.near((a2.x + b.x) / 2, (a2.z + b.z) / 2, len / 2 + 2, (p2) => {
+    this.pieces.near((a2.x + b.x) / 2, (a2.z + b.z) / 2, len2 / 2 + 2, (p2) => {
       if (hid) return;
       if (kind2(p2.type) === "f" && p2.type !== "bridge") {
         const t2 = (p2.y - ay) / (by - ay);
@@ -12835,7 +12907,7 @@ function finish(sim2, e) {
     p2.c.bag[i] = e.item;
     return sim2.me(p2);
   }
-  const { who: who2, roll: roll2, ...rest } = e;
+  const { who: who2, roll: roll3, ...rest } = e;
   ground(sim2, win).push(rest);
   if (p2) {
     p2.send({ t: "drop", list: [rest] });
@@ -12954,10 +13026,10 @@ function seeded2(text2) {
 }
 function match(c, list3, m3) {
   const bases = list3.map((x) => BASES2[x.b]), mats = Object.keys(m3), l = Math.max(...list3.map((x) => x.l));
-  const top2 = list3.find((x) => x.l === l), made = (b, q2) => ({ b, q: q2, l, up: 1, s: statsFor(seeded2(list3.map((x) => x.u) + b + q2), b, l, q2, c.cls) });
+  const top2 = list3.find((x) => x.l === l), made2 = (b, q2) => ({ b, q: q2, l, up: 1, s: statsFor(seeded2(list3.map((x) => x.u) + b + q2), b, l, q2, c.cls) });
   const kinds = bases.map((b) => b.kind).sort();
   const secret = !bases.some((b) => b.relic) && SECRETS.find((r) => sameAs([...r.in].sort(), kinds) && sameMats(m3, r.m));
-  if (secret) return { item: made(`relic_${secret.id}`, 3), mult: SECRET_PRICE, secret };
+  if (secret) return { item: made2(`relic_${secret.id}`, 3), mult: SECRET_PRICE, secret };
   if (list3.length === 1) {
     const k = mats[0], it = list3[0];
     if (mats.length !== 1 || !has2(INFUSE, k) || m3[k] !== 2 || it.x) return null;
@@ -12968,7 +13040,7 @@ function match(c, list3, m3) {
   if (!alike || list3.some((x) => x.q !== q)) return null;
   const pair = list3.length === 2 && !mats.length && q < 3;
   const trio = list3.length === 3 && q === 3 && mats.length === 1 && BOSS_MATS.includes(mats[0]) && m3[mats[0]] === 1;
-  return pair || trio ? { item: made(top2.b, q + 1), mult: UP_PRICE[q + 1] } : null;
+  return pair || trio ? { item: made2(top2.b, q + 1), mult: UP_PRICE[q + 1] } : null;
 }
 function combinePreview(c, a2, m3 = {}) {
   const none = { error: ["Nothing happens with these", "\u041E\u0442 \u0442\u0435\u0437\u0438 \u043D\u0435\u0449\u0430 \u043D\u0438\u0449\u043E \u043D\u0435 \u0441\u0442\u0430\u0432\u0430"] };
@@ -13096,7 +13168,7 @@ var ground = (sim2, name) => {
   if (!l) sim2.loot.set(name, l = []);
   return l;
 };
-var seen = ({ who: who2, roll: roll2, ...e }) => roll2 ? { ...e, roll: 1 } : e;
+var seen = ({ who: who2, roll: roll3, ...e }) => roll3 ? { ...e, roll: 1 } : e;
 function dropLoot(sim2, p2, x, z, what, who2) {
   const a2 = sim2.rnd() * 6.28, r = 0.4 + sim2.rnd() * 0.8;
   const e = { id: sim2.nextId++, x: Math.round((x + Math.cos(a2) * r) * 100) / 100, z: Math.round((z + Math.sin(a2) * r) * 100) / 100, at: sim2.t + LOOT_TTL, ...what }, m3 = sim2.corpse;
@@ -14281,14 +14353,14 @@ var craft = {
         const [en, bg] = matName(c, k);
         return sim2.note(p2, [`Not enough ${en} (${have}/${n})`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${bg} (${have}/${n})`]);
       }
-      const made = produce(sim2, r, c), better = (skill - r.lvl) / PROF_MAX * MASTERY.make;
+      const made2 = produce(sim2, r, c), better = (skill - r.lvl) / PROF_MAX * MASTERY.make;
       if (r.make && r.make.q < 3 && !BASES[r.make.b].slots && !BASES[r.make.b].relic && sim2.rnd() < better) {
-        made[0] = makeItem(sim2, r.make.b, made[0].l, r.make.q + 1, c.cls);
-        made.fine = 1;
+        made2[0] = makeItem(sim2, r.make.b, made2[0].l, r.make.q + 1, c.cls);
+        made2.fine = 1;
       }
       if (r.gear && crafted(c, r)) return sim2.note(p2, ["You already have something as good or better", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0441\u044A\u0449\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E"]);
       const free2 = c.bag.reduce((a2, x, i) => (x || a2.push(i), a2), []);
-      if (made.length > free2.length) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
+      if (made2.length > free2.length) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
       if (!r.learn && done3 !== CRAFT_TIME) {
         const until = sim2.t + CRAFT_TIME;
         p2.cast = { id: "craft", a: {}, x: p2.x, z: p2.z, until, next: until, every: CRAFT_TIME, run: () => craft.on.craft(sim2, p2, { id: r.id }, CRAFT_TIME) };
@@ -14296,8 +14368,8 @@ var craft = {
         return sim2.near(p2, { t: "work", a: p2.id, k: jobOf(r) }, 50);
       }
       for (const [k, n] of Object.entries(r.cost)) c.inv[k] -= n;
-      if (r.make) for (const it of made) it.worth = worth(r.cost);
-      made.forEach((it, k) => {
+      if (r.make) for (const it of made2) it.worth = worth(r.cost);
+      made2.forEach((it, k) => {
         c.bag[free2[k]] = it;
       });
       if (r.learn) {
@@ -14308,9 +14380,9 @@ var craft = {
         sim2.give(p2, { [r.give]: r.n + more });
         if (more) sim2.note(p2, ["Your skill made one more", "\u0423\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u0442\u0438 \u0438\u0437\u043A\u0430\u0440\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u043F\u043E\u0440\u0446\u0438\u044F"], 0);
       }
-      if (made.fine) sim2.note(p2, ["Masterwork! It came out better than the recipe.", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u0441\u043A\u0430 \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430! \u0418\u0437\u043B\u0435\u0437\u0435 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E \u043E\u0442 \u0440\u0435\u0446\u0435\u043F\u0442\u0430\u0442\u0430."], 0);
+      if (made2.fine) sim2.note(p2, ["Masterwork! It came out better than the recipe.", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u0441\u043A\u0430 \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430! \u0418\u0437\u043B\u0435\u0437\u0435 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E \u043E\u0442 \u0440\u0435\u0446\u0435\u043F\u0442\u0430\u0442\u0430."], 0);
       if (!r.learn) train2(sim2, p2, r.prof);
-      if (made.length) p2.v++;
+      if (made2.length) p2.v++;
       p2.send({ t: "crafted", id: r.id });
       sim2.emit("used", p2, "craft", r.id, 1);
       sim2.me(p2);
@@ -14391,24 +14463,27 @@ craft.admin.herbs = craft.admin["\u0431\u0438\u043B\u043A\u0438"];
 var DUEL = { kneel: 3, range: 25, ask: 30, count: 3, field: 45 };
 Object.assign(DUEL, { soft: 0.36, heal: 0.5, cap: 0.2 });
 DUEL.deal = {
-  warrior: 0.6,
-  ranger: 1.55,
-  mage: 0.84,
+  warrior: 0.58,
+  ranger: 1.65,
+  mage: 0.89,
   rogue: 1.05,
-  shaman: 0.67,
-  druid: 0.94,
-  knight: 0.52,
-  bannerheart: 0.53,
-  thornhide: 0.62,
-  moonbloom: 0.76,
-  seedbearer: 1.05,
-  twinrune: 0.72,
-  blackmage: 1.02,
+  shaman: 0.76,
+  druid: 0.9,
+  knight: 0.5,
+  bannerheart: 0.48,
+  thornhide: 0.38,
+  moonbloom: 0.79,
+  seedbearer: 1.08,
+  twinrune: 0.68,
+  blackmage: 1.17,
+  hourthief: 1.12,
+  shadow: 1.12,
   werewolf: 0.82,
-  remembrancer: 0.76,
-  warden: 1.8,
-  snarewright: 1.8,
-  farglint: 1.45
+  thunderherd: 0.84,
+  remembrancer: 0.87,
+  warden: 1.45,
+  snarewright: 1.65,
+  farglint: 1.33
 };
 
 // src/data/gestures.js
@@ -14736,7 +14811,7 @@ function refresh(sim2, u) {
     }
     for (const [k, v] of Object.entries(b.s ?? {})) mod[k] = typeof v === "number" ? (mod[k] ?? 0) + v : v;
   }
-  is.hidden ||= !!mod.invisible || !!mod.form;
+  is.hidden ||= !!mod.invisible || !!mod.form || !!mod.cart;
   Object.assign(u, is, { mod });
   if (u.held) stopCast(sim2, u);
   if (u.c) {
@@ -14816,6 +14891,10 @@ function avoid(sim2, from, to, { school = "phys", zone }) {
   for (const k of ["dodge", "parry", "block"]) if ((r -= has3[k] ?? 0) < 0) return k;
 }
 function lands(sim2, from, to, o) {
+  if (to.safeT > sim2.t) {
+    sim2.near(to, { t: "miss", id: to.id, by: from.owner ?? from.id, k: "dodge" }, 50);
+    return 0;
+  }
   const k = avoid(sim2, from, to, o), B2 = RULES.block;
   if (!k) return 1;
   sim2.near(to, { t: "miss", id: to.id, by: from.owner ?? from.id, k }, 50);
@@ -14847,9 +14926,10 @@ function turned(sim2, from, to, g2) {
   return 0;
 }
 function hurt(sim2, from, to, n, o = {}) {
-  if (to.dead || to.god || to.state === "return") return 0;
+  if (to.dead || to.god || to.trip || to.state === "return") return 0;
   const man = from?.c ? from : sim2.players.get(from?.owner), pvp = !!to.c && !!man && man !== to && !!man.duel && man.duel === to.duel;
   if (to.c && man && man !== to && !o.dot && !rival(sim2, man, to)) return 0;
+  if (!from && !o.dot && to.safeT > sim2.t) return 0;
   const now = sim2.t, { school = "phys", dot } = o, me = from?.d, foe = to.m && !to.owner;
   let x = n;
   if (from && !dot) {
@@ -15223,9 +15303,9 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
     }
   };
   const dash = (x, z, dur) => sim2.teleport(p2, ...sim2.map.collide(x, z, p2.y, 0.4), 1, dur);
-  const slide = (yaw, len, dur) => {
+  const slide = (yaw, len2, dur) => {
     let x = p2.x, z = p2.z;
-    for (let s4 = 0; s4 < len; s4 += 0.3) [x, z] = sim2.map.collide(x + Math.sin(yaw) * 0.3, z + Math.cos(yaw) * 0.3, p2.y, 0.4);
+    for (let s4 = 0; s4 < len2; s4 += 0.3) [x, z] = sim2.map.collide(x + Math.sin(yaw) * 0.3, z + Math.cos(yaw) * 0.3, p2.y, 0.4);
     dash(x, z, dur);
   };
   const place2 = () => {
@@ -15669,7 +15749,7 @@ function tickPlayer(sim2, p2, dt) {
     use(sim2, p2, q.id, q.at);
   }
   p2.res = clamp2(p2.res + (k.regen > 0 ? k.regen * (1 + d.resRegen + d.flow) * (k.mana && !fight ? MANA.rest : 1) * (k.sap ? sap(sim2, p2, k.sap) : 1) : fight ? 0 : k.regen) * dt, 0, d.maxRes);
-  p2.sta = clamp2(was + (p2.an === 2 ? -S2.sprint : S2.regen) * dt, 0, S2.max);
+  p2.sta = clamp2(was + (p2.an === 2 ? -S2.sprint : p2.restT > now ? 0 : S2.regen) * dt, 0, S2.max);
   if (!fight && !d.noRegen) p2.hp = Math.min(d.maxHp, p2.hp + d.maxHp * (sim2.station(p2, "fire") ? RULES.fire : RULES.rest) * dt);
   const m3 = target(sim2, p2) ?? sim2.mobs.get(p2.target);
   draw(sim2, p2, m3);
@@ -16126,11 +16206,11 @@ function townDone(sim2, p2, town2, q) {
 }
 function townUsed(p2, ev, id, n) {
   const { c } = p2, kill = ev === "kill" && TOWN_PREY.has(id);
-  if (kill) (c.slain ??= {})[id] = (c.slain[id] ?? 0) + n;
+  if (kill) (c.prey ??= {})[id] = (c.prey[id] ?? 0) + n;
   for (const town2 in TOWN_QUESTS) {
     const { q, on, n: now } = townQuest(c, town2) ?? {};
     if (!q || q.ev !== ev || !q.id.includes(id)) continue;
-    const was = kill ? c.slain[id] - n : now;
+    const was = kill ? c.prey[id] - n : now;
     if (!kill) {
       const s4 = (c.towns ??= {})[town2] ??= { i: 0, n: 0, on: 0 };
       s4.n = Math.min(q.n, s4.n + n);
@@ -17478,7 +17558,7 @@ function hunt(sim2) {
   sim2.huntDay = day;
   if (sim2.rnd() < H2.chance) stalk(sim2, out2[Math.floor(sim2.rnd() * out2.length)]);
 }
-function stalk(sim2, p2, real = !!p2.c.hunt && sim2.rnd() < LEGEND.hunter.real.chance) {
+function stalk(sim2, p2, real = !!p2.c.hunter && sim2.rnd() < LEGEND.hunter.real.chance) {
   const H2 = LEGEND.hunter;
   for (let i = 0; i < 40; i++) {
     const a2 = sim2.rnd() * 6.28, r = H2.near[0] + sim2.rnd() * (H2.near[1] - H2.near[0]), x = p2.x + Math.cos(a2) * r, z = p2.z + Math.sin(a2) * r;
@@ -17490,7 +17570,7 @@ function stalk(sim2, p2, real = !!p2.c.hunt && sim2.rnd() < LEGEND.hunter.real.c
       m3.hp = m3.maxHp = mobHp(m3.m, m3.lvl);
     } else {
       m3.echo = 1;
-      if (p2.c.hunt) {
+      if (p2.c.hunter) {
         m3.shade = 1;
         m3.m.name = both2((i2) => LEGEND.shade.name[i2] + m3.m.name[i2]);
       }
@@ -17581,11 +17661,15 @@ var legends = {
     out2.echo = 1;
   },
   join(sim2, p2) {
+    if (typeof p2.c.hunt === "number") {
+      p2.c.hunter = p2.c.hunt;
+      delete p2.c.hunt;
+    }
     p2.c.scen ??= {};
     p2.c.met ??= [];
     p2.c.lore ??= [];
     p2.c.slain ??= [];
-    if (p2.c.slain.includes("leg_hunter")) p2.c.hunt ??= 1;
+    if (p2.c.slain.includes("leg_hunter")) p2.c.hunter ??= 1;
     p2.send(fallen2(sim2));
     if (p2.c.mark && !p2.c.markV && p2.c.slain.includes("leg_hunter")) clean(sim2, p2);
     markBuff(sim2, p2);
@@ -17605,8 +17689,8 @@ var legends = {
     for (const p2 of players) {
       if (!L && solo && m3.lvl - p2.c.lvl >= CITY.above && !p2.c.scen.burrow) begin3(sim2, p2, "burrow");
       if (L) {
-        const fresh2 = !p2.c.slain.includes(m3.type), first = fresh2 || m3.type === "leg_hunter" && p2.c.hunt !== 2;
-        if (m3.type === "leg_hunter") p2.c.hunt = 2;
+        const fresh2 = !p2.c.slain.includes(m3.type), first = fresh2 || m3.type === "leg_hunter" && p2.c.hunter !== 2;
+        if (m3.type === "leg_hunter") p2.c.hunter = 2;
         if (fresh2) {
           p2.c.slain.push(m3.type);
           p2.c.coin += LEGEND.coin * m3.lvl;
@@ -17626,8 +17710,8 @@ var legends = {
       }
     }
     if (m3.echo) for (const p2 of players) {
-      const first = !p2.c.hunt;
-      p2.c.hunt ??= 1;
+      const first = !p2.c.hunter;
+      p2.c.hunter ??= 1;
       if (first) p2.send({ t: "legend", k: "echo" });
     }
     if (!L) return;
@@ -18735,16 +18819,202 @@ var fishing = {
   }
 };
 
+// src/sim/roll.js
+var R = RULES.roll;
+var roll2 = {
+  name: "tumble",
+  on: {
+    tumble(sim2, p2, { yaw }) {
+      if (!num(yaw) || p2.dead || p2.trip || p2.held || p2.pin || !p2.d.speed || p2.d.hex || p2.d.form || riding(p2) || sim2.t < (p2.rollT ?? 0) || p2.sta < R.cost - 3) return;
+      if (p2.y < sim2.map.level(p2.x, p2.z) - 0.8) return;
+      stopCast(sim2, p2);
+      p2.next = null;
+      p2.gest = null;
+      p2.sta = Math.max(0, p2.sta - R.cost);
+      p2.restT = sim2.t + R.rest;
+      p2.rollT = sim2.t + R.cd;
+      p2.safeT = sim2.t + R.safe;
+      const from = { x: p2.x, z: p2.z };
+      let { x, z } = p2;
+      for (let s4 = 0; s4 < R.len; s4 += 0.3) [x, z] = sim2.map.collide(x + Math.sin(yaw) * 0.3, z + Math.cos(yaw) * 0.3, p2.y, 0.4);
+      sim2.teleport(p2, x, z, 1, R.dur);
+      sim2.near(p2, { t: "fx", k: "roll", a: p2.id, x: from.x, z: from.z, tx: p2.x, tz: p2.z, dur: R.dur });
+    }
+  }
+};
+
+// src/world/route.js
+var nodes = null;
+var len = (a2, b) => Math.hypot(a2[0] - b[0], a2[1] - b[1]);
+function net() {
+  nodes = [];
+  const node = (x, z) => {
+    let n = nodes.find((n2) => len(n2.at, [x, z]) < 1.5);
+    if (!n) nodes.push(n = { at: [x, z], to: [] });
+    return n;
+  };
+  const link = (a2, b, k = 1) => {
+    const c = len(a2.at, b.at) * k;
+    a2.to.push([b, c]);
+    b.to.push([a2, c]);
+  };
+  for (const r of ROADS) r.slice(1).forEach((p2, i) => link(node(...r[i]), node(...p2)));
+  for (const t of TOWNS) {
+    const R2 = Math.max((t.wall ?? t.r) + 9, ...t.houses.filter((h2) => /wall|fence|house/.test(h2.model)).map((h2) => Math.hypot(h2.x - t.x, h2.z - t.z) + h2.r + 3.5)), ends = nodes.filter((n) => len(n.at, [t.x, t.z]) < R2 + 3).map((n) => ({ n, a: Math.atan2(n.at[0] - t.x, n.at[1] - t.z) })), N3 = 40, ring3 = [];
+    if (ends.length < 2) continue;
+    for (let i = 0; i < N3; i++) ring3.push({ at: [t.x + Math.sin(i / N3 * 2 * Math.PI) * R2, t.z + Math.cos(i / N3 * 2 * Math.PI) * R2], to: [] });
+    ring3.forEach((n, i) => {
+      const m3 = ring3[(i + 1) % N3], y = terrainY(...n.at), dy = Math.abs(terrainY(...m3.at) - y);
+      const near3 = NODE_LIST.some((o) => o.r && len([o.x, o.z], n.at) < o.r + 2.5) ? 1.5 : 0;
+      link(n, m3, y < 1 ? 60 : near3 + 1.15 + Math.max(0, dy / len(n.at, m3.at) - 0.15) * 40);
+    });
+    for (const e of ends) {
+      const near3 = ring3.slice().sort((a2, b) => len(a2.at, e.n.at) - len(b.at, e.n.at));
+      for (const n of near3.slice(0, 5)) link(e.n, n, 1.1);
+    }
+    nodes.push(...ring3);
+  }
+}
+var round3 = (l) => [l[0], ...l.slice(1).flatMap((p2, i) => {
+  const a2 = l[i];
+  return [[a2[0] * 0.75 + p2[0] * 0.25, a2[1] * 0.75 + p2[1] * 0.25], [a2[0] * 0.25 + p2[0] * 0.75, a2[1] * 0.25 + p2[1] * 0.75]];
+}), l.at(-1)];
+var made = /* @__PURE__ */ new Map();
+function route(a2, b) {
+  const key = a2 + ">" + b;
+  if (made.has(key)) return made.get(key);
+  if (!nodes) net();
+  const [A2, B2] = [a2, b].map((id) => {
+    const s4 = STOPS.find((s5) => s5.id === id);
+    return nodes.find((n2) => len(n2.at, [s4.x, s4.z]) < 1.6);
+  }), cost = /* @__PURE__ */ new Map([[A2, 0]]), from = /* @__PURE__ */ new Map(), open = /* @__PURE__ */ new Set([A2]);
+  while (open.size) {
+    let n2 = null;
+    for (const o of open) if (!n2 || cost.get(o) < cost.get(n2)) n2 = o;
+    open.delete(n2);
+    if (n2 === B2) break;
+    for (const [m3, c] of n2.to) if (cost.get(n2) + c < (cost.get(m3) ?? Infinity)) {
+      cost.set(m3, cost.get(n2) + c);
+      from.set(m3, n2);
+      open.add(m3);
+    }
+  }
+  let l = [], n = B2;
+  while (n) {
+    l.unshift(n.at);
+    n = from.get(n);
+  }
+  for (let i = 1; i < l.length - 1; i++) {
+    const [p2, q, r2] = [l[i - 1], l[i], l[i + 1]], k = ((q[0] - p2[0]) * (r2[0] - q[0]) + (q[1] - p2[1]) * (r2[1] - q[1])) / (len(p2, q) * len(q, r2));
+    if (k < 0.2) {
+      l.splice(i, 1);
+      i = Math.max(0, i - 2);
+    }
+  }
+  l = l.flatMap((p2, i) => {
+    if (!i) return [p2];
+    const a3 = l[i - 1], n2 = Math.ceil(len(a3, p2) / 26);
+    return Array.from({ length: n2 }, (_, k) => [a3[0] + (p2[0] - a3[0]) * (k + 1) / n2, a3[1] + (p2[1] - a3[1]) * (k + 1) / n2]);
+  });
+  for (let i = 0; i < 4; i++) l = round3(l);
+  const sum2 = [0];
+  for (let i = 1; i < l.length; i++) sum2.push(sum2[i - 1] + len(l[i - 1], l[i]));
+  const all2 = sum2.at(-1), { speed: V, pace: P } = CARAVAN, up = V / P, slow = V * up / 2, dur = all2 / V + up;
+  const point = (s4) => {
+    s4 = Math.max(0, Math.min(all2, s4));
+    let i = 1, j = sum2.length - 1;
+    while (i < j) {
+      const m3 = i + j >> 1;
+      sum2[m3] < s4 ? i = m3 + 1 : j = m3;
+    }
+    const k = (s4 - sum2[i - 1]) / (sum2[i] - sum2[i - 1] || 1);
+    return [l[i - 1][0] + (l[i][0] - l[i - 1][0]) * k, l[i - 1][1] + (l[i][1] - l[i - 1][1]) * k];
+  };
+  const at4 = (t) => {
+    t = Math.max(0, Math.min(dur, t));
+    const e = dur - t, s4 = t < up ? P * t * t / 2 : e < up ? all2 - P * e * e / 2 : slow + (t - up) * V, [x, z] = point(s4), p2 = point(s4 - 3), q = point(s4 + 3);
+    let y = 0.5;
+    for (let i = -9; i <= 9; i += 0.5) y = Math.max(y, terrainY(...point(s4 + i)) - 0.75 * Math.abs(i));
+    return { x, y, z, yaw: Math.atan2(q[0] - p2[0], q[1] - p2[1]), v: Math.min(V, P * t, P * e) };
+  };
+  const r = { len: all2, dur, at: at4 };
+  made.set(key, r);
+  return r;
+}
+var fare = (a2, b) => Math.round(CARAVAN.fee + route(a2, b).len * CARAVAN.perM);
+
+// src/sim/caravan.js
+var OFF2 = /* @__PURE__ */ new Set(["ride", "tumble", "duel", "gesture", "rear", "place", "build", "fish", "trip", "hold"]);
+var seated = (p2, m3) => !!p2.trip && (OFF2.has(m3.t) || handsOn(m3));
+var door = (id) => {
+  const s4 = STOPS.find((s5) => s5.id === id);
+  return { x: s4.x, z: s4.z };
+};
+var bound = (p2) => p2.trip ? door(p2.trip.to) : null;
+var over = (sim2, p2) => {
+  p2.trip = null;
+  sim2.unbuff(p2, "trip");
+};
+var caravan = {
+  name: "caravan",
+  tick(sim2) {
+    for (const p2 of sim2.players.values()) {
+      const T2 = p2.trip;
+      if (!T2) continue;
+      if (p2.dead || p2.tp !== T2.tp) {
+        over(sim2, p2);
+        continue;
+      }
+      const t = sim2.t - T2.at;
+      if (t >= T2.way.dur) {
+        const o2 = door(T2.to);
+        over(sim2, p2);
+        sim2.teleport(p2, o2.x, o2.z);
+        sim2.me(p2);
+        continue;
+      }
+      const o = T2.way.at(t);
+      p2.x = o.x;
+      p2.z = o.z;
+      p2.y = o.y;
+      p2.yaw = o.yaw;
+      p2.an = 0;
+      p2.moveT = sim2.t;
+    }
+  },
+  on: {
+    trip(sim2, p2, { id, to }) {
+      const w = WAGONERS.find((w2) => w2.id === id), s4 = STOPS.find((s5) => s5.id === to);
+      if (!w || !s4 || s4.id === w.caravan) return;
+      if (dist(p2, w) > w.range + 1) return sim2.note(p2, ["Come closer", "\u041F\u0440\u0438\u0431\u043B\u0438\u0436\u0438 \u0441\u0435"]);
+      if (!p2.c.seen.includes(to) && to !== "home") return sim2.note(p2, ["Visit that town on foot first", "\u041F\u044A\u0440\u0432\u043E \u0441\u0442\u0438\u0433\u043D\u0438 \u0434\u043E \u0442\u043E\u0437\u0438 \u0433\u0440\u0430\u0434 \u043F\u0435\u0448\u0430"]);
+      if (p2.held || p2.pin || p2.duel || p2.form || p2.d.form || p2.d.hex || sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
+      const price2 = cut(p2.c, w.id, fare(w.caravan, to)), [en, bg] = coinText(price2);
+      if (p2.c.coin < price2) return sim2.note(p2, [`You need ${en}`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${bg}`]);
+      p2.c.coin -= price2;
+      dismount(sim2, p2);
+      stopCast(sim2, p2);
+      p2.auto = false;
+      p2.next = null;
+      p2.gest = null;
+      p2.trip = { to, at: sim2.t, tp: p2.tp, way: route(w.caravan, to) };
+      sim2.buff(p2, { id: "trip", name: [`Caravan to ${s4.name[0]}`, `\u041A\u0430\u0440\u0430\u0432\u0430\u043D \u0434\u043E ${s4.name[1]}`], icon: "old-wagon", until: sim2.t + p2.trip.way.dur, bad: false, s: { cart: 1 } });
+      p2.send({ t: "trip", from: w.caravan, to, at: 0 });
+      sim2.me(p2);
+    }
+  }
+};
+
 // src/sim/sim.js
 var VIEW = 95;
 var FAR = 300;
-var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex", "glide"];
+var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex", "glide", "cart"];
 var shownIn = (c, list3) => {
   if (!Array.isArray(list3) || !list3.length || list3.length > 3) return null;
   const all2 = [...c.bag, ...Object.values(c.eq), ...c.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c.inv, x) && c.inv[x] > 0 ? { mat: x } : null : structuredClone(all2.find((i) => i && i.u === x) ?? null));
   return out2.includes(null) ? null : out2;
 };
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, feats];
+var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -18823,7 +19093,7 @@ var Sim = class {
     this.sys([`${p2.c.name} has left the world.`, `${p2.c.name} \u0438\u0437\u043B\u0435\u0437\u0435.`]);
   }
   store(p2) {
-    Object.assign(p2.c, p2.dead ? this.home(p2) : { x: p2.x, z: p2.z }, { hp: p2.dead ? null : Math.round(p2.hp), buffs: [...p2.buffs.values()].filter((b) => b.until && (b.id === "hex" || !b.eff && !b.bad)) });
+    Object.assign(p2.c, p2.dead ? this.home(p2) : bound(p2) ?? { x: p2.x, z: p2.z }, { hp: p2.dead ? null : Math.round(p2.hp), buffs: [...p2.buffs.values()].filter((b) => b.until && (b.id === "hex" || !b.eff && !b.bad)) });
     return p2.c;
   }
   all(msg) {
@@ -18924,7 +19194,7 @@ var Sim = class {
     }
     if (p2.dead) return;
     if (m3.t === "mv") this.move(p2, m3);
-    else if (typeof m3.t === "string") {
+    else if (typeof m3.t === "string" && !seated(p2, m3)) {
       onFoot(this, p2, m3);
       drop(p2, m3);
       ON2[m3.t]?.(this, p2, m3);
@@ -18951,7 +19221,7 @@ var Sim = class {
   }
   // Клиентът се движи сам; сървърът пуска само толкова път, колкото позволява скоростта.
   move(p2, m3) {
-    if (m3.n !== p2.tp || !num(m3.x) || !num(m3.z) || !num(m3.y) || !num(m3.yaw)) return;
+    if (p2.trip || m3.n !== p2.tp || !num(m3.x) || !num(m3.z) || !num(m3.y) || !num(m3.yaw)) return;
     const max = RULES.run * RULES.sprint * p2.d.speed * 1.15;
     p2.budget = Math.min(8, p2.budget + (this.t - p2.moveT) * max);
     p2.moveT = this.t;
@@ -19231,7 +19501,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "aa5e366bdb") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "6dc64949c9") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
