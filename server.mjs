@@ -13048,7 +13048,7 @@ var dismount = (sim2, p2) => {
   if (riding(p2)) sim2.unbuff(p2, "mount");
 };
 var wet = (sim2, p2) => p2.y < sim2.map.level(p2.x, p2.z) - 0.8;
-var OFF = ["ab", "cast", "gather", "skin", "grave", "gadget"];
+var OFF = ["ab", "cast", "gather", "skin", "grave", "gadget", "craft"];
 var handsOn = (m3) => OFF.includes(m3.t) || m3.t === "tgt" && m3.auto;
 var onFoot = (sim2, p2, m3) => {
   if (handsOn(m3)) {
@@ -16262,6 +16262,7 @@ function wake(sim2, i, at3) {
   m3.hp = m3.maxHp = Math.round(m3.maxHp * RARE.hp);
   m3.v++;
   tell4(sim2, r.zone, [`\u2605 Something rare walks this land: ${r.name[0]}.`, `\u2605 \u041D\u0435\u0449\u043E \u0440\u044F\u0434\u043A\u043E \u0431\u0440\u043E\u0434\u0438 \u0438\u0437 \u0442\u0430\u0437\u0438 \u0437\u0435\u043C\u044F: ${r.name[1]}.`]);
+  for (const p2 of sim2.players.values()) if (p2.x < INSIDE_X && biome(p2.x, p2.z) === r.zone) p2.send({ t: "rare", i });
   return m3;
 }
 var rares = {
@@ -17736,7 +17737,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "2ce71e7879") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "334f15b9e9") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
