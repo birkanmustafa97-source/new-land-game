@@ -4084,7 +4084,7 @@ var RULES = {
   // всяко ниво отгоре прави обикновения враг толкова пъти по-опасен (живот по удар), еднакво на всяко ниво; над max нивата тежат както преди
   meek: { gap: 3, near: 3 },
   // враг с толкова нива под теб напада сам чак когато си на толкова метра от него
-  back: { mob: 120, elite: 240, boss: 360 },
+  back: { mob: 300, elite: 600, boss: 900 },
   // след колко секунди се връща убит враг
   gcd: 0.8,
   crit: 0.05,
@@ -5006,7 +5006,7 @@ var s = (id, en, bg, icon, o) => ({ id, name: [en, bg], icon, mult: 1, min: 0, m
 var legend = (o) => ({ boss: 1, legend: 1, speed: 5.4, aggro: 14, phases: [0.66, 0.33], rage: { dealt: 0.2, haste: 0.25 }, hp: 12, dmg: 1.3, ...o });
 var LEGEND_MOBS = {
   leg_hunter: legend({ name: ["Vargash, the Night Hunter", "\u0412\u0430\u0440\u0433\u0430\u0448, \u041D\u043E\u0449\u043D\u0438\u044F\u0442 \u043B\u043E\u0432\u0435\u0446"], lvl: [25, 25], speed: 7, aggro: 0, sight: 110, dodge: 0.08, hp: 10, dmg: 1.5, weak: { fire: 1.3, holy: 1.3 }, loot: { fang: [4, 6, 1], essence: [2, 4, 1] }, skills: [
-    s("hunter_leap", "Out of the Dark", "\u041E\u0442 \u0442\u044A\u043C\u043D\u043E\u0442\u043E", "fangs", { cast: 0.9, at: "foe", r: 3.2, leap: 1, mult: 1.8, every: 7, first: 1, min: 4, max: 30, fx: { bleed: [8, 1.5] } }),
+    s("hunter_leap", "Out of the Dark", "\u041E\u0442 \u0442\u044A\u043C\u043D\u043E\u0442\u043E", "fangs", { cast: 0.9, at: "foe", r: 3.2, leap: 2, mult: 1.8, every: 7, first: 1, min: 4, max: 30, fx: { bleed: [8, 1.5] } }),
     s("hunter_ring", "Circling Hunt", "\u041E\u0431\u043A\u0440\u044A\u0436\u0430\u0432\u0430\u043D\u0435", "paw-print", { cast: 1.6, at: "self", r: 11, inner: 3.2, mult: 2.2, every: 14, first: 7, max: 11 }),
     s("hunter_howl", "Howl Without a Moon", "\u0412\u043E\u0439 \u0431\u0435\u0437 \u043B\u0443\u043D\u0430", "wolf-howl", { cast: 2.2, at: "self", r: 14, kick: 1, mult: 0.6, every: 24, first: 12, max: 14, phase: 1, fx: { weak: [8, { dealt: -0.2 }], slow: [5, { speed: -0.4 }] } }),
     s("hunter_storm", "A Hundred Fangs", "\u0421\u0442\u043E \u0437\u044A\u0431\u0430", "fangs", { cast: 1.3, at: "many", n: 9, r: 2.6, school: "shadow", mult: 1.5, phase: 2, every: 10, first: 0 })
@@ -5015,7 +5015,7 @@ var LEGEND_MOBS = {
     s("bearmother_call", "Come, Little Ones", "\u0415\u043B\u0430\u0442\u0435, \u043C\u0430\u043B\u043A\u0438\u0442\u0435", "polar-bear", { cast: 1.4, summon: ["bear", 2], once: 1, first: 2 }),
     s("bearmother_swipe", "Paw Like a Millstone", "\u041B\u0430\u043F\u0430 \u043A\u0430\u0442\u043E \u0432\u043E\u0434\u0435\u043D\u0438\u0447\u0435\u043D \u043A\u0430\u043C\u044A\u043A", "claw-slashes", { cast: 1.3, at: "front", r: 5, mult: 2.1, every: 8, first: 3, max: 7 }),
     s("bearmother_fall", "Forest Falls", "\u0413\u043E\u0440\u0430\u0442\u0430 \u043F\u0430\u0434\u0430", "quake-stomp", { cast: 1.7, at: "self", r: 8, mult: 2, every: 14, first: 8, max: 8, fx: { stun: [1] } }),
-    s("bearmother_charge", "Charge", "\u0429\u0443\u0440\u043C", "paw-print", { cast: 1.2, at: "foe", r: 3.5, leap: 1, mult: 1.7, every: 10, first: 1, min: 8 })
+    s("bearmother_charge", "Charge", "\u0429\u0443\u0440\u043C", "paw-print", { cast: 1.2, at: "foe", r: 3.5, leap: 0.12, mult: 1.7, every: 10, first: 1, min: 8 })
   ] }),
   leg_hala: legend({ name: ["The Hala, Swallower of Storms", "\u0425\u0430\u043B\u0430\u0442\u0430, \u0433\u044A\u043B\u0442\u0430\u0447\u043A\u0430 \u043D\u0430 \u0431\u0443\u0440\u0438"], lvl: [18, 18], weak: { frost: 1.2 }, loot: { gem: [2, 3, 1], essence: [3, 5, 1] }, skills: [
     s("hala_eye", "Eye of the Storm", "\u041E\u043A\u043E\u0442\u043E \u043D\u0430 \u0431\u0443\u0440\u044F\u0442\u0430", "tornado", { cast: 2, at: "self", r: 15, inner: 4, school: "storm", mult: 2.4, every: 16, first: 6, max: 20 }),
@@ -5033,7 +5033,7 @@ var LEGEND_MOBS = {
     s("kuker_bells", "Copper Bells", "\u041C\u0435\u0434\u043D\u0438 \u0447\u0430\u043D\u043E\u0432\u0435", "ringing-bell", { cast: 1.6, at: "self", r: 7, mult: 2.1, every: 10, first: 4, max: 8, fx: { stun: [1] } }),
     s("kuker_sword", "Wooden Sword", "\u0414\u044A\u0440\u0432\u0435\u043D \u043C\u0435\u0447", "axe-swing", { cast: 1.2, at: "front", r: 5, mult: 2, every: 8, first: 2, max: 6 }),
     s("kuker_dance", "Dance of the Dirty Days", "\u0425\u043E\u0440\u043E \u0432 \u041C\u0440\u044A\u0441\u043D\u0438\u0442\u0435 \u0434\u043D\u0438", "carnival-mask", { cast: 1.5, at: "self", r: 13, inner: 5, school: "shadow", mult: 2.2, phase: 1, every: 15, first: 0, max: 16 }),
-    s("kuker_leap", "Leap for the Harvest", "\u0421\u043A\u043E\u043A \u0437\u0430 \u0431\u0435\u0440\u0435\u043A\u0435\u0442", "boot-stomp", { cast: 1.1, at: "foe", r: 3.5, leap: 1, mult: 1.7, every: 9, first: 1, min: 7 })
+    s("kuker_leap", "Leap for the Harvest", "\u0421\u043A\u043E\u043A \u0437\u0430 \u0431\u0435\u0440\u0435\u043A\u0435\u0442", "boot-stomp", { cast: 1.1, at: "foe", r: 3.5, leap: 2, mult: 1.7, every: 9, first: 1, min: 7 })
   ] }),
   leg_chuma: legend({ name: ["Chuma, the Plague Maiden", "\u0427\u0443\u043C\u0430, \u0447\u0435\u0440\u043D\u0430\u0442\u0430 \u0434\u0435\u0432\u043E\u0439\u043A\u0430"], lvl: [33, 33], speed: 5.2, weak: { holy: 1.3, fire: 1.2 }, loot: { essence: [5, 8, 1], cloth: [8, 12, 1], gem: [3, 5, 1] }, skills: [
     s("chuma_knock", "Three Knocks", "\u0422\u0440\u0438 \u043F\u043E\u0447\u0443\u043A\u0432\u0430\u043D\u0438\u044F", "cursed-star", { cast: 1.3, at: "all", r: 3.2, school: "nature", mult: 1.5, every: 7, first: 2, fx: { poison: [8, 1] } }),
@@ -5952,7 +5952,7 @@ function coinText(n) {
 
 // src/data/wild.js
 var s2 = (id, en, bg, icon, o) => ({ id, name: [en, bg], icon, mult: 1, min: 0, max: 8, ...o });
-var lunge = (id, en, bg, o) => s2(id, en, bg, "fangs", { cast: 0.9, at: "foe", r: 2.4, leap: 1, mult: 1.4, every: 10, first: 2, max: 11, ...o });
+var lunge = (id, en, bg, o) => s2(id, en, bg, "fangs", { cast: 0.9, at: "foe", r: 2.4, leap: 2, mult: 1.4, every: 10, first: 2, max: 11, ...o });
 var cleave = (id, en, bg, o) => s2(id, en, bg, "axe-swing", { cast: 1.2, at: "front", r: 3, mult: 1.9, every: 10, first: 3, max: 4, ...o });
 var stomp = (id, en, bg, o) => s2(id, en, bg, "boot-stomp", { cast: 1.5, at: "self", r: 5, mult: 1.9, every: 11, first: 4, max: 5, ...o });
 var bolt = (id, en, bg, school, o) => s2(id, en, bg, "cursed-star", { cast: 1.8, bolt: 1, kick: 1, school, mult: 1.3, every: 9, first: 1, min: 4, max: 20, ...o });
@@ -6141,7 +6141,7 @@ var MOBS = {
     tame: 1,
     skin: [1, 2],
     loot: { meat: [1, 2, 0.7] },
-    skills: [s3("boar_gore", "Gore", "\u041F\u0440\u043E\u0431\u043E\u0436\u0434\u0430\u043D\u0435", "boar-tusks", { cast: 1, at: "foe", r: 2, leap: 1, mult: 1.6, every: 10, first: 3, max: 9 })]
+    skills: [s3("boar_gore", "Gore", "\u041F\u0440\u043E\u0431\u043E\u0436\u0434\u0430\u043D\u0435", "boar-tusks", { cast: 1, at: "foe", r: 2, leap: 0.12, mult: 1.6, every: 10, first: 3, max: 9 })]
   },
   wolf: {
     name: ["Wolf", "\u0412\u044A\u043B\u043A"],
@@ -6154,7 +6154,7 @@ var MOBS = {
     dodge: 0.04,
     skin: [1, 2],
     loot: { meat: [1, 1, 0.5] },
-    skills: [s3("wolf_lunge", "Lunge", "\u0421\u043A\u043E\u043A", "fangs", { cast: 0.9, at: "foe", r: 2.2, leap: 1, mult: 1.3, every: 11, first: 3, max: 10, fx: { bleed: [6, 1] } })]
+    skills: [s3("wolf_lunge", "Lunge", "\u0421\u043A\u043E\u043A", "fangs", { cast: 0.9, at: "foe", r: 2.2, leap: 2, mult: 1.3, every: 11, first: 3, max: 10, fx: { bleed: [6, 1] } })]
   },
   draugr: {
     name: ["Draugr", "\u0414\u0440\u0430\u0443\u0433\u044A\u0440"],
@@ -6198,7 +6198,7 @@ var MOBS = {
     weak: { fire: 1.25, frost: 0.7 },
     skin: [1, 3],
     loot: { frost: [1, 1, 0.4] },
-    skills: [s3("ice_lunge", "Frozen Lunge", "\u041B\u0435\u0434\u0435\u043D \u0441\u043A\u043E\u043A", "ice-bolt", { cast: 0.9, at: "foe", r: 2.4, leap: 1, school: "frost", mult: 1.4, every: 10, first: 2, max: 11, fx: { slow: [4, { speed: -0.4 }] } })]
+    skills: [s3("ice_lunge", "Frozen Lunge", "\u041B\u0435\u0434\u0435\u043D \u0441\u043A\u043E\u043A", "ice-bolt", { cast: 0.9, at: "foe", r: 2.4, leap: 2, school: "frost", mult: 1.4, every: 10, first: 2, max: 11, fx: { slow: [4, { speed: -0.4 }] } })]
   },
   giant: {
     name: ["Frost Giant", "\u041B\u0435\u0434\u0435\u043D \u0432\u0435\u043B\u0438\u043A\u0430\u043D"],
@@ -6236,7 +6236,7 @@ var MOBS = {
     aggro: 16,
     weak: { fire: 1.3, holy: 1.3 },
     loot: { bone: [1, 2, 0.5], fang: [1, 1, 0.3], essence: [1, 1, 0.15] },
-    skills: [s3("karak_pounce", "Night Pounce", "\u041D\u043E\u0449\u0435\u043D \u0441\u043A\u043E\u043A", "grasping-claws", { cast: 1, at: "foe", r: 2.6, leap: 1, mult: 1.7, every: 9, first: 2, min: 3, max: 13 })]
+    skills: [s3("karak_pounce", "Night Pounce", "\u041D\u043E\u0449\u0435\u043D \u0441\u043A\u043E\u043A", "grasping-claws", { cast: 1, at: "foe", r: 2.6, leap: 2, mult: 1.7, every: 9, first: 2, min: 3, max: 13 })]
   },
   werewolf: {
     were: 1,
@@ -6280,7 +6280,7 @@ var MOBS = {
     loot: { tusk: [1, 1, 1], meat: [3, 5, 1] },
     skills: [
       s3("tusk_call", "Call of the Herd", "\u0417\u043E\u0432 \u043D\u0430 \u0441\u0442\u0430\u0434\u043E\u0442\u043E", "shouting", { cast: 1.5, summon: ["boar", 2], phase: 1, once: 1, max: 45 }),
-      s3("tusk_charge", "Bloody Charge", "\u041A\u044A\u0440\u0432\u0430\u0432 \u0449\u0443\u0440\u043C", "boar-tusks", { cast: 1.4, at: "foe", r: 3.5, leap: 1, mult: 1.9, every: 8, first: 3, min: 7, max: 45, fx: { stun: [1] } }),
+      s3("tusk_charge", "Bloody Charge", "\u041A\u044A\u0440\u0432\u0430\u0432 \u0449\u0443\u0440\u043C", "boar-tusks", { cast: 1.4, at: "foe", r: 3.5, leap: 0.12, mult: 1.9, every: 8, first: 3, min: 7, max: 45, fx: { stun: [1] } }),
       s3("tusk_slam", "Crushing Slam", "\u0421\u044A\u043A\u0440\u0443\u0448\u0438\u0442\u0435\u043B\u0435\u043D \u0443\u0434\u0430\u0440", "quake-stomp", { cast: 1.5, at: "foe", r: 5, mult: 2.2, every: 8, first: 6, max: 9 })
     ]
   },
@@ -6341,7 +6341,7 @@ var MOBS = {
     loot: {},
     skills: [
       s3("hallvard_bash", "Shield Bash", "\u0423\u0434\u0430\u0440 \u0441 \u0449\u0438\u0442", "shield", { cast: 1.2, at: "front", r: 3.4, mult: 1.6, every: 9, first: 4, max: 6, fx: { stun: [1] } }),
-      s3("hallvard_charge", "Hold the Line", "\u0414\u0440\u044A\u0436 \u0441\u0442\u0440\u043E\u044F", "boot-stomp", { cast: 1.4, at: "foe", r: 3, leap: 1, mult: 1.7, every: 10, first: 2, min: 7, max: 45 })
+      s3("hallvard_charge", "Hold the Line", "\u0414\u0440\u044A\u0436 \u0441\u0442\u0440\u043E\u044F", "boot-stomp", { cast: 1.4, at: "foe", r: 3, leap: 0.12, mult: 1.7, every: 10, first: 2, min: 7, max: 45 })
     ]
   },
   trial_warden: {
@@ -6357,7 +6357,7 @@ var MOBS = {
     rage: { dealt: 0.15, haste: 0.2 },
     loot: {},
     skills: [
-      s3("winterfang_leap", "Winter Leap", "\u0417\u0438\u043C\u0435\u043D \u0441\u043A\u043E\u043A", "fangs", { cast: 1.1, at: "foe", r: 3, leap: 1, school: "frost", mult: 1.6, every: 9, first: 2, max: 20, fx: { slow: [4, { speed: -0.4 }] } }),
+      s3("winterfang_leap", "Winter Leap", "\u0417\u0438\u043C\u0435\u043D \u0441\u043A\u043E\u043A", "fangs", { cast: 1.1, at: "foe", r: 3, leap: 2, school: "frost", mult: 1.6, every: 9, first: 2, max: 20, fx: { slow: [4, { speed: -0.4 }] } }),
       s3("winterfang_howl", "Freezing Howl", "\u0421\u043C\u0440\u0430\u0437\u044F\u0432\u0430\u0449 \u0432\u043E\u0439", "wolf-howl", { cast: 2, at: "self", r: 7, kick: 1, school: "frost", mult: 1.5, every: 16, first: 9, max: 8 })
     ]
   },
@@ -6390,7 +6390,7 @@ var MOBS = {
     rage: { dealt: 0.15, haste: 0.25 },
     loot: {},
     skills: [
-      s3("own_step", "Shadow Leap", "\u0421\u043A\u043E\u043A \u0432 \u0441\u044F\u043D\u043A\u0430\u0442\u0430", "two-shadows", { cast: 1, at: "foe", r: 2.6, leap: 1, school: "shadow", mult: 1.5, every: 8, first: 2, max: 25 }),
+      s3("own_step", "Shadow Leap", "\u0421\u043A\u043E\u043A \u0432 \u0441\u044F\u043D\u043A\u0430\u0442\u0430", "two-shadows", { cast: 1, at: "foe", r: 2.6, leap: 2, school: "shadow", mult: 1.5, every: 8, first: 2, max: 25 }),
       s3("own_blades", "Your Best Trick", "\u041D\u0430\u0439-\u0434\u043E\u0431\u0440\u0438\u044F\u0442 \u0442\u0438 \u043D\u043E\u043C\u0435\u0440", "axe-swing", { cast: 1.3, at: "self", r: 5, mult: 1.7, every: 11, first: 6, max: 5, fx: { bleed: [6, 1] } })
     ]
   },
@@ -6407,7 +6407,7 @@ var MOBS = {
     loot: {},
     skills: [
       s3("nightmane_maul", "Maul", "\u0420\u0430\u0437\u043A\u044A\u0441\u0432\u0430\u043D\u0435", "claw-slashes", { cast: 1.2, at: "front", r: 3.6, mult: 1.7, every: 8, first: 3, max: 6, fx: { bleed: [6, 1] } }),
-      s3("nightmane_pounce", "Pounce", "\u0425\u0432\u044A\u0440\u043B\u044F\u043D\u0435", "fangs", { cast: 1.2, at: "foe", r: 3.2, leap: 1, mult: 1.6, every: 11, first: 2, min: 6, max: 30 })
+      s3("nightmane_pounce", "Pounce", "\u0425\u0432\u044A\u0440\u043B\u044F\u043D\u0435", "fangs", { cast: 1.2, at: "foe", r: 3.2, leap: 2, mult: 1.6, every: 11, first: 2, min: 6, max: 30 })
     ]
   },
   trial_emberblood: {
@@ -6473,7 +6473,7 @@ var MOBS = {
     loot: {},
     skills: [
       s3("yorun_feint", "The Wrong Side", "\u0413\u0440\u0435\u0448\u043D\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u043D\u0430", "sword-clash", { cast: 0.9, at: "front", r: 3.4, mult: 1.5, every: 7, first: 3, max: 6, fx: { bleed: [6, 0.8] } }),
-      s3("yorun_leap", "Over the Table", "\u041F\u0440\u0435\u0437 \u043C\u0430\u0441\u0430\u0442\u0430", "boot-stomp", { cast: 1.1, at: "foe", r: 2.8, leap: 1, mult: 1.6, every: 11, first: 2, min: 6, max: 30 })
+      s3("yorun_leap", "Over the Table", "\u041F\u0440\u0435\u0437 \u043C\u0430\u0441\u0430\u0442\u0430", "boot-stomp", { cast: 1.1, at: "foe", r: 2.8, leap: 2, mult: 1.6, every: 11, first: 2, min: 6, max: 30 })
     ]
   },
   trial_bannerheart: {
@@ -6506,7 +6506,7 @@ var MOBS = {
     loot: {},
     skills: [
       s3("ironpaw_slam", "Iron Slam", "\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0443\u0434\u0430\u0440", "wolf-trap", { cast: 1.3, at: "front", r: 3.8, mult: 1.7, every: 8, first: 3, max: 6, fx: { root: [1.5] } }),
-      s3("ironpaw_rush", "I See You", "\u0412\u0438\u0436\u0434\u0430\u043C \u0442\u0435", "bear-head", { cast: 1.2, at: "foe", r: 3, leap: 1, mult: 1.5, every: 11, first: 1, min: 7, max: 34 })
+      s3("ironpaw_rush", "I See You", "\u0412\u0438\u0436\u0434\u0430\u043C \u0442\u0435", "bear-head", { cast: 1.2, at: "foe", r: 3, leap: 0.12, mult: 1.5, every: 11, first: 1, min: 7, max: 34 })
     ]
   },
   trial_twinrune: {
@@ -6554,7 +6554,7 @@ var MOBS = {
     rage: { dealt: 0.15, haste: 0.2 },
     loot: {},
     skills: [
-      s3("thunderhoof_run", "Step Aside", "\u041E\u0442\u043C\u0435\u0441\u0442\u0438 \u0441\u0435", "charging-bull", { cast: 1.2, at: "foe", r: 3.2, leap: 1, school: "storm", mult: 1.6, every: 9, first: 1, min: 5, max: 34 }),
+      s3("thunderhoof_run", "Step Aside", "\u041E\u0442\u043C\u0435\u0441\u0442\u0438 \u0441\u0435", "charging-bull", { cast: 1.2, at: "foe", r: 3.2, leap: 0.12, school: "storm", mult: 1.6, every: 9, first: 1, min: 5, max: 34 }),
       s3("thunderhoof_stomp", "Hooves on Stone", "\u041A\u043E\u043F\u0438\u0442\u0430 \u043F\u043E \u043A\u0430\u043C\u044A\u043A", "thunder-struck", { cast: 1.6, at: "self", r: 6.5, school: "storm", mult: 1.6, every: 13, first: 7, max: 7, fx: { stun: [1] } })
     ]
   },
@@ -6589,7 +6589,7 @@ var MOBS = {
     loot: {},
     skills: [
       s3("quill_burst", "Do Not Pet", "\u041D\u0435 \u0433\u043E \u0433\u0430\u043B\u0438", "spiked-shell", { cast: 1.6, at: "self", r: 6.5, mult: 1.6, every: 12, first: 5, max: 7, fx: { bleed: [6, 0.6] } }),
-      s3("quill_roll", "Rolling Thicket", "\u0422\u044A\u0440\u043A\u0430\u043B\u044F\u0449 \u0441\u0435 \u0442\u0440\u044A\u043D\u0430\u043A", "charging-bull", { cast: 1.2, at: "foe", r: 3, leap: 1, mult: 1.5, every: 10, first: 1, min: 6, max: 34 })
+      s3("quill_roll", "Rolling Thicket", "\u0422\u044A\u0440\u043A\u0430\u043B\u044F\u0449 \u0441\u0435 \u0442\u0440\u044A\u043D\u0430\u043A", "charging-bull", { cast: 1.2, at: "foe", r: 3, leap: 0.12, mult: 1.5, every: 10, first: 1, min: 6, max: 34 })
     ]
   },
   trial_moonbloom: {
@@ -10558,6 +10558,55 @@ var HEXES = {
   }
 };
 
+// src/data/events.js
+var EVENTS = {
+  storm: { warn: 90, dur: 150, w: 3, say: ["Reach a glowing shelter, the village or a roof with a fire", "\u0421\u0442\u0438\u0433\u043D\u0438 \u0434\u043E \u0441\u0432\u0435\u0442\u0435\u0449 \u0437\u0430\u0441\u043B\u043E\u043D, \u0434\u043E \u0441\u0435\u043B\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E\u0434 \u043F\u043E\u043A\u0440\u0438\u0432 \u0441 \u043E\u0433\u044A\u043D"], hold: ["Stay in shelter until it passes", "\u0421\u0442\u043E\u0439 \u043D\u0430 \u0437\u0430\u0432\u0435\u0442, \u0434\u043E\u043A\u0430\u0442\u043E \u043E\u0442\u043C\u0438\u043D\u0435"] },
+  flood: { warn: 60, dur: 300, w: { spring: 3, summer: 1, autumn: 2, winter: 0 }, name: ["Flood", "\u041D\u0430\u0432\u043E\u0434\u043D\u0435\u043D\u0438\u0435"], say: ["The sea is rising. Climb, or touch a blue runestone to return to the village", "\u041C\u043E\u0440\u0435\u0442\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430. \u041A\u0430\u0447\u0438 \u0441\u0435 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A, \u0437\u0430 \u0434\u0430 \u0441\u0435 \u043F\u0440\u0438\u0431\u0435\u0440\u0435\u0448"], hold: ["Stay on high ground or touch a blue runestone", "\u0421\u0442\u043E\u0439 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A"] },
+  invasion: { warn: 45, dur: 260, w: 2, name: ["The Dead March", "\u041F\u043E\u0445\u043E\u0434\u044A\u0442 \u043D\u0430 \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435"], say: ["The dead are marching on the village", "\u041C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0438\u0434\u0432\u0430\u0442 \u043A\u044A\u043C \u0441\u0435\u043B\u043E\u0442\u043E"], hold: ["Defend the village", "\u0417\u0430\u0449\u0438\u0442\u0438 \u0441\u0435\u043B\u043E\u0442\u043E"] },
+  star: { warn: 20, dur: 420, w: 2, name: ["Fallen Star", "\u041F\u0430\u0434\u043D\u0430\u043B\u0430 \u0437\u0432\u0435\u0437\u0434\u0430"], say: ["A star is falling. Look for the golden light", "\u041F\u0430\u0434\u0430 \u0437\u0432\u0435\u0437\u0434\u0430. \u0422\u044A\u0440\u0441\u0438 \u0437\u043B\u0430\u0442\u043D\u0430\u0442\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430"], hold: ["Defeat the guardians of the star", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043F\u0430\u0437\u0430\u0447\u0438\u0442\u0435 \u043D\u0430 \u0437\u0432\u0435\u0437\u0434\u0430\u0442\u0430"] },
+  colossus: { warn: 30, dur: 480, w: 1.5, name: ["The Wandering Colossus", "\u0411\u0440\u043E\u0434\u0435\u0449\u0438\u044F\u0442 \u0438\u0441\u043F\u043E\u043B\u0438\u043D"], say: ["The ground is shaking. Something huge is coming", "\u0417\u0435\u043C\u044F\u0442\u0430 \u0442\u0440\u0435\u043F\u0435\u0440\u0438. \u0418\u0434\u0432\u0430 \u043D\u0435\u0449\u043E \u043E\u0433\u0440\u043E\u043C\u043D\u043E"], hold: ["Bring down the colossus before it leaves", "\u041F\u043E\u0432\u0430\u043B\u0438 \u0438\u0441\u043F\u043E\u043B\u0438\u043D\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0435"] },
+  hunt: { warn: 20, dur: 300, w: 1.5, name: ["The White Boar", "\u0411\u0435\u043B\u0438\u044F\u0442 \u0433\u043B\u0438\u0433\u0430\u043D"], say: ["The White Boar was seen nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u0432\u0438\u0434\u044F\u0445\u0430 \u0411\u0435\u043B\u0438\u044F \u0433\u043B\u0438\u0433\u0430\u043D"], hold: ["Hunt it down. It is fast and will not fight", "\u041D\u0430\u0441\u0442\u0438\u0433\u043D\u0438 \u0433\u043E. \u0411\u044A\u0440\u0437 \u0435 \u0438 \u043D\u0435 \u0441\u0435 \u0431\u0438\u0435"] },
+  solar: { warn: 0, dur: 180, w: 0, name: ["Solar Eclipse", "\u0421\u043B\u044A\u043D\u0447\u0435\u0432\u043E \u0437\u0430\u0442\u044A\u043C\u043D\u0435\u043D\u0438\u0435"], hold: ["Damage +20%, resource returns twice as fast. Wraiths walk by day", "\u0429\u0435\u0442\u0438 +20%, \u0440\u0435\u0441\u0443\u0440\u0441\u044A\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u0434\u0432\u043E\u0439\u043D\u043E. \u041F\u0440\u0438\u0432\u0438\u0434\u0435\u043D\u0438\u044F\u0442\u0430 \u0431\u0440\u043E\u0434\u044F\u0442 \u043F\u043E\u0441\u0440\u0435\u0434 \u0434\u0435\u043D"] },
+  lunar: { warn: 0, dur: 180, w: 0, name: ["Blood Moon", "\u041A\u044A\u0440\u0432\u0430\u0432\u0430 \u043B\u0443\u043D\u0430"], hold: ["+20% experience and double loot. Werewolves are hunting", "+20% \u043E\u043F\u0438\u0442 \u0438 \u0434\u0432\u043E\u0439\u043D\u0430 \u043F\u043B\u044F\u0447\u043A\u0430. \u0412\u044A\u0440\u043A\u043E\u043B\u0430\u0446\u0438\u0442\u0435 \u0441\u0430 \u043D\u0430 \u043B\u043E\u0432"] }
+};
+var GAP = { first: 900, min: 1800, max: 3e3 };
+var STORMS = {
+  thunder: { name: ["Thunderstorm", "\u0413\u0440\u044A\u043C\u043E\u0442\u0435\u0432\u0438\u0447\u043D\u0430 \u0431\u0443\u0440\u044F"], school: "storm", strike: 2.6, fall: "rain" },
+  blizzard: { name: ["Blizzard", "\u0421\u043D\u0435\u0436\u043D\u0430 \u0432\u0438\u0435\u043B\u0438\u0446\u0430"], school: "frost", slow: -0.25, ward: "coldWard", fall: "snow" },
+  ash: { name: ["Ash Storm", "\u041F\u0435\u043F\u0435\u043B\u043D\u0430 \u0431\u0443\u0440\u044F"], school: "fire", strike: 3.4, ward: "heatWard", fall: "ash" }
+};
+var STORM_OF = { spring: "thunder", summer: "thunder", autumn: "ash", winter: "blizzard" };
+var STORM = { hurt: [4e-3, 5e-4, 0.03], r: 7, hit: 0.14, ward: 0.35 };
+var FLOOD = { high: 7.2, home: 4.6 / 7.2, calm: [62, 125], rise: 90, fall: 60, hurt: 0.01 };
+function reach(x, z) {
+  const [a2, b] = FLOOD.calm, k = Math.min(1, Math.max(0, (Math.hypot(x, z) - a2) / (b - a2)));
+  return FLOOD.home + (1 - FLOOD.home) * k * k * (3 - 2 * k);
+}
+function seaAt(ev, t) {
+  if (ev?.kind !== "flood" || t < ev.from || t > ev.until) return 0;
+  const k = Math.min(1, (t - ev.from) / FLOOD.rise, (ev.until - t) / FLOOD.fall);
+  return FLOOD.high * k * k * (3 - 2 * k);
+}
+var YEAR = 12 * DAY_LEN;
+var ECLIPSES = [["solar", 4.5 * DAY_LEN], ["lunar", 11 * DAY_LEN]];
+function eclipseAt(t) {
+  return ECLIPSES.map(([kind3, mid]) => {
+    const half = EVENTS[kind3].dur / 2, n = Math.ceil((t - mid - half) / YEAR), from = n * YEAR + mid - half;
+    return { kind: kind3, from, until: from + half * 2 };
+  }).sort((a2, b) => a2.from - b.from)[0];
+}
+var SEASON_LIFE = {
+  spring: { herbs: 1.4, yield: { berry: 0.3 }, camps: { boar: 1 }, say: ["Herbs sprout and young boars roam.", "\u0411\u0438\u043B\u043A\u0438\u0442\u0435 \u043D\u0438\u043A\u043D\u0430\u0442, \u043C\u043B\u0430\u0434\u0438\u0442\u0435 \u0433\u043B\u0438\u0433\u0430\u043D\u0438 \u0431\u0440\u043E\u0434\u044F\u0442."] },
+  summer: { herbs: 1.6, yield: { berry: 0.6 }, camps: { boar: 1, wolf: 1, bear: 1 }, say: ["Herbs, berries and game are plentiful.", "\u0418\u043C\u0430 \u043C\u043D\u043E\u0433\u043E \u0431\u0438\u043B\u043A\u0438, \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u0438 \u0434\u0438\u0432\u0435\u0447."] },
+  autumn: { herbs: 1.2, yield: { wood: 0.4 }, camps: { bear: 1 }, say: ["The best time for wood and mushrooms. Bears are feeding.", "\u041D\u0430\u0439-\u0434\u043E\u0431\u0440\u043E\u0442\u043E \u0432\u0440\u0435\u043C\u0435 \u0437\u0430 \u0434\u044A\u0440\u0432\u0430 \u0438 \u0433\u044A\u0431\u0438. \u041C\u0435\u0447\u043A\u0438\u0442\u0435 \u0441\u0435 \u0445\u0440\u0430\u043D\u044F\u0442."] },
+  winter: { herbs: 0.4, yield: { stone: 0.3, copper: 0.35, iron: 0.35 }, camps: { wolf: 1, icewolf: 1, boar: -1, bear: -1 }, cold: 1, say: ["Ore splits easily, herbs are rare, bears sleep. Keep a flame with you at night.", "\u0420\u0443\u0434\u0430\u0442\u0430 \u0441\u0435 \u0446\u0435\u043F\u0438 \u043B\u0435\u0441\u043D\u043E, \u0431\u0438\u043B\u043A\u0438\u0442\u0435 \u0441\u0430 \u0440\u0435\u0434\u043A\u0438, \u043C\u0435\u0447\u043A\u0438\u0442\u0435 \u0441\u043F\u044F\u0442. \u041D\u043E\u0449\u0435\u043C \u043D\u043E\u0441\u0438 \u043E\u0433\u044A\u043D."] }
+};
+var COLD = { id: "cold", name: ["Freezing", "\u0418\u0437\u043C\u0440\u044A\u0437\u0432\u0430\u043D\u0435"], icon: "snowing", s: { speed: -0.12, noRegen: 1 } };
+var NIGHT = { types: [["wraith", "karak"], ["karak", "wraith", "werewolf"], ["wraith", "werewolf"]], every: 15, near: [26, 42], most: 3, first: 1, easy: 5, light: { torch: 12, lantern: 7, piece: 9 }, slow: { speed: -0.4, haste: -0.3 }, moonflower: 0.12 };
+var AIR = { max: 20, back: 8, deep: 4.5, press: 2, hurt: 0.08, pearl: 60 };
+var SUNK = { n: 6, depth: -5.2, apart: 80, open: 9, again: 900, name: ["Sunken Chest", "\u041F\u043E\u0442\u044A\u043D\u0430\u043B \u0441\u0430\u043D\u0434\u044A\u043A"] };
+var SIZE2 = { small: { dodge: 0.2, dealt: -0.3 }, big: { hp: 0.4, dealt: 0.25, speed: -0.2 } };
+
 // src/world.js
 var CELL = 3;
 var X0 = -1200;
@@ -10962,7 +11011,11 @@ var MapState = class {
   }
   /** Земята, а в дълбокото повърхността, на която плува тялото. */
   floatAt(x, z, y) {
-    return Math.max(this.groundAt(x, z, y), this.sea - 1.05);
+    return Math.max(this.groundAt(x, z, y), this.level(x, z) - 1.05);
+  }
+  /** Водата на това място: при наводнение в селото е по-ниска. */
+  level(x, z) {
+    return this.sea && this.sea * reach(x, z);
   }
   groundAt(x, z, y) {
     let g2 = terrainY(x, z);
@@ -11995,13 +12048,13 @@ function place(c, id) {
 }
 var kindOf = (p2) => p2.form ?? (p2.mod?.hex ? "fist" : null) ?? BASES[p2.c.eq?.[bowOut(p2.c, p2.close) ? "ranged" : "main"]?.b]?.kind ?? "fist";
 var skillOf = (c, kind3) => c.skill[kind3]?.l ?? 1;
-var reach = (p2, kind3) => {
+var reach2 = (p2, kind3) => {
   const n = CLASSES[p2.c.cls].melee;
   return !n || kind3 === "bow" || p2.form ? Infinity : talents(p2).reduce((a2, { t, r }) => a2 + (t.melee ?? 0) * r, n);
 };
 function knownOf(p2) {
   const kind3 = kindOf(p2);
-  return [...(WEAPON_ABILITIES[kind3] ?? []).filter((id, i) => i < reach(p2, kind3) && skillOf(p2.c, kind3) >= ABILITIES[id].skill), ...p2.c.known, ...p2.d?.setSpells ?? [], "hearthstone"];
+  return [...(WEAPON_ABILITIES[kind3] ?? []).filter((id, i) => i < reach2(p2, kind3) && skillOf(p2.c, kind3) >= ABILITIES[id].skill), ...p2.c.known, ...p2.d?.setSpells ?? [], "hearthstone"];
 }
 function barOf(p2, known) {
   const w = WEAPON_ABILITIES[kindOf(p2)] ?? [];
@@ -12377,6 +12430,7 @@ function tickMob(sim2, m3, dt) {
   }
   if (m3.cast) {
     m3.mv = 0;
+    if (m3.cast.s.leap && !m3.cast.air && !m3.pin) jump(sim2, m3, m3.cast);
     if (now >= m3.cast.until) land(sim2, m3, m3.cast);
     return;
   }
@@ -12445,15 +12499,23 @@ function begin(sim2, m3, s4, foe) {
     put(foe.x + Math.sin(a2) * r, foe.z + Math.cos(a2) * r);
   }
 }
+function jump(sim2, m3, c) {
+  const d = dist(m3, c.to), left2 = c.until - sim2.t;
+  if (left2 > Math.min(0.75, Math.max(0.35, d / 24), c.s.cast * 0.7)) return;
+  c.air = 1;
+  const q = Math.max(0, 1 - (1.5 + fat(m3)) / (d || 1)), [x, z] = sim2.map.collide(m3.x + (c.to.x - m3.x) * q, m3.z + (c.to.z - m3.z) * q, m3.y, 0.5);
+  glide(sim2, m3, x, z, Math.max(0.1, left2), c.s.leap, { ab: c.s.id, school: c.s.school });
+}
+function glide(sim2, m3, x, z, dur, high, more) {
+  if (Math.hypot(x - m3.x, z - m3.z) > 0.5) sim2.near(m3, { t: "fx", k: "charge", a: m3.id, x: m3.x, z: m3.z, tx: x, tz: z, dur, high, ...more }, 60);
+  m3.x = x;
+  m3.z = z;
+  m3.y = sim2.map.floatAt(x, z, terrainY(x, z) + 1);
+  m3.stuck = 0;
+}
 function land(sim2, m3, c) {
   const { s: s4, dmg } = c, foe = unit(sim2, c.foe);
   stopCast(sim2, m3, true);
-  if (s4.leap && !m3.pin) {
-    const q = Math.max(0, 1 - (1.5 + fat(m3)) / (dist(m3, c.to) || 1));
-    [m3.x, m3.z] = sim2.map.collide(m3.x + (c.to.x - m3.x) * q, m3.z + (c.to.z - m3.z) * q, m3.y, 0.5);
-    m3.y = sim2.map.groundAt(m3.x, m3.z, terrainY(m3.x, m3.z) + 1);
-    m3.stuck = 0;
-  }
   if (s4.bolt && foe && !foe.dead && walled(sim2, m3, foe)) sim2.near(foe, { t: "miss", id: foe.id, by: m3.id, k: "hidden" });
   else if (s4.bolt && foe && !foe.dead) {
     sim2.near(m3, { t: "fx", k: "bolt", a: m3.id, b: foe.id, school: s4.school });
@@ -12548,51 +12610,6 @@ function step(sim2, m3, tx, tz, speed, dt, ghost) {
   m3.mv = speed > 2 ? 2 : 1;
   m3.y = sim2.map.floatAt(x, z, m3.y);
 }
-
-// src/data/events.js
-var EVENTS = {
-  storm: { warn: 90, dur: 150, w: 3, say: ["Reach a glowing shelter, the village or a roof with a fire", "\u0421\u0442\u0438\u0433\u043D\u0438 \u0434\u043E \u0441\u0432\u0435\u0442\u0435\u0449 \u0437\u0430\u0441\u043B\u043E\u043D, \u0434\u043E \u0441\u0435\u043B\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E\u0434 \u043F\u043E\u043A\u0440\u0438\u0432 \u0441 \u043E\u0433\u044A\u043D"], hold: ["Stay in shelter until it passes", "\u0421\u0442\u043E\u0439 \u043D\u0430 \u0437\u0430\u0432\u0435\u0442, \u0434\u043E\u043A\u0430\u0442\u043E \u043E\u0442\u043C\u0438\u043D\u0435"] },
-  flood: { warn: 60, dur: 300, w: { spring: 3, summer: 1, autumn: 2, winter: 0 }, name: ["Flood", "\u041D\u0430\u0432\u043E\u0434\u043D\u0435\u043D\u0438\u0435"], say: ["The sea is rising. Climb, or touch a blue runestone to return to the village", "\u041C\u043E\u0440\u0435\u0442\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430. \u041A\u0430\u0447\u0438 \u0441\u0435 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A, \u0437\u0430 \u0434\u0430 \u0441\u0435 \u043F\u0440\u0438\u0431\u0435\u0440\u0435\u0448"], hold: ["Stay on high ground or touch a blue runestone", "\u0421\u0442\u043E\u0439 \u043D\u0430 \u0432\u0438\u0441\u043E\u043A\u043E \u0438\u043B\u0438 \u0434\u043E\u043A\u043E\u0441\u043D\u0438 \u0441\u0438\u043D \u0440\u0443\u043D\u0435\u043D \u043A\u0430\u043C\u044A\u043A"] },
-  invasion: { warn: 45, dur: 260, w: 2, name: ["The Dead March", "\u041F\u043E\u0445\u043E\u0434\u044A\u0442 \u043D\u0430 \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435"], say: ["The dead are marching on the village", "\u041C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0438\u0434\u0432\u0430\u0442 \u043A\u044A\u043C \u0441\u0435\u043B\u043E\u0442\u043E"], hold: ["Defend the village", "\u0417\u0430\u0449\u0438\u0442\u0438 \u0441\u0435\u043B\u043E\u0442\u043E"] },
-  star: { warn: 20, dur: 420, w: 2, name: ["Fallen Star", "\u041F\u0430\u0434\u043D\u0430\u043B\u0430 \u0437\u0432\u0435\u0437\u0434\u0430"], say: ["A star is falling. Look for the golden light", "\u041F\u0430\u0434\u0430 \u0437\u0432\u0435\u0437\u0434\u0430. \u0422\u044A\u0440\u0441\u0438 \u0437\u043B\u0430\u0442\u043D\u0430\u0442\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430"], hold: ["Defeat the guardians of the star", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043F\u0430\u0437\u0430\u0447\u0438\u0442\u0435 \u043D\u0430 \u0437\u0432\u0435\u0437\u0434\u0430\u0442\u0430"] },
-  colossus: { warn: 30, dur: 480, w: 1.5, name: ["The Wandering Colossus", "\u0411\u0440\u043E\u0434\u0435\u0449\u0438\u044F\u0442 \u0438\u0441\u043F\u043E\u043B\u0438\u043D"], say: ["The ground is shaking. Something huge is coming", "\u0417\u0435\u043C\u044F\u0442\u0430 \u0442\u0440\u0435\u043F\u0435\u0440\u0438. \u0418\u0434\u0432\u0430 \u043D\u0435\u0449\u043E \u043E\u0433\u0440\u043E\u043C\u043D\u043E"], hold: ["Bring down the colossus before it leaves", "\u041F\u043E\u0432\u0430\u043B\u0438 \u0438\u0441\u043F\u043E\u043B\u0438\u043D\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0441\u0438 \u0442\u0440\u044A\u0433\u043D\u0435"] },
-  hunt: { warn: 20, dur: 300, w: 1.5, name: ["The White Boar", "\u0411\u0435\u043B\u0438\u044F\u0442 \u0433\u043B\u0438\u0433\u0430\u043D"], say: ["The White Boar was seen nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u0432\u0438\u0434\u044F\u0445\u0430 \u0411\u0435\u043B\u0438\u044F \u0433\u043B\u0438\u0433\u0430\u043D"], hold: ["Hunt it down. It is fast and will not fight", "\u041D\u0430\u0441\u0442\u0438\u0433\u043D\u0438 \u0433\u043E. \u0411\u044A\u0440\u0437 \u0435 \u0438 \u043D\u0435 \u0441\u0435 \u0431\u0438\u0435"] },
-  solar: { warn: 0, dur: 180, w: 0, name: ["Solar Eclipse", "\u0421\u043B\u044A\u043D\u0447\u0435\u0432\u043E \u0437\u0430\u0442\u044A\u043C\u043D\u0435\u043D\u0438\u0435"], hold: ["Damage +20%, resource returns twice as fast. Wraiths walk by day", "\u0429\u0435\u0442\u0438 +20%, \u0440\u0435\u0441\u0443\u0440\u0441\u044A\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u0434\u0432\u043E\u0439\u043D\u043E. \u041F\u0440\u0438\u0432\u0438\u0434\u0435\u043D\u0438\u044F\u0442\u0430 \u0431\u0440\u043E\u0434\u044F\u0442 \u043F\u043E\u0441\u0440\u0435\u0434 \u0434\u0435\u043D"] },
-  lunar: { warn: 0, dur: 180, w: 0, name: ["Blood Moon", "\u041A\u044A\u0440\u0432\u0430\u0432\u0430 \u043B\u0443\u043D\u0430"], hold: ["+20% experience and double loot. Werewolves are hunting", "+20% \u043E\u043F\u0438\u0442 \u0438 \u0434\u0432\u043E\u0439\u043D\u0430 \u043F\u043B\u044F\u0447\u043A\u0430. \u0412\u044A\u0440\u043A\u043E\u043B\u0430\u0446\u0438\u0442\u0435 \u0441\u0430 \u043D\u0430 \u043B\u043E\u0432"] }
-};
-var GAP = { first: 900, min: 1800, max: 3e3 };
-var STORMS = {
-  thunder: { name: ["Thunderstorm", "\u0413\u0440\u044A\u043C\u043E\u0442\u0435\u0432\u0438\u0447\u043D\u0430 \u0431\u0443\u0440\u044F"], school: "storm", strike: 2.6, fall: "rain" },
-  blizzard: { name: ["Blizzard", "\u0421\u043D\u0435\u0436\u043D\u0430 \u0432\u0438\u0435\u043B\u0438\u0446\u0430"], school: "frost", slow: -0.25, ward: "coldWard", fall: "snow" },
-  ash: { name: ["Ash Storm", "\u041F\u0435\u043F\u0435\u043B\u043D\u0430 \u0431\u0443\u0440\u044F"], school: "fire", strike: 3.4, ward: "heatWard", fall: "ash" }
-};
-var STORM_OF = { spring: "thunder", summer: "thunder", autumn: "ash", winter: "blizzard" };
-var STORM = { hurt: [4e-3, 5e-4, 0.03], r: 7, hit: 0.14, ward: 0.35 };
-var FLOOD = { high: 4.6, rise: 90, fall: 60, hurt: 0.01 };
-function seaAt(ev, t) {
-  if (ev?.kind !== "flood" || t < ev.from || t > ev.until) return 0;
-  const k = Math.min(1, (t - ev.from) / FLOOD.rise, (ev.until - t) / FLOOD.fall);
-  return FLOOD.high * k * k * (3 - 2 * k);
-}
-var YEAR = 12 * DAY_LEN;
-var ECLIPSES = [["solar", 4.5 * DAY_LEN], ["lunar", 11 * DAY_LEN]];
-function eclipseAt(t) {
-  return ECLIPSES.map(([kind3, mid]) => {
-    const half = EVENTS[kind3].dur / 2, n = Math.ceil((t - mid - half) / YEAR), from = n * YEAR + mid - half;
-    return { kind: kind3, from, until: from + half * 2 };
-  }).sort((a2, b) => a2.from - b.from)[0];
-}
-var SEASON_LIFE = {
-  spring: { herbs: 1.4, yield: { berry: 0.3 }, camps: { boar: 1 }, say: ["Herbs sprout and young boars roam.", "\u0411\u0438\u043B\u043A\u0438\u0442\u0435 \u043D\u0438\u043A\u043D\u0430\u0442, \u043C\u043B\u0430\u0434\u0438\u0442\u0435 \u0433\u043B\u0438\u0433\u0430\u043D\u0438 \u0431\u0440\u043E\u0434\u044F\u0442."] },
-  summer: { herbs: 1.6, yield: { berry: 0.6 }, camps: { boar: 1, wolf: 1, bear: 1 }, say: ["Herbs, berries and game are plentiful.", "\u0418\u043C\u0430 \u043C\u043D\u043E\u0433\u043E \u0431\u0438\u043B\u043A\u0438, \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u0438 \u0434\u0438\u0432\u0435\u0447."] },
-  autumn: { herbs: 1.2, yield: { wood: 0.4 }, camps: { bear: 1 }, say: ["The best time for wood and mushrooms. Bears are feeding.", "\u041D\u0430\u0439-\u0434\u043E\u0431\u0440\u043E\u0442\u043E \u0432\u0440\u0435\u043C\u0435 \u0437\u0430 \u0434\u044A\u0440\u0432\u0430 \u0438 \u0433\u044A\u0431\u0438. \u041C\u0435\u0447\u043A\u0438\u0442\u0435 \u0441\u0435 \u0445\u0440\u0430\u043D\u044F\u0442."] },
-  winter: { herbs: 0.4, yield: { stone: 0.3, copper: 0.35, iron: 0.35 }, camps: { wolf: 1, icewolf: 1, boar: -1, bear: -1 }, cold: 1, say: ["Ore splits easily, herbs are rare, bears sleep. Keep a flame with you at night.", "\u0420\u0443\u0434\u0430\u0442\u0430 \u0441\u0435 \u0446\u0435\u043F\u0438 \u043B\u0435\u0441\u043D\u043E, \u0431\u0438\u043B\u043A\u0438\u0442\u0435 \u0441\u0430 \u0440\u0435\u0434\u043A\u0438, \u043C\u0435\u0447\u043A\u0438\u0442\u0435 \u0441\u043F\u044F\u0442. \u041D\u043E\u0449\u0435\u043C \u043D\u043E\u0441\u0438 \u043E\u0433\u044A\u043D."] }
-};
-var COLD = { id: "cold", name: ["Freezing", "\u0418\u0437\u043C\u0440\u044A\u0437\u0432\u0430\u043D\u0435"], icon: "snowing", s: { speed: -0.12, noRegen: 1 } };
-var NIGHT = { types: [["wraith", "karak"], ["karak", "wraith", "werewolf"], ["wraith", "werewolf"]], every: 15, near: [26, 42], most: 3, first: 1, easy: 5, light: { torch: 12, lantern: 7, piece: 9 }, slow: { speed: -0.4, haste: -0.3 }, moonflower: 0.12 };
-var AIR = { max: 20, back: 8, deep: 4.5, press: 2, hurt: 0.08, pearl: 60 };
-var SUNK = { n: 6, depth: -5.2, apart: 80, open: 9, again: 900, name: ["Sunken Chest", "\u041F\u043E\u0442\u044A\u043D\u0430\u043B \u0441\u0430\u043D\u0434\u044A\u043A"] };
-var SIZE2 = { small: { dodge: 0.2, dealt: -0.3 }, big: { hp: 0.4, dealt: 0.25, speed: -0.2 } };
 
 // src/sim/craft.js
 var STATION = { bench: ["workbench", "\u0440\u0430\u0431\u043E\u0442\u043D\u0430 \u043C\u0430\u0441\u0430"], fire: ["campfire", "\u043E\u0433\u043D\u0438\u0449\u0435"], forge: ["forge", "\u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], water: ["water", "\u0432\u043E\u0434\u0430"] };
@@ -13331,7 +13348,7 @@ function killMob(sim2, m3) {
     proc(sim2, p2, "kill");
     sim2.me(p2);
   }
-  if (m3.m.boss && !m3.m.legend && !m3.temp) sim2.sys(both2((i) => m3.m.name[i] + [" has fallen! It will return in 3 minutes.", " \u043F\u0430\u0434\u043D\u0430! \u0429\u0435 \u0441\u0435 \u0432\u044A\u0440\u043D\u0435 \u0441\u043B\u0435\u0434 3 \u043C\u0438\u043D\u0443\u0442\u0438."][i]));
+  if (m3.m.boss && !m3.m.legend && !m3.temp) sim2.sys(both2((i) => m3.m.name[i] + [` has fallen! It will return in ${RULES.back.boss / 60} minutes.`, ` \u043F\u0430\u0434\u043D\u0430! \u0429\u0435 \u0441\u0435 \u0432\u044A\u0440\u043D\u0435 \u0441\u043B\u0435\u0434 ${RULES.back.boss / 60} \u043C\u0438\u043D\u0443\u0442\u0438.`][i]));
 }
 function killPlayer(sim2, p2, m3, why) {
   stopCast(sim2, p2);
@@ -13390,13 +13407,13 @@ function use(sim2, p2, id, at3) {
   if (a2.needs && !p2.form) return sim2.note(p2, ["Only in beast form", "\u0421\u0430\u043C\u043E \u0432 \u043E\u0431\u043B\u0438\u043A \u043D\u0430 \u0437\u0432\u044F\u0440"]);
   let foe = target(sim2, p2);
   if (FOE_KINDS.includes(a2.kind) || a2.behind) {
-    const reach2 = a2.range ?? d.range;
-    foe ??= closest(foes(sim2, p2, reach2).filter((m3) => sim2.map.sees(p2, m3)), p2);
+    const reach3 = a2.range ?? d.range;
+    foe ??= closest(foes(sim2, p2, reach3).filter((m3) => sim2.map.sees(p2, m3)), p2);
     if (!foe) return sim2.note(p2, ["Pick a target with Tab", "\u0418\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433 \u0441 Tab"]);
     p2.target = foe.id;
     if (a2.kind !== "tame") p2.auto = true;
     const q = dist(p2, foe) - fat(foe);
-    if (q > reach2) return sim2.note(p2, ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"]);
+    if (q > reach3) return sim2.note(p2, ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"]);
     if (a2.min && q < a2.min) return sim2.note(p2, ["Target is too close", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E"]);
     if (!sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
   }
@@ -13723,8 +13740,7 @@ function fire(sim2, p2, { id, a: a2, at: at3, foe: want, again }) {
     order() {
       const m3 = pet(sim2, p2);
       say2("auto", { b: foe.id });
-      m3.x = foe.x + 1.6;
-      m3.z = foe.z;
+      glide(sim2, m3, foe.x + 1.6, foe.z, 0.35, 1.6, { b: foe.id });
       m3.foe = foe.id;
       if (hurt(sim2, m3, foe, pw * mult * (1 + d.petDmg), { heavy: 1 })) curse2(foe);
     },
@@ -14581,7 +14597,7 @@ var riding = (p2) => p2.buffs?.get("mount")?.mount;
 var dismount = (sim2, p2) => {
   if (riding(p2)) sim2.unbuff(p2, "mount");
 };
-var wet = (sim2, p2) => p2.y < sim2.map.sea - 0.8;
+var wet = (sim2, p2) => p2.y < sim2.map.level(p2.x, p2.z) - 0.8;
 var OFF = ["ab", "cast", "gather", "skin", "grave", "gadget"];
 var handsOn = (m3) => OFF.includes(m3.t) || m3.t === "tgt" && m3.auto;
 var onFoot = (sim2, p2, m3) => {
@@ -15096,7 +15112,7 @@ var RUN = {
     for (const p2 of people(sim2)) if (out(p2)) {
       ev.by.set(p2.c.name, (ev.by.get(p2.c.name) ?? 0) + 1);
       const y = terrainY(p2.x, p2.z);
-      if (y > -1 && y < sim2.map.sea - 1.05 && p2.y < sim2.map.sea - 0.8) world(sim2, p2, FLOOD.hurt, EVENTS.flood.name, "water");
+      if (y > -1 && y < sim2.map.level(p2.x, p2.z) - 1.05 && p2.y < sim2.map.level(p2.x, p2.z) - 0.8) world(sim2, p2, FLOOD.hurt, EVENTS.flood.name, "water");
     }
   },
   invasion(sim2, ev) {
@@ -15158,7 +15174,7 @@ var lit = (sim2, o) => {
   const L = NIGHT.light;
   let on = false;
   for (const p2 of sim2.players.values()) {
-    const l = p2.dead || p2.y < sim2.map.sea - 0.8 ? 0 : lightOf(p2.c);
+    const l = p2.dead || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 ? 0 : lightOf(p2.c);
     if (l && dist(p2, o) < (l === 1 ? L.torch : L.lantern)) on = true;
   }
   sim2.map.pieces.near(o.x, o.z, L.piece, (q) => {
@@ -15177,7 +15193,7 @@ function night(sim2) {
   }
   if (!on) return;
   for (const p2 of people(sim2)) {
-    if (!out(p2) || p2.y < sim2.map.sea - 0.8 || sim2.t < (p2.nightT ?? 0)) continue;
+    if (!out(p2) || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 || sim2.t < (p2.nightT ?? 0)) continue;
     p2.nightT = sim2.t + NIGHT.every * (moon ? 0.5 : 1) * (0.6 + sim2.rnd() * 0.8);
     const most = p2.c.lvl < NIGHT.easy ? NIGHT.first : NIGHT.most + (moon ? 2 : 0);
     if (mine2.filter((m4) => sim2.mobs.has(m4.id) && dist(m4, p2) < 70).length >= most) continue;
@@ -15234,7 +15250,7 @@ function sunkAt(map) {
   return deeps;
 }
 function dive(sim2, p2, dt) {
-  const max = p2.airMax = breathe(p2), depth = sim2.map.sea - 1.05 - p2.y;
+  const max = p2.airMax = breathe(p2), depth = sim2.map.level(p2.x, p2.z) - 1.05 - p2.y;
   p2.air ??= max;
   if (p2.dead || depth < 0.85) {
     p2.air = p2.dead ? max : Math.min(max, p2.air + AIR.back * dt);
@@ -15337,7 +15353,7 @@ var events = {
     const ev = sim2.ev;
     if (ev?.on) RUN[ev.kind]?.(sim2, ev);
     if (ev && ev.kind === "flood" && ev.on && sim2.map.sea > 0) {
-      for (const m3 of sim2.mobs.values()) if (!m3.dead && m3.y < sim2.map.sea - 1.05) m3.y = sim2.map.sea - 1.05;
+      for (const m3 of sim2.mobs.values()) if (!m3.dead && m3.y < sim2.map.level(m3.x, m3.z) - 1.05) m3.y = sim2.map.level(m3.x, m3.z) - 1.05;
     }
     if (ev && !ev.on && havens(sim2) || ev?.kind === "colossus" || ev?.kind === "hunt" || people(sim2).some((p2) => p2.c.mad?.until > sim2.t) || sim2.wasMad) tell3(sim2);
     sim2.wasMad = people(sim2).some((p2) => p2.c.mad?.until > sim2.t);
@@ -15522,7 +15538,7 @@ function hookSpot(sim2, p2, { range, up }) {
   for (let d = range; d >= 3; d -= 0.5) {
     const x = p2.x + Math.sin(p2.yaw) * d, z = p2.z + Math.cos(p2.yaw) * d, y = sim2.map.groundAt(x, z, p2.y + up);
     const [cx, cz] = sim2.map.collide(x, z, y, 0.4);
-    if (y > sim2.map.sea - 0.8 && y <= p2.y + up + 1 && terrainY(x, z) <= p2.y + up + 1 && Math.hypot(cx - x, cz - z) < 0.1) return { x, z };
+    if (y > sim2.map.level(x, z) - 0.8 && y <= p2.y + up + 1 && terrainY(x, z) <= p2.y + up + 1 && Math.hypot(cx - x, cz - z) < 0.1) return { x, z };
   }
   return null;
 }
@@ -17035,7 +17051,7 @@ function start3(sim2, p2, id) {
   if (p2.dead) return;
   if (p2.gest?.id === id && !g2.dur) return stop(p2);
   if (sim2.t < (p2.gestT ?? 0)) return;
-  if (p2.y < sim2.map.sea - 0.8) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
+  if (p2.y < sim2.map.level(p2.x, p2.z) - 0.8) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
   if (p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["Not in this form", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432 \u0442\u043E\u0437\u0438 \u043E\u0431\u043B\u0438\u043A"]);
   if (p2.held || p2.cast) return;
   if (!g2.walk) dismount(sim2, p2);
@@ -17057,7 +17073,7 @@ var gestures = {
     for (const p2 of sim2.players.values()) {
       const g2 = p2.gest;
       if (!g2) continue;
-      if (sim2.t > g2.until || p2.dead || p2.auto || p2.held || p2.form || p2.d.form || p2.d.hex || p2.y < sim2.map.sea - 0.8 || !GESTURES[g2.id].walk && Math.hypot(p2.x - g2.x, p2.z - g2.z) > 0.3) stop(p2);
+      if (sim2.t > g2.until || p2.dead || p2.auto || p2.held || p2.form || p2.d.form || p2.d.hex || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 || !GESTURES[g2.id].walk && Math.hypot(p2.x - g2.x, p2.z - g2.z) > 0.3) stop(p2);
     }
   }
 };
@@ -17210,7 +17226,7 @@ var Sim = class {
     if (!indoors(x, z)) p2.room = null;
     p2.x = x;
     p2.z = z;
-    const y = this.map.groundAt(x, z, dash ? p2.y + 1 : terrainY(x, z) + 1.6), top2 = this.map.sea - 1.05;
+    const y = this.map.groundAt(x, z, dash ? p2.y + 1 : terrainY(x, z) + 1.6), top2 = this.map.level(x, z) - 1.05;
     p2.y = y >= top2 ? y : dash ? Math.max(y, Math.min(p2.y, top2)) : top2;
     p2.moveT = this.t;
     p2.budget = 8;
@@ -17548,7 +17564,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "da98546ab2") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "c3e488b690") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
