@@ -4130,6 +4130,8 @@ var RULES = {
   rest: 0.015,
   fire: 0.05,
   // след толкова сек без битка животът се връща; дял на секунда, край огън
+  scorch: { r: 1.1, high: 1, every: 0.5, hurt: 0.03 },
+  // върху огън: колко широко и докъде нагоре пари, през колко сек и какъв дял от живота
   night: 1.15,
   // враговете нощем
   cap: { dodge: 0.6, parry: 0.5, block: 0.6, crit: 0.8 }
@@ -5304,7 +5306,14 @@ var LEGEND_RELICS = {
   winters: { name: ["Cloak of the Third Winter", "\u041D\u0430\u043C\u0435\u0442\u0430\u043B\u043E\u0442\u043E \u043D\u0430 \u0442\u0440\u0435\u0442\u0430\u0442\u0430 \u0437\u0438\u043C\u0430"], slot: "back", kind: "back", icon: "cape", s: { vit: 8, armor: 40, haste: 2 } },
   watch: { name: ["Seal of the First Watch", "\u041F\u0435\u0447\u0430\u0442\u044A\u0442 \u043D\u0430 \u041F\u044A\u0440\u0432\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u0436\u0430"], slot: "neck", kind: "neck", icon: "gem-pendant", s: { crit: 3, hit: 3, haste: 3 } }
 };
-var MARK = { slots: ["head", "shoulders", "chest", "hands", "legs", "feet"], flee: 13, cure: 120, name: ["The Hunter's Mark", "\u0411\u0435\u043B\u0435\u0433\u044A\u0442 \u043D\u0430 \u043B\u043E\u0432\u0435\u0446\u0430"], icon: "paw-print" };
+var MARK = {
+  slots: ["head", "shoulders", "chest", "hands", "legs", "feet"],
+  flee: 13,
+  cure: 120,
+  name: ["The Hunter's Mark", "\u0411\u0435\u043B\u0435\u0433\u044A\u0442 \u043D\u0430 \u043B\u043E\u0432\u0435\u0446\u0430"],
+  icon: "paw-print",
+  end: ["No armour can be worn there. To remove it: defeat the Night Hunter.", "\u0422\u0430\u043C \u043D\u0435 \u0441\u0435 \u043D\u043E\u0441\u0438 \u0431\u0440\u043E\u043D\u044F. \u041C\u0430\u0445\u0430 \u0441\u0435, \u043A\u0430\u0442\u043E \u043F\u043E\u0431\u0435\u0434\u0438\u0448 \u041D\u043E\u0449\u043D\u0438\u044F \u043B\u043E\u0432\u0435\u0446."]
+};
 var CITY = { above: 5 };
 var at = (dx, dz) => ({ x: BURROW.ox + dx, z: BURROW.oz + dz });
 var rabbit = (id, en, bg, role, pos, look, ...lines) => ({ id, name: [en, bg], role, ...pos, range: 4, look: { cls: "ranger", armor: 1, weapon: 0, rabbit: 1, ...look }, face: [BURROW.hall.x, BURROW.hall.z], lines });
@@ -12092,6 +12101,11 @@ var X1 = X0 + (NX - 1) * CELL;
 var Z1 = Z0 + (NZ - 1) * CELL;
 var SAFE = 34;
 var LEVEL_H = 3;
+var TREE2 = { id: "skyroot", x: 590, z: 280, r: 16.5, name: ["The Skyroot", "\u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F\u0442 \u043A\u043E\u0440\u0435\u043D"] };
+var ROOTS = Array.from({ length: 8 }, (_, i) => {
+  const a2 = i * 0.785 + Math.sin(i * 2.3) * 0.16, R2 = 31 + i * 5 % 9;
+  return { x: TREE2.x + Math.cos(a2) * R2, z: TREE2.z + Math.sin(a2) * R2, r: 1.7, h: 8 + i * 3 % 5, k: i & 1 ? 1 : -1 };
+});
 var hash = (x, z) => {
   let h2 = Math.imul(x, 374761393) + Math.imul(z, 668265263) + 1274126177 | 0;
   h2 = Math.imul(h2 ^ h2 >>> 13, 1274126177);
@@ -12555,6 +12569,7 @@ var MapState = class {
     if (townAt(p2.x, p2.z, 8)) return ["Too close to a town", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u043D\u0430\u0441\u0435\u043B\u0435\u043D\u043E \u043C\u044F\u0441\u0442\u043E"];
     if (indoors(p2.x, p2.z) || p2.x < X0 + 20 || p2.x > X1 - 20 || p2.z < Z0 + 20 || p2.z > Z1 - 20 || p2.type !== "bridge" && terrainY(p2.x, p2.z) < 0.2) return ["You cannot build here", "\u0422\u0443\u043A \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u0441\u0442\u0440\u043E\u0438"];
     if (BOSSES.some((b) => Math.hypot(b.x - p2.x, b.z - p2.z) < 30)) return ["Too close to a boss lair", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0431\u044A\u0440\u043B\u043E\u0433\u0430 \u043D\u0430 \u0431\u043E\u0441"];
+    if (Math.hypot(TREE2.x - p2.x, TREE2.z - p2.z) < 48) return ["Too close to the Skyroot", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D"];
     if (INSIDE.some((q) => Math.hypot(q.x - p2.x, q.z - p2.z) < 14)) return ["Too close to an entrance", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0432\u0445\u043E\u0434"];
     if (K && p2.type !== "bridge" && roadDist(p2.x, p2.z, 9) < BUILD.road) return ["Leave the road clear", "\u041E\u0441\u0442\u0430\u0432\u0438 \u043F\u044A\u0442\u044F \u0441\u0432\u043E\u0431\u043E\u0434\u0435\u043D"];
     if (who2) {
@@ -12664,6 +12679,7 @@ var MapState = class {
       if (t0 < t1 && ay + (by - ay) * (t0 + t1) / 2 < top2) return false;
     }
     for (const { mound: m3 } of INSIDE) if (ball(m3.x, m3.z, m3.r, terrainY(m3.x, m3.z) + m3.r)) return false;
+    if (ball(TREE2.x, TREE2.z, TREE2.r, 999)) return false;
     for (const o of this.rocks) if (ball(o.x, o.z, o.r, terrainY(o.x, o.z) + o.r * 1.5)) return false;
     let hid = false;
     this.pieces.near((a2.x + b.x) / 2, (a2.z + b.z) / 2, len2 / 2 + 2, (p2) => {
@@ -12721,6 +12737,10 @@ var MapState = class {
           out2[1] = v.z - a2 * s4 + d * c;
         }
       }
+    }
+    if (Math.abs(x - TREE2.x) < 50 && Math.abs(z - TREE2.z) < 50) {
+      circle2(TREE2.x, TREE2.z, TREE2.r);
+      for (const o of ROOTS) circle2(o.x, o.z, o.r);
     }
     for (const a2 of ALTARS) circle2(a2.x, a2.z, 0.9);
     for (const q2 of INSIDE) circle2(q2.mound.x, q2.mound.z, q2.mound.r);
@@ -14831,10 +14851,10 @@ var mounts = {
       p2.cast = { id: "whistle", a: {}, x: p2.x, z: p2.z, until, next: until, every: CALL, run: () => mountUp(sim2, p2, id) };
       sim2.near(p2, { t: "castbar", id: p2.id, ability: [`Calling ${k.name[0]}`, `\u0412\u0438\u043A\u0430\u0448: ${k.name[1]}`], mount: id, dur: CALL }, 60);
     },
-    rear(sim2, p2) {
+    rear(sim2, p2, m3) {
       if (p2.dead || !riding(p2) || sim2.t < (p2.rearT ?? 0)) return;
       p2.rearT = sim2.t + 1.8;
-      sim2.near(p2, { t: "rear", a: p2.id }, 60);
+      sim2.near(p2, { t: "rear", a: p2.id, ...m3.dig && { dig: 1 } }, 60);
     },
     buymount(sim2, p2, { id }) {
       if (!has(MOUNTS, id) || p2.c.mounts.includes(id)) return;
@@ -16043,7 +16063,7 @@ function tickPlayer(sim2, p2, dt) {
   }
   p2.res = clamp2(p2.res + (k.regen > 0 ? k.regen * (1 + d.resRegen + d.flow) * (k.mana && !fight ? MANA.rest : 1) * (k.sap ? sap(sim2, p2, k.sap) : 1) : fight ? 0 : k.regen) * dt, 0, d.maxRes);
   p2.sta = clamp2(was + (p2.an === 2 ? -S2.sprint : p2.restT > now ? 0 : S2.regen) * dt, 0, S2.max);
-  if (!fight && !d.noRegen) p2.hp = Math.min(d.maxHp, p2.hp + d.maxHp * (sim2.station(p2, "fire") ? RULES.fire : RULES.rest) * Math.min(1, ...Object.keys(p2.c.poison ?? {}).map((k2) => POISONS[k2].rest)) * dt);
+  if (!fight && !d.noRegen && !(p2.scorchT > now)) p2.hp = Math.min(d.maxHp, p2.hp + d.maxHp * (sim2.station(p2, "fire") ? RULES.fire : RULES.rest) * Math.min(1, ...Object.keys(p2.c.poison ?? {}).map((k2) => POISONS[k2].rest)) * dt);
   const m3 = target(sim2, p2) ?? sim2.mobs.get(p2.target);
   draw(sim2, p2, m3);
   if (!m3 || m3.dead) {
@@ -16262,6 +16282,20 @@ function station(sim2, p2, type) {
   });
   return ok;
 }
+function inFire(sim2, p2) {
+  const S2 = RULES.scorch, on = (o, k = 1) => Math.hypot(p2.x - o.x, p2.z - o.z) < S2.r * k;
+  let y = null;
+  if (TOWNS.some((t) => on(t, 1.3)) || sim2.ev?.kind === "storm" && sim2.ev.spots.some((o) => on(o)) || on(indoors(p2.x, p2.z)?.fire ?? { x: 1e9, z: 0 })) y = terrainY(p2.x, p2.z);
+  sim2.map.pieces.near(p2.x, p2.z, 2, (q) => {
+    if (q.type === "fire" && on(q)) y = q.y;
+  });
+  return y !== null && p2.y < y + S2.high;
+}
+function scorch(sim2, p2) {
+  if (p2.dead || p2.god || sim2.t < (p2.scorchT ?? 0) || !inFire(sim2, p2)) return;
+  p2.scorchT = sim2.t + RULES.scorch.every;
+  sim2.hurt(null, p2, p2.d.maxHp * RULES.scorch.hurt * (p2.d.heatWard ? 0.4 : 1), { dot: 1, school: "fire", why: ["the campfire", "\u043E\u0433\u043D\u0438\u0449\u0435\u0442\u043E"] });
+}
 var basics = {
   name: "basics",
   load(sim2) {
@@ -16271,6 +16305,7 @@ var basics = {
   join: fed,
   respawn: fed,
   tick(sim2) {
+    for (const p2 of sim2.players.values()) scorch(sim2, p2);
     for (let i = sim2.regrow.length; i--; ) if (sim2.regrow[i].at < sim2.t) {
       const [{ i: n }] = sim2.regrow.splice(i, 1);
       sim2.map.gone.delete(n);
@@ -17922,7 +17957,7 @@ function stalk(sim2, p2, real = !!p2.c.hunter && sim2.rnd() < LEGEND.hunter.real
   }
 }
 var markBuff = (sim2, p2) => {
-  if (p2.c.mark) sim2.buff(p2, { id: "mark", name: both2((i) => `${MARK.name[i]}: ${SLOT_NAMES[p2.c.mark][i]}`), icon: MARK.icon, until: null, bad: true, s: {} });
+  if (p2.c.mark) sim2.buff(p2, { id: "mark", name: both2((i) => `${MARK.name[i]}: ${SLOT_NAMES[p2.c.mark][i]}`), icon: MARK.icon, until: null, bad: true, s: {}, say: MARK.end });
 };
 function brand(sim2, p2) {
   const { c } = p2;
@@ -19858,7 +19893,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "e32d9d1880") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "8822f8f201") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
