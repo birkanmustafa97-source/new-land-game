@@ -4138,6 +4138,15 @@ var RULES = {
 // src/data/body.js
 var SKINS = ["#f0c9a8", "#d9a17c", "#c08660", "#a06a48", "#7c4e35", "#573524"];
 var HAIR_COLORS = ["#1d1a22", "#3a2a22", "#5a4030", "#8a4a24", "#c0622c", "#c99a52", "#e6d2a0", "#c9c9c4"];
+var RACES = {
+  human: { name: ["Human", "\u0427\u043E\u0432\u0435\u043A"], many: ["Humans", "\u0425\u043E\u0440\u0430"], classes: ["warrior", "ranger", "mage", "rogue", "shaman", "druid"], xp: 0.02, say: ["+2% experience", "+2% \u043E\u043F\u0438\u0442"] },
+  dwarf: { name: ["Dwarf", "\u0414\u0436\u0443\u0434\u0436\u0435"], many: ["Dwarves", "\u0414\u0436\u0443\u0434\u0436\u0435\u0442\u0430"], classes: ["warrior", "ranger", "mage", "shaman"], phys: 0.03, say: ["3% less physical damage taken", "3% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438 \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043A\u0438 \u0449\u0435\u0442\u0438"], head: "dwarfHead", scale: 0.77, wide: 1.24, skins: ["#f0c4a0", "#e0ab86", "#c98a64", "#a86c4a", "#85563a", "#5f3b28"] },
+  elf: { name: ["Elf", "\u0415\u043B\u0444"], many: ["Elves", "\u0415\u043B\u0444\u0438"], classes: ["ranger", "mage", "rogue", "druid"], crit: 0.02, say: ["+2% critical chance", "+2% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], head: "elfHead", scale: 1.05, wide: 0.92, skins: ["#f6e4d2", "#f2dcc6", "#cfae92", "#b08a9c", "#8f86b4", "#6a5a50"] },
+  orc: { name: ["Orc", "\u041E\u0440\u043A"], many: ["Orcs", "\u041E\u0440\u043A\u0438"], classes: ["warrior", "ranger", "shaman"], low: 0.03, say: ["+3% damage while below half health", "+3% \u0449\u0435\u0442\u0438, \u043A\u043E\u0433\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430"], head: "orcHead", scale: 1.08, wide: 1.16, skins: ["#8fa85e", "#6f8a48", "#55703a", "#7a7a50", "#8a6a4a", "#66707a"] },
+  risen: { name: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B"], many: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B\u0438"], classes: ["warrior", "mage", "rogue", "shaman"], poison: 0.15, say: ["Poison and bleeding last 15% less", "\u041E\u0442\u0440\u043E\u0432\u0430 \u0438 \u043A\u044A\u0440\u0432\u0435\u043D\u0435 \u0442\u0440\u0430\u044F\u0442 \u0441 15% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E"], head: "risenHead", scale: 1, wide: 0.92, skins: ["#b4c0b4", "#93a79c", "#7c93a0", "#a39a7c", "#8a7c94", "#5f6e6a"], glow: "#6fe8ff" },
+  wolfkin: { name: ["Wolfkin", "\u0412\u044A\u043B\u043A"], many: ["Wolfkin", "\u0412\u044A\u043B\u0447\u0438 \u043D\u0430\u0440\u043E\u0434"], classes: ["ranger", "rogue", "shaman", "druid"], run: 0.04, say: ["+4% speed out of combat", "+4% \u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u0438\u0437\u0432\u044A\u043D \u0431\u0438\u0442\u043A\u0430"], head: "wolfkinHead", scale: 1.06, wide: 1.06, skins: ["#8a8078", "#6f665e", "#3a3634", "#8a5a34", "#c0a67c", "#d8d6d0"], glow: "#ffc84a", fur: 1 }
+};
+var raceOf = (c) => RACES[c.body?.race] ?? RACES.human;
 var HAIRS = {
   short: { name: ["Short", "\u041A\u044A\u0441\u0430"], model: "hairShort" },
   curly: { name: ["Curly", "\u041A\u044A\u0434\u0440\u0430\u0432\u0430"], model: "hairCurly" },
@@ -4168,7 +4177,7 @@ var PRESET = {
 };
 function cleanBody(b, cls) {
   const d = PRESET[cls], own = (o, k) => typeof k === "string" && Object.hasOwn(o, k), at4 = (list3, i) => Number.isInteger(i) && i >= 0 && i < list3.length;
-  return { f: b?.f ? 1 : 0, skin: at4(SKINS, b?.skin) ? b.skin : d.skin, hair: own(HAIRS, b?.hair) ? b.hair : d.hair, color: at4(HAIR_COLORS, b?.color) ? b.color : d.color, beard: own(BEARDS, b?.beard) ? b.beard : d.beard };
+  return { f: b?.f ? 1 : 0, skin: at4(SKINS, b?.skin) ? b.skin : d.skin, hair: own(HAIRS, b?.hair) ? b.hair : d.hair, color: at4(HAIR_COLORS, b?.color) ? b.color : d.color, beard: own(BEARDS, b?.beard) ? b.beard : d.beard, ...b?.race !== "human" && own(RACES, b?.race) && RACES[b.race].classes.includes(cls) && { race: b.race } };
 }
 
 // src/data/items.js
@@ -7078,24 +7087,24 @@ var EFFECTS = {
   burn: { name: ["Burning", "\u0413\u043E\u0440\u0438"], icon: "flame", bad: 1, flag: 16, dot: "fire", un: "wet" },
   poison: { name: ["Poisoned", "\u041E\u0442\u0440\u043E\u0432\u0435\u043D"], icon: "poison", bad: 1, flag: 64, dot: "nature", stack: 5 },
   bleed: { name: ["Bleeding", "\u041A\u044A\u0440\u0432\u0438"], icon: "bleeding-wound", bad: 1, flag: 128, dot: "phys" },
-  curse: { name: ["Cursed", "\u041F\u0440\u043E\u043A\u044A\u043B\u043D\u0430\u0442"], icon: "cursed-star", bad: 1, flag: 2048, dot: "shadow", s: { dealt: -0.1 } },
+  curse: { name: ["Cursed", "\u041F\u0440\u043E\u043A\u044A\u043B\u043D\u0430\u0442"], icon: "cursed-star", bad: 1, look: 35, flag: 2048, dot: "shadow", s: { dealt: -0.1 } },
   wet: { name: ["Soaked", "\u041C\u043E\u043A\u044A\u0440"], icon: "droplets", bad: 1, flag: 256, un: "burn" },
-  sunder: { name: ["Sundered", "\u041F\u0440\u043E\u0431\u0438\u0442\u0430 \u0431\u0440\u043E\u043D\u044F"], icon: "broken-shield", bad: 1, stack: 3, s: { taken: 0.06 } },
-  mark: { name: ["Marked", "\u0411\u0435\u043B\u044F\u0437\u0430\u043D"], icon: "targeting", bad: 1, flag: 2048, s: { taken: 0.15 } },
+  sunder: { name: ["Sundered", "\u041F\u0440\u043E\u0431\u0438\u0442\u0430 \u0431\u0440\u043E\u043D\u044F"], icon: "broken-shield", bad: 1, look: 37, stack: 3, s: { taken: 0.06 } },
+  mark: { name: ["Marked", "\u0411\u0435\u043B\u044F\u0437\u0430\u043D"], icon: "targeting", bad: 1, look: 33, flag: 2048, s: { taken: 0.15 } },
   blind: { name: ["Blinded", "\u0417\u0430\u0441\u043B\u0435\u043F\u0435\u043D"], icon: "sight-disabled", bad: 1, s: { hit: -0.5 } },
   spores: { name: ["Lost in Spores", "\u0412 \u043E\u0431\u043B\u0430\u043A \u043E\u0442 \u0441\u043F\u043E\u0440\u0438"], icon: "sight-disabled", bad: 1, lost: 1, s: { hit: -0.5 } },
   // lost: врагът не вижда никого, който не е до него
-  weak: { name: ["Weakened", "\u041E\u0442\u0441\u043B\u0430\u0431\u0435\u043D"], icon: "broken-arrow", bad: 1, s: { dealt: -0.2 } },
+  weak: { name: ["Weakened", "\u041E\u0442\u0441\u043B\u0430\u0431\u0435\u043D"], icon: "broken-arrow", bad: 1, look: 38, s: { dealt: -0.2 } },
   rot: { name: ["Rot", "\u0413\u043D\u0438\u043B\u043E\u0447"], icon: "dart", bad: 1, flag: 64, dot: "nature" },
   // трите отрови на Горчивника: rot, numb, poison
   numb: { name: ["Numb", "\u0412\u0446\u0435\u043F\u0435\u043D\u0435\u043D"], icon: "poison-cloud", bad: 1, flag: 8, s: { dealt: -0.12, speed: -0.25 } },
-  charged: { name: ["Charged", "\u0417\u0430\u0440\u0435\u0434\u0435\u043D"], icon: "electric", bad: 1, stack: 3, s: {} },
+  charged: { name: ["Charged", "\u0417\u0430\u0440\u0435\u0434\u0435\u043D"], icon: "electric", bad: 1, look: 36, stack: 3, s: {} },
   // Гръмогон: zap го изразходва
   shield: { flag: 1 },
   haste: { flag: 2 },
   fury: { flag: 4096 },
   regen: { hot: 1 },
-  ward: { flag: 1, ward: 1 },
+  ward: { flag: 1, ward: 1, look: 7 },
   stealth: { flag: 512, hide: 1 },
   immune: { flag: 1, immune: 1 },
   edge: {},
@@ -8861,7 +8870,45 @@ var WEAPON_ABILITIES = {
 };
 var SPELL_AT = [1, 4, 8, 13, 19, 26, 34];
 var SPELL_PRICE = [0, 60, 250, 900, 2500, 7e3, 18e3];
-var LOOKS = { rune_ward: ["ward", 1], ice_barrier: ["ward", 2], water_bubble: ["ward", 3], bark_skin: ["ward", 4], memory_keeper: ["ward", 5], living_hedge: ["ward", 6], bristle: ["shield", 8], heartwood: ["shield", 9], healing_sap: ["regen", 10] };
+var LOOKS = {
+  rune_ward: ["ward", 1],
+  ice_barrier: ["ward", 2],
+  water_bubble: ["ward", 3],
+  bark_skin: ["ward", 4],
+  memory_keeper: ["ward", 5],
+  living_hedge: ["ward", 6],
+  bristle: ["shield", 8],
+  heartwood: ["shield", 9],
+  healing_sap: ["regen", 10],
+  battle_cry: ["fury", 11],
+  berserker_rage: ["fury", 12],
+  last_stand: ["shield", 13],
+  stone_skin: ["shield", 14],
+  last_formation: ["shield", 15],
+  muster: ["ward", 15],
+  blood_price: ["fury", 16],
+  oath: ["shield", 17],
+  wolf_run: ["haste", 18],
+  tailwind: ["haste", 18],
+  eagle_eye: ["fury", 19],
+  take_aim: ["fury", 20],
+  in_cover: ["shield", 21],
+  pack_howl: ["fury", 22],
+  rune_surge: ["surge", 23],
+  renewal: ["regen", 24],
+  stolen_moment: ["haste", 25],
+  envenom: ["coat", 26],
+  bitter_sip: ["coat", 26],
+  edge_dance: ["fury", 27],
+  night_double: ["echo", 28],
+  bloodlust: ["fury", 29],
+  blood_howl: ["fury", 29],
+  midnight_bloom: ["midnight", 30],
+  mossbed: ["regen", 31],
+  green_breath: ["regen", 32],
+  death_mark: ["mark", 34]
+};
+var lookFor = (a2, eff) => LOOKS[a2?.id]?.[0] === eff ? LOOKS[a2.id][1] : eff === "slow" && a2?.school === "frost" ? 39 : EFFECTS[eff]?.look;
 var rankOf = (a2, lvl) => 1 + Math.max(0, Math.floor((lvl - (a2.lvl ?? 1)) / RULES.rank.every));
 var rankUp = (a2, lvl) => 1 + (rankOf(a2, lvl) - 1) * RULES.rank.up;
 var spellsOf = (cls, sub) => CLASSES[cls].spells.map((id, i) => SUBCLASSES[sub]?.swap[SPELL_AT[i]] ?? id);
@@ -13776,7 +13823,8 @@ function finish2(p2, d) {
   d.lift = clamp(1 + TOTEM.int * (d.int - own.int), 1, TOTEM.max);
   d.armor *= 1 + d.armorPct;
   d.haste = Math.max(-0.5, d.haste);
-  d.crit = Math.min(cap2.crit, d.crit + s4.crit);
+  d.crit = Math.min(cap2.crit, d.crit + s4.crit + (raceOf(p2.c).crit ?? 0));
+  if (p2.calm) d.speed += raceOf(p2.c).run ?? 0;
   d.dodge = clamp(d.dodge + s4.dodge, 0, cap2.dodge);
   d.parry = clamp(d.parry, 0, cap2.parry);
   d.block = clamp(d.block, 0, cap2.block);
@@ -13881,7 +13929,7 @@ function subclass(sim2, p2, id = null) {
 }
 function xp(sim2, p2, n) {
   const { c } = p2;
-  if (c.lvl >= MAX_LEVEL || (n = Math.round(n)) <= 0) return;
+  if (c.lvl >= MAX_LEVEL || (n = Math.round(n * (1 + (raceOf(c).xp ?? 0)))) <= 0) return;
   c.xp += n;
   p2.send({ t: "gain", text: [`+${n} XP`, `+${n} \u043E\u043F\u0438\u0442`] });
   while (c.lvl < MAX_LEVEL && c.xp >= xpNeed(c.lvl)) {
@@ -13980,6 +14028,16 @@ var hero = {
     "talents \u0442\u0430\u043B\u0430\u043D\u0442\u0438"(sim2, p2, arg) {
       p2.c.tp = clamp(arg === void 0 ? 60 : arg | 0, 0, 200);
       sim2.say(p2, [`Talent points: ${p2.c.tp}`, `\u0422\u043E\u0447\u043A\u0438 \u0437\u0430 \u0442\u0430\u043B\u0430\u043D\u0442\u0438: ${p2.c.tp}`]);
+    },
+    "race \u0440\u0430\u0441\u0430"(sim2, p2, arg) {
+      const id = Object.keys(RACES).find((k) => arg && [k, ...RACES[k].name, ...RACES[k].many].some((x) => x.toLowerCase().startsWith(String(arg).toLowerCase()))), ok = id && RACES[id].classes.includes(p2.c.cls);
+      if (ok) {
+        p2.c.body = cleanBody({ ...p2.c.body, race: id }, p2.c.cls);
+        sim2.stats(p2);
+        p2.v++;
+        p2.stale = 1;
+      }
+      sim2.say(p2, both2((i) => ["Races for your class: ", "\u0420\u0430\u0441\u0438 \u0437\u0430 \u0442\u0432\u043E\u044F \u043A\u043B\u0430\u0441: "][i] + Object.values(RACES).filter((r) => r.classes.includes(p2.c.cls)).map((r) => r.name[i]).join(", ")));
     },
     "subclass \u043F\u043E\u0434\u043A\u043B\u0430\u0441"(sim2, p2, arg) {
       const id = byName(p2.c.cls, arg);
@@ -15005,9 +15063,9 @@ var unshape = (sim2, p2) => {
     refresh(sim2, p2);
   }
 };
-var shown = ({ eff, by, hit, hot, next, left: left2, ...b }) => b;
+var shown = ({ eff, by, hit, hot, next, left: left2, look, ...b }) => b;
 function refresh(sim2, u) {
-  const mod = {}, is = { flag: 0, held: false, pin: false, mute: false, immune: false, defy: false, hidden: false, lost: false };
+  const mod = {}, is = { flag: 0, held: false, pin: false, mute: false, immune: false, defy: false, hidden: false, lost: false }, looks = /* @__PURE__ */ new Set();
   for (const b of u.buffs.values()) {
     const e = EFFECTS[b.eff];
     if (e) {
@@ -15021,10 +15079,10 @@ function refresh(sim2, u) {
       is.lost ||= !!e.lost;
     }
     if (b.eff === "regen") is.flag |= 8192;
-    const own = LOOKS[b.id.split("_" + b.eff)[0]], look = own && own[0] === b.eff ? own[1] : b.eff === "ward" ? 7 : 0;
-    if (look) is.flag |= 1 << 13 + look;
-    for (const [k, v] of Object.entries(b.s ?? {})) mod[k] = typeof v === "number" ? (mod[k] ?? 0) + v : v;
+    if (b.look) looks.add(b.look);
+    for (const [k, v] of Object.entries(b.s ?? {})) mod[k] = typeof v !== "number" ? v : k === "thorns" ? Math.max(mod[k] ?? 0, v) : (mod[k] ?? 0) + v;
   }
+  for (const k of looks) is.flag += 2 ** (13 + k);
   is.hidden ||= !!mod.invisible || !!mod.form || !!mod.cart;
   Object.assign(u, is, { mod });
   if (u.held) stopCast(sim2, u);
@@ -15045,15 +15103,16 @@ function affect(sim2, from, to, key, [dur, v, chance], a2, pw = 0) {
       if (!dur) return;
     }
     if (dur && to.d?.[WARDS[a2?.school]]) dur *= 1 - WARD.dur;
+    if (to.c && dur && ["poison", "rot", "bleed"].includes(key)) dur *= 1 - (raceOf(to.c).poison ?? 0);
     const x = e.un && find2(to, e.un);
     if (x) return sim2.unbuff(to, x.id);
   }
-  const id = e.name ? key + (e.dot && to.m ? "_" + from?.id : "") : `${a2.id}_${key}${e.hot || e.ward ? "_" + from?.id : ""}`, old = to.buffs.get(id);
+  const id = key === "thorns" ? `${a2.id}_thorns` : e.name ? key + (e.dot && to.m ? "_" + from?.id : "") : `${a2.id}_${key}${e.hot || e.ward ? "_" + from?.id : ""}`, old = to.buffs.get(id);
   if (old?.until === null && dur !== null) return;
   const n = e.stack ? Math.min(e.stack, (old?.n ?? 0) + 1) : 1;
   if (e.hot || e.ward) v *= might(from, to, a2);
   const s4 = v && typeof v === "object" ? v : e.hot ? { regen: v / dur } : e.s ?? (e.dot || e.ward || v === void 0 ? {} : { [key]: v });
-  const b = { id, eff: key, name: e.name ?? a2.name, icon: e.icon ?? a2.icon, until: dur === null ? null : now + dur, bad: !!e.bad, s: n > 1 ? scale(s4, n) : s4, n, by: from?.id };
+  const b = { id, eff: key, name: e.name ?? a2.name, icon: e.icon ?? a2.icon, until: dur === null ? null : now + dur, bad: !!e.bad, s: n > 1 ? scale(s4, n) : s4, n, by: from?.id, look: lookFor(a2, key) };
   if (e.dot || e.hot) {
     b.next = old?.next ?? now + 1;
     b[e.dot ? "hit" : "hot"] = (e.dot ? pw : 1) * v / dur;
@@ -15180,6 +15239,8 @@ function hurt(sim2, from, to, n, o = {}) {
     const a2 = to.d.armor * (school === "phys" ? 1 : A2.magic);
     x *= 1 - a2 / (a2 + A2.base + A2.lvl * lvlOf(from ?? to));
   }
+  if (to.c && school === "phys") x *= 1 - (raceOf(to.c).phys ?? 0);
+  if (me && from.hp < me.maxHp / 2) x *= 1 + (raceOf(from.c).low ?? 0);
   if (to.d?.[WARDS[school]]) x *= 1 - WARD.hurt;
   if (me) x *= 1 + (SUBCLASSES[from.c.sub]?.low ?? 0) * (1 - clamp2(from.hp / me.maxHp, 0, 1));
   if (me && (from.d.midnight || isNight(now))) x *= 1 + (SUBCLASSES[from.c.sub]?.moon ?? 0);
@@ -15960,6 +16021,11 @@ function tickPlayer(sim2, p2, dt) {
   tickBuffs(sim2, p2);
   if (p2.dead) return;
   const { d } = p2, k = CLASSES[p2.c.cls], now = sim2.t, fight = now - p2.combat < RULES.fight, S2 = RULES.sta, was = p2.sta;
+  if (raceOf(p2.c).run && p2.calm !== !fight) {
+    p2.calm = !fight;
+    sim2.stats(p2);
+    p2.stale = 1;
+  }
   const { still, crew: C } = SUBCLASSES[p2.c.sub] ?? {};
   if (still) steady(sim2, p2, still);
   if (C && !(p2.crewT > now)) crew(sim2, p2, C);
@@ -19585,7 +19651,7 @@ var Sim = class {
     for (const q of this.players.values()) if (dist(q, p2) < (indoors(q.x, q.z) || indoors(p2.x, p2.z) ? VIEW : FAR)) {
       see(q, () => ({ id: q.id, name: q.c.name, cls: q.c.cls, lvl: q.c.lvl, ...lookOf(q.c, q.close), light: lightOf(q.c), ...q.c.title && { role: titleOf(q.c) }, ...q.form && { form: q.form }, ...Object.fromEntries(SHOW.filter((k) => q.d[k]).map((k) => [k, q.d[k]])) }));
       live2.add(q.id);
-      e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag | (q.c.held ? 1024 : 0) | (q.party ? 2048 : 0), ...q.gest ? [q.gest.code] : []]);
+      e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag + (((q.c.held ? 1024 : 0) | (q.party ? 2048 : 0)) & ~q.flag), ...q.gest ? [q.gest.code] : []]);
     }
     for (const m3 of this.mobs.values()) if (dist(m3, p2) < VIEW && !(m3.dead && now > m3.gone)) {
       see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
@@ -19791,7 +19857,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "2e34515a63") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "300543994a") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
