@@ -18,9 +18,9 @@ var __commonJS = (cb, mod) => function __require2() {
     throw mod = 0, e;
   }
 };
-var __export = (target2, all2) => {
-  for (var name in all2)
-    __defProp(target2, name, { get: all2[name], enumerable: true });
+var __export = (target2, all3) => {
+  for (var name in all3)
+    __defProp(target2, name, { get: all3[name], enumerable: true });
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -4684,7 +4684,7 @@ var HINT = {
 };
 var T = (id, en, bg, x, z, people3) => {
   const plan = LAYOUT[id], SPOT = plan.spot;
-  const all2 = people3.map(([role, pid, ne, nb, cls, armor, weapon, hello, tale]) => ({
+  const all3 = people3.map(([role, pid, ne, nb, cls, armor, weapon, hello, tale]) => ({
     id: pid,
     name: [ne, nb],
     x: x + SPOT[role][0],
@@ -4694,7 +4694,7 @@ var T = (id, en, bg, x, z, people3) => {
     face: [x, z],
     ...role === "trainer" ? { lines: [hello, HINT[id]], trains: Object.keys(CLASSES), role: ["Trainer of all classes", "\u0423\u0447\u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043A\u043B\u0430\u0441\u043E\u0432\u0435"] } : { hello, tale, ...ROLE[role] }
   }));
-  return { id, name: [en, bg], x, z, ...plan, y: 9.5, shops: all2.filter((p2) => !p2.trains), trainer: all2.find((p2) => p2.trains) };
+  return { id, name: [en, bg], x, z, ...plan, y: 9.5, shops: all3.filter((p2) => !p2.trains), trainer: all3.find((p2) => p2.trains) };
 };
 var NEW_TOWNS = [
   T("gullhaven", "Gullhaven", "\u0427\u0430\u0439\u043A\u0438\u043D \u043F\u0440\u0438\u0441\u0442\u0430\u043D", 650, 40, [
@@ -5001,7 +5001,7 @@ var MASTERS = [
   { teach: ["blacksmithing", "mining"], also: ["woodcutting"], role: ["Teaches Blacksmithing and Mining", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u0434\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-4.2, -15.6], look: { cls: "warrior", armor: 2, weapon: 1 }, say: ["Every blade starts as a stone nobody wanted. Dig first, hammer second.", "\u0412\u0441\u044F\u043A\u043E \u043E\u0441\u0442\u0440\u0438\u0435 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u043A\u0430\u0442\u043E \u043A\u0430\u043C\u044A\u043A, \u043A\u043E\u0439\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0435 \u0438\u0441\u043A\u0430\u043B. \u041F\u044A\u0440\u0432\u043E \u043A\u043E\u043F\u0430\u0439, \u043F\u043E\u0441\u043B\u0435 \u043A\u043E\u0432\u0438."] },
   { teach: ["leatherworking", "tailoring"], also: ["skinning"], role: ["Teaches Leatherworking and Tailoring", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0436\u0430\u0440\u0441\u0442\u0432\u043E \u0438 \u0448\u0438\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E"], at: [5.2, -15.4], look: { cls: "ranger", armor: 2, weapon: 0 }, say: ["Skin it clean and the hide forgives you. Tear it, and nothing will.", "\u041E\u0434\u0435\u0440\u0435\u0448 \u043B\u0438 \u0447\u0438\u0441\u0442\u043E, \u043A\u043E\u0436\u0430\u0442\u0430 \u0442\u0438 \u043F\u0440\u043E\u0449\u0430\u0432\u0430. \u0421\u043A\u044A\u0441\u0430\u0448 \u043B\u0438 \u044F, \u043D\u0438\u0449\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u043F\u043E\u043C\u043E\u0433\u043D\u0435."] },
   { teach: ["alchemy", "herbalism"], also: ["cooking"], role: ["Teaches Alchemy and Herbalism", "\u0423\u0447\u0438 \u043D\u0430 \u0430\u043B\u0445\u0438\u043C\u0438\u044F \u0438 \u0431\u0438\u043B\u043A\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-5.3, -2.6], look: { cls: "mage", armor: 1, weapon: 0 }, say: ["Taste before you brew. If you are still standing, write it down.", "\u041E\u043F\u0438\u0442\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0432\u0430\u0440\u0438\u0448. \u0410\u043A\u043E \u043E\u0449\u0435 \u0441\u0438 \u043D\u0430 \u043A\u0440\u0430\u043A\u0430, \u0437\u0430\u043F\u0438\u0448\u0438 \u0433\u043E."] },
-  { teach: ["jewelcrafting", "inscription"], role: ["Teaches Jewelcrafting and Runescribing", "\u0423\u0447\u0438 \u043D\u0430 \u0431\u0438\u0436\u0443\u0442\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u043D\u043E\u043F\u0438\u0441"], at: [5.3, -2.6], look: { cls: "mage", armor: 2, weapon: 0 }, say: ["A stone and a rune are the same thing: something small that refuses to be quiet.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u0438 \u0440\u0443\u043D\u0430\u0442\u0430 \u0441\u0430 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E: \u043D\u0435\u0449\u043E \u043C\u0430\u043B\u043A\u043E, \u043A\u043E\u0435\u0442\u043E \u043D\u0435 \u0449\u0435 \u0434\u0430 \u043C\u044A\u043B\u0447\u0438."] },
+  { teach: ["jewelcrafting", "inscription"], also: ["archaeology"], role: ["Teaches Jewelcrafting and Runescribing", "\u0423\u0447\u0438 \u043D\u0430 \u0431\u0438\u0436\u0443\u0442\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u043D\u043E\u043F\u0438\u0441"], at: [5.3, -2.6], look: { cls: "mage", armor: 2, weapon: 0 }, say: ["A stone and a rune are the same thing: something small that refuses to be quiet.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u0438 \u0440\u0443\u043D\u0430\u0442\u0430 \u0441\u0430 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E: \u043D\u0435\u0449\u043E \u043C\u0430\u043B\u043A\u043E, \u043A\u043E\u0435\u0442\u043E \u043D\u0435 \u0449\u0435 \u0434\u0430 \u043C\u044A\u043B\u0447\u0438."] },
   { teach: ["engineering", "cartography"], also: ["fishing"], role: ["Teaches Engineering and Cartography", "\u0423\u0447\u0438 \u043D\u0430 \u0438\u043D\u0436\u0435\u043D\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F"], at: [0, -15.4], look: { cls: "rogue", armor: 1, weapon: 0 }, say: ["It will not explode. If it does, stand further back next time.", "\u041D\u044F\u043C\u0430 \u0434\u0430 \u0433\u0440\u044A\u043C\u043D\u0435. \u0410\u043A\u043E \u0433\u0440\u044A\u043C\u043D\u0435, \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F \u043F\u044A\u0442 \u0441\u0442\u043E\u0439 \u043F\u043E-\u043D\u0430\u0437\u0430\u0434."] }
 ];
 var NAMES = {
@@ -5143,8 +5143,8 @@ function settle(q, i) {
   q.parts = [];
   q.pillars = [];
   q.kind === "cave" ? carve(q, 900 + i * 31) : q.foes ? buildLong(q) : build(q, i & 1);
-  const ox = INSIDE_X + 250 + i % 5 * STEP, oz = ((i / 5 | 0) - 2) * STEP, all2 = /* @__PURE__ */ new Set([...q.parts, ...q.rooms, ...q.pillars, q.deep, q.side]);
-  for (const p2 of all2) {
+  const ox = INSIDE_X + 250 + i % 5 * STEP, oz = ((i / 5 | 0) - 2) * STEP, all3 = /* @__PURE__ */ new Set([...q.parts, ...q.rooms, ...q.pillars, q.deep, q.side]);
+  for (const p2 of all3) {
     p2.x += ox;
     p2.z += oz;
     if (p2.x2 !== void 0) {
@@ -5230,7 +5230,7 @@ function keepIn(q, out2, r) {
 
 // src/data/rare.js
 var RARE = { hp: 1.5, scale: 1.3, first: [120, 600], again: [1500, 2700], relic: 0.2, far: 130 };
-var rare = (id, zone, mob, en, bg, color, mat, relic3) => ({ id, zone, mob, name: [en, bg], color, mat, relic: relic3, lvl: ZONES[zone].lvl[1] });
+var rare = (id, zone, mob, en, bg, color, mat2, relic3) => ({ id, zone, mob, name: [en, bg], color, mat: mat2, relic: relic3, lvl: ZONES[zone].lvl[1] });
 var RARES = [
   rare("truffler", 0, "boar", "The Truffle King", "\u0426\u0430\u0440\u044F\u0442 \u043D\u0430 \u0442\u0440\u044E\u0444\u0435\u043B\u0438\u0442\u0435", "#e0b050", "royaltruffle", "truffler"),
   rare("honeygrave", 1, "bear", "Honeygrave", "\u041C\u0435\u0434\u0435\u043D\u0430\u0442\u0430 \u043F\u0430\u0441\u0442", "#f0a020", "wildhoney", "honeygrave"),
@@ -5255,6 +5255,12 @@ var FISH_SPOTS = [
   spot("steamcove", 8, 816, -1188, 45, "Steaming Cove", "\u0414\u0438\u043C\u044F\u0449\u0438\u044F\u0442 \u0437\u0430\u043B\u0438\u0432", "lavafish")
 ];
 var FISH_LUCK = { fish: [0.3, 0.4], sunk: [0.04, 0.08], q: [0, 0, 70, 27, 3], coin: [6, 14], wait: 0.5, window: 1 };
+var WORK = { name: [["Normal", "\u041E\u0431\u0438\u043A\u043D\u043E\u0432\u0435\u043D\u0430"], ["Fine", "\u0414\u043E\u0431\u0440\u0430"], ["Superior", "\u041E\u0442\u043B\u0438\u0447\u043D\u0430"], ["Exceptional", "\u0418\u0437\u043A\u043B\u044E\u0447\u0438\u0442\u0435\u043B\u043D\u0430"], ["Masterwork", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u0441\u043A\u0430"]], up: [0, 0.03, 0.06, 0.09, 0.12], low: [90, 9, 1, 0, 0], top: [40, 30, 18, 9, 3], over: 50 };
+var workUp = (it) => WORK.up[it.w] * (it.q > 2 ? 0.5 : 1);
+var workOdds = (skill, lvl) => {
+  const k = Math.max(0, Math.min(1, (skill - lvl) / WORK.over));
+  return WORK.low.map((a2, i) => a2 + (WORK.top[i] - a2) * k);
+};
 var MASTERY = { gather: 0.3, make: 0.3, portion: 0.35 };
 var RARE_MATS = {
   royaltruffle: ["Royal Truffle", "\u0426\u0430\u0440\u0441\u043A\u0438 \u0442\u0440\u044E\u0444\u0435\u043B"],
@@ -7092,9 +7098,9 @@ var OTHER = {
   back: { name: ["Cloak", "\u041D\u0430\u043C\u0435\u0442\u0430\u043B\u043E"], slot: "back", mat: "cloth", icon: "cape" }
 };
 var ICONS = { head: "crested-helmet", shoulders: "shoulder-armor", chest: "chest-armor", hands: "gauntlet", belt: "belt", legs: "legs", feet: "leg-boot" };
-var named = (mat, noun) => {
+var named = (mat2, noun) => {
   const [en, bg] = Array.isArray(noun) ? noun : noun.split(":");
-  return [`${mat[0]} ${en}`, `${bg} \u043E\u0442 ${mat[1]}`];
+  return [`${mat2[0]} ${en}`, `${bg} \u043E\u0442 ${mat2[1]}`];
 };
 var BASES = {};
 var add = (id, b) => {
@@ -7154,8 +7160,8 @@ var OLD_WEAPON = {
 };
 var OLD_MAT = pairs("Tattered:\u0434\u0440\u0438\u043F\u0438|Leather:\u043A\u043E\u0436\u0430|Copper:\u043C\u0435\u0434|Iron:\u0436\u0435\u043B\u044F\u0437\u043E|Frost:\u043B\u0435\u0434");
 for (const [cls, [kind3, names]] of Object.entries(OLD_WEAPON)) names.forEach((name, t) => add(`old_${cls}_main${t}`, { name, slot: "main", kind: kind3, two: !!WEAPON_KINDS[kind3].two, cls: [cls], lvl: 1, look: t, old: 1, icon: !t && /Club|Cudgel/.test(name[0]) ? "woodclub" : WEAPON_KINDS[kind3].icon }));
-OLD_MAT.forEach((mat, t) => {
-  for (const slot2 of oldSlots(t)) add(`old_${slot2}${t}`, { name: named(mat, ARMOR_NOUN.leather[slot2]), slot: slot2, kind: "leather", cls: CLASS_IDS, lvl: 1, look: t, old: 1, icon: ICONS[slot2] });
+OLD_MAT.forEach((mat2, t) => {
+  for (const slot2 of oldSlots(t)) add(`old_${slot2}${t}`, { name: named(mat2, ARMOR_NOUN.leather[slot2]), slot: slot2, kind: "leather", cls: CLASS_IDS, lvl: 1, look: t, old: 1, icon: ICONS[slot2] });
 });
 var SET_SPELLS = {
   // самите магии ги прави bitka
@@ -7305,7 +7311,7 @@ var FAV = ["That is a favourite. Remove its star first", "\u041B\u044E\u0431\u04
 var isTrash = (it) => !!it && !it.fav && !it.q && !it.e && !it.r && !it.g?.length && !!BASES[it.b] && BASES[it.b].slot !== "bag" && !["torch", "lantern"].includes(BASES[it.b].kind);
 var RICH = 1e9;
 var BUYBACK = 8;
-var she = (color, main, second) => ({ f: 1, pal: { 6: color, 0: main, 1: second } });
+var she = (color, main2, second) => ({ f: 1, pal: { 6: color, 0: main2, 1: second } });
 var shop = (id, en, bg, x, z, sells, cls, armor, weapon, kinds, goods2, hello, tale, more) => ({ id, name: [en, bg], x, z, range: 4, sells, look: { cls, armor, weapon, ...more }, kinds, goods: goods2, hello, tale, ...more?.inn && { inn: 1, role: more.role } });
 var SHOPS = [
   shop(
@@ -10524,9 +10530,9 @@ var HITS = ["mult", "amult", "spend", "ripe"];
 var CHAIN = [(n, p2) => ` Within 4 sec after ${n}: +${p2}% damage.`, (n, p2) => ` \u0414\u043E 4 \u0441\u0435\u043A \u0441\u043B\u0435\u0434 \u201E${n}\u201C: +${p2}% \u0449\u0435\u0442\u0438.`];
 var nice = (n, i) => i ? String(+n.toFixed(2)).replace(".", ",") : String(+n.toFixed(2));
 function describe(a2) {
-  const up = a2.power ?? 1, all2 = { ...a2.area, amult: a2.area?.mult, aheal: a2.area?.heal, ...a2 }, fx = { ...a2.area?.fx, ...a2.area?.ally, ...a2.fx, ...a2.self };
+  const up = a2.power ?? 1, all3 = { ...a2.area, amult: a2.area?.mult, aheal: a2.area?.heal, ...a2 }, fx = { ...a2.area?.fx, ...a2.area?.ally, ...a2.fx, ...a2.self };
   return a2.say.map((t, i) => t.replace(/\{(\w+)(%|\.\w+)?\}/g, (_, k, more) => {
-    const e = fx[k], v = more === "%" ? (e ? e[1] : all2[k]) * (HITS.includes(k) || EFFECTS[k]?.dot ? up : 1) : more ? e[1][more.slice(1)] : e ? e[0] : all2[k];
+    const e = fx[k], v = more === "%" ? (e ? e[1] : all3[k]) * (HITS.includes(k) || EFFECTS[k]?.dot ? up : 1) : more ? e[1][more.slice(1)] : e ? e[0] : all3[k];
     return more ? nice(Math.abs(v) * 100, i) + "%" : nice(v, i);
   }) + Object.entries(a2.after ?? {}).map(([id, m3]) => CHAIN[i](ABILITIES[id].name[i], Math.round(m3 * 100 - 100))).join(""));
 }
@@ -10983,15 +10989,141 @@ function moved(t, cls, sub) {
   if (left2.length === ids.length) return t;
   let ab = { ...t.ab, id: left2 };
   if (!left2.length) {
-    const old = ABILITIES[ids[0]], a2 = ABILITIES[to[from.indexOf(ids[0])]];
+    const old2 = ABILITIES[ids[0]], a2 = ABILITIES[to[from.indexOf(ids[0])]];
     ab = { id: a2.id };
-    for (const k of moves(a2, t.ab)) ab[k] = k === "cd" ? +(t.ab.cd * a2.cd / old.cd).toFixed(1) : t.ab[k];
+    for (const k of moves(a2, t.ab)) ab[k] = k === "cd" ? +(t.ab.cd * a2.cd / old2.cd).toFixed(1) : t.ab[k];
   }
   return { ...t, ab, desc: [text({ ab }, t.max, 0), text({ ab }, t.max, 1)] };
 }
 var ALL = Object.fromEntries(Object.keys(CLASSES).flatMap((cls) => [[cls, TALENTS[cls]], ...Object.keys(SUBCLASSES).filter((s4) => SUBCLASSES[s4].cls === cls).map((s4) => [s4, [...TALENTS[cls].slice(0, -6).map((t) => moved(t, cls, s4)), ...SUB_TALENTS[s4]]])]));
 var talentsOf = ({ cls, sub }) => ALL[sub] ?? ALL[cls];
 var respecPrice = (lvl) => lvl * 40;
+
+// src/data/research.js
+var STUDY = [{ lvl: 10, n: 10, min: 10 }, { lvl: 25, n: 25, min: 30 }, { lvl: 50, n: 50, min: 120 }, { lvl: 75, n: 75, min: 360 }, { lvl: 100, n: 100, min: 720, master: 1 }];
+var page = (n) => ({ oldpage: n });
+var NEEDS = {
+  blacksmithing: [{ copper: 20, flux: 3 }, { iron: 20, silver: 6 }, { gold: 12, thunderhaunch: 1 }, { mithril: 10, ...page(1) }, { starore: 10, ...page(3) }],
+  leatherworking: [{ hide: 20, thread: 3 }, { hide: 30, fang: 8 }, { thickhide: 12, wildhoney: 1 }, { primehide: 10, ...page(1) }, { primehide: 15, ...page(3) }],
+  tailoring: [{ cloth: 15, thread: 3 }, { cloth: 25, essence: 3 }, { cloth: 30, blacksalt: 1 }, { cloth: 40, essence: 8, ...page(1) }, { cloth: 50, essence: 12, ...page(3) }],
+  alchemy: [{ herb: 15, vial: 5 }, { goldenroot: 8, moonflower: 2 }, { mandrake: 10, crimsonsap: 1 }, { bloodpetal: 8, ...page(1) }, { emberbloom: 8, ...page(3) }],
+  jewelcrafting: [{ copper: 12, gem: 2 }, { silver: 10, gem: 4 }, { gold: 12, starmarrow: 1 }, { mithril: 8, gem: 6, ...page(1) }, { starore: 8, gem: 8, ...page(3) }],
+  inscription: [{ resin: 10, bone: 6 }, { runedust: 6, essence: 3 }, { essence: 8, starmarrow: 1 }, { runeshard: 4, ...page(1) }, { runeheart: 2, ...page(3) }],
+  engineering: [{ copper: 15, coal: 8 }, { iron: 20, coal: 10 }, { gold: 10, glowham: 1 }, { mithril: 10, ...page(1) }, { starore: 10, ...page(3) }],
+  cartography: [{ parchment: 6 }, { parchment: 10, silver: 4 }, { parchment: 15, blacksalt: 1 }, { parchment: 20, ...page(1) }, { parchment: 25, ...page(3) }],
+  woodcutting: [{ wood: 40, resin: 5 }, { hardwood: 10, resin: 10 }, { hardwood: 25, crimsonsap: 1 }, { ironwood: 12, ...page(1) }, { ironwood: 20, ...page(3) }],
+  mining: [{ stone: 30, copper: 15 }, { iron: 20, coal: 10 }, { gold: 15, thunderhaunch: 1 }, { mithril: 15, ...page(1) }, { starore: 15, ...page(3) }],
+  herbalism: [{ herb: 20, berry: 10 }, { goldenroot: 12, moonflower: 2 }, { frostlily: 8, wildhoney: 1 }, { stonebloom: 10, ...page(1) }, { icethistle: 10, ...page(3) }],
+  skinning: [{ hide: 25 }, { hide: 40, fang: 6 }, { thickhide: 15, wildhoney: 1 }, { primehide: 8, ...page(1) }, { primehide: 15, ...page(3) }],
+  fishing: [{ fish: 12 }, { fish: 25 }, { fish: 40, blacksalt: 1 }, { fish: 50, ...page(1) }, { fish: 60, ...page(3) }],
+  cooking: [{ meat: 15, salt: 5 }, { meat: 20, goldenroot: 5 }, { meat: 30, royaltruffle: 1 }, { meat: 40, stonebloom: 4, ...page(1) }, { meat: 50, emberbloom: 4, ...page(3) }],
+  archaeology: [{ shard: 10 }, { shard: 20, oldcoin: 2 }, { shard: 30, relicpart: 4 }, { oldcoin: 8, relicpart: 6, ...page(1) }, { oldcoin: 12, relicpart: 10, ...page(3) }]
+};
+var GAIN = { fast: 0.2, extra: [0, 0, 0.25, 0.5, 0.5, 0.5], skill: 10, again: 0.1 };
+var GAIN_TEXT = {
+  gather: [["Gather 20% faster", "\u0421\u044A\u0431\u0438\u0440\u0430\u0448 \u0441 20% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E"], ["25% more extra finds", "25% \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u043E\u043F\u044A\u043B\u043D\u0438\u0442\u0435\u043B\u043D\u0438 \u043D\u0430\u0445\u043E\u0434\u043A\u0438"], ["50% more extra finds", "50% \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u043E\u043F\u044A\u043B\u043D\u0438\u0442\u0435\u043B\u043D\u0438 \u043D\u0430\u0445\u043E\u0434\u043A\u0438"]],
+  make: [["Craft 20% faster", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u0432\u0430\u0448 \u0441 20% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E"], ["New recipes", "\u041D\u043E\u0432\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0438"], ["Better quality of gear, 10% chance for one more of anything else", "\u041F\u043E-\u0434\u043E\u0431\u0440\u043E \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u043D\u0430 \u0435\u043A\u0438\u043F\u0438\u0440\u043E\u0432\u043A\u0430\u0442\u0430, \u0430 \u043F\u0440\u0438 \u0434\u0440\u0443\u0433\u043E\u0442\u043E 10% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0431\u0440\u043E\u0439\u043A\u0430"]],
+  skinning: [1, 2, 3].map((n) => [`${n}0% chance for one more hide`, `${n}0% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u043A\u043E\u0436\u0430`]),
+  fishing: [["Fish bite 20% sooner", "\u0420\u0438\u0431\u0430\u0442\u0430 \u043A\u044A\u043B\u0432\u0435 \u0441 20% \u043F\u043E-\u0441\u043A\u043E\u0440\u043E"], ["25% more sunken things", "25% \u043F\u043E\u0432\u0435\u0447\u0435 \u043F\u043E\u0442\u044A\u043D\u0430\u043B\u0438 \u043D\u0435\u0449\u0430"], ["50% more sunken things", "50% \u043F\u043E\u0432\u0435\u0447\u0435 \u043F\u043E\u0442\u044A\u043D\u0430\u043B\u0438 \u043D\u0435\u0449\u0430"]],
+  last: [["Special skill", "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u043E \u0443\u043C\u0435\u043D\u0438\u0435"], ["Choice of a specialization", "\u0418\u0437\u0431\u043E\u0440 \u043D\u0430 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F"]]
+};
+var MIN = 6e4;
+var knack = (icon, cd, en, bg, den, dbg, more) => ({ icon, cd: cd * MIN, name: [en, bg], desc: [den, dbg], ...more });
+var fine = (en, bg) => knack("sparkles", 60, en, bg, "The next piece of gear you craft here is at least Exceptional quality.", "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u0430\u0442\u0430 \u0432\u0435\u0449, \u043A\u043E\u044F\u0442\u043E \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u0438\u0448 \u0441 \u0442\u0430\u0437\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F, \u0435 \u043F\u043E\u043D\u0435 \u0441 \u0438\u0437\u043A\u043B\u044E\u0447\u0438\u0442\u0435\u043B\u043D\u043E \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u043E.", { next: "fine" });
+var twice = (en, bg) => knack("sparkles", 30, en, bg, "The next thing you craft comes out double.", "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u043E\u0442\u043E, \u043A\u043E\u0435\u0442\u043E \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u0438\u0448, \u0438\u0437\u043B\u0438\u0437\u0430 \u0434\u0432\u043E\u0439\u043D\u043E.", { next: "double" });
+var KNACKS = {
+  herbalism: knack("three-leaves", 30, "Green Sense", "\u0417\u0435\u043B\u0435\u043D\u043E \u0447\u0443\u0432\u0441\u0442\u0432\u043E", "For 5 min the map shows the herbs around you.", "5 \u043C\u0438\u043D \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0431\u0438\u043B\u043A\u0438\u0442\u0435 \u043D\u0430\u043E\u043A\u043E\u043B\u043E.", { s: { herbSense: 1 }, dur: 300 }),
+  mining: knack("mining", 20, "Heart of the Vein", "\u0421\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0430 \u0436\u0438\u043B\u0430\u0442\u0430", "Your next strike takes the whole vein at once.", "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0443\u0434\u0430\u0440 \u0438\u0437\u0432\u0430\u0436\u0434\u0430 \u0446\u044F\u043B\u0430\u0442\u0430 \u0436\u0438\u043B\u0430 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.", { next: "vein" }),
+  woodcutting: knack("wood-axe", 20, "One Clean Blow", "\u0415\u0434\u0438\u043D \u0447\u0438\u0441\u0442 \u0443\u0434\u0430\u0440", "Your next strike fells the whole tree.", "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0443\u0434\u0430\u0440 \u043F\u043E\u0432\u0430\u043B\u044F \u0446\u044F\u043B\u043E\u0442\u043E \u0434\u044A\u0440\u0432\u043E.", { next: "vein" }),
+  archaeology: knack("hourglass", 20, "Careful Hands", "\u0412\u043D\u0438\u043C\u0430\u0442\u0435\u043B\u043D\u0438 \u0440\u044A\u0446\u0435", "Your next strike uncovers the whole dig site.", "\u0421\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F\u0442 \u0443\u0434\u0430\u0440 \u0440\u0430\u0437\u043A\u0440\u0438\u0432\u0430 \u0446\u044F\u043B\u043E\u0442\u043E \u043C\u044F\u0441\u0442\u043E.", { next: "vein" }),
+  fishing: knack("bubbles", 30, "Gills", "\u0425\u0440\u0438\u043B\u0435", "For 5 min you do not run out of breath underwater and swim 40% faster.", "5 \u043C\u0438\u043D \u0432\u044A\u0437\u0434\u0443\u0445\u044A\u0442 \u0442\u0438 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430 \u043D\u0435 \u0441\u0432\u044A\u0440\u0448\u0432\u0430 \u0438 \u043F\u043B\u0443\u0432\u0430\u0448 \u0441 40% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E.", { s: { breath: 600, swim: 0.4 }, dur: 300 }),
+  skinning: knack("animal-hide", 30, "Clean Cut", "\u0427\u0438\u0441\u0442 \u0440\u0430\u0437\u0440\u0435\u0437", "For 5 min every hide comes off double.", "5 \u043C\u0438\u043D \u0432\u0441\u044F\u043A\u0430 \u043A\u043E\u0436\u0430 \u0438\u0437\u043B\u0438\u0437\u0430 \u0434\u0432\u043E\u0439\u043D\u0430.", { s: { flay: 1 }, dur: 300 }),
+  cartography: knack("compass", 60, "Hidden Door", "\u0421\u043A\u0440\u0438\u0442 \u0432\u0445\u043E\u0434", "Marks the nearest cave you have not found on your map.", "\u041E\u0442\u0431\u0435\u043B\u044F\u0437\u0432\u0430 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u043D\u0430\u0439-\u0431\u043B\u0438\u0437\u043A\u0430\u0442\u0430 \u043F\u0435\u0449\u0435\u0440\u0430, \u043A\u043E\u044F\u0442\u043E \u043D\u0435 \u0441\u0438 \u043E\u0442\u043A\u0440\u0438\u043B.", { caves: 1 }),
+  blacksmithing: fine("Perfect Heat", "\u0422\u043E\u0447\u043D\u0438\u044F\u0442 \u0436\u0430\u0440"),
+  leatherworking: fine("Perfect Hide", "\u0411\u0435\u0437\u0443\u043F\u0440\u0435\u0447\u043D\u0430 \u043A\u043E\u0436\u0430"),
+  tailoring: fine("Steady Needle", "\u0421\u0438\u0433\u0443\u0440\u043D\u0430 \u0438\u0433\u043B\u0430"),
+  jewelcrafting: fine("Flawless Eye", "\u0411\u0435\u0437\u043F\u043E\u0433\u0440\u0435\u0448\u043D\u043E \u043E\u043A\u043E"),
+  alchemy: twice("Full Cauldron", "\u041F\u044A\u043B\u0435\u043D \u043A\u043E\u0442\u0435\u043B"),
+  cooking: twice("Big Pot", "\u0413\u043E\u043B\u044F\u043C\u0430\u0442\u0430 \u0442\u0435\u043D\u0434\u0436\u0435\u0440\u0430"),
+  inscription: twice("Twin Rune", "\u0420\u0443\u043D\u0430 \u0431\u043B\u0438\u0437\u043D\u0430\u043A"),
+  engineering: twice("Spare Parts", "\u0420\u0435\u0437\u0435\u0440\u0432\u043D\u0438 \u0447\u0430\u0441\u0442\u0438")
+};
+var SPEC_PRICE = 1e4;
+var spec = (en, bg, den, dbg, more) => ({ name: [en, bg], desc: [den, dbg], ...more });
+var good = (en, bg, den, dbg, slots2) => spec(en, bg, `Better quality for ${den}.`, `\u041F\u043E-\u0434\u043E\u0431\u0440\u043E \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u043D\u0430 ${dbg}.`, { slots: slots2 });
+var again = (en, bg, den, dbg, of) => spec(en, bg, `25% chance for one more: ${den}.`, `25% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0431\u0440\u043E\u0439\u043A\u0430: ${dbg}.`, { of });
+var HANDS = ["main", "off", "ranged"];
+var SKILL_UP = 20;
+var AGAIN = 0.25;
+var SPECS = {
+  blacksmithing: [good("Weaponsmith", "\u041E\u0440\u044A\u0436\u0435\u0439\u043D\u0438\u043A", "weapons and shields", "\u043E\u0440\u044A\u0436\u0438\u044F\u0442\u0430 \u0438 \u0449\u0438\u0442\u043E\u0432\u0435\u0442\u0435", HANDS), good("Armorsmith", "\u0411\u0440\u043E\u043D\u043D\u0438\u043A", "armor", "\u0431\u0440\u043E\u043D\u0438\u0442\u0435", null)],
+  leatherworking: [good("Bowyer", "\u041B\u044A\u043A\u0430\u0440", "bows", "\u043B\u044A\u043A\u043E\u0432\u0435\u0442\u0435", HANDS), good("Tanner", "\u041A\u043E\u0436\u0430\u0440", "armor", "\u0431\u0440\u043E\u043D\u0438\u0442\u0435", null)],
+  tailoring: [good("Staffwright", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440 \u043D\u0430 \u0436\u0435\u0437\u043B\u0438", "staves", "\u0436\u0435\u0437\u043B\u0438\u0442\u0435", HANDS), good("Robemaker", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440 \u043D\u0430 \u0440\u043E\u0431\u0438", "robes and cloaks", "\u0440\u043E\u0431\u0438\u0442\u0435 \u0438 \u043D\u0430\u043C\u0435\u0442\u0430\u043B\u0430\u0442\u0430", null)],
+  jewelcrafting: [again("Gemcutter", "\u0428\u043B\u0438\u0444\u043E\u0432\u0447\u0438\u043A", "cut gems", "\u0448\u043B\u0438\u0444\u043E\u0432\u0430\u043D\u0438 \u043A\u0430\u043C\u044A\u043D\u0438", /^jw_(?!ring|neck)/), good("Goldsmith", "\u0417\u043B\u0430\u0442\u0430\u0440", "rings and amulets", "\u043F\u0440\u044A\u0441\u0442\u0435\u043D\u0438\u0442\u0435 \u0438 \u0430\u043C\u0443\u043B\u0435\u0442\u0438\u0442\u0435", null)],
+  alchemy: [spec("Apothecary", "\u0410\u043F\u0442\u0435\u043A\u0430\u0440", "Potions you drink heal 20% more.", "\u041E\u0442\u0432\u0430\u0440\u0438\u0442\u0435, \u043A\u043E\u0438\u0442\u043E \u043F\u0438\u0435\u0448, \u043B\u0435\u043A\u0443\u0432\u0430\u0442 \u0441 20% \u043F\u043E\u0432\u0435\u0447\u0435.", { heal: 1.2 }), spec("Elixir Master", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440\u0434\u0436\u0438\u044F", "Elixirs and flasks you drink last 25% longer.", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440\u0438\u0442\u0435 \u0438 \u0444\u043B\u0430\u0441\u043A\u043E\u0432\u0435\u0442\u0435, \u043A\u043E\u0438\u0442\u043E \u043F\u0438\u0435\u0448, \u0442\u0440\u0430\u044F\u0442 \u0441 25% \u043F\u043E\u0432\u0435\u0447\u0435.", { long: 1.25 })],
+  cooking: [spec("Host", "\u0414\u043E\u043C\u0430\u043A\u0438\u043D", "Special and shared dishes you serve last 25% longer.", "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0438\u0442\u0435 \u0438 \u043E\u0431\u0449\u0438\u0442\u0435 \u044F\u0441\u0442\u0438\u044F \u043E\u0442 \u0442\u0432\u043E\u0438\u0442\u0435 \u0440\u044A\u0446\u0435 \u0442\u0440\u0430\u044F\u0442 \u0441 25% \u043F\u043E\u0432\u0435\u0447\u0435.", { long: 1.25 }), again("Provisioner", "\u0421\u043D\u0430\u0431\u0434\u0438\u0442\u0435\u043B", "ordinary meals", "\u043E\u0431\u0438\u043A\u043D\u043E\u0432\u0435\u043D\u0438 \u044F\u0441\u0442\u0438\u044F", /^(?!dish_|table_)/)],
+  inscription: [again("Runecarver", "\u0420\u0435\u0437\u0431\u0430\u0440 \u043D\u0430 \u0440\u0443\u043D\u0438", "runes", "\u0440\u0443\u043D\u0438", /^(rn_(?!script)|r_dragon)/), again("Scribe", "\u041F\u0438\u0441\u0430\u0440", "runescripts", "\u0440\u0443\u043D\u043D\u0438 \u043F\u0438\u0441\u043C\u0430", /^rn_script/)],
+  engineering: [again("Sapper", "\u0421\u0430\u043F\u044C\u043E\u0440", "traps and explosives", "\u043A\u0430\u043F\u0430\u043D\u0438 \u0438 \u0435\u043A\u0441\u043F\u043B\u043E\u0437\u0438\u0432\u0438", /snare|blast|dynamite|mine/), again("Machinist", "\u041C\u0435\u0445\u0430\u043D\u0438\u043A", "machines and tools", "\u043C\u0430\u0448\u0438\u043D\u0438 \u0438 \u043F\u0440\u0438\u0441\u043F\u043E\u0441\u043E\u0431\u043B\u0435\u043D\u0438\u044F", /bridge|hook|glider|turret|mendbot|oil/)],
+  cartography: [again("Treasure Hunter", "\u041B\u043E\u0432\u0435\u0446 \u043D\u0430 \u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0430", "treasure map pieces", "\u043F\u0430\u0440\u0447\u0435\u0442\u0430 \u043E\u0442 \u043A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0435", /piece/), again("Surveyor", "\u0417\u0435\u043C\u0435\u043C\u0435\u0440", "charts", "\u043A\u0430\u0440\u0442\u0438", /^(ct_(?!piece|parchment)|r_survey)/)],
+  woodcutting: [spec("Lumberjack", "\u0414\u044A\u0440\u0432\u043E\u0441\u0435\u043A\u0430\u0447", "15% chance for more wood.", "15% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0434\u044A\u0440\u0432\u043E.", { more: 0.15 }), spec("Resin Tapper", "\u0421\u043C\u043E\u043B\u0430\u0440", "30% more extra finds.", "30% \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u043E\u043F\u044A\u043B\u043D\u0438\u0442\u0435\u043B\u043D\u0438 \u043D\u0430\u0445\u043E\u0434\u043A\u0438.", { extra: 0.3 })],
+  mining: [spec("Ore Digger", "\u0420\u0443\u0434\u043E\u043A\u043E\u043F\u0430\u0447", "15% chance for more ore.", "15% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0440\u0443\u0434\u0430.", { more: 0.15 }), spec("Gem Seeker", "\u0422\u044A\u0440\u0441\u0430\u0447 \u043D\u0430 \u043A\u0430\u043C\u044A\u043D\u0438", "30% more extra finds.", "30% \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u043E\u043F\u044A\u043B\u043D\u0438\u0442\u0435\u043B\u043D\u0438 \u043D\u0430\u0445\u043E\u0434\u043A\u0438.", { extra: 0.3 })],
+  herbalism: [spec("Reaper", "\u0416\u0435\u0442\u0432\u0430\u0440", "15% chance for one more herb.", "15% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0431\u0438\u043B\u043A\u0430.", { more: 0.15 }), spec("Forager", "\u041F\u043E\u0437\u043D\u0430\u0432\u0430\u0447", "30% more extra finds.", "30% \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u043E\u043F\u044A\u043B\u043D\u0438\u0442\u0435\u043B\u043D\u0438 \u043D\u0430\u0445\u043E\u0434\u043A\u0438.", { extra: 0.3 })],
+  skinning: [spec("Furrier", "\u041A\u043E\u0436\u0443\u0445\u0430\u0440", "25% chance for one more hide.", "25% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u043A\u043E\u0436\u0430.", { more: 0.25 }), spec("Fine Cutter", "\u0424\u0438\u043D \u043D\u043E\u0436", "More of the hides are of the finer kind.", "\u041F\u043E-\u0433\u043E\u043B\u044F\u043C\u0430 \u0447\u0430\u0441\u0442 \u043E\u0442 \u043A\u043E\u0436\u0438\u0442\u0435 \u0441\u0430 \u043E\u0442 \u043F\u043E-\u0434\u043E\u0431\u0440\u0438\u044F \u0432\u0438\u0434.", { fine: 0.25 })],
+  fishing: [spec("Angler", "\u0412\u044A\u0434\u0438\u0447\u0430\u0440", "Special fish bite more often.", "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0430\u0442\u0430 \u0440\u0438\u0431\u0430 \u043A\u044A\u043B\u0432\u0435 \u043F\u043E-\u0447\u0435\u0441\u0442\u043E.", { fish: 0.15 }), spec("Salvager", "\u0412\u0430\u0434\u0430\u0447", "You pull up sunken things twice as often.", "\u0414\u0432\u0430 \u043F\u044A\u0442\u0438 \u043F\u043E-\u0447\u0435\u0441\u0442\u043E \u0432\u0430\u0434\u0438\u0448 \u043F\u043E\u0442\u044A\u043D\u0430\u043B\u0438 \u043D\u0435\u0449\u0430.", { sunk: 2 })],
+  archaeology: [spec("Excavator", "\u041A\u043E\u043F\u0430\u0447", "15% chance for one more shard.", "15% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u043E \u043F\u0430\u0440\u0447\u0435.", { more: 0.15 }), spec("Antiquarian", "\u0410\u043D\u0442\u0438\u043A\u0432\u0430\u0440", "30% more extra finds.", "30% \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u043E\u043F\u044A\u043B\u043D\u0438\u0442\u0435\u043B\u043D\u0438 \u043D\u0430\u0445\u043E\u0434\u043A\u0438.", { extra: 0.3 })]
+};
+var stage = (c2, id) => c2.prof?.[id]?.r ?? 0;
+var specOf = (c2, id) => stage(c2, id) > 4 ? SPECS[id]?.[c2.prof[id].k] ?? {} : {};
+var knackLeft = (c2, id, now) => Math.max(0, (c2.prof?.[id]?.u ?? -Infinity) + KNACKS[id].cd - now);
+var FIND_CAP = 15;
+var FINDS = [
+  { mat: "dewdrop", prof: "herbalism", from: 0.2, to: 0.36, chance: 0.12 },
+  { mat: "duskresin", prof: "woodcutting", from: 0.66, to: 0.8, chance: 0.1 },
+  { mat: "moonsilver", prof: "mining", from: 0.78, to: 0.2, chance: 0.1 },
+  { mat: "moonscale", prof: "fishing", from: 0.78, to: 0.2, chance: 0.2 },
+  { mat: "stormglass", storm: 1, chance: 0.15 }
+];
+var findNow = (f, h2) => f.from < f.to ? h2 >= f.from && h2 < f.to : h2 >= f.from || h2 < f.to;
+var mat = (en, bg, icon, price2, den, dbg) => ({ name: [en, bg], icon, price: price2, desc: [den, dbg] });
+var NEW_MATS = {
+  dewdrop: mat("Morning Dew", "\u0423\u0442\u0440\u0438\u043D\u043D\u0430 \u0440\u043E\u0441\u0430", "droplets", 14, "Found on herbs in the early morning.", "\u041D\u0430\u043C\u0438\u0440\u0430 \u0441\u0435 \u043F\u043E \u0431\u0438\u043B\u043A\u0438\u0442\u0435 \u0440\u0430\u043D\u043E \u0441\u0443\u0442\u0440\u0438\u043D."),
+  duskresin: mat("Dusk Resin", "\u0412\u0435\u0447\u0435\u0440\u043D\u0430 \u0441\u043C\u043E\u043B\u0430", "drop", 14, "Runs from trees in the evening.", "\u0422\u0435\u0447\u0435 \u043E\u0442 \u0434\u044A\u0440\u0432\u0435\u0442\u0430\u0442\u0430 \u043F\u0440\u0438\u0432\u0435\u0447\u0435\u0440."),
+  moonsilver: mat("Moonsilver Flake", "\u041B\u0443\u043D\u043D\u043E \u0441\u0440\u0435\u0431\u0440\u043E", "crystal-shine", 18, "Shines in the rock only at night.", "\u0421\u0432\u0435\u0442\u0438 \u0432 \u0441\u043A\u0430\u043B\u0430\u0442\u0430 \u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C."),
+  moonscale: mat("Moon Scale", "\u041B\u0443\u043D\u043D\u0430 \u043B\u044E\u0441\u043F\u0430", "moon", 16, "Fish carry it only at night.", "\u0420\u0438\u0431\u0438\u0442\u0435 \u044F \u043D\u043E\u0441\u044F\u0442 \u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C."),
+  stormglass: mat("Stormglass", "\u0411\u0443\u0440\u0435\u043D\u043E\u0441\u043D\u043E \u0441\u0442\u044A\u043A\u043B\u043E", "lightning-arc", 40, "Gathered only while a storm rages.", "\u0421\u044A\u0431\u0438\u0440\u0430 \u0441\u0435 \u0441\u0430\u043C\u043E \u0434\u043E\u043A\u0430\u0442\u043E \u0432\u0438\u043B\u043D\u0435\u0435 \u0431\u0443\u0440\u044F."),
+  oldpage: mat("Page of a Lost Craft", "\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u043E\u0442 \u0437\u0430\u0431\u0440\u0430\u0432\u0435\u043D \u0437\u0430\u043D\u0430\u044F\u0442", "scroll", 120, "The lords of the dungeons guard them. Needed for the last two steps of any profession.", "\u041F\u0430\u0437\u044F\u0442 \u0433\u0438 \u0433\u043E\u0441\u043F\u043E\u0434\u0430\u0440\u0438\u0442\u0435 \u043D\u0430 \u0434\u044A\u043D\u0434\u0436\u044A\u043D\u0438\u0442\u0435. \u0422\u0440\u044F\u0431\u0432\u0430 \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0442\u0435 \u0434\u0432\u0435 \u0441\u0442\u0435\u043F\u0435\u043D\u0438 \u043D\u0430 \u0432\u0441\u044F\u043A\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F."),
+  shard: mat("Clay Shard", "\u0413\u043B\u0438\u043D\u0435\u043D\u043E \u043F\u0430\u0440\u0447\u0435", "round-potion", 6, "Dug up at old dig sites with a pickaxe.", "\u0418\u0437\u043A\u043E\u043F\u0430\u0432\u0430 \u0441\u0435 \u0441 \u043A\u0438\u0440\u043A\u0430 \u043D\u0430 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438."),
+  oldcoin: mat("Old Kingdom Coin", "\u041C\u043E\u043D\u0435\u0442\u0430 \u043E\u0442 \u0441\u0442\u0430\u0440\u043E\u0442\u043E \u0446\u0430\u0440\u0441\u0442\u0432\u043E", "moon-orbit", 24, "Sometimes lies in old dig sites.", "\u041F\u043E\u043D\u044F\u043A\u043E\u0433\u0430 \u043B\u0435\u0436\u0438 \u0432 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438."),
+  relicpart: mat("Relic Fragment", "\u0427\u0430\u0441\u0442 \u043E\u0442 \u0440\u0435\u043B\u0438\u043A\u0432\u0430", "broken-shield", 28, "Sometimes lies in old dig sites. Several of them make a relic whole again.", "\u041F\u043E\u043D\u044F\u043A\u043E\u0433\u0430 \u043B\u0435\u0436\u0438 \u0432 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438. \u041E\u0442 \u043D\u044F\u043A\u043E\u043B\u043A\u043E \u0441\u0435 \u0441\u0433\u043B\u043E\u0431\u044F\u0432\u0430 \u0446\u044F\u043B\u0430 \u0440\u0435\u043B\u0438\u043A\u0432\u0430.")
+};
+var old = (lvl, en, bg, icon, cost, den, dbg) => ({ lvl, name: [en, bg], icon, cost, desc: [den, dbg] });
+var OLD_RELICS = {
+  old_bowl: old(1, "The Shared Bowl", "\u041E\u0431\u0449\u0430\u0442\u0430 \u043A\u0443\u043F\u0430", "cauldron", { shard: 8 }, "Two mouths have worn two hollows in the same rim. They always sat facing each other.", "\u0414\u0432\u0435 \u0443\u0441\u0442\u0438 \u0441\u0430 \u0438\u0437\u0442\u044A\u0440\u043A\u0430\u043B\u0438 \u0434\u0432\u0435 \u0432\u0434\u043B\u044A\u0431\u043D\u0430\u0442\u0438\u043D\u0438 \u043D\u0430 \u0435\u0434\u0438\u043D \u0438 \u0441\u044A\u0449 \u0440\u044A\u0431. \u0412\u0438\u043D\u0430\u0433\u0438 \u0441\u0430 \u0441\u0435\u0434\u0435\u043B\u0438 \u0435\u0434\u0438\u043D \u0441\u0440\u0435\u0449\u0443 \u0434\u0440\u0443\u0433."),
+  old_toy: old(12, "The Clay Horse", "\u0413\u043B\u0438\u043D\u0435\u043D\u043E\u0442\u043E \u043A\u043E\u043D\u0447\u0435", "horse-head", { shard: 10, relicpart: 1 }, "One leg was broken and mended long ago. The mending is far better work than the horse.", "\u0415\u0434\u0438\u043D\u0438\u044F\u0442 \u043A\u0440\u0430\u043A \u0435 \u0431\u0438\u043B \u0441\u0447\u0443\u043F\u0435\u043D \u0438 \u0437\u0430\u043B\u0435\u043F\u0435\u043D \u043E\u0442\u0434\u0430\u0432\u043D\u0430. \u041B\u0435\u043F\u0435\u043D\u043E\u0442\u043E \u0435 \u043C\u043D\u043E\u0433\u043E \u043F\u043E-\u043C\u0430\u0439\u0441\u0442\u043E\u0440\u0441\u043A\u043E \u043E\u0442 \u043A\u043E\u043D\u0447\u0435\u0442\u043E."),
+  old_bell: old(25, "The Warning Bell", "\u041A\u0430\u043C\u0431\u0430\u043D\u0430\u0442\u0430 \u0437\u0430 \u0442\u0440\u0435\u0432\u043E\u0433\u0430", "ringing-bell", { shard: 12, oldcoin: 2, relicpart: 2 }, "The clapper was wrapped in cloth from the inside. Someone did not want the town to wake.", "\u0415\u0437\u0438\u043A\u044A\u0442 \u045D \u0435 \u0443\u0432\u0438\u0442 \u0441 \u043F\u043B\u0430\u0442 \u043E\u0442\u0432\u044A\u0442\u0440\u0435. \u041D\u044F\u043A\u043E\u0439 \u043D\u0435 \u0435 \u0438\u0441\u043A\u0430\u043B \u0433\u0440\u0430\u0434\u044A\u0442 \u0434\u0430 \u0441\u0435 \u0441\u044A\u0431\u0443\u0434\u0438."),
+  old_mask: old(40, "The Smiling Mask", "\u0423\u0441\u043C\u0438\u0445\u043D\u0430\u0442\u0430\u0442\u0430 \u043C\u0430\u0441\u043A\u0430", "carnival-mask", { shard: 15, oldcoin: 3, relicpart: 3 }, "It smiles only on the outside. Inside, where the face was, there are marks of teeth.", "\u0423\u0441\u043C\u0438\u0445\u0432\u0430 \u0441\u0435 \u0441\u0430\u043C\u043E \u043E\u0442\u0432\u044A\u043D. \u041E\u0442\u0432\u044A\u0442\u0440\u0435, \u043A\u044A\u0434\u0435\u0442\u043E \u0435 \u0431\u0438\u043B\u043E \u043B\u0438\u0446\u0435\u0442\u043E, \u0438\u043C\u0430 \u0441\u043B\u0435\u0434\u0438 \u043E\u0442 \u0437\u044A\u0431\u0438."),
+  old_map: old(60, "The Unfinished Map", "\u041D\u0435\u0434\u043E\u0432\u044A\u0440\u0448\u0435\u043D\u0430\u0442\u0430 \u043A\u0430\u0440\u0442\u0430", "treasure-map", { shard: 18, oldcoin: 5, relicpart: 4 }, "All the roads are drawn and all of them lead away from one empty spot. It has no name.", "\u0412\u0441\u0438\u0447\u043A\u0438 \u043F\u044A\u0442\u0438\u0449\u0430 \u0441\u0430 \u043D\u0430\u0447\u0435\u0440\u0442\u0430\u043D\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u0432\u043E\u0434\u044F\u0442 \u043D\u0430\u0432\u044A\u043D \u043E\u0442 \u0435\u0434\u043D\u043E \u043F\u0440\u0430\u0437\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u0422\u043E \u043D\u044F\u043C\u0430 \u0438\u043C\u0435."),
+  old_crown: old(80, "The Paper Crown", "\u0425\u0430\u0440\u0442\u0438\u0435\u043D\u0430\u0442\u0430 \u043A\u043E\u0440\u043E\u043D\u0430", "crown", { shard: 22, oldcoin: 8, relicpart: 6 }, "The last king gave the gold one away for bread. This is the one he was buried with.", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F\u0442 \u0446\u0430\u0440 \u0434\u0430\u043B \u0437\u043B\u0430\u0442\u043D\u0430\u0442\u0430 \u0437\u0430 \u0445\u043B\u044F\u0431. \u0421 \u0442\u0430\u0437\u0438 \u0441\u0430 \u0433\u043E \u043F\u043E\u0433\u0440\u0435\u0431\u0430\u043B\u0438.")
+};
+var kit = (prof2, icon, cost, en, bg, s4, den, dbg) => ({ prof: prof2, cost, icon, name: [en, bg], fx: { dur: 1200, group: "brew", s: s4 }, desc: [`${den} for 20 min. Takes the place of an elixir.`, `${dbg} \u0437\u0430 20 \u043C\u0438\u043D. \u0417\u0430\u0435\u043C\u0430 \u043C\u044F\u0441\u0442\u043E\u0442\u043E \u043D\u0430 \u0435\u043B\u0438\u043A\u0441\u0438\u0440.`] });
+var KITS = {
+  whetstone: kit("blacksmithing", "stone-block", { stone: 4, flux: 1, moonsilver: 1 }, "Moonsilver Whetstone", "\u0422\u043E\u0447\u0438\u043B\u043E \u0441 \u043B\u0443\u043D\u043D\u043E \u0441\u0440\u0435\u0431\u0440\u043E", { str: 7 }, "+7 Strength", "+7 \u0441\u0438\u043B\u0430"),
+  oilskin: kit("leatherworking", "animal-hide", { hide: 4, duskresin: 1 }, "Oiled Wraps", "\u041D\u0430\u043C\u0430\u0441\u043B\u0435\u043D\u0438 \u043D\u0430\u0432\u043E\u0438", { agi: 7 }, "+7 Agility", "+7 \u043B\u043E\u0432\u043A\u043E\u0441\u0442"),
+  silkcharm: kit("tailoring", "feather", { cloth: 4, dewdrop: 1 }, "Dewsilk Ribbon", "\u041B\u0435\u043D\u0442\u0430 \u043E\u0442 \u0440\u043E\u0441\u043D\u0430 \u043A\u043E\u043F\u0440\u0438\u043D\u0430", { int: 7 }, "+7 Intellect", "+7 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
+  lens: kit("jewelcrafting", "crystal-shine", { gem: 1, moonsilver: 1 }, "Moon Lens", "\u041B\u0443\u043D\u043D\u0430 \u043B\u0435\u0449\u0430", { crit: 0.03 }, "+3% Critical Strike", "+3% \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"),
+  swiftscript: kit("inscription", "run", { parchment: 1, runedust: 1, moonscale: 1 }, "Script of the Long Road", "\u041F\u0438\u0441\u043C\u043E \u0437\u0430 \u0434\u044A\u043B\u044A\u0433 \u043F\u044A\u0442", { speed: 0.08 }, "8% faster", "8% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435"),
+  gearoil: kit("engineering", "gears", { resin: 2, coal: 2, duskresin: 1 }, "Gear Oil", "\u041C\u0430\u0441\u043B\u043E \u0437\u0430 \u0441\u0435\u0447\u0438\u0432\u0430", { gather: 0.2 }, "Gather 20% faster", "\u0421\u044A\u0431\u0438\u0440\u0430\u0448 \u0441 20% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E"),
+  dewtonic: kit("alchemy", "elixir_spring", { goldenroot: 1, vial: 1, dewdrop: 1 }, "Dew Tonic", "\u0420\u043E\u0441\u0435\u043D \u0442\u043E\u043D\u0438\u043A", { vit: 6, resRegen: 0.1 }, "+6 Stamina and 10% faster mana, rage and energy recovery", "+6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442 \u0438 10% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F")
+};
+var all2 = (n) => ({ str: n, agi: n, int: n });
+var board = (skill, icon, cost, en, bg, s4, den, dbg) => ({ skill, cost, icon, name: [en, bg], fx: { dur: 1200, group: "dish", s: s4, share: 20 }, desc: [`Feeds your whole group within 20 m: ${den} for 20 min. One special dish at a time.`, `\u0425\u0440\u0430\u043D\u0438 \u0446\u044F\u043B\u0430\u0442\u0430 \u0433\u0440\u0443\u043F\u0430 \u0434\u043E 20 \u043C: ${dbg} \u0437\u0430 20 \u043C\u0438\u043D. \u0421\u0430\u043C\u043E \u0435\u0434\u043D\u043E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u043E \u044F\u0441\u0442\u0438\u0435 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.`] });
+var TABLES = {
+  table_hearth: board(25, "hot-meal", { meat: 5, fish: 3, dewdrop: 1, salt: 2 }, "Hearthside Table", "\u0422\u0440\u0430\u043F\u0435\u0437\u0430 \u043A\u0440\u0430\u0439 \u043E\u0433\u044A\u043D\u044F", all2(5), "+5 to all attributes", "+5 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
+  table_hunt: board(50, "hot-meal", { meat: 8, mandrake: 2, duskresin: 1, salt: 3 }, "Hunters' Table", "\u041B\u043E\u0432\u0434\u0436\u0438\u0439\u0441\u043A\u0430 \u0442\u0440\u0430\u043F\u0435\u0437\u0430", { ...all2(7), vit: 4 }, "+7 to all attributes, +4 Stamina", "+7 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +4 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  table_storm: board(75, "hot-meal", { meat: 10, bloodpetal: 2, stormglass: 1, salt: 4 }, "Table of the Storm", "\u0411\u0443\u0440\u043D\u0430 \u0442\u0440\u0430\u043F\u0435\u0437\u0430", { ...all2(10), vit: 6 }, "+10 to all attributes, +6 Stamina", "+10 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442")
+};
+var ICON_OF = Object.fromEntries(Object.entries({ ...NEW_MATS, ...OLD_RELICS, ...KITS, ...TABLES }).map(([k, x]) => [k, x.icon]));
+var DIGS = { n: 90, scroll: 0.03 };
 
 // src/sim/util.js
 var DAY_LEN = 720;
@@ -11110,6 +11242,9 @@ var POTIONS = {
   stoneskin: pot("Stoneskin Brew", "\u041A\u0430\u043C\u0435\u043D\u043D\u0430 \u043A\u043E\u0436\u0430", { dur: 600, s: { vit: 10 } }, "Great Stamina for 10 min.", "\u0413\u043E\u043B\u044F\u043C\u0430 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442 \u0437\u0430 10 \u043C\u0438\u043D.", { in: ["porcini", "devilbolete", "yarrow"], skill: 10, secret: 1 }),
   trance: pot("Seer's Tea", "\u0427\u0430\u0439 \u043D\u0430 \u0433\u043B\u0435\u0434\u0430\u0447\u0430", { dur: 120, s: { ghosts: 1, sense: 1 } }, "For 2 min the map shows locked chests nearby, and some things that are not there.", "2 \u043C\u0438\u043D \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0437\u0430\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0442\u0435 \u0441\u0430\u043D\u0434\u044A\u0446\u0438 \u043D\u0430\u043E\u043A\u043E\u043B\u043E, \u0438 \u043C\u0430\u043B\u043A\u043E \u043D\u0435\u0449\u0430, \u043A\u043E\u0438\u0442\u043E \u0433\u0438 \u043D\u044F\u043C\u0430.", { in: ["datura", "thyme"], skill: 10, secret: 1 }),
   // готви се от каменна гъба и мъх (не се вари в котела)
+  ...KITS,
+  ...TABLES,
+  // от втората степен на професиите (research.js)
   ...DISHES,
   // готвят се от съставките на редките врагове и риболова (rare.js)
   mossycap: pot("Mossy Stonecap", "\u041A\u0430\u043C\u0435\u043D\u043D\u0430 \u0433\u044A\u0431\u0430 \u0441 \u043C\u044A\u0445", { dur: 180, group: "form", s: { form: "tree" } }, "You turn into a tree for up to 3 min, until you strike someone.", "\u0421\u0442\u0430\u0432\u0430\u0448 \u0434\u044A\u0440\u0432\u043E \u0434\u043E 3 \u043C\u0438\u043D, \u0434\u043E\u043A\u0430\u0442\u043E \u043D\u0435 \u0443\u0434\u0430\u0440\u0438\u0448 \u043D\u044F\u043A\u043E\u0433\u043E.")
@@ -11123,7 +11258,7 @@ var herbsAt = (zone, night2, season2) => Object.keys(HERBS).filter((id) => {
 
 // src/data/gadgets.js
 var WEAPON = ["main"];
-var kind = (en, bg, stat, slots2, v, mat) => ({ of: [en, bg], stat, slots: slots2, v, mat });
+var kind = (en, bg, stat, slots2, v, mat2) => ({ of: [en, bg], stat, slots: slots2, v, mat: mat2 });
 var RUNE_KINDS = {
   might: kind("Might", "\u0441\u0438\u043B\u0430\u0442\u0430", "str", WEAPON, [3, 6, 10], "fang"),
   grace: kind("Grace", "\u043B\u043E\u0432\u043A\u043E\u0441\u0442\u0442\u0430", "agi", WEAPON, [3, 6, 10], "hide"),
@@ -11163,6 +11298,7 @@ var GADGETS = {
   glider: g("Canvas Glider", "\u041F\u043B\u0430\u0442\u043D\u0435\u043D \u0433\u043B\u0430\u0439\u0434\u0435\u0440", "glider", 5, "For 3 min you glide instead of falling: jump off a height, hold a direction and land softly.", "3 \u043C\u0438\u043D \u0441\u0435 \u043D\u043E\u0441\u0438\u0448 \u0432\u044A\u0432 \u0432\u044A\u0437\u0434\u0443\u0445\u0430, \u0432\u043C\u0435\u0441\u0442\u043E \u0434\u0430 \u043F\u0430\u0434\u0430\u0448: \u0441\u043A\u043E\u0447\u0438 \u043E\u0442 \u0432\u0438\u0441\u043E\u043A\u043E, \u0434\u0440\u044A\u0436 \u043F\u043E\u0441\u043E\u043A\u0430 \u0438 \u043A\u0430\u0446\u0430\u0448 \u043C\u0435\u043A\u043E.", { dur: 180, s: { glide: 1 } }),
   chart_cave: g("Survey Chart", "\u041A\u0430\u0440\u0442\u0430 \u043D\u0430 \u043F\u0435\u0449\u0435\u0440\u0438\u0442\u0435", "chart_cave", 2, "Marks the 3 nearest caves you have not found yet on your map.", "\u041E\u0442\u0431\u0435\u043B\u044F\u0437\u0432\u0430 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u0442\u0438 3-\u0442\u0435 \u043D\u0430\u0439-\u0431\u043B\u0438\u0437\u043A\u0438 \u043F\u0435\u0449\u0435\u0440\u0438, \u043A\u043E\u0438\u0442\u043E \u043E\u0449\u0435 \u043D\u0435 \u0441\u0438 \u043E\u0442\u043A\u0440\u0438\u043B.", { caves: 3 }),
   chart_ore: g("Prospector's Chart", "\u041A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0436\u0438\u043B\u0438\u0442\u0435", "chart_ore", 2, "For 10 min the map shows the ore veins around you.", "10 \u043C\u0438\u043D \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0440\u0443\u0434\u043D\u0438\u0442\u0435 \u0436\u0438\u043B\u0438 \u043D\u0430\u043E\u043A\u043E\u043B\u043E.", { dur: 600, s: { oreSense: 1 } }),
+  chart_dig: g("Digger's Chart", "\u041A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438\u0442\u0435", "chart_dig", 2, "For 10 min the map shows the old dig sites around you.", "10 \u043C\u0438\u043D \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438 \u043D\u0430\u043E\u043A\u043E\u043B\u043E.", { dur: 600, s: { digSense: 1 } }),
   chart_elite: g("Hunter's Chart", "\u041A\u0430\u0440\u0442\u0430 \u043D\u0430 \u043B\u043E\u0432\u0435\u0446\u0430", "chart_elite", 2, "For 10 min the map shows the camps of elite enemies around you.", "10 \u043C\u0438\u043D \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0441\u0442\u0430\u043D\u043E\u0432\u0435\u0442\u0435 \u0441 \u0435\u043B\u0438\u0442\u043D\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u043D\u0430\u043E\u043A\u043E\u043B\u043E.", { dur: 600, s: { eliteSense: 1 } }),
   chart_portal: g("Veilseeker's Chart", "\u041A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0441\u043A\u0440\u0438\u0442\u0438\u0442\u0435 \u043F\u043E\u0440\u0442\u0430\u043B\u0438", "chart_portal", 2, "For 10 min you sense hidden portals.", "10 \u043C\u0438\u043D \u0443\u0441\u0435\u0449\u0430\u0448 \u0441\u043A\u0440\u0438\u0442\u0438\u0442\u0435 \u043F\u043E\u0440\u0442\u0430\u043B\u0438.", { dur: 600, s: { portalSense: 1 } }),
   chart_grand: g("Grand Survey", "\u0413\u043E\u043B\u044F\u043C\u0430\u0442\u0430 \u043A\u0430\u0440\u0442\u0430", "chart_grand", 2, "Marks every cave in the world on your map.", "\u041E\u0442\u0431\u0435\u043B\u044F\u0437\u0432\u0430 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u0442\u0438 \u0432\u0441\u044F\u043A\u0430 \u043F\u0435\u0449\u0435\u0440\u0430 \u0432 \u0441\u0432\u0435\u0442\u0430.", { caves: Infinity })
@@ -11280,7 +11416,7 @@ var MATS = {
   ...SCRIPTS
 };
 for (const [id, h2] of Object.entries(HERBS)) MATS[id] = UNKNOWN[h2.type];
-for (const [id, p2] of Object.entries({ ...POTIONS, ...RUNES, ...GADGETS, ...PARTS, ...GEMS })) MATS[id] = p2.name;
+for (const [id, p2] of Object.entries({ ...POTIONS, ...RUNES, ...GADGETS, ...PARTS, ...GEMS, ...NEW_MATS, ...OLD_RELICS })) MATS[id] = p2.name;
 var FOODS = {
   berry: { heal: 0.18, desc: ["Restores 18% health.", "\u0412\u0440\u044A\u0449\u0430 18% \u0436\u0438\u0432\u043E\u0442."] },
   cooked: { heal: 0.3, hp: 0.15, dur: 480, desc: ["Restores 30% health. +15% health for 8 min.", "\u0412\u0440\u044A\u0449\u0430 30% \u0436\u0438\u0432\u043E\u0442, +15% \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 8 \u043C\u0438\u043D."] },
@@ -11297,8 +11433,8 @@ var FOODS = {
   elixir: { heal: 0.1, hp: 0.25, dur: 1200, desc: ["+25% health for 20 min.", "+25% \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 20 \u043C\u0438\u043D."] }
 };
 var DRINKS = ["healpot", "breathpot", "elixir"];
-var isMeal = (id) => Object.hasOwn(DISHES, id) || Object.hasOwn(FOODS, id) && !DRINKS.includes(id);
-var prof = (en, bg, icon, main = false) => ({ name: [en, bg], icon, main });
+var isMeal = (id) => Object.hasOwn(DISHES, id) || Object.hasOwn(TABLES, id) || Object.hasOwn(FOODS, id) && !DRINKS.includes(id);
+var prof = (en, bg, icon, main2 = false) => ({ name: [en, bg], icon, main: main2 });
 var PROFESSIONS = {
   blacksmithing: prof("Blacksmithing", "\u041A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E", "anvil", true),
   leatherworking: prof("Leatherworking", "\u041A\u043E\u0436\u0430\u0440\u0441\u0442\u0432\u043E", "leather-vest", true),
@@ -11313,7 +11449,8 @@ var PROFESSIONS = {
   herbalism: prof("Herbalism", "\u0411\u0438\u043B\u043A\u0430\u0440\u0441\u0442\u0432\u043E", "herbs-bundle", true),
   skinning: prof("Skinning", "\u0414\u0440\u0430\u043D\u0435", "curvy-knife"),
   fishing: prof("Fishing", "\u0420\u0438\u0431\u043E\u043B\u043E\u0432", "fishing-pole"),
-  cooking: prof("Cooking", "\u0413\u043E\u0442\u0432\u0430\u0440\u0441\u0442\u0432\u043E", "cooking-pot")
+  cooking: prof("Cooking", "\u0413\u043E\u0442\u0432\u0430\u0440\u0441\u0442\u0432\u043E", "cooking-pot"),
+  archaeology: prof("Archaeology", "\u0410\u0440\u0445\u0435\u043E\u043B\u043E\u0433\u0438\u044F", "hourglass")
 };
 var MAIN_MAX = 4;
 var LEARN_PRICE = [100, 500, 2e3, 5e3];
@@ -11327,6 +11464,7 @@ var GATHER = {
   copper: { prof: "mining", extra: [["gem", 0.08]] },
   iron: { prof: "mining", extra: [["coal", 0.4], ["silver", 0.15], ["gem", 0.1]] },
   silver: { prof: "mining", extra: [["gem", 0.15], ["coal", 0.2]] },
+  shard: { prof: "archaeology", extra: [["relicpart", 0.16], ["oldcoin", 0.12], ["bone", 0.2]] },
   coal: { prof: "mining", extra: [["stone", 0.4], ["gem", 0.06]] },
   berry: { prof: "herbalism", extra: [["herb", 0.7], ["moonflower", 0.08]] },
   hardwood: { prof: "woodcutting", extra: [["wood", 0.9], ["resin", 0.3]] },
@@ -11359,7 +11497,7 @@ var CHEST_MATS = ["resin", "coal", "silver", "gem", "herb", "cloth", "essence", 
 var tool = (en, bg, icon, price2, ...use2) => ({ name: [en, bg], icon, price: price2, for: use2 });
 var TOOLS = {
   axe: tool("Woodcutter's Axe", "\u0411\u0440\u0430\u0434\u0432\u0430", "wood-axe", 12, "wood", "hardwood", "ironwood"),
-  pick: tool("Pickaxe", "\u041A\u0438\u0440\u043A\u0430", "war-pick", 12, "stone", "copper", "iron", "silver", "coal", "gold", "mithril", "starore"),
+  pick: tool("Pickaxe", "\u041A\u0438\u0440\u043A\u0430", "war-pick", 12, "stone", "copper", "iron", "silver", "coal", "gold", "mithril", "starore", "shard"),
   knife: tool("Skinning Knife", "\u041D\u043E\u0436 \u0437\u0430 \u0434\u0440\u0430\u043D\u0435", "curvy-knife", 12, "skin"),
   sickle: tool("Sickle", "\u0421\u044A\u0440\u043F", "sickle", 10, "herb", "goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom"),
   rod: tool("Fishing Rod", "\u0412\u044A\u0434\u0438\u0446\u0430", "fishing-pole", 10, "fish")
@@ -11406,20 +11544,20 @@ rec("elixir", "alchemy", 35, "bench", { moonflower: 2, essence: 1, vial: 1 }, gi
 var CRAFT_GRADES = [[1, 1, 1, 1], [3, 20, 2, 1], [4, 32, 2, 2], [5, 45, 3, 2], [7, 65, 3, 2], [9, 85, 3, 3]];
 var STUFF = { 1: ["copper", "hide", "wood"], 3: ["iron", "hide", "wood"], 4: ["gold", "thickhide", "hardwood"], 5: ["silver", "thickhide", "hardwood"], 7: ["mithril", "primehide", "ironwood"], 9: ["starore", "primehide", "ironwood"] };
 for (const [g2, need, x, q] of CRAFT_GRADES) {
-  const [metal, skin, wood] = STUFF[g2], fine = g2 > 5 ? { essence: g2 - 5 } : {}, plank = wood === "wood" ? 10 : 4;
-  for (const k of ["sword", "mace", "axe", "dagger"]) rec(`bs_${k}${g2}`, "blacksmithing", need, "forge", { [metal]: 8 * x, flux: x, coal: x, ...fine }, make(`${k}${g2}`, q));
-  rec(`bs_shield${g2}`, "blacksmithing", need, "forge", { [metal]: 5 * x, [wood]: plank * x / 2, flux: x, ...fine }, make(`shield${g2}`, q));
-  for (const s4 of ["head", "chest", "legs"]) rec(`bs_${s4}${g2}`, "blacksmithing", need, "forge", { [metal]: 6 * x, flux: x, ...fine }, make(`plate_${s4}${g2}`, q));
-  for (const s4 of ["head", "chest", "legs", "feet"]) rec(`ms_${s4}${g2}`, "blacksmithing", need, "forge", { [metal]: 5 * x, [skin]: 2 * x, flux: x, ...fine }, make(`mail_${s4}${g2}`, q));
-  rec(`lw_bow${g2}`, "leatherworking", need, "bench", { [wood]: plank * x, resin: 2 * x, thread: x, ...fine }, make(`bow${g2}`, q));
-  for (const s4 of ["shoulders", "hands", "belt"]) rec(`lm_${s4}${g2}`, "leatherworking", need, "bench", { [skin]: 4 * x, [metal]: 2 * x, thread: x, ...fine }, make(`mail_${s4}${g2}`, q));
+  const [metal, skin, wood] = STUFF[g2], fine2 = g2 > 5 ? { essence: g2 - 5 } : {}, plank = wood === "wood" ? 10 : 4;
+  for (const k of ["sword", "mace", "axe", "dagger"]) rec(`bs_${k}${g2}`, "blacksmithing", need, "forge", { [metal]: 8 * x, flux: x, coal: x, ...fine2 }, make(`${k}${g2}`, q));
+  rec(`bs_shield${g2}`, "blacksmithing", need, "forge", { [metal]: 5 * x, [wood]: plank * x / 2, flux: x, ...fine2 }, make(`shield${g2}`, q));
+  for (const s4 of ["head", "chest", "legs"]) rec(`bs_${s4}${g2}`, "blacksmithing", need, "forge", { [metal]: 6 * x, flux: x, ...fine2 }, make(`plate_${s4}${g2}`, q));
+  for (const s4 of ["head", "chest", "legs", "feet"]) rec(`ms_${s4}${g2}`, "blacksmithing", need, "forge", { [metal]: 5 * x, [skin]: 2 * x, flux: x, ...fine2 }, make(`mail_${s4}${g2}`, q));
+  rec(`lw_bow${g2}`, "leatherworking", need, "bench", { [wood]: plank * x, resin: 2 * x, thread: x, ...fine2 }, make(`bow${g2}`, q));
+  for (const s4 of ["shoulders", "hands", "belt"]) rec(`lm_${s4}${g2}`, "leatherworking", need, "bench", { [skin]: 4 * x, [metal]: 2 * x, thread: x, ...fine2 }, make(`mail_${s4}${g2}`, q));
   for (const s4 of ["chest", "legs", "hands", "feet"]) {
-    rec(`lw_${s4}${g2}`, "leatherworking", need, "bench", { [skin]: 6 * x, thread: x, ...fine }, make(`leather_${s4}${g2}`, q));
-    rec(`tl_${s4}${g2}`, "tailoring", need, "bench", { cloth: 5 * x, thread: x, ...fine }, make(`cloth_${s4}${g2}`, q));
+    rec(`lw_${s4}${g2}`, "leatherworking", need, "bench", { [skin]: 6 * x, thread: x, ...fine2 }, make(`leather_${s4}${g2}`, q));
+    rec(`tl_${s4}${g2}`, "tailoring", need, "bench", { cloth: 5 * x, thread: x, ...fine2 }, make(`cloth_${s4}${g2}`, q));
   }
-  for (const k of ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "soulstaff"]) rec(`tl_${k}${g2}`, "tailoring", need, "bench", { [wood]: plank * x, cloth: 3 * x, resin: x, ...fine }, make(`${k}${g2}`, q));
-  rec(`jw_ring${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x, ...fine }, make(`ring${g2}`, q));
-  rec(`jw_neck${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x, fang: x, ...fine }, make(`neck${g2}`, q));
+  for (const k of ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "soulstaff"]) rec(`tl_${k}${g2}`, "tailoring", need, "bench", { [wood]: plank * x, cloth: 3 * x, resin: x, ...fine2 }, make(`${k}${g2}`, q));
+  rec(`jw_ring${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x, ...fine2 }, make(`ring${g2}`, q));
+  rec(`jw_neck${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x, fang: x, ...fine2 }, make(`neck${g2}`, q));
 }
 rec("tl_bag18", "tailoring", 60, "bench", { cloth: 40, primehide: 8, thread: 8, essence: 10, gold: 6 }, { make: { b: "bag18", q: 2, l: 25 }, name: BASES.bag18.name });
 rec("tl_bag20", "tailoring", 85, "bench", { cloth: 60, primehide: 16, thread: 10, essence: 16, mithril: 8 }, { make: { b: "bag20", q: 3, l: 35 }, name: BASES.bag20.name });
@@ -11452,6 +11590,10 @@ rec("ct_ore", "cartography", 12, "bench", { parchment: 2, coal: 2, copper: 2 }, 
 rec("ct_elite", "cartography", 20, "bench", { parchment: 2, coal: 1, fang: 3 }, give("chart_elite"));
 rec("ct_portal", "cartography", 28, "bench", { parchment: 3, essence: 2, moonflower: 1 }, give("chart_portal"));
 rec("ct_piece", "cartography", 40, "bench", { parchment: 4, essence: 2, silver: 3 }, give("mappiece"));
+for (const [id, k] of Object.entries(KITS)) rec(`st_${id}`, k.prof, 25, k.prof === "blacksmithing" || k.prof === "engineering" ? "forge" : "bench", k.cost, { ...give(id, 2), stage: 2 });
+for (const [id, k] of Object.entries(TABLES)) rec(id, "cooking", k.skill, "fire", k.cost, { ...give(id), stage: 2 });
+rec("ct_dig", "cartography", 25, "bench", { parchment: 2, shard: 6 }, { ...give("chart_dig"), stage: 2 });
+for (const [id, k] of Object.entries(OLD_RELICS)) rec(`ar_${id}`, "archaeology", k.lvl, "bench", k.cost, give(id));
 var rare2 = (id, prof2, lvl, at5, cost, out2) => rec(id, prof2, lvl, at5, cost, { ...out2, rare: 1 });
 rare2("r_ring", "jewelcrafting", 30, "bench", { silver: 10, gem: 6, essence: 3 }, make("ring4", 3));
 rare2("r_neck", "jewelcrafting", 50, "bench", { silver: 16, gem: 8, moonflower: 3 }, make("neck6", 3));
@@ -11476,6 +11618,7 @@ rift("x_ring", "jewelcrafting", 55, "bench", { riftshard: 5, silver: 20, gem: 10
 var SCROLL = (id) => `scroll_${id}`;
 var worth = (cost, n = 1) => Math.ceil(Object.entries(cost).reduce((a2, [k, v]) => a2 + priceOf(k) * v, 0) * 1.2 / n);
 PRICE.riftshard = 150;
+for (const [id, m3] of Object.entries(NEW_MATS)) PRICE[id] = m3.price;
 Object.assign(PRICE, DUST_PRICE);
 for (const r of RARES) PRICE[r.mat] = 60 + r.lvl * 8;
 for (const s4 of FISH_SPOTS) PRICE[s4.fish] = 15 + s4.lvl * 2;
@@ -11543,6 +11686,7 @@ var NODES = {
   coal: { name: ["Coal Seam", "\u0412\u044A\u0433\u043B\u0438\u0449\u0435\u043D \u043F\u043B\u0430\u0441\u0442"], item: "coal", r: 1.1, hits: 4, n: [1, 3] },
   redtree: { name: ["Red Oak", "\u0427\u0435\u0440\u0432\u0435\u043D \u0434\u044A\u0431"], item: "wood", r: 0.55, hits: 4, n: [3, 5] },
   deadtree: { name: ["Dead Tree", "\u041C\u044A\u0440\u0442\u0432\u043E \u0434\u044A\u0440\u0432\u043E"], item: "wood", r: 0.45, hits: 3, n: [2, 3] },
+  digsite: { name: ["Old Dig Site", "\u0421\u0442\u0430\u0440\u0438 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438"], item: "shard", as: "stone", need: 1, xp: 6, r: 0, hits: 4, n: [1, 2] },
   bush: { name: ["Bilberry Bush", "\u0411\u043E\u0440\u043E\u0432\u0438\u043D\u043A\u043E\u0432 \u0445\u0440\u0430\u0441\u0442"], item: "berry", r: 0, hits: 1, n: [2, 4] },
   greatoak: { name: ["Great Oak", "\u0413\u043E\u043B\u044F\u043C \u0434\u044A\u0431"], item: "hardwood", as: "wood", need: 15, xp: 6, r: 0.55, hits: 5, n: [1, 2] },
   greatpine: { name: ["Great Pine", "\u0413\u043E\u043B\u044F\u043C \u0431\u043E\u0440"], item: "hardwood", as: "wood", need: 30, xp: 8, r: 0.5, hits: 5, n: [1, 2] },
@@ -11934,6 +12078,12 @@ var FEATS = [
   a("craft25", "craft", "Full Workshop", "\u041F\u044A\u043B\u043D\u0430 \u0440\u0430\u0431\u043E\u0442\u0438\u043B\u043D\u0438\u0446\u0430", "Craft 25 different things.", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u0438 25 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u043D\u0435\u0449\u0430.", "anvil", 25, { ev: "craft", kinds: 1, n: 25, coin: 20 * G.silver, title: ["the Maker", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u044A\u0442"] }),
   a("house", "craft", "A Roof of Your Own", "\u0421\u0432\u043E\u0439 \u043F\u043E\u043A\u0440\u0438\u0432", "Place 50 building pieces.", "\u041F\u043E\u0441\u0442\u0430\u0432\u0438 50 \u0447\u0430\u0441\u0442\u0438 \u043E\u0442 \u043F\u043E\u0441\u0442\u0440\u043E\u0439\u043A\u0438.", "wood-cabin", 10, { ev: "build", n: 50, coin: 5 * G.silver }),
   a("prof", "craft", "Trusted Craft", "\u0414\u043E\u0432\u0435\u0440\u0435\u043D \u0437\u0430\u043D\u0430\u044F\u0442", "Raise any profession to 50.", "\u0412\u0434\u0438\u0433\u043D\u0438 \u0435\u0434\u043D\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F \u0434\u043E 50.", "gears", 25, { get: (c2) => top(c2.prof), n: 50, coin: 20 * G.silver }),
+  a("study1", "craft", "Ink on the Fingers", "\u041C\u0430\u0441\u0442\u0438\u043B\u043E \u043F\u043E \u043F\u0440\u044A\u0441\u0442\u0438\u0442\u0435", "Study the first step of any profession.", "\u041F\u0440\u043E\u0443\u0447\u0438 \u043F\u044A\u0440\u0432\u0430\u0442\u0430 \u0441\u0442\u0435\u043F\u0435\u043D \u043D\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F.", "spell-book", 10, { ev: "study", n: 1, coin: 2 * G.silver }),
+  a("study5", "craft", "Nothing Left to Teach", "\u041D\u044F\u043C\u0430 \u043A\u0430\u043A\u0432\u043E \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u0430 \u0443\u0447\u0438", "Study all five steps of a profession.", "\u041F\u0440\u043E\u0443\u0447\u0438 \u0438 \u043F\u0435\u0442\u0442\u0435 \u0441\u0442\u0435\u043F\u0435\u043D\u0438 \u043D\u0430 \u0435\u0434\u043D\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F.", "laurels", 50, { get: (c2) => Math.max(0, ...Object.values(c2.prof ?? {}).map((x) => x.r ?? 0)), n: 5, coin: G.gold, title: ["the Grandmaster", "\u0412\u0435\u043B\u0438\u043A\u0438\u044F\u0442 \u043C\u0430\u0439\u0441\u0442\u043E\u0440"] }),
+  a("invent", "craft", "What If?", "\u0410\u043C\u0438 \u0430\u043A\u043E?", "Discover a recipe by trying.", "\u041E\u0442\u043A\u0440\u0438\u0439 \u0440\u0435\u0446\u0435\u043F\u0442\u0430 \u0441 \u043E\u043F\u0438\u0442\u0438.", "sparkles", 20, { ev: "invent", n: 1, coin: 10 * G.silver }),
+  a("dig", "craft", "Under the Grass", "\u041F\u043E\u0434 \u0442\u0440\u0435\u0432\u0430\u0442\u0430", "Dig up 150 clay shards.", "\u0418\u0437\u043A\u043E\u043F\u0430\u0439 150 \u0433\u043B\u0438\u043D\u0435\u043D\u0438 \u043F\u0430\u0440\u0447\u0435\u0442\u0430.", "hourglass", 15, { ev: "gather", of: ["shard"], n: 150, coin: 8 * G.silver }),
+  a("relics", "craft", "Six Small Stories", "\u0428\u0435\u0441\u0442 \u043C\u0430\u043B\u043A\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u0438", "Make all six old relics whole again.", "\u0421\u0433\u043B\u043E\u0431\u0438 \u0438 \u0448\u0435\u0441\u0442\u0442\u0435 \u0441\u0442\u0430\u0440\u0438 \u0440\u0435\u043B\u0438\u043A\u0432\u0438.", "crown", 40, { ev: "craft", of: ["ar_old_bowl", "ar_old_toy", "ar_old_bell", "ar_old_mask", "ar_old_map", "ar_old_crown"], kinds: 1, n: 6, coin: 50 * G.silver }),
+  a("share", "craft", "Enough for Everyone", "\u0421\u0442\u0438\u0433\u0430 \u0437\u0430 \u0432\u0441\u0438\u0447\u043A\u0438", "Feed companions from a shared table 20 times.", "\u041D\u0430\u0433\u043E\u0441\u0442\u0438 \u0434\u0440\u0443\u0433\u0430\u0440\u0438 \u043E\u0442 \u043E\u0431\u0449\u0430 \u0442\u0440\u0430\u043F\u0435\u0437\u0430 20 \u043F\u044A\u0442\u0438.", "hot-meal", 20, { ev: "share", n: 20, coin: 10 * G.silver }),
   a("brew", "craft", "Bubble and Steam", "\u041A\u043B\u043E\u043A\u043E\u0447\u0438 \u0438 \u043F\u0443\u0448\u0438", "Brew 20 potions.", "\u0421\u0432\u0430\u0440\u0438 20 \u043E\u0442\u0432\u0430\u0440\u0438.", "cauldron", 15, { ev: "brew", n: 20, coin: 8 * G.silver }),
   a("altar", "craft", "Two Into One", "\u0414\u0432\u0435 \u0432 \u0435\u0434\u043D\u043E", "Combine 10 items at the Rune Altar.", "\u041A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0439 10 \u043F\u044A\u0442\u0438 \u043D\u0430 \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440.", "rune-stone", 15, { ev: "combine", n: 10, coin: 8 * G.silver }),
   a("cook", "craft", "Olbram Would Be Proud", "\u041E\u043B\u0431\u0440\u0430\u043C \u0431\u0438 \u0441\u0435 \u0433\u043E\u0440\u0434\u044F\u043B", "Cook 50 meals.", "\u0421\u0433\u043E\u0442\u0432\u0438 50 \u044F\u0441\u0442\u0438\u044F.", "cooking-pot", 10, { ev: "craft", of: ["cooked", "stew", "fishstew", "feast"], n: 50, coin: 5 * G.silver }),
@@ -13511,10 +13661,10 @@ var CAMPS = [];
     }
     slim(n);
   }
-  const old = NODE_LIST.filter((n) => n.x < INSIDE_X), left2 = RICH_NODES.map(() => HERB_SPOTS);
+  const old2 = NODE_LIST.filter((n) => n.x < INSIDE_X), left2 = RICH_NODES.map(() => HERB_SPOTS);
   for (let t = 0; t < 4e4 && left2.some((n) => n > 0); t++) {
-    const o = old[own() * old.length | 0], a2 = own() * 6.28, d = o.r + 1.2 + own() * 3, x = o.x + Math.cos(a2) * d, z = o.z + Math.sin(a2) * d, b = biome(x, z);
-    if (left2[b] < 1 || Math.hypot(x, z) < SAFE + 6 || terrainY(x, z) < 0.9 || townAt(x, z, 4) || roadDist(x, z, 9) < 4 || nearDoor(x, z, 9) || old.some((n) => Math.abs(n.x - x) < 3 && Math.hypot(n.x - x, n.z - z) < n.r + 0.9)) continue;
+    const o = old2[own() * old2.length | 0], a2 = own() * 6.28, d = o.r + 1.2 + own() * 3, x = o.x + Math.cos(a2) * d, z = o.z + Math.sin(a2) * d, b = biome(x, z);
+    if (left2[b] < 1 || Math.hypot(x, z) < SAFE + 6 || terrainY(x, z) < 0.9 || townAt(x, z, 4) || roadDist(x, z, 9) < 4 || nearDoor(x, z, 9) || old2.some((n) => Math.abs(n.x - x) < 3 && Math.hypot(n.x - x, n.z - z) < n.r + 0.9)) continue;
     left2[b]--;
     NODE_LIST.push({ i: NODE_LIST.length, type: RICH_NODES[b].herb, x, z, y: terrainY(x, z), s: 1.5 + own() * 0.5, rot: own() * 6.28, r: 0, gone: false });
   }
@@ -13526,6 +13676,15 @@ var CAMPS = [];
     if (y > -4.5 || y < -13 || ![[14, 0], [-14, 0], [0, 14], [0, -14], [30, 0], [-30, 0], [0, 30], [0, -30]].some(([a2, b]) => terrainY(x + a2, z + b) > -1) || roadDist(x, z, 9) < 6) continue;
     n++;
     NODE_LIST.push({ i: NODE_LIST.length, type: "tidebloom", x, z, y, s: size, rot, r: 0, gone: false });
+  }
+}
+{
+  const own = rng(7741), old2 = NODE_LIST.filter((n) => n.x < INSIDE_X);
+  for (let t = 0, n = 0; t < 4e4 && n < DIGS.n; t++) {
+    const x = X0 + own() * (X1 - X0), z = Z0 + own() * (Z1 - Z0), y = terrainY(x, z), rot = own() * 6.28;
+    if (y < 1.2 || Math.hypot(x, z) < 110 || townAt(x, z, 12) || castleAt(x, z) || roadDist(x, z, 9) < 7 || Math.hypot(x - TREE2.x, z - TREE2.z) < 60 || [[2, 0], [-2, 0], [0, 2], [0, -2]].some(([a2, b]) => Math.abs(terrainY(x + a2, z + b) - y) > 0.45) || BOSSES.some((b) => Math.hypot(b.x - x, b.z - z) < 25) || INSIDE.some((q) => Math.hypot(q.x - x, q.z - z) < 14) || old2.some((o) => Math.abs(o.x - x) < 5 && Math.hypot(o.x - x, o.z - z) < 3.5)) continue;
+    n++;
+    NODE_LIST.push({ i: NODE_LIST.length, type: "digsite", x, z, y, s: 1, rot, r: 0, gone: false });
   }
 }
 var Grid = class {
@@ -13888,10 +14047,10 @@ var hearts = (c2, id) => {
   return f ? HEARTS.filter((n) => f.p >= n).length : 0;
 };
 var cut = (c2, id, price2) => Math.max(1, Math.ceil(price2 * (1 - CUT * hearts(c2, id)) - 1e-9));
-var giftable = (mat) => has(PRICE, mat) && !mat.startsWith("scroll_");
-var likes = (id, mat) => {
+var giftable = (mat2) => has(PRICE, mat2) && !mat2.startsWith("scroll_");
+var likes = (id, mat2) => {
   const t = tasteOf(id);
-  return t.love.includes(mat) ? "love" : t.like.includes(mat) ? "like" : "no";
+  return t.love.includes(mat2) ? "love" : t.like.includes(mat2) ? "like" : "no";
 };
 var today = (t) => Math.floor(t / DAY_LEN);
 var giftsLeft = (c2, id, t) => {
@@ -13924,14 +14083,14 @@ var favor = {
     if (ev === "helped" && PEOPLE2.has(id)) raise(sim2, p2, id, GIFT.helped);
   },
   on: {
-    gift(sim2, p2, { id, mat }) {
+    gift(sim2, p2, { id, mat: mat2 }) {
       const { c: c2 } = p2, who2 = typeof id === "string" && PEOPLE2.get(id);
-      if (!who2 || typeof mat !== "string" || !giftable(mat) || !has(c2.inv, mat) || !(c2.inv[mat] > 0)) return;
+      if (!who2 || typeof mat2 !== "string" || !giftable(mat2) || !has(c2.inv, mat2) || !(c2.inv[mat2] > 0)) return;
       if (dist(p2, who2) > who2.range + 1) return sim2.note(p2, ["Come closer", "\u041F\u0440\u0438\u0431\u043B\u0438\u0436\u0438 \u0441\u0435"]);
-      const k = likes(id, mat), say2 = (k2, more) => p2.send({ t: "gift", id, k: k2, say: SAYS[k2][Math.floor(sim2.rnd() * SAYS[k2].length)], ...more });
+      const k = likes(id, mat2), say2 = (k2, more) => p2.send({ t: "gift", id, k: k2, say: SAYS[k2][Math.floor(sim2.rnd() * SAYS[k2].length)], ...more });
       if (k !== "no" && giftsLeft(c2, id, sim2.t) < 1) return say2("full");
       const f = rec2(c2, id);
-      f.know[mat] = k;
+      f.know[mat2] = k;
       if (k === "no") {
         say2(k);
         return sim2.me(p2);
@@ -13941,9 +14100,9 @@ var favor = {
         f.n = 0;
       }
       f.n++;
-      c2.inv[mat]--;
+      c2.inv[mat2]--;
       say2(k, { hearts: raise(sim2, p2, id, GIFT[k]) });
-      sim2.emit("used", p2, "gift", mat, 1);
+      sim2.emit("used", p2, "gift", mat2, 1);
       sim2.me(p2);
     }
   },
@@ -13982,15 +14141,15 @@ function nextStep(c2, it, l) {
   if (!RUNES[it.r]) return { bad: ["Put a rune on it first", "\u041F\u044A\u0440\u0432\u043E \u043C\u0443 \u0441\u043B\u043E\u0436\u0438 \u0440\u0443\u043D\u0430"] };
   const step2 = STEPS[it.e ?? 0];
   if (!step2) return { bad: ["It is as strong as it can be", "\u041F\u043E-\u0441\u0438\u043B\u043D\u043E \u043E\u0442 \u0442\u043E\u0432\u0430 \u043D\u0435 \u0441\u0442\u0430\u0432\u0430"] };
-  const scroll = l < (step2.skill ?? 0) ? step2.scroll : null, need = { ...step2.cost, ...scroll && { [scroll]: 1 } }, miss = Object.keys(need).find((k) => !((c2.inv[k] ?? 0) >= need[k]));
-  const bad = !miss ? null : miss === scroll ? [`Requires Runescribing ${step2.skill} or: ${SCRIPTS[miss][0]}`, `\u0418\u0441\u043A\u0430 \u0420\u0443\u043D\u043E\u043F\u0438\u0441 ${step2.skill} \u0438\u043B\u0438: ${SCRIPTS[miss][1]}`] : [`Not enough ${DUST[miss][0]}`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${DUST[miss][1]}`];
-  return { step: step2, need, scroll, bad };
+  const scroll2 = l < (step2.skill ?? 0) ? step2.scroll : null, need = { ...step2.cost, ...scroll2 && { [scroll2]: 1 } }, miss = Object.keys(need).find((k) => !((c2.inv[k] ?? 0) >= need[k]));
+  const bad = !miss ? null : miss === scroll2 ? [`Requires Runescribing ${step2.skill} or: ${SCRIPTS[miss][0]}`, `\u0418\u0441\u043A\u0430 \u0420\u0443\u043D\u043E\u043F\u0438\u0441 ${step2.skill} \u0438\u043B\u0438: ${SCRIPTS[miss][1]}`] : [`Not enough ${DUST[miss][0]}`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${DUST[miss][1]}`];
+  return { step: step2, need, scroll: scroll2, bad };
 }
 function gemsFit(c2, it, out2 = []) {
   if (!it.g?.length) return null;
-  const all2 = [...it.g, ...Object.keys(c2.eq).filter((s4) => !out2.includes(s4) && c2.eq[s4]?.u !== it.u).flatMap((s4) => c2.eq[s4]?.g ?? [])].map((g2) => GEMS[g2[0]].kind);
-  if (all2.length > GEM_MAX) return [`You can wear only ${GEM_MAX} gems`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_MAX} \u043A\u0430\u043C\u044A\u043A\u0430`];
-  return it.g.some((g2) => all2.filter((k) => k === GEMS[g2[0]].kind).length > GEM_SAME) ? [`You can wear only ${GEM_SAME} gems of one kind`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_SAME} \u043A\u0430\u043C\u044A\u043A\u0430 \u043E\u0442 \u0435\u0434\u0438\u043D \u0432\u0438\u0434`] : null;
+  const all3 = [...it.g, ...Object.keys(c2.eq).filter((s4) => !out2.includes(s4) && c2.eq[s4]?.u !== it.u).flatMap((s4) => c2.eq[s4]?.g ?? [])].map((g2) => GEMS[g2[0]].kind);
+  if (all3.length > GEM_MAX) return [`You can wear only ${GEM_MAX} gems`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_MAX} \u043A\u0430\u043C\u044A\u043A\u0430`];
+  return it.g.some((g2) => all3.filter((k) => k === GEMS[g2[0]].kind).length > GEM_SAME) ? [`You can wear only ${GEM_SAME} gems of one kind`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_SAME} \u043A\u0430\u043C\u044A\u043A\u0430 \u043E\u0442 \u0435\u0434\u0438\u043D \u0432\u0438\u0434`] : null;
 }
 function withGem(c2, id, it) {
   const { stat, n } = GEMS[id], k = stat === "main" ? CLASS_GEAR[c2.cls].pool[0] : stat;
@@ -14175,8 +14334,8 @@ function finish(sim2, e) {
   e.roll = null;
   tellAll(sim2, e, { t: "rolled", id: e.id, item: e.item, win, list: list3 });
   if (!win) return tellAll(sim2, e, { t: "drop", list: [seen(e)] });
-  const all2 = ground(sim2, SHARED), p2 = online(sim2, e).find((q) => q.c.name === win), i = p2 ? p2.c.bag.indexOf(null) : -1;
-  all2.splice(all2.indexOf(e), 1);
+  const all3 = ground(sim2, SHARED), p2 = online(sim2, e).find((q) => q.c.name === win), i = p2 ? p2.c.bag.indexOf(null) : -1;
+  all3.splice(all3.indexOf(e), 1);
   tellAll(sim2, e, { t: "took", id: e.id, by: p2?.id ?? null });
   if (i >= 0) {
     p2.c.bag[i] = e.item;
@@ -14220,8 +14379,8 @@ var pick = (rnd, list3) => list3[Math.floor(rnd() * list3.length)];
 var index = (c2, i) => Number.isInteger(i) && i >= 0 && i < c2.bag.length;
 var NO_ROOM = ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"];
 function pilesOf(c2, k) {
-  const l = has2(c2.piles ?? {}, k) ? [...c2.piles[k]] : [], all2 = has2(c2.inv, k) ? c2.inv[k] : 0;
-  while (l.length && l.reduce((a2, b) => a2 + b, 0) >= all2) l.pop();
+  const l = has2(c2.piles ?? {}, k) ? [...c2.piles[k]] : [], all3 = has2(c2.inv, k) ? c2.inv[k] : 0;
+  while (l.length && l.reduce((a2, b) => a2 + b, 0) >= all3) l.pop();
   return l;
 }
 function tidyPiles(c2) {
@@ -14239,8 +14398,8 @@ function rarity(rnd, weights) {
 function statsFor(rnd, b, l, q, cls) {
   const base2 = BASES2[b], s4 = {};
   if (base2.slot === "main") s4.dmg = Math.round(POWER2.dmgPerLvl * l * POWER2.quality[q]);
-  const share2 = POWER2.armorShare[base2.slot], mat = POWER2.material[base2.slot === "back" ? "back" : base2.kind];
-  if (share2 && mat) s4.armor = Math.max(1, Math.round(POWER2.armorPerLvl * l * share2 * mat * POWER2.quality[q]));
+  const share2 = POWER2.armorShare[base2.slot], mat2 = POWER2.material[base2.slot === "back" ? "back" : base2.kind];
+  if (share2 && mat2) s4.armor = Math.max(1, Math.round(POWER2.armorPerLvl * l * share2 * mat2 * POWER2.quality[q]));
   if (base2.kind === "shield") s4.block = 4 + q * 2;
   const pool = [...CLASS_GEAR[base2.cls.includes(cls) ? cls : base2.cls[0]].pool];
   const lines = Math.min(POWER2.lines[q], pool.length);
@@ -14368,11 +14527,11 @@ function setCounts(c2) {
   }
   return n;
 }
-var offFits = (main, off) => !main || !off || !BASES2[main.b].two || BASES2[off.b].kind === "quiver" && BASES2[main.b].kind === "bow" || BASES2[off.b].kind === "tome" && /staff$/.test(BASES2[main.b].kind);
+var offFits = (main2, off) => !main2 || !off || !BASES2[main2.b].two || BASES2[off.b].kind === "quiver" && BASES2[main2.b].kind === "bow" || BASES2[off.b].kind === "tome" && /staff$/.test(BASES2[main2.b].kind);
 function slotFor(c2, item, want) {
-  const { slot: slot2, kind: kind3, two } = BASES2[item.b], { main, off } = c2.eq;
+  const { slot: slot2, kind: kind3, two } = BASES2[item.b], { main: main2, off } = c2.eq;
   if (DUAL(c2) && kind3 === "bow") return "ranged";
-  if (DUAL(c2) && slot2 === "main" && !two) return want === "main" || want === "off" ? want : main && !off && !BASES2[main.b].two ? "off" : "main";
+  if (DUAL(c2) && slot2 === "main" && !two) return want === "main" || want === "off" ? want : main2 && !off && !BASES2[main2.b].two ? "off" : "main";
   if (slot2 !== "ring") return slot2;
   return want === "ring1" || want === "ring2" ? want : !c2.eq.ring1 ? "ring1" : !c2.eq.ring2 || worth2(c2.cls, c2.eq.ring2) < worth2(c2.cls, c2.eq.ring1) ? "ring2" : "ring1";
 }
@@ -14405,18 +14564,18 @@ function equip(c2, i, want) {
   if (out2.length - 1 > freeSlots(c2)) return NO_ROOM;
   const gems = gemsFit(c2, item, out2);
   if (gems) return gems;
-  const old = out2.map((s4) => c2.eq[s4]);
+  const old2 = out2.map((s4) => c2.eq[s4]);
   for (const s4 of out2) c2.eq[s4] = null;
   c2.eq[slot2] = item;
-  c2.bag[i] = old[0] ?? null;
-  if (old[1]) c2.bag[c2.bag.indexOf(null)] = old[1];
+  c2.bag[i] = old2[0] ?? null;
+  if (old2[1]) c2.bag[c2.bag.indexOf(null)] = old2[1];
   return null;
 }
 function migrate(sim2, c2) {
   if (!c2.tools) {
-    const fresh3 = !c2.eq && c2.lvl === 1 && !c2.xp && !c2.quest && !c2.qn && !Object.keys(c2.inv ?? {}).length;
-    c2.tools = fresh3 ? {} : Object.fromEntries(Object.keys(TOOLS).map((k) => [k, 1]));
-    if (fresh3) c2.coin = (c2.coin ?? 0) + START_COIN;
+    const fresh4 = !c2.eq && c2.lvl === 1 && !c2.xp && !c2.quest && !c2.qn && !Object.keys(c2.inv ?? {}).length;
+    c2.tools = fresh4 ? {} : Object.fromEntries(Object.keys(TOOLS).map((k) => [k, 1]));
+    if (fresh4) c2.coin = (c2.coin ?? 0) + START_COIN;
   }
   c2.eq ??= {};
   c2.bag ??= [];
@@ -14521,8 +14680,8 @@ function chestLoot(sim2, p2, kind3, lvl) {
     mats[m3] = (mats[m3] ?? 0) + 1;
   }
   if (rnd() < t.recipe) {
-    const fresh3 = RECIPES.filter((r) => r.rare && !r.rift && !p2.c.recipes?.includes(r.id) && !p2.c.inv[SCROLL(r.id)]);
-    if (fresh3.length) mats[SCROLL(pick(rnd, fresh3).id)] = 1;
+    const fresh4 = RECIPES.filter((r) => r.rare && !r.rift && !p2.c.recipes?.includes(r.id) && !p2.c.inv[SCROLL(r.id)]);
+    if (fresh4.length) mats[SCROLL(pick(rnd, fresh4).id)] = 1;
   }
   spill(sim2, p2, kind3, lvl, p2.x, p2.z, mats);
 }
@@ -14591,11 +14750,11 @@ var items = {
       const inv = p2.c.inv;
       if (typeof m3.mat === "string" && typeof m3.to === "string") {
         if (p2.dead || m3.mat === m3.to || !has2(inv, m3.mat) || !has2(inv, m3.to)) return;
-        const keys = Object.keys(inv), at5 = keys.indexOf(m3.to), all2 = { ...inv };
+        const keys = Object.keys(inv), at5 = keys.indexOf(m3.to), all3 = { ...inv };
         keys.splice(keys.indexOf(m3.mat), 1);
         keys.splice(at5, 0, m3.mat);
         for (const k of keys) delete inv[k];
-        for (const k of keys) inv[k] = all2[k];
+        for (const k of keys) inv[k] = all3[k];
         return sim2.me(p2);
       }
       if (p2.dead || !index(p2.c, m3.a) || !index(p2.c, m3.b) || m3.a === m3.b) return;
@@ -14604,22 +14763,22 @@ var items = {
       sim2.me(p2);
     },
     /** Купчини в раницата: n отделя толкова от купчина i (без i от първата), без n купчина i се събира в първата. */
-    pile(sim2, p2, { mat, i, n }) {
+    pile(sim2, p2, { mat: mat2, i, n }) {
       const c2 = p2.c;
-      if (p2.dead || !has2(c2.inv, mat)) return;
-      const l = pilesOf(c2, mat), one2 = i === void 0;
+      if (p2.dead || !has2(c2.inv, mat2)) return;
+      const l = pilesOf(c2, mat2), one2 = i === void 0;
       if (!one2 && !(Number.isInteger(i) && i >= 0 && i < l.length)) return;
       if (n === void 0) {
         if (one2) return;
         l.splice(i, 1);
       } else {
-        const from = one2 ? c2.inv[mat] - l.reduce((a2, b) => a2 + b, 0) : l[i];
+        const from = one2 ? c2.inv[mat2] - l.reduce((a2, b) => a2 + b, 0) : l[i];
         if (!Number.isInteger(n) || n < 1 || n >= from) return;
         if (l.length >= PILES) return sim2.note(p2, ["That is enough piles of one thing", "\u0421\u0442\u0438\u0433\u0430 \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u043A\u0443\u043F\u0447\u0438\u043D\u0438 \u043E\u0442 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E"]);
         if (!one2) l[i] -= n;
         l.push(n);
       }
-      (c2.piles ??= {})[mat] = l;
+      (c2.piles ??= {})[mat2] = l;
       sim2.me(p2);
     },
     /** Подрежда раницата: любимите първи, после по цвят от сиво нагоре, а в един цвят по вид и ниво. */
@@ -14642,19 +14801,19 @@ var items = {
       sim2.me(p2);
     },
     drop(sim2, p2, m3) {
-      const c2 = p2.c, mat = typeof m3.mat === "string" && has2(c2.inv, m3.mat) ? m3.mat : null;
-      if (p2.dead || (mat ? !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c2.inv[mat] : !index(c2, m3.i) || !c2.bag[m3.i])) return;
-      if (!mat && c2.bag[m3.i].fav) return sim2.note(p2, FAV);
+      const c2 = p2.c, mat2 = typeof m3.mat === "string" && has2(c2.inv, m3.mat) ? m3.mat : null;
+      if (p2.dead || (mat2 ? !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c2.inv[mat2] : !index(c2, m3.i) || !c2.bag[m3.i])) return;
+      if (!mat2 && c2.bag[m3.i].fav) return sim2.note(p2, FAV);
       if ((sim2.loot?.get(OPEN2) ?? []).filter((e) => e.by === c2.name).length >= LOOT_MAX) return sim2.note(p2, ["Too many things lie on the ground already", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0449\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430"]);
-      if (mat) {
-        c2.inv[mat] -= m3.n;
-        dropOpen(sim2, p2, { mats: { [mat]: m3.n } });
+      if (mat2) {
+        c2.inv[mat2] -= m3.n;
+        dropOpen(sim2, p2, { mats: { [mat2]: m3.n } });
       } else {
         const item = c2.bag[m3.i];
         c2.bag[m3.i] = null;
         dropOpen(sim2, p2, { item });
       }
-      sim2.emit("used", p2, "drop", mat ?? "item", 1);
+      sim2.emit("used", p2, "drop", mat2 ?? "item", 1);
       sim2.me(p2);
     },
     loot(sim2, p2, m3) {
@@ -15108,12 +15267,12 @@ var hero = {
     },
     bar(sim2, p2, { i, id }) {
       if (!Number.isInteger(i) || i < 0 || i >= BAR || id !== null && !knownOf(p2).includes(id)) return;
-      const { bar } = p2.c, k = id && code(id), old = k ? bar.indexOf(k) : -1;
+      const { bar } = p2.c, k = id && code(id), old2 = k ? bar.indexOf(k) : -1;
       const was = bar[i], off = new Set(p2.c.off);
       if (was && was !== k) off.add(was);
       off.delete(k);
       p2.c.off = [...off];
-      if (old >= 0) bar[old] = null;
+      if (old2 >= 0) bar[old2] = null;
       bar[i] = k;
       sim2.me(p2);
     },
@@ -15229,8 +15388,8 @@ function essence(sim2, p2, n) {
   p2.c.essence = Math.max(0, Math.min(SOUL.max, p2.c.essence + n));
 }
 function bind(sim2, p2, s4, x, z) {
-  const cap2 = soulCap(p2.c), old = soulsOf(sim2, p2).filter((m3) => !m3.tame);
-  while (old.length && weigh(soulsOf(sim2, p2)) + s4.w > cap2) sim2.mobs.delete(old.shift().id);
+  const cap2 = soulCap(p2.c), old2 = soulsOf(sim2, p2).filter((m3) => !m3.tame);
+  while (old2.length && weigh(soulsOf(sim2, p2)) + s4.w > cap2) sim2.mobs.delete(old2.shift().id);
   const kin = Object.keys(CREATURES).find((k) => CREATURES[k].type === s4.type) ?? BONES, o = p2.c.kin[kin] ??= fresh(), [en, bg] = STAGES[o.s].name, name = MOBS[s4.type].name;
   return summon(sim2, p2, s4.type, { soul: s4.w, kin, st: o.s, ...o.s && kin !== BONES && { alias: [`${en} ${name[0]}`, `${bg} ${name[1][0].toLowerCase()}${name[1].slice(1)}`] }, share: s4.share, ...s4.leech && { leech: s4.leech }, ...s4.dur ? { until: sim2.t + s4.dur } : { tame: 1 }, x, z });
 }
@@ -15793,7 +15952,7 @@ var STATION = { bench: ["workbench", "\u0440\u0430\u0431\u043E\u0442\u043D\u0430
 var BY_ID = new Map(RECIPES.map((r) => [r.id, r]));
 var midFight = (sim2, p2, id) => isMeal(id) && sim2.t - p2.combat < RULES.fight && (sim2.note(p2, ["You cannot eat while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u044F\u0434\u0435\u0448 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]), true);
 var profOf = (c2, id) => c2.prof?.[id] ?? { l: 1, x: 0 };
-var jobOf = (r) => r.at === "fire" ? "cook" : ["cooking", "woodcutting", "mining", "herbalism", void 0].includes(r.prof) ? "craft" : r.prof;
+var jobOf = (r) => r.at === "fire" ? "cook" : r.prof === "archaeology" ? "jewelcrafting" : ["cooking", "woodcutting", "mining", "herbalism", void 0].includes(r.prof) ? "craft" : r.prof;
 var knows = (c2, id) => !PROFESSIONS[id].main || !!c2.prof?.[id];
 var capped = (c2, id) => {
   const s4 = c2.prof?.[id];
@@ -15809,6 +15968,7 @@ var goSee = (sim2, p2, id) => {
 function train2(sim2, p2, id) {
   if (!knows(p2.c, id)) return;
   const s4 = (p2.c.prof ??= {})[id] ??= { l: 1, x: 0 };
+  s4.n = (s4.n ?? 0) + 1;
   if (capped(p2.c, id)) return p2.capT > sim2.t ? void 0 : goSee(sim2, p2, id);
   if (s4.l >= PROF_MAX || ++s4.x < profNeed(s4.l)) return;
   s4.l++;
@@ -15825,6 +15985,21 @@ function produce(sim2, r, c2) {
   if (r.make) return [makeItem(sim2, r.make.b, r.make.l ?? BASES[r.make.b].lvl, r.make.q, c2.cls)];
   if (r.gear) return (r.gear === "weapon" ? ["main"] : oldSlots(r.tier)).map((s4) => oldItem(sim2, c2.cls, s4, r.tier));
   return [];
+}
+function quality(sim2, it, skill, lvl, by, low2 = 0) {
+  let r = sim2.rnd() * 100, w = 0;
+  for (const n of workOdds(skill, lvl)) {
+    if (r < n) break;
+    r -= n;
+    w++;
+  }
+  if (!(w = Math.max(low2, Math.min(w, WORK.up.length - 1)))) return it;
+  const top2 = Object.keys(it.s).reduce((a2, k) => it.s[k] > (it.s[a2] ?? 0) ? k : a2, "");
+  if (!top2) return it;
+  it.w = w;
+  for (const k in it.s) it.s[k] += Math.max(k === top2 ? 1 : 0, Math.round(it.s[k] * workUp(it)));
+  if (w === WORK.up.length - 1) it.by = by;
+  return it;
 }
 function needTool(c2, type) {
   const id = Object.keys(TOOLS).find((k) => TOOLS[k].for.includes(type));
@@ -15878,7 +16053,8 @@ function robbed(sim2, victim, killer) {
   sim2.me(killer);
   return n;
 }
-function effect(sim2, p2, id, thing) {
+function effect(sim2, p2, id, thing, by = {}) {
+  const long = by.long ?? 1;
   const fx = thing.fx;
   if (fx.mad) {
     const sec = Math.round(MAD.min + sim2.rnd() * (MAD.max - MAD.min));
@@ -15898,10 +16074,10 @@ function effect(sim2, p2, id, thing) {
     cure(sim2, p2, fx.stop);
     sim2.unbuff(p2, fx.stop);
   }
-  if (fx.heal) p2.hp = Math.min(p2.d.maxHp, p2.hp + Math.round(p2.d.maxHp * fx.heal));
+  if (fx.heal) p2.hp = Math.min(p2.d.maxHp, p2.hp + Math.round(p2.d.maxHp * fx.heal * (by.heal ?? 1)));
   if (fx.res) p2.res = Math.min(p2.d.maxRes, p2.res + fx.res / 100 * p2.d.maxRes);
   if (fx.regen) p2.regen = { rate: fx.regen, until: sim2.t + fx.dur };
-  if (fx.dur) sim2.buff(p2, { id: fx.group ?? `herb_${id}`, name: thing.name, icon: thing.icon, until: sim2.t + fx.dur, bad: false, s: fx.s ?? { regen: fx.regen } });
+  if (fx.dur) sim2.buff(p2, { id: fx.group ?? `herb_${id}`, name: thing.name, icon: thing.icon, until: sim2.t + fx.dur * long, bad: false, s: fx.s ?? { regen: fx.regen } });
 }
 var short = (c2, cost) => Object.entries(cost).find(([k, n]) => (c2.inv[k] ?? 0) < n);
 var teacherNear = (p2, id) => [...SHOPS, ...NPCS.filter((n) => n.teach?.includes(id))].some((s4) => Math.hypot(p2.x - s4.x, p2.z - s4.z) < s4.range + 0.5);
@@ -15937,6 +16113,7 @@ var craft = {
       if (!teacherNear(p2, m3.id)) return sim2.note(p2, ["Find a trader or a craft master in a guild", "\u041D\u0430\u043C\u0435\u0440\u0438 \u0442\u044A\u0440\u0433\u043E\u0432\u0435\u0446 \u0438\u043B\u0438 \u043C\u0430\u0439\u0441\u0442\u043E\u0440 \u0432 \u0433\u0438\u043B\u0434\u0438\u044F"]);
       if (!m3.on) {
         delete c2.prof[m3.id];
+        if (c2.study?.id === m3.id) c2.study = null;
         sim2.note(p2, [`You have forgotten ${en}`, `\u0417\u0430\u0431\u0440\u0430\u0432\u0438: ${bg}`], 0);
         return sim2.me(p2);
       }
@@ -15968,8 +16145,8 @@ var craft = {
       mob.skin = false;
       mob.v++;
       if (![...sim2.loot?.values() ?? []].some((l) => l.some((e) => e.m === mob.id))) mob.gone = sim2.t + 2;
-      const skill = profOf(p2.c, "skinning").l, fine = HIDES.find((h2) => mob.lvl >= h2.lvl && skill >= h2.need), part2 = fine ? Math.ceil(n / 2) : 0;
-      sim2.give(p2, { hide: n - part2 + (sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.gather ? 1 : 0), ...part2 && { [fine.mat]: part2 } });
+      const skill = profOf(p2.c, "skinning").l, fine2 = HIDES.find((h2) => mob.lvl >= h2.lvl && skill >= h2.need), own = specOf(p2.c, "skinning"), often = GAIN.again * Math.min(3, stage(p2.c, "skinning")) + (own.more ?? 0), part2 = fine2 ? Math.ceil(n * (0.5 + (own.fine ?? 0))) : 0, k = p2.d.flay ? 2 : 1;
+      sim2.give(p2, { hide: (n - part2 + (sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.gather + often ? 1 : 0)) * k, ...part2 && { [fine2.mat]: part2 * k } });
       train2(sim2, p2, "skinning");
       sim2.near(p2, { t: "work", a: p2.id, k: "skin", x: mob.x, z: mob.z }, 50);
       sim2.emit("used", p2, "skin", mob.type, n);
@@ -15991,7 +16168,17 @@ var craft = {
       sim2.near(p2, { t: "work", a: p2.id, k: "eat" }, 50);
       c2.inv[m3.id]--;
       if (herb) c2.tried[m3.id] = 1;
-      effect(sim2, p2, m3.id, thing);
+      const own = thing.fx.group === "dish" ? specOf(c2, "cooking") : herb || Object.hasOwn(KITS, m3.id) ? {} : specOf(c2, "alchemy");
+      effect(sim2, p2, m3.id, thing, own.heal || ["dish", "brew", "flask"].includes(thing.fx.group) ? own : {});
+      if (thing.fx.share) for (const w of p2.party?.who ?? []) {
+        const q = w.p;
+        if (!q || q === p2 || q.dead || dist(p2, q) > thing.fx.share) continue;
+        effect(sim2, q, m3.id, thing, own);
+        sim2.near(q, { t: "work", a: q.id, k: "eat" }, 50);
+        sim2.note(q, [`${c2.name} shares ${thing.name[0]}`, `${c2.name} \u0442\u0435 \u0433\u043E\u0449\u0430\u0432\u0430: ${thing.name[1]}`], 0, "buff");
+        sim2.emit("used", p2, "share", m3.id, 1);
+        sim2.me(q);
+      }
       sim2.note(p2, [`${thing.name[0]}: ${thing.desc[0]}`, `${thing.name[1]}: ${thing.desc[1]}`], thing.fx.poison ? 1 : 0, tintOf(thing.fx));
       sim2.emit("used", p2, "taste", m3.id, 1);
       sim2.me(p2);
@@ -16031,7 +16218,8 @@ var craft = {
       if (Object.keys(r.cost).some((k) => Object.hasOwn(HERBS, k) && !c2.tried[k])) return sim2.note(p2, ["You do not know these herbs yet", "\u041E\u0449\u0435 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0448 \u0442\u0435\u0437\u0438 \u0431\u0438\u043B\u043A\u0438"]);
       if (r.rare && !c2.recipes.includes(r.id)) return sim2.note(p2, ["You have not learned this recipe", "\u041D\u0435 \u0441\u0438 \u043D\u0430\u0443\u0447\u0438\u043B \u0442\u0430\u0437\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]);
       if (r.learn && c2.recipes.includes(r.learn)) return sim2.note(p2, ["You already know this recipe", "\u0412\u0435\u0447\u0435 \u0437\u043D\u0430\u0435\u0448 \u0442\u0430\u0437\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]);
-      const skill = profOf(c2, r.prof).l;
+      const skill = profOf(c2, r.prof).l, S2 = stage(c2, r.prof), own = specOf(c2, r.prof), mine2 = c2.prof?.[r.prof];
+      if (r.stage > S2) return sim2.note(p2, [`Study ${PROFESSIONS[r.prof].name[0]} to step ${r.stage} first`, `\u041F\u044A\u0440\u0432\u043E \u043F\u0440\u043E\u0443\u0447\u0438 ${PROFESSIONS[r.prof].name[1]} \u0434\u043E \u0441\u0442\u0435\u043F\u0435\u043D ${r.stage}`]);
       if (skill < r.lvl) return sim2.note(p2, [`Requires ${PROFESSIONS[r.prof].name[0]} ${r.lvl}`, `\u0418\u0441\u043A\u0430 ${PROFESSIONS[r.prof].name[1]} ${r.lvl}`]);
       if (r.at === "water" ? !nearWater(p2) : r.at && !sim2.station(p2, r.at))
         return sim2.note(p2, [`Stand near: ${STATION[r.at][0]}`, `\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E: ${STATION[r.at][1]}`]);
@@ -16048,16 +16236,22 @@ var craft = {
         made2[0] = makeItem(sim2, r.make.b, made2[0].l, r.make.q + 1, c2.cls);
         made2.fine = 1;
       }
+      if (r.make && !BASES[r.make.b].slots && !BASES[r.make.b].relic) {
+        const hand = ["main", "off", "ranged"].includes(BASES[r.make.b].slot), up = (S2 > 2 ? GAIN.skill : 0) + ("slots" in own && !!own.slots === hand ? SKILL_UP : 0);
+        quality(sim2, made2[0], skill + up, r.lvl, c2.name, mine2?.next === "fine" ? 3 : 0);
+        made2.next = mine2?.next === "fine";
+      }
       if (r.gear && crafted(c2, r)) return sim2.note(p2, ["You already have something as good or better", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0441\u044A\u0449\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E"]);
       const free2 = c2.bag.reduce((a2, x, i) => (x || a2.push(i), a2), []);
       if (made2.length > free2.length) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
       if (!r.learn && done3 !== CRAFT_TIME) {
-        const until = sim2.t + CRAFT_TIME;
-        p2.cast = { id: "craft", a: {}, x: p2.x, z: p2.z, until, next: until, every: CRAFT_TIME, run: () => craft.on.craft(sim2, p2, { id: r.id }, CRAFT_TIME) };
-        sim2.near(p2, { t: "castbar", id: p2.id, ability: r.gear ? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"] : r.name ?? (r.make ? BASES[r.make.b].name : MATS[r.give]) ?? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"], dur: CRAFT_TIME, craft: 1 }, 60);
+        const dur = CRAFT_TIME * (S2 ? 1 - GAIN.fast : 1), until = sim2.t + dur;
+        p2.cast = { id: "craft", a: {}, x: p2.x, z: p2.z, until, next: until, every: dur, run: () => craft.on.craft(sim2, p2, { id: r.id }, CRAFT_TIME) };
+        sim2.near(p2, { t: "castbar", id: p2.id, ability: r.gear ? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"] : r.name ?? (r.make ? BASES[r.make.b].name : MATS[r.give]) ?? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"], dur, craft: 1 }, 60);
         return sim2.near(p2, { t: "work", a: p2.id, k: jobOf(r) }, 50);
       }
       for (const [k, n] of Object.entries(r.cost)) c2.inv[k] -= n;
+      if (made2.next) delete mine2.next;
       if (r.make) for (const it of made2) it.worth = worth(r.cost);
       made2.forEach((it, k) => {
         c2.bag[free2[k]] = it;
@@ -16066,11 +16260,16 @@ var craft = {
         c2.recipes.push(r.learn);
         sim2.note(p2, [`Learned: ${BY_ID.get(r.learn).name[0]}`, `\u041D\u0430\u0443\u0447\u0438: ${BY_ID.get(r.learn).name[1]}`], 0);
       } else if (r.give) {
-        const more = ["cooking", "alchemy"].includes(r.prof) && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.portion;
-        sim2.give(p2, { [r.give]: r.n + more });
-        if (more) sim2.note(p2, ["Your skill made one more", "\u0423\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u0442\u0438 \u0438\u0437\u043A\u0430\u0440\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u043F\u043E\u0440\u0446\u0438\u044F"], 0);
+        const twice2 = mine2?.next === "double", more = +(["cooking", "alchemy"].includes(r.prof) && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.portion) + +(S2 > 2 && sim2.rnd() < GAIN.again) + +(!!own.of?.test(r.id) && sim2.rnd() < AGAIN);
+        if (twice2) delete mine2.next;
+        sim2.give(p2, { [r.give]: r.n * (twice2 ? 2 : 1) + more });
+        if (more) sim2.note(p2, ["Your skill made one more", "\u0423\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u0442\u0438 \u0438\u0437\u043A\u0430\u0440\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0431\u0440\u043E\u0439\u043A\u0430"], 0);
       }
-      if (made2.fine) sim2.note(p2, ["Masterwork! It came out better than the recipe.", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u0441\u043A\u0430 \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430! \u0418\u0437\u043B\u0435\u0437\u0435 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E \u043E\u0442 \u0440\u0435\u0446\u0435\u043F\u0442\u0430\u0442\u0430."], 0);
+      if (made2.fine) sim2.note(p2, ["A lucky piece! It came out rarer than the recipe.", "\u041A\u044A\u0441\u043C\u0435\u0442! \u0418\u0437\u043B\u0435\u0437\u0435 \u043F\u043E-\u0440\u044F\u0434\u043A\u043E \u043E\u0442 \u0440\u0435\u0446\u0435\u043F\u0442\u0430\u0442\u0430."], 0);
+      if (made2[0]?.w) {
+        const n = WORK.name[made2[0].w], up = +(workUp(made2[0]) * 100).toFixed(1);
+        sim2.note(p2, [`${n[0]} quality: +${up}%`, `${n[1]} \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430: +${up}%`], 0);
+      }
       if (!r.learn) train2(sim2, p2, r.prof);
       if (made2.length) p2.v++;
       p2.send({ t: "crafted", id: r.id });
@@ -16080,11 +16279,11 @@ var craft = {
   },
   used(sim2, p2, ev, id) {
     if (ev !== "gather" || !Object.hasOwn(GATHER, id)) return;
-    const g2 = GATHER[id], season2 = SEASONS[sim2.season] ?? SEASONS[seasonAt(sim2.t)], taught = knows(p2.c, g2.prof), skill = taught ? profOf(p2.c, g2.prof).l : 0, got = {};
+    const g2 = GATHER[id], season2 = SEASONS[sim2.season] ?? SEASONS[seasonAt(sim2.t)], taught = knows(p2.c, g2.prof), skill = taught ? profOf(p2.c, g2.prof).l : 0, got = {}, own = specOf(p2.c, g2.prof), luck = 1 + GAIN.extra[stage(p2.c, g2.prof)] + (own.extra ?? 0);
     if (taught && (id !== "berry" || !needTool(p2.c, "herb"))) {
-      for (const [k, ch] of g2.extra) if (sim2.rnd() < ch * (1 + skill / PROF_MAX) * (season2.boost[k] ?? 1)) got[k] = 1;
+      for (const [k, ch] of g2.extra) if (sim2.rnd() < ch * (1 + skill / PROF_MAX) * luck * (season2.boost[k] ?? 1)) got[k] = 1;
     }
-    if (taught && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.gather) got[id] = 1;
+    if (taught && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.gather + (own.more ?? 0)) got[id] = 1;
     if (sim2.rnd() < season2.chance) got[season2.mat] = 1;
     train2(sim2, p2, g2.prof);
     if (Object.keys(got).length) sim2.give(p2, got);
@@ -16516,14 +16715,14 @@ function affect(sim2, from, to, key, [dur, v, chance], a2, pw = 0) {
     const x = e.un && find2(to, e.un);
     if (x) return sim2.unbuff(to, x.id);
   }
-  const id = key === "thorns" ? `${a2.id}_thorns` : e.name ? key + (e.dot && to.m ? "_" + from?.id : "") : `${a2.id}_${key}${e.hot || e.ward ? "_" + from?.id : ""}`, old = to.buffs.get(id);
-  if (old?.until === null && dur !== null) return;
-  const n = e.stack ? Math.min(e.stack, (old?.n ?? 0) + 1) : 1;
+  const id = key === "thorns" ? `${a2.id}_thorns` : e.name ? key + (e.dot && to.m ? "_" + from?.id : "") : `${a2.id}_${key}${e.hot || e.ward ? "_" + from?.id : ""}`, old2 = to.buffs.get(id);
+  if (old2?.until === null && dur !== null) return;
+  const n = e.stack ? Math.min(e.stack, (old2?.n ?? 0) + 1) : 1;
   if (e.hot || e.ward) v *= might(from, to, a2);
   const s4 = v && typeof v === "object" ? v : e.hot ? { regen: v / dur } : e.s ?? (e.dot || e.ward || v === void 0 ? {} : { [key]: v });
   const b = { id, eff: key, name: e.name ?? a2.name, icon: e.icon ?? a2.icon, until: dur === null ? null : now + dur, bad: !!e.bad, s: n > 1 ? scale(s4, n) : s4, n, by: from?.id, look: lookFor(a2, key) };
   if (e.dot || e.hot) {
-    b.next = old?.next ?? now + 1;
+    b.next = old2?.next ?? now + 1;
     b[e.dot ? "hit" : "hot"] = (e.dot ? pw : 1) * v / dur;
   }
   if (e.ward) b.left = v * maxOf(to);
@@ -16901,9 +17100,9 @@ var seeds = (sim2, p2, r) => sim2.areas.filter((q) => q.by === p2.id && q.a.area
 function lay2(sim2, p2, a2, x, z, pw, more) {
   const o = a2.area, now = sim2.t;
   if (!more) {
-    const mine2 = sim2.areas.filter((q2) => q2.by === p2.id && q2.a.id === a2.id), old = mine2.slice(0, Math.max(0, mine2.length + 1 - (o.keep ?? 1)));
-    for (const q2 of old) if (o.keep) sim2.near(q2, { t: "areaend", id: q2.id });
-    sim2.areas = sim2.areas.filter((q2) => !old.includes(q2));
+    const mine2 = sim2.areas.filter((q2) => q2.by === p2.id && q2.a.id === a2.id), old2 = mine2.slice(0, Math.max(0, mine2.length + 1 - (o.keep ?? 1)));
+    for (const q2 of old2) if (o.keep) sim2.near(q2, { t: "areaend", id: q2.id });
+    sim2.areas = sim2.areas.filter((q2) => !old2.includes(q2));
   }
   const q = { id: "a" + sim2.nextId++, by: p2.id, room: p2.room, a: a2, x, z, r: o.r, until: now + o.dur, next: now + (a2.kind === "trap" ? 0.8 : 0.3), pw };
   if (o.seed) Object.assign(q, { at: now, seed: SUBCLASSES[p2.c.sub]?.garden ? [SUBCLASSES[p2.c.sub].garden, 1e9] : o.seed });
@@ -16923,7 +17122,7 @@ function spring(sim2, p2, q, at5 = q) {
 function fuse(sim2, p2, m3, school, now) {
   const S2 = SUBCLASSES[p2.c.sub]?.fuse;
   if (!S2 || !ELEMENTS.includes(school)) return;
-  const old = p2.buffs.get("rune")?.school, f = old !== school && m3 && !m3.dead && (now || !(p2.fuseT > sim2.t)) && FUSIONS[[old, school].sort((x, y) => ELEMENTS.indexOf(x) - ELEMENTS.indexOf(y)).join("_")];
+  const old2 = p2.buffs.get("rune")?.school, f = old2 !== school && m3 && !m3.dead && (now || !(p2.fuseT > sim2.t)) && FUSIONS[[old2, school].sort((x, y) => ELEMENTS.indexOf(x) - ELEMENTS.indexOf(y)).join("_")];
   sim2.buff(p2, { id: "rune", eff: "aim", school, name: [`Last rune: ${SCHOOLS[school][0].toLowerCase()}`, `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0440\u0443\u043D\u0430: ${SCHOOLS[school][1].toLowerCase()}`], icon: "rune-stone", until: sim2.t + FUSED.last, bad: false, s: {} });
   if (!f) return;
   p2.fuseT = sim2.t + S2;
@@ -16931,12 +17130,12 @@ function fuse(sim2, p2, m3, school, now) {
   sim2.near(m3, { t: "fx", k: "pulse", ab: "merge_runes", school: f.school, x: m3.x, z: m3.z, r: FUSED.r });
   for (const u of foes(sim2, m3, FUSED.r, p2)) if (hurt(sim2, p2, u, power2(p2) * FUSED.mult, { school: f.school, plain: 1 })) for (const k in f.fx) affect(sim2, p2, u, k, f.fx[k], { id: "fuse", name: f.name, icon: "rune-stone", school: f.school }, power2(p2));
 }
-function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
+function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
   if (a2.opposite) a2 = { ...a2, school: OPPOSITE[p2.buffs.get("rune")?.school] ?? "fire" };
   const now = sim2.t, { c: c2, d } = p2, foe = unit(sim2, want), foes2 = (sim3, o, r) => around(sim3, o, r, p2).filter((m3) => sim3.map.sees(o, m3)), ghost = p2.hidden;
   if (want && (!foe || foe.dead || dist(p2, foe) - fat(foe) > (a2.range ?? d.range) + 6)) return;
   if (want && !sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
-  if (!again) {
+  if (!again2) {
     if (poor(sim2, p2, a2)) return;
     p2.res = Math.min(p2.d.maxRes, p2.res - price(p2, a2) + (a2.gain ?? 0));
     if (a2.souls && !p2.free) {
@@ -17101,16 +17300,16 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
       }
     },
     heal() {
-      const f = unit(sim2, p2.target), all2 = [!a2.own && f && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range ? f : p2];
+      const f = unit(sim2, p2.target), all3 = [!a2.own && f && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range ? f : p2];
       let k = a2.heal;
-      say2("heal", { b: all2[0].id });
+      say2("heal", { b: all3[0].id });
       for (let i = 0; i < (a2.chain ?? 0); i++) {
-        const u = friends(sim2, all2.at(-1), a2.jump).filter((u2) => !all2.includes(u2)).sort((x, y) => x.hp / maxOf(x) - y.hp / maxOf(y))[0];
-        if (u) all2.push(u);
+        const u = friends(sim2, all3.at(-1), a2.jump).filter((u2) => !all3.includes(u2)).sort((x, y) => x.hp / maxOf(x) - y.hp / maxOf(y))[0];
+        if (u) all3.push(u);
       }
-      for (let i = 1; i < all2.length; i++) say2("chain", { b: all2[i].id, from: all2[i - 1].id, n: i });
-      if (a2.party) all2.push(...friends(sim2, p2, a2.party).filter((u) => u !== p2));
-      for (const u of all2) {
+      for (let i = 1; i < all3.length; i++) say2("chain", { b: all3[i].id, from: all3[i - 1].id, n: i });
+      if (a2.party) all3.push(...friends(sim2, p2, a2.party).filter((u) => u !== p2));
+      for (const u of all3) {
         if (k) heal(sim2, p2, u, a2.rewind && u.past?.length ? Math.max(k * might(p2, u, a2), Math.min(a2.rewind, (u.past[0] - u.hp) / maxOf(u))) : k * might(p2, u, a2));
         k *= a2.party ? 1 : a2.fall ?? 1;
         bless(u, a2.self);
@@ -17137,7 +17336,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
       let [x, z] = place2();
       if (a2.area.totem) [x, z] = sim2.map.collide(x + Math.cos(p2.yaw) * 1.5, z - Math.sin(p2.yaw) * 1.5, p2.y, 0.4);
       say2(a2.own ? "aoe" : "rain", { x, z, r: a2.area.r });
-      lay2(sim2, p2, a2, x, z, pw, again);
+      lay2(sim2, p2, a2, x, z, pw, again2);
     },
     trap() {
       const [x, z] = place2();
@@ -17313,7 +17512,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
   if (landed && a2.weapon) train(sim2, p2, landed);
   if (CLASSES[c2.cls].combo && !ends && landed && (a2.points || a2.kind === "hit" || a2.kind === "charge")) points(sim2, p2, a2.points ?? 1);
   if (landed || !wants(a2)) fuse(sim2, p2, landed, a2.schools?.at(-1) ?? a2.school, a2.opposite);
-  if (c2.sub === "hourthief" && !again && a2.kind !== "echo" && a2.cd <= 40 && !a2.channel) p2.echo = { id, at: at5 };
+  if (c2.sub === "hourthief" && !again2 && a2.kind !== "echo" && a2.cd <= 40 && !a2.channel) p2.echo = { id, at: at5 };
 }
 function points(sim2, p2, n) {
   n = Math.min(COMBO.max, (find2(p2, "combo")?.n ?? 0) + n);
@@ -17360,10 +17559,10 @@ function tickAreas(sim2) {
       }));
       continue;
     }
-    let good = true;
+    let good2 = true;
     if (o.seed) {
       const age = sim2.t - q.at;
-      good = age >= q.seed[0] && age < q.seed[1];
+      good2 = age >= q.seed[0] && age < q.seed[1];
       if (age < q.seed[1]) list3 = [];
     }
     if (o.one && list3.length) {
@@ -17376,7 +17575,7 @@ function tickAreas(sim2) {
       if (o.mult && !hurt(sim2, p2, m3, q.pw * o.mult, { school: a2.school, heavy: a2.heavy })) continue;
       for (const k in o.fx) affect(sim2, p2, m3, k, o.fx[k], a2, q.pw);
     }
-    if (!good || !(o.heal || o.ally)) continue;
+    if (!good2 || !(o.heal || o.ally)) continue;
     const up = o.totem ? p2.d.lift : 1, ally = up > 1 ? Object.fromEntries(Object.entries(o.ally ?? {}).map(([k, [d, v]]) => [k, [d, v && typeof v === "object" ? scale(v, up) : v]])) : o.ally;
     for (const u of friends(sim2, q, o.r)) {
       if (o.heal) heal(sim2, p2, u, o.heal * might(p2, u, a2), 1);
@@ -17798,9 +17997,12 @@ var basics = {
         const [en, bg] = PROFESSIONS[prof2].name;
         return sim2.note(p2, [`Requires ${en} ${def.need}`, `\u0418\u0441\u043A\u0430 ${bg} ${def.need}`]);
       }
-      p2.gatherT = sim2.t + 0.8 / Math.max(0.2, 1 + p2.d.gather);
+      p2.gatherT = sim2.t + 0.8 / Math.max(0.2, 1 + p2.d.gather + (prof2 && stage(p2.c, prof2) ? GAIN.fast : 0));
       sim2.near(p2, { t: "chop", a: p2.id, i, reap: workOf(n.type) === "berry" && !needTool(p2.c, "herb") ? 1 : void 0 }, 50);
-      const h2 = (sim2.hits.get(i) ?? 0) + 1, got = sim2.ri(...def.n);
+      const own = p2.c.prof?.[prof2], whole = own?.next === "vein", h2 = whole ? def.hits : (sim2.hits.get(i) ?? 0) + 1;
+      if (whole) delete own.next;
+      let got = 0;
+      for (let k = whole ? def.hits - (sim2.hits.get(i) ?? 0) : 1; k-- > 0; ) got += sim2.ri(...def.n);
       sim2.give(p2, { [def.item]: got });
       sim2.xp(p2, def.xp ?? (def.item === "silver" ? 16 : def.item === "iron" || def.item === "coal" ? 9 : def.item === "copper" ? 6 : 2));
       sim2.emit("used", p2, "gather", def.item, got);
@@ -17833,7 +18035,7 @@ var basics = {
       p2.c.inv[id]--;
       if (f.hp && !(p2.c.food?.until > sim2.t && p2.c.food.hp > f.hp)) p2.c.food = { hp: f.hp, until: sim2.t + f.dur };
       fed(sim2, p2);
-      const n = Math.round(sim2.stats(p2).maxHp * f.heal);
+      const n = Math.round(sim2.stats(p2).maxHp * f.heal * (id === "healpot" ? specOf(p2.c, "alchemy").heal ?? 1 : 1));
       p2.hp = Math.min(p2.d.maxHp, p2.hp + n);
       p2.send({ t: "num", id: p2.id, n, k: "heal" });
       sim2.emit("used", p2, "eat", id, 1);
@@ -18275,6 +18477,376 @@ var feats = {
 };
 var titleOf = (c2) => featOf(c2.title)?.title;
 
+// src/data/fog.js
+var FOG = { cell: 50, x: -1200, z: -1845, w: 48, h: 47, see: 95, town: 190 };
+var at4 = (i, j) => j * FOG.w + i;
+var B = 48;
+function light(fog, x, z, r = FOG.see) {
+  const n = Math.ceil(FOG.w * FOG.h / 6), a2 = Array.from({ length: n }, (_, k) => (fog?.charCodeAt(k) || B) - B);
+  let more = !fog;
+  for (let j = Math.max(0, Math.floor((z - r - FOG.z) / FOG.cell)); j < FOG.h && FOG.z + j * FOG.cell < z + r; j++) for (let i = Math.max(0, Math.floor((x - r - FOG.x) / FOG.cell)); i < FOG.w && FOG.x + i * FOG.cell < x + r; i++) {
+    if (Math.hypot(FOG.x + (i + 0.5) * FOG.cell - x, FOG.z + (j + 0.5) * FOG.cell - z) > r) continue;
+    const k = at4(i, j), b = 1 << k % 6;
+    if (!(a2[k / 6 | 0] & b)) {
+      a2[k / 6 | 0] |= b;
+      more = true;
+    }
+  }
+  return more ? String.fromCharCode(...a2.map((v) => v + B)) : fog;
+}
+
+// src/sim/places.js
+var DOOR = 5;
+function found(sim2, p2, kind3, key, name, lvl) {
+  if (p2.c.seen.includes(key)) return;
+  p2.c.seen.push(key);
+  p2.send({ t: "found", kind: kind3, name, lvl });
+  sim2.xp(p2, mobXp({}, Math.min(lvl[0], p2.c.lvl)) * FOUND_XP[kind3]);
+  sim2.emit("used", p2, "found", key, 1);
+}
+var outside = (o) => {
+  const q = indoors(o.x, o.z);
+  return q ? q.realm && (o.c?.out ?? o.out) || q.out : o;
+};
+function nearTown(p2) {
+  const at5 = outside(p2), t = TOWNS.filter((t2) => t2.id === "home" || p2.c.seen.includes(t2.id)).sort((a2, b) => dist(a2, at5) - dist(b, at5))[0];
+  return { x: t.x, z: t.z + 6 };
+}
+function copyOf(sim2, p2, q) {
+  const g2 = p2.party, mate = g2?.who.find((w) => w.p && w.p !== p2 && sim2.rooms.get(w.p.room)?.q === q);
+  if (mate) return mate.p.room;
+  const key = `${q.id} ${g2 ? "g" + g2.id : "n" + p2.c.name}`;
+  if (!sim2.rooms.has(key)) {
+    sim2.rooms.set(key, { q, last: sim2.t });
+    CAMPS.forEach((c2, k) => {
+      if (indoors(c2.x, c2.z) === q) sim2.camp(c2, k, key);
+    });
+  }
+  return key;
+}
+var enter = (sim2, p2, q) => {
+  p2.room = q.kind === "dungeon" ? copyOf(sim2, p2, q) : null;
+  sim2.teleport(p2, q.start.x, q.start.z);
+  if (!q.home) found(sim2, p2, q.kind, q.id, q.name, q.lvl);
+};
+var aside = (p2, q) => Math.max(-0.6, Math.min(0.6, (p2.x - q.x) * Math.cos(q.yaw) - (p2.z - q.z) * Math.sin(q.yaw)));
+var list = (sim2, p2, all3, arg, to) => {
+  const q = all3[(arg | 0) - 1];
+  if (q) return to(q);
+  sim2.say(p2, both2((i) => all3.map((o, k) => `${k + 1} ${o.name[i]}`).join(", ")));
+};
+var places = {
+  name: "places",
+  load(sim2) {
+    sim2.rooms = /* @__PURE__ */ new Map();
+  },
+  // ключ -> { q, last: кога последно е имало някого вътре }
+  join(sim2, p2) {
+    p2.c.seen ??= ["meadows"];
+    if (!p2.c.fog) {
+      for (const t of TOWNS) if (t.id === "home" || p2.c.seen.includes(t.id)) p2.c.fog = light(p2.c.fog, t.x, t.z, FOG.town);
+    }
+    const q = indoors(p2.c.x, p2.c.z);
+    if (q?.realm || p2.c.x > INSIDE_X && !(q && wallDist(q, p2.c.x, p2.c.z) < 0)) {
+      const h2 = q?.realm && p2.c.out ? p2.c.out : nearTown({ c: p2.c, x: 0, z: 0 });
+      Object.assign(p2, h2);
+      p2.y = terrainY(h2.x, h2.z);
+      p2.send({ t: "tp", n: p2.tp, x: p2.x, y: p2.y, z: p2.z });
+    } else if (q?.kind === "dungeon") p2.room = copyOf(sim2, p2, q);
+  },
+  tick(sim2) {
+    if (sim2.t < (sim2.placeT ?? 0)) return;
+    sim2.placeT = sim2.t + 1;
+    for (const [key, r] of sim2.rooms) {
+      if ([...sim2.players.values()].some((p2) => p2.room === key)) r.last = sim2.t;
+      else if (sim2.t - r.last > DEEP_REST[1]) {
+        sim2.rooms.delete(key);
+        for (const m3 of sim2.mobs.values()) if (m3.room === key) sim2.mobs.delete(m3.id);
+      }
+    }
+    for (const p2 of sim2.players.values()) if (!indoors(p2.x, p2.z)) {
+      const f = light(p2.c.fog, p2.x, p2.z);
+      if (f !== p2.c.fog) {
+        p2.c.fog = f;
+        sim2.me(p2);
+      }
+    }
+    for (const p2 of sim2.players.values()) if (!p2.dead && !indoors(p2.x, p2.z) && p2.y > -1) {
+      const i = biome(p2.x, p2.z), t = townAt(p2.x, p2.z);
+      found(sim2, p2, "zone", ZONES[i].id, ZONES[i].name, ZONES[i].lvl);
+      if (t && !p2.c.seen.includes(t.id)) p2.c.fog = light(p2.c.fog, t.x, t.z, FOG.town);
+      if (t && t.id !== "home") found(sim2, p2, "town", t.id, t.name, ZONES[i].lvl);
+    }
+  },
+  on: {
+    enter(sim2, p2, { id }) {
+      const q = id === "vale" ? VALE : INSIDE.find((q2) => q2.id === id) ?? HOMES.find((q2) => q2.id === id);
+      if (!q || p2.held || dist(p2, q.out) >= DOOR) return;
+      if (q.home) sim2.teleport(p2, q.exit.x + aside(p2, q), q.exit.z - 0.1);
+      else enter(sim2, p2, q);
+    },
+    leave(sim2, p2) {
+      const q = indoors(p2.x, p2.z);
+      if (q && !p2.held && dist(p2, q.exit) < DOOR + 1) {
+        const o = outside(p2), k = q.home ? Math.max(-0.6, Math.min(0.6, p2.x - q.exit.x)) : 0;
+        sim2.teleport(p2, o.x + Math.cos(q.yaw) * k, o.z - Math.sin(q.yaw) * k);
+      }
+    }
+  },
+  admin: {
+    "reveal \u0440\u0430\u0437\u043A\u0440\u0438\u0439"(sim2, p2) {
+      p2.c.fog = light(p2.c.fog, 0, 0, 9e3);
+      sim2.me(p2);
+    },
+    // цялата карта
+    "town \u0433\u0440\u0430\u0434"(sim2, p2, arg) {
+      list(sim2, p2, TOWNS, arg, (t) => sim2.teleport(p2, t.x, t.z + 6));
+    },
+    "cave \u043F\u0435\u0449\u0435\u0440\u0430"(sim2, p2, arg) {
+      list(sim2, p2, INSIDE.filter((q) => q.kind === "cave"), arg, (q) => enter(sim2, p2, q));
+    },
+    "house \u043A\u044A\u0449\u0430"(sim2, p2, arg) {
+      list(sim2, p2, HOMES, arg, (q) => enter(sim2, p2, q));
+    },
+    "vale \u0434\u043E\u043B\u0438\u043D\u0430"(sim2, p2) {
+      enter(sim2, p2, VALE);
+    },
+    "dungeon \u043F\u043E\u0434\u0437\u0435\u043C\u0438\u0435"(sim2, p2, arg) {
+      list(sim2, p2, INSIDE.filter((q) => q.kind === "dungeon"), arg, (q) => enter(sim2, p2, q));
+    },
+    "boss \u0431\u043E\u0441"(sim2, p2, arg) {
+      const b = BOSSES[Math.min(BOSSES.length, Math.max(1, arg | 0)) - 1];
+      sim2.teleport(p2, b.x + 24, b.z);
+    }
+  }
+};
+
+// src/sim/gadgets.js
+function runeFits(id, it) {
+  const r = RUNES[id], b = BASES[it.b];
+  if (!r.slots.includes(b.slot)) return ["This rune does not go there", "\u0422\u0430\u0437\u0438 \u0440\u0443\u043D\u0430 \u043D\u0435 \u0441\u0435 \u0441\u043B\u0430\u0433\u0430 \u0442\u0430\u043C"];
+  if (it.l < r.ilvl) return [`The item must be level ${r.ilvl}`, `\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044A\u0442 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043D\u0438\u0432\u043E ${r.ilvl}`];
+  return it.r === id ? ["It already carries this rune", "\u0412\u0435\u0447\u0435 \u043D\u043E\u0441\u0438 \u0442\u0430\u0437\u0438 \u0440\u0443\u043D\u0430"] : null;
+}
+function withRune(id, it) {
+  const { stat } = RUNES[id], n = runeSize(RUNES[id].n, it.e), old2 = RUNES[it.r]?.stat;
+  return { ...it, s: plus(old2 ? plus(it.s, old2, -it.rn) : it.s, stat, n), r: id, rn: n };
+}
+function hookSpot(sim2, p2, { range, up }) {
+  if (indoors(p2.x, p2.z)) return null;
+  for (let d = range; d >= 3; d -= 0.5) {
+    const x = p2.x + Math.sin(p2.yaw) * d, z = p2.z + Math.cos(p2.yaw) * d, y = sim2.map.groundAt(x, z, p2.y + up);
+    const [cx, cz] = sim2.map.collide(x, z, y, 0.4);
+    if (y > sim2.map.level(x, z) - 0.8 && y <= p2.y + up + 1 && terrainY(x, z) <= p2.y + up + 1 && Math.hypot(cx - x, cz - z) < 0.1) return { x, z };
+  }
+  return null;
+}
+function markCaves(sim2, p2, n) {
+  const at5 = outside(p2), known = (q) => p2.c.seen.includes(q.id) || p2.c.chart.includes(q.id);
+  const list3 = INSIDE.filter((q) => q.kind === "cave" && !known(q)).sort((a2, b) => dist(a2, at5) - dist(b, at5)).slice(0, n);
+  if (!list3.length) return ["You already know every cave", "\u0412\u0435\u0447\u0435 \u0437\u043D\u0430\u0435\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0435\u0449\u0435\u0440\u0438"];
+  p2.c.chart.push(...list3.map((q) => q.id));
+  sim2.note(p2, [`Marked on your map: ${list3.length}. Press M.`, `\u041E\u0442\u0431\u0435\u043B\u044F\u0437\u0430\u043D\u0438 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430: ${list3.length}. \u041D\u0430\u0442\u0438\u0441\u043D\u0438 M.`], 0);
+}
+function run(sim2, p2, id, g2) {
+  if (g2.trap) return void sim2.emit("trap", p2, g2.trap, g2.throw);
+  if (g2.s) return void sim2.buff(p2, { id, name: g2.name, icon: g2.icon, until: sim2.t + g2.dur, bad: false, s: g2.s });
+  if (g2.caves) return markCaves(sim2, p2, g2.caves);
+  if (p2.held || p2.pin) return ["You cannot move", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043C\u0440\u044A\u0434\u043D\u0435\u0448"];
+  const to = hookSpot(sim2, p2, g2);
+  if (!to) return ["The hook finds nothing to hold", "\u041A\u0443\u043A\u0430\u0442\u0430 \u043D\u044F\u043C\u0430 \u0437\u0430 \u043A\u0430\u043A\u0432\u043E \u0434\u0430 \u0441\u0435 \u0445\u0432\u0430\u043D\u0435"];
+  p2.y += g2.up;
+  sim2.teleport(p2, to.x, to.z, 1);
+}
+var gadgets = {
+  name: "gadgets",
+  join(sim2, p2) {
+    p2.c.chart ??= [];
+  },
+  on: {
+    rune(sim2, p2, { id, u }) {
+      const { c: c2 } = p2;
+      if (!has(RUNES, id) || !(c2.inv[id] > 0) || !Number.isInteger(u)) return;
+      for (const box of [c2.eq, c2.bag]) for (const k in box) if (box[k]?.u === u) {
+        const bad = runeFits(id, box[k]);
+        if (bad) return sim2.note(p2, bad);
+        c2.inv[id]--;
+        box[k] = withRune(id, box[k]);
+        sim2.note(p2, [`${RUNES[id].name[0]} burns into the item`, `${RUNES[id].name[1]} \u0441\u0435 \u0432\u0440\u044F\u0437\u0430 \u0432 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u0430`], 0);
+        sim2.near(p2, { t: "work", a: p2.id, k: "engineering" }, 50);
+        sim2.emit("used", p2, "rune", id, 1);
+        return sim2.me(p2);
+      }
+    },
+    gadget(sim2, p2, { id }) {
+      if (!has(GADGETS, id) || !(p2.c.inv[id] > 0) || sim2.t < (p2.gadgetT ?? 0)) return;
+      const g2 = GADGETS[id], bad = run(sim2, p2, id, g2);
+      if (bad) return sim2.note(p2, bad);
+      p2.c.inv[id]--;
+      p2.gadgetT = sim2.t + g2.cd;
+      p2.send({ t: "cd", id: "gadget", cd: g2.cd });
+      sim2.emit("used", p2, id === "hook" ? "hook" : "gadget", id, 1);
+      sim2.me(p2);
+    }
+  },
+  admin: {
+    "gadgets \u0434\u0436\u0430\u0434\u0436\u0438"(sim2, p2) {
+      for (const k of [...Object.keys(RUNES), ...Object.keys(GADGETS)]) p2.c.inv[k] = (p2.c.inv[k] ?? 0) + 5;
+      p2.c.inv.bridgekit = (p2.c.inv.bridgekit ?? 0) + 40;
+      p2.gadgetT = 0;
+      sim2.me(p2);
+    }
+  }
+};
+
+// src/sim/research.js
+var hiddenOf = (id) => RECIPES.filter((r) => r.rare && !r.rift && !r.learn && r.prof === id);
+function studyWhy(p2, id) {
+  const c2 = p2.c, n = stage(c2, id), S2 = STUDY[n], s4 = c2.prof?.[id];
+  if (!S2 || c2.study) return S2 ? ["You are already studying something", "\u0412\u0435\u0447\u0435 \u043F\u0440\u043E\u0443\u0447\u0432\u0430\u0448 \u043D\u0435\u0449\u043E"] : ["You have mastered this profession", "\u041E\u0432\u043B\u0430\u0434\u044F\u043B \u0441\u0438 \u0442\u0430\u0437\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F \u0434\u043E\u043A\u0440\u0430\u0439"];
+  if (profOf(c2, id).l < S2.lvl) return [`Requires level ${S2.lvl}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${S2.lvl}`];
+  if ((s4.n ?? 0) < S2.n) return both2((i) => ["Use the profession", "\u041F\u043E\u043B\u0437\u0432\u0430\u0439 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F\u0442\u0430"][i] + `: ${s4.n ?? 0} / ${S2.n}`);
+  if (Object.entries(NEEDS[id][n]).some(([k, q]) => (c2.inv[k] ?? 0) < q)) return ["Materials are missing", "\u041B\u0438\u043F\u0441\u0432\u0430\u0442 \u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u0438"];
+  return S2.master && !masterNear(p2, id) ? ["Its master in a Crafters' Guild must lead this one", "\u0422\u0430\u0437\u0438 \u0441\u0435 \u043F\u0440\u0430\u0432\u0438 \u043F\u0440\u0438 \u043C\u0430\u0439\u0441\u0442\u043E\u0440\u0430 \u045D \u0432 \u0437\u0430\u043D\u0430\u044F\u0442\u0447\u0438\u0439\u0441\u043A\u0430 \u0433\u0438\u043B\u0434\u0438\u044F"] : null;
+}
+var day = (sim2) => Math.floor(sim2.now() / 864e5);
+function find3(sim2, p2, id) {
+  const f = p2.c.finds?.day === day(sim2) ? p2.c.finds : p2.c.finds = { day: day(sim2), n: 0 };
+  if (f.n >= FIND_CAP) return;
+  f.n++;
+  sim2.give(p2, { [id]: 1 });
+}
+var fresh2 = (c2) => RECIPES.filter((r) => r.rare && !r.rift && !r.learn && !c2.recipes?.includes(r.id) && !c2.inv[SCROLL(r.id)]);
+var scroll = (sim2, c2) => {
+  const l = fresh2(c2);
+  return l.length ? SCROLL(l[Math.floor(sim2.rnd() * l.length)].id) : null;
+};
+var main = (p2, id) => !p2.dead && has(PROFESSIONS, id) && has(KNACKS, id) && knows(p2.c, id);
+var research = {
+  name: "research",
+  join(sim2, p2) {
+    const s4 = p2.c.study;
+    if (s4 && !(has(PROFESSIONS, s4.id) && Number.isFinite(s4.at) && p2.c.prof?.[s4.id])) p2.c.study = null;
+  },
+  on: {
+    study(sim2, p2, { id }) {
+      if (!main(p2, id)) return;
+      const why = studyWhy(p2, id);
+      if (why) return sim2.note(p2, why);
+      const n = stage(p2.c, id), S2 = STUDY[n];
+      if (!sim2.pay(p2, NEEDS[id][n])) return;
+      p2.c.study = { id, at: sim2.now() + S2.min * 6e4 };
+      sim2.near(p2, { t: "work", a: p2.id, k: "cartography" }, 50);
+      sim2.note(p2, ["Your study has begun. It goes on even while you are away.", "\u041F\u0440\u043E\u0443\u0447\u0432\u0430\u043D\u0435\u0442\u043E \u0437\u0430\u043F\u043E\u0447\u043D\u0430. \u0412\u044A\u0440\u0432\u0438 \u0438 \u0434\u043E\u043A\u0430\u0442\u043E \u0442\u0435 \u043D\u044F\u043C\u0430."], 0);
+      sim2.me(p2);
+    },
+    knack(sim2, p2, { id }) {
+      if (!main(p2, id) || stage(p2.c, id) < 4) return;
+      const K = KNACKS[id], s4 = p2.c.prof[id], wait = Math.ceil(knackLeft(p2.c, id, sim2.now()) / 6e4);
+      if (wait) return sim2.note(p2, [`Ready in ${wait} min`, `\u0413\u043E\u0442\u043E\u0432\u043E \u0441\u043B\u0435\u0434 ${wait} \u043C\u0438\u043D`]);
+      if (K.caves) {
+        const bad = markCaves(sim2, p2, K.caves);
+        if (bad) return sim2.note(p2, bad);
+      }
+      if (K.s) sim2.buff(p2, { id: `knack_${id}`, name: K.name, icon: K.icon, until: sim2.t + K.dur, bad: false, s: K.s });
+      if (K.next) s4.next = K.next;
+      s4.u = sim2.now();
+      sim2.note(p2, both2((i) => `${K.name[i]}: ${K.desc[i]}`), 0);
+      sim2.me(p2);
+    },
+    spec(sim2, p2, { id, k }) {
+      if (!main(p2, id) || stage(p2.c, id) < 5 || !Number.isInteger(k) || !SPECS[id][k] || p2.c.prof[id].k === k) return;
+      const c2 = p2.c, s4 = c2.prof[id];
+      if (s4.k !== void 0) {
+        if (c2.coin < SPEC_PRICE) {
+          const [a2, b] = coinText(SPEC_PRICE);
+          return sim2.note(p2, [`Changing it costs ${a2}`, `\u0421\u043C\u044F\u043D\u0430\u0442\u0430 \u0441\u0442\u0440\u0443\u0432\u0430 ${b}`]);
+        }
+        c2.coin -= SPEC_PRICE;
+      }
+      s4.k = k;
+      sim2.emit("used", p2, "spec", id, 1);
+      sim2.note(p2, both2((i) => `${PROFESSIONS[id].name[i]}: ${SPECS[id][k].name[i]}`), 0);
+      sim2.me(p2);
+    },
+    /** Опит за непозната рецепта: по едно от всичко се губи, познатото съчетание я учи. */
+    mix(sim2, p2, { id, a: a2 }) {
+      if (!main(p2, id) || !Array.isArray(a2) || a2.length < 2 || a2.length > 4 || new Set(a2).size !== a2.length || !a2.every((k) => has(MATS, k) && p2.c.inv[k] > 0) || sim2.t < (p2.mixT ?? 0)) return;
+      if (!["bench", "fire", "forge"].some((k) => sim2.station(p2, k))) return sim2.note(p2, ["Stand near a workbench, a forge or a campfire", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0440\u0430\u0431\u043E\u0442\u043D\u0430 \u043C\u0430\u0441\u0430, \u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430 \u0438\u043B\u0438 \u043E\u0433\u043D\u0438\u0449\u0435"]);
+      const left2 = hiddenOf(id).filter((r) => !p2.c.recipes.includes(r.id));
+      if (!left2.length) return sim2.note(p2, ["Nothing more to discover here", "\u0422\u0443\u043A \u043D\u044F\u043C\u0430 \u043A\u0430\u043A\u0432\u043E \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u0430 \u043E\u0442\u043A\u0440\u0438\u0435\u0448"]);
+      if (!sim2.pay(p2, Object.fromEntries(a2.map((k) => [k, 1])))) return;
+      p2.mixT = sim2.t + 1;
+      sim2.near(p2, { t: "work", a: p2.id, k: "craft" }, 50);
+      const same = (r) => a2.filter((k) => k in r.cost).length, hit = left2.find((r) => same(r) === a2.length && Object.keys(r.cost).length === a2.length);
+      if (hit) {
+        p2.c.recipes.push(hit.id);
+        sim2.emit("used", p2, "invent", hit.id, 1);
+        sim2.note(p2, both2((i) => ["You discovered a recipe: ", "\u041E\u0442\u043A\u0440\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430: "][i] + hit.name[i]), 0);
+      } else {
+        const n = Math.max(...left2.map(same));
+        sim2.note(p2, n > 1 ? [`Not yet, but ${n} of these belong together`, `\u041E\u0449\u0435 \u043D\u0435, \u043D\u043E ${n} \u043E\u0442 \u0442\u0435\u0437\u0438 \u0441\u0438 \u043F\u0430\u0441\u0432\u0430\u0442`] : ["Nothing comes of it", "\u041D\u0438\u0449\u043E \u043D\u0435 \u0438\u0437\u043B\u0438\u0437\u0430 \u043E\u0442 \u0442\u043E\u0432\u0430"]);
+      }
+      sim2.me(p2);
+    }
+  },
+  used(sim2, p2, ev, id) {
+    if (ev !== "gather" && ev !== "reeled") return;
+    const c2 = p2.c, prof2 = ev === "reeled" ? "fishing" : GATHER[id]?.prof;
+    if (!prof2 || !knows(c2, prof2)) return;
+    if (id === "shard" && sim2.rnd() < DIGS.scroll) {
+      const s4 = scroll(sim2, c2);
+      if (s4) sim2.give(p2, { [s4]: 1 });
+    }
+    if (id === "berry" && needTool(c2, "herb")) return;
+    const h2 = hourOf(sim2.t), k = stage(c2, prof2) > 2 ? 1.5 : 1;
+    for (const f of FINDS) if ((f.storm ? sim2.ev?.kind === "storm" : f.prof === prof2 && findNow(f, h2)) && sim2.rnd() < f.chance * k) find3(sim2, p2, f.mat);
+  },
+  /** Господарите на дънджъните пазят страниците, а понякога и рецепта. */
+  killed(sim2, mob, players) {
+    if (!mob.m?.boss || !mob.room) return;
+    for (const p2 of players) {
+      const mats = { oldpage: 1 }, s4 = sim2.rnd() < 0.25 && scroll(sim2, p2.c);
+      if (s4) mats[s4] = 1;
+      dropLoot(sim2, p2, mob.x, mob.z, { mats });
+    }
+  },
+  tick(sim2) {
+    if (sim2.t < (sim2.studyT ?? 0)) return;
+    sim2.studyT = sim2.t + 1;
+    for (const p2 of sim2.players.values()) {
+      const s4 = p2.c.study;
+      if (!s4 || sim2.now() < s4.at) continue;
+      p2.c.study = null;
+      const q = p2.c.prof?.[s4.id];
+      if (!q) continue;
+      q.r = Math.min(STUDY.length, (q.r ?? 0) + 1);
+      q.n = 0;
+      sim2.emit("used", p2, "study", s4.id, 1);
+      sim2.note(p2, [`${PROFESSIONS[s4.id].name[0]}: step ${q.r} of 5 is studied`, `${PROFESSIONS[s4.id].name[1]}: \u043F\u0440\u043E\u0443\u0447\u0435\u043D\u0430 \u0435 \u0441\u0442\u0435\u043F\u0435\u043D ${q.r} \u043E\u0442 5`], 0);
+      sim2.me(p2);
+    }
+  },
+  admin: {
+    /** Довършва започнатото проучване; ако няма такова, прави всички професии на петата степен и връща уменията. */
+    "study \u043F\u0440\u043E\u0443\u0447\u0432\u0430\u043D\u0435"(sim2, p2) {
+      const c2 = p2.c;
+      if (c2.study) {
+        c2.study.at = 0;
+        return;
+      }
+      for (const id in KNACKS) {
+        const s4 = (c2.prof ??= {})[id] ??= { l: 100, x: 0 };
+        s4.l = 100;
+        s4.r = 5;
+        delete s4.u;
+        delete s4.next;
+      }
+      sim2.me(p2);
+    }
+  }
+};
+
 // src/sim/party.js
 var here = (g2) => g2.who.map((w) => w.p).filter(Boolean);
 var tell2 = (sim2, g2, text2) => {
@@ -18463,7 +19035,7 @@ var party = {
 };
 
 // src/sim/friends.js
-var find3 = (sim2, name) => [...sim2.players.values()].find((q) => q.c.name.toLowerCase() === name.toLowerCase());
+var find4 = (sim2, name) => [...sim2.players.values()].find((q) => q.c.name.toLowerCase() === name.toLowerCase());
 var placeOf = (p2) => (townAt(p2.x, p2.z) ?? indoors(p2.x, p2.z) ?? ZONES[biome(p2.x, p2.z)]).name;
 function show5(sim2, p2) {
   const on = new Map([...sim2.players.values()].map((q) => [q.c.name, q]));
@@ -18487,7 +19059,7 @@ var friendList = {
         if (i >= 0) l.splice(i, 1);
         return show5(sim2, p2);
       }
-      const q = find3(sim2, name);
+      const q = find4(sim2, name);
       if (i >= 0) return sim2.note(p2, [`${l[i].name} is already your friend`, `${l[i].name} \u0432\u0435\u0447\u0435 \u0435 \u0432 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0442\u0438`]);
       if (!q) return sim2.note(p2, [`${name.slice(0, 20)} is not online`, `${name.slice(0, 20)} \u043D\u0435 \u0435 \u0432 \u0438\u0433\u0440\u0430\u0442\u0430`]);
       if (q === p2) return sim2.note(p2, ["That is you", "\u0422\u043E\u0432\u0430 \u0441\u0438 \u0442\u0438"]);
@@ -19034,227 +19606,6 @@ for (const [en, bg, kind3] of [["storm", "\u0431\u0443\u0440\u044F", "storm"], [
     tell3(sim2);
   };
 
-// src/data/fog.js
-var FOG = { cell: 50, x: -1200, z: -1845, w: 48, h: 47, see: 95, town: 190 };
-var at4 = (i, j) => j * FOG.w + i;
-var B = 48;
-function light(fog, x, z, r = FOG.see) {
-  const n = Math.ceil(FOG.w * FOG.h / 6), a2 = Array.from({ length: n }, (_, k) => (fog?.charCodeAt(k) || B) - B);
-  let more = !fog;
-  for (let j = Math.max(0, Math.floor((z - r - FOG.z) / FOG.cell)); j < FOG.h && FOG.z + j * FOG.cell < z + r; j++) for (let i = Math.max(0, Math.floor((x - r - FOG.x) / FOG.cell)); i < FOG.w && FOG.x + i * FOG.cell < x + r; i++) {
-    if (Math.hypot(FOG.x + (i + 0.5) * FOG.cell - x, FOG.z + (j + 0.5) * FOG.cell - z) > r) continue;
-    const k = at4(i, j), b = 1 << k % 6;
-    if (!(a2[k / 6 | 0] & b)) {
-      a2[k / 6 | 0] |= b;
-      more = true;
-    }
-  }
-  return more ? String.fromCharCode(...a2.map((v) => v + B)) : fog;
-}
-
-// src/sim/places.js
-var DOOR = 5;
-function found(sim2, p2, kind3, key, name, lvl) {
-  if (p2.c.seen.includes(key)) return;
-  p2.c.seen.push(key);
-  p2.send({ t: "found", kind: kind3, name, lvl });
-  sim2.xp(p2, mobXp({}, Math.min(lvl[0], p2.c.lvl)) * FOUND_XP[kind3]);
-  sim2.emit("used", p2, "found", key, 1);
-}
-var outside = (o) => {
-  const q = indoors(o.x, o.z);
-  return q ? q.realm && (o.c?.out ?? o.out) || q.out : o;
-};
-function nearTown(p2) {
-  const at5 = outside(p2), t = TOWNS.filter((t2) => t2.id === "home" || p2.c.seen.includes(t2.id)).sort((a2, b) => dist(a2, at5) - dist(b, at5))[0];
-  return { x: t.x, z: t.z + 6 };
-}
-function copyOf(sim2, p2, q) {
-  const g2 = p2.party, mate = g2?.who.find((w) => w.p && w.p !== p2 && sim2.rooms.get(w.p.room)?.q === q);
-  if (mate) return mate.p.room;
-  const key = `${q.id} ${g2 ? "g" + g2.id : "n" + p2.c.name}`;
-  if (!sim2.rooms.has(key)) {
-    sim2.rooms.set(key, { q, last: sim2.t });
-    CAMPS.forEach((c2, k) => {
-      if (indoors(c2.x, c2.z) === q) sim2.camp(c2, k, key);
-    });
-  }
-  return key;
-}
-var enter = (sim2, p2, q) => {
-  p2.room = q.kind === "dungeon" ? copyOf(sim2, p2, q) : null;
-  sim2.teleport(p2, q.start.x, q.start.z);
-  if (!q.home) found(sim2, p2, q.kind, q.id, q.name, q.lvl);
-};
-var aside = (p2, q) => Math.max(-0.6, Math.min(0.6, (p2.x - q.x) * Math.cos(q.yaw) - (p2.z - q.z) * Math.sin(q.yaw)));
-var list = (sim2, p2, all2, arg, to) => {
-  const q = all2[(arg | 0) - 1];
-  if (q) return to(q);
-  sim2.say(p2, both2((i) => all2.map((o, k) => `${k + 1} ${o.name[i]}`).join(", ")));
-};
-var places = {
-  name: "places",
-  load(sim2) {
-    sim2.rooms = /* @__PURE__ */ new Map();
-  },
-  // ключ -> { q, last: кога последно е имало някого вътре }
-  join(sim2, p2) {
-    p2.c.seen ??= ["meadows"];
-    if (!p2.c.fog) {
-      for (const t of TOWNS) if (t.id === "home" || p2.c.seen.includes(t.id)) p2.c.fog = light(p2.c.fog, t.x, t.z, FOG.town);
-    }
-    const q = indoors(p2.c.x, p2.c.z);
-    if (q?.realm || p2.c.x > INSIDE_X && !(q && wallDist(q, p2.c.x, p2.c.z) < 0)) {
-      const h2 = q?.realm && p2.c.out ? p2.c.out : nearTown({ c: p2.c, x: 0, z: 0 });
-      Object.assign(p2, h2);
-      p2.y = terrainY(h2.x, h2.z);
-      p2.send({ t: "tp", n: p2.tp, x: p2.x, y: p2.y, z: p2.z });
-    } else if (q?.kind === "dungeon") p2.room = copyOf(sim2, p2, q);
-  },
-  tick(sim2) {
-    if (sim2.t < (sim2.placeT ?? 0)) return;
-    sim2.placeT = sim2.t + 1;
-    for (const [key, r] of sim2.rooms) {
-      if ([...sim2.players.values()].some((p2) => p2.room === key)) r.last = sim2.t;
-      else if (sim2.t - r.last > DEEP_REST[1]) {
-        sim2.rooms.delete(key);
-        for (const m3 of sim2.mobs.values()) if (m3.room === key) sim2.mobs.delete(m3.id);
-      }
-    }
-    for (const p2 of sim2.players.values()) if (!indoors(p2.x, p2.z)) {
-      const f = light(p2.c.fog, p2.x, p2.z);
-      if (f !== p2.c.fog) {
-        p2.c.fog = f;
-        sim2.me(p2);
-      }
-    }
-    for (const p2 of sim2.players.values()) if (!p2.dead && !indoors(p2.x, p2.z) && p2.y > -1) {
-      const i = biome(p2.x, p2.z), t = townAt(p2.x, p2.z);
-      found(sim2, p2, "zone", ZONES[i].id, ZONES[i].name, ZONES[i].lvl);
-      if (t && !p2.c.seen.includes(t.id)) p2.c.fog = light(p2.c.fog, t.x, t.z, FOG.town);
-      if (t && t.id !== "home") found(sim2, p2, "town", t.id, t.name, ZONES[i].lvl);
-    }
-  },
-  on: {
-    enter(sim2, p2, { id }) {
-      const q = id === "vale" ? VALE : INSIDE.find((q2) => q2.id === id) ?? HOMES.find((q2) => q2.id === id);
-      if (!q || p2.held || dist(p2, q.out) >= DOOR) return;
-      if (q.home) sim2.teleport(p2, q.exit.x + aside(p2, q), q.exit.z - 0.1);
-      else enter(sim2, p2, q);
-    },
-    leave(sim2, p2) {
-      const q = indoors(p2.x, p2.z);
-      if (q && !p2.held && dist(p2, q.exit) < DOOR + 1) {
-        const o = outside(p2), k = q.home ? Math.max(-0.6, Math.min(0.6, p2.x - q.exit.x)) : 0;
-        sim2.teleport(p2, o.x + Math.cos(q.yaw) * k, o.z - Math.sin(q.yaw) * k);
-      }
-    }
-  },
-  admin: {
-    "reveal \u0440\u0430\u0437\u043A\u0440\u0438\u0439"(sim2, p2) {
-      p2.c.fog = light(p2.c.fog, 0, 0, 9e3);
-      sim2.me(p2);
-    },
-    // цялата карта
-    "town \u0433\u0440\u0430\u0434"(sim2, p2, arg) {
-      list(sim2, p2, TOWNS, arg, (t) => sim2.teleport(p2, t.x, t.z + 6));
-    },
-    "cave \u043F\u0435\u0449\u0435\u0440\u0430"(sim2, p2, arg) {
-      list(sim2, p2, INSIDE.filter((q) => q.kind === "cave"), arg, (q) => enter(sim2, p2, q));
-    },
-    "house \u043A\u044A\u0449\u0430"(sim2, p2, arg) {
-      list(sim2, p2, HOMES, arg, (q) => enter(sim2, p2, q));
-    },
-    "vale \u0434\u043E\u043B\u0438\u043D\u0430"(sim2, p2) {
-      enter(sim2, p2, VALE);
-    },
-    "dungeon \u043F\u043E\u0434\u0437\u0435\u043C\u0438\u0435"(sim2, p2, arg) {
-      list(sim2, p2, INSIDE.filter((q) => q.kind === "dungeon"), arg, (q) => enter(sim2, p2, q));
-    },
-    "boss \u0431\u043E\u0441"(sim2, p2, arg) {
-      const b = BOSSES[Math.min(BOSSES.length, Math.max(1, arg | 0)) - 1];
-      sim2.teleport(p2, b.x + 24, b.z);
-    }
-  }
-};
-
-// src/sim/gadgets.js
-function runeFits(id, it) {
-  const r = RUNES[id], b = BASES[it.b];
-  if (!r.slots.includes(b.slot)) return ["This rune does not go there", "\u0422\u0430\u0437\u0438 \u0440\u0443\u043D\u0430 \u043D\u0435 \u0441\u0435 \u0441\u043B\u0430\u0433\u0430 \u0442\u0430\u043C"];
-  if (it.l < r.ilvl) return [`The item must be level ${r.ilvl}`, `\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044A\u0442 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043D\u0438\u0432\u043E ${r.ilvl}`];
-  return it.r === id ? ["It already carries this rune", "\u0412\u0435\u0447\u0435 \u043D\u043E\u0441\u0438 \u0442\u0430\u0437\u0438 \u0440\u0443\u043D\u0430"] : null;
-}
-function withRune(id, it) {
-  const { stat } = RUNES[id], n = runeSize(RUNES[id].n, it.e), old = RUNES[it.r]?.stat;
-  return { ...it, s: plus(old ? plus(it.s, old, -it.rn) : it.s, stat, n), r: id, rn: n };
-}
-function hookSpot(sim2, p2, { range, up }) {
-  if (indoors(p2.x, p2.z)) return null;
-  for (let d = range; d >= 3; d -= 0.5) {
-    const x = p2.x + Math.sin(p2.yaw) * d, z = p2.z + Math.cos(p2.yaw) * d, y = sim2.map.groundAt(x, z, p2.y + up);
-    const [cx, cz] = sim2.map.collide(x, z, y, 0.4);
-    if (y > sim2.map.level(x, z) - 0.8 && y <= p2.y + up + 1 && terrainY(x, z) <= p2.y + up + 1 && Math.hypot(cx - x, cz - z) < 0.1) return { x, z };
-  }
-  return null;
-}
-function run(sim2, p2, id, g2) {
-  if (g2.trap) return void sim2.emit("trap", p2, g2.trap, g2.throw);
-  if (g2.s) return void sim2.buff(p2, { id, name: g2.name, icon: g2.icon, until: sim2.t + g2.dur, bad: false, s: g2.s });
-  if (g2.caves) {
-    const at5 = outside(p2), known = (q) => p2.c.seen.includes(q.id) || p2.c.chart.includes(q.id);
-    const list3 = INSIDE.filter((q) => q.kind === "cave" && !known(q)).sort((a2, b) => dist(a2, at5) - dist(b, at5)).slice(0, g2.caves);
-    if (!list3.length) return ["You already know every cave", "\u0412\u0435\u0447\u0435 \u0437\u043D\u0430\u0435\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0435\u0449\u0435\u0440\u0438"];
-    p2.c.chart.push(...list3.map((q) => q.id));
-    return void sim2.note(p2, [`Marked on your map: ${list3.length}. Press M.`, `\u041E\u0442\u0431\u0435\u043B\u044F\u0437\u0430\u043D\u0438 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430: ${list3.length}. \u041D\u0430\u0442\u0438\u0441\u043D\u0438 M.`], 0);
-  }
-  if (p2.held || p2.pin) return ["You cannot move", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043C\u0440\u044A\u0434\u043D\u0435\u0448"];
-  const to = hookSpot(sim2, p2, g2);
-  if (!to) return ["The hook finds nothing to hold", "\u041A\u0443\u043A\u0430\u0442\u0430 \u043D\u044F\u043C\u0430 \u0437\u0430 \u043A\u0430\u043A\u0432\u043E \u0434\u0430 \u0441\u0435 \u0445\u0432\u0430\u043D\u0435"];
-  p2.y += g2.up;
-  sim2.teleport(p2, to.x, to.z, 1);
-}
-var gadgets = {
-  name: "gadgets",
-  join(sim2, p2) {
-    p2.c.chart ??= [];
-  },
-  on: {
-    rune(sim2, p2, { id, u }) {
-      const { c: c2 } = p2;
-      if (!has(RUNES, id) || !(c2.inv[id] > 0) || !Number.isInteger(u)) return;
-      for (const box of [c2.eq, c2.bag]) for (const k in box) if (box[k]?.u === u) {
-        const bad = runeFits(id, box[k]);
-        if (bad) return sim2.note(p2, bad);
-        c2.inv[id]--;
-        box[k] = withRune(id, box[k]);
-        sim2.note(p2, [`${RUNES[id].name[0]} burns into the item`, `${RUNES[id].name[1]} \u0441\u0435 \u0432\u0440\u044F\u0437\u0430 \u0432 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u0430`], 0);
-        sim2.near(p2, { t: "work", a: p2.id, k: "engineering" }, 50);
-        sim2.emit("used", p2, "rune", id, 1);
-        return sim2.me(p2);
-      }
-    },
-    gadget(sim2, p2, { id }) {
-      if (!has(GADGETS, id) || !(p2.c.inv[id] > 0) || sim2.t < (p2.gadgetT ?? 0)) return;
-      const g2 = GADGETS[id], bad = run(sim2, p2, id, g2);
-      if (bad) return sim2.note(p2, bad);
-      p2.c.inv[id]--;
-      p2.gadgetT = sim2.t + g2.cd;
-      p2.send({ t: "cd", id: "gadget", cd: g2.cd });
-      sim2.emit("used", p2, id === "hook" ? "hook" : "gadget", id, 1);
-      sim2.me(p2);
-    }
-  },
-  admin: {
-    "gadgets \u0434\u0436\u0430\u0434\u0436\u0438"(sim2, p2) {
-      for (const k of [...Object.keys(RUNES), ...Object.keys(GADGETS)]) p2.c.inv[k] = (p2.c.inv[k] ?? 0) + 5;
-      p2.c.inv.bridgekit = (p2.c.inv.bridgekit ?? 0) + 40;
-      p2.gadgetT = 0;
-      sim2.me(p2);
-    }
-  }
-};
-
 // src/sim/sites.js
 var rand = rng(5150);
 var taken = [...BOSSES.map((b) => [b.x, b.z, 60]), ...INSIDE.map((q) => [q.x, q.z, 50])];
@@ -19283,8 +19634,8 @@ var sairis = NPCS.find((n) => n.deed === "named");
 var alive = (sim2, id) => [...sim2.mobs.values()].find((m3) => m3.type === id && !m3.dead);
 var fallen2 = (sim2) => ({ t: "legends", list: Object.fromEntries(Object.entries(sim2.legends).map(([id, l]) => [id, l.by])) });
 var mood = (sim2, m3, id, name, icon, s4, until = sim2.t + 1.5) => {
-  const old = m3.buffs.get(id);
-  if (old && JSON.stringify(old.s) === JSON.stringify(s4)) old.until = until;
+  const old2 = m3.buffs.get(id);
+  if (old2 && JSON.stringify(old2.s) === JSON.stringify(s4)) old2.until = until;
   else sim2.buff(m3, { id, name, icon, until, bad: false, s: s4 });
 };
 function guard(sim2, m3, dt, name, icon) {
@@ -19388,7 +19739,7 @@ function rise(sim2, id, x, z, lvl) {
   return m3;
 }
 function hunt(sim2) {
-  const H2 = LEGEND.hunter, day = nightOf(sim2.t), m3 = alive(sim2, "leg_hunter");
+  const H2 = LEGEND.hunter, day2 = nightOf(sim2.t), m3 = alive(sim2, "leg_hunter");
   if (!isNight(sim2.t)) {
     if (m3 && !m3.forced) {
       sim2.near(m3, { t: "chat", text: ["The sky turns pale. The Hunter is gone before the light touches him.", "\u041D\u0435\u0431\u0435\u0442\u043E \u0431\u043B\u0435\u0434\u043D\u0435\u0435. \u041B\u043E\u0432\u0435\u0446\u044A\u0442 \u0438\u0437\u0447\u0435\u0437\u0432\u0430, \u043F\u0440\u0435\u0434\u0438 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430 \u0434\u0430 \u0433\u043E \u0434\u043E\u043A\u043E\u0441\u043D\u0435."] }, 90);
@@ -19405,10 +19756,10 @@ function hunt(sim2) {
     }
     return;
   }
-  if (sim2.huntDay === day) return;
+  if (sim2.huntDay === day2) return;
   const out2 = [...sim2.players.values()].filter((p2) => !p2.dead && p2.c.lvl >= H2.lvl && !calmAt(p2.x, p2.z, 10) && !indoors(p2.x, p2.z));
   if (!out2.length) return;
-  sim2.huntDay = day;
+  sim2.huntDay = day2;
   if (sim2.rnd() < H2.chance) stalk(sim2, out2[Math.floor(sim2.rnd() * out2.length)]);
 }
 function stalk(sim2, p2, real = !!p2.c.hunter && sim2.rnd() < LEGEND.hunter.real.chance) {
@@ -19495,9 +19846,9 @@ function relic2(sim2, p2, id, lvl) {
 }
 function recall({ c: c2 }) {
   if (!c2.slain.length || c2.scen.bargain) return;
-  const all2 = c2.slain.length >= LEGENDS.length;
-  c2.scen.bargain = all2 ? { s: 1, n: 0 } : { s: 0, n: c2.slain.length };
-  if (all2) c2.scen.burrow ??= { s: 0, n: 0 };
+  const all3 = c2.slain.length >= LEGENDS.length;
+  c2.scen.bargain = all3 ? { s: 1, n: 0 } : { s: 0, n: c2.slain.length };
+  if (all3) c2.scen.burrow ??= { s: 0, n: 0 };
 }
 var busy = (sim2, p2) => sim2.t - p2.combat < 5 && (sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]), true);
 var legends = {
@@ -19542,9 +19893,9 @@ var legends = {
     for (const p2 of players) {
       if (!L && solo && m3.lvl - p2.c.lvl >= CITY.above && !p2.c.scen.burrow) begin3(sim2, p2, "burrow");
       if (L) {
-        const fresh3 = !p2.c.slain.includes(m3.type), first = fresh3 || m3.type === "leg_hunter" && p2.c.hunter !== 2;
+        const fresh4 = !p2.c.slain.includes(m3.type), first = fresh4 || m3.type === "leg_hunter" && p2.c.hunter !== 2;
         if (m3.type === "leg_hunter") p2.c.hunter = 2;
-        if (fresh3) {
+        if (fresh4) {
           p2.c.slain.push(m3.type);
           p2.c.coin += LEGEND.coin * m3.lvl;
           p2.send({ t: "legend", k: "truth", id: m3.type });
@@ -19654,8 +20005,8 @@ var legends = {
         if (!alive(sim2, L.id)) rise(sim2, L.id, o.x, o.z);
         return sim2.teleport(p2, o.x + 26, o.z);
       }
-      const old = alive(sim2, L.id);
-      if (old) sim2.mobs.delete(old.id);
+      const old2 = alive(sim2, L.id);
+      if (old2) sim2.mobs.delete(old2.id);
       const m3 = stalk(sim2, p2);
       if (m3) m3.forced = !isNight(sim2.t);
       else sim2.say(p2, ["No room for him here. Go outside the town.", "\u0422\u0443\u043A \u043D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043D\u0435\u0433\u043E. \u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0433\u0440\u0430\u0434\u0430."]);
@@ -19799,7 +20150,7 @@ var show6 = (sim2, p2) => p2.send({ t: "market", list: sim2.market.list, post: s
 var showAll = (sim2) => {
   for (const p2 of sim2.players.values()) if (atKeeper(p2)) show6(sim2, p2);
 };
-var find4 = (sim2, id) => sim2.market.list.findIndex((l) => l.id === id);
+var find5 = (sim2, id) => sim2.market.list.findIndex((l) => l.id === id);
 var named2 = (sim2, name) => [...sim2.players.values()].find((p2) => p2.c.name === name);
 var market = {
   name: "market",
@@ -19816,10 +20167,10 @@ var market = {
   tick(sim2) {
     if (sim2.t < sim2.marketT) return;
     sim2.marketT = sim2.t + 30;
-    const now = sim2.now(), old = sim2.market.list.filter((l) => l.until <= now);
-    if (!old.length) return;
+    const now = sim2.now(), old2 = sim2.market.list.filter((l) => l.until <= now);
+    if (!old2.length) return;
     sim2.market.list = sim2.market.list.filter((l) => l.until > now);
-    for (const l of old) {
+    for (const l of old2) {
       goods(postOf(sim2, l.by), l);
       const p2 = named2(sim2, l.by);
       if (p2) sim2.say(p2, ["Something you listed did not sell. It is waiting at the market.", "\u041D\u0435\u0449\u043E \u0442\u0432\u043E\u0435 \u043D\u0435 \u0441\u0435 \u043F\u0440\u043E\u0434\u0430\u0434\u0435. \u0427\u0430\u043A\u0430 \u0442\u0435 \u043D\u0430 \u043F\u0430\u0437\u0430\u0440\u0430."]);
@@ -19851,7 +20202,7 @@ var market = {
       showAll(sim2);
     },
     mbuy(sim2, p2, m3) {
-      const { c: c2 } = p2, i = find4(sim2, m3.id), l = sim2.market.list[i];
+      const { c: c2 } = p2, i = find5(sim2, m3.id), l = sim2.market.list[i];
       if (!keeperNear(sim2, p2)) return;
       if (!l) {
         sim2.note(p2, ["Someone was faster", "\u041D\u044F\u043A\u043E\u0439 \u0442\u0435 \u0438\u0437\u043F\u0440\u0435\u0432\u0430\u0440\u0438"]);
@@ -19871,7 +20222,7 @@ var market = {
       showAll(sim2);
     },
     mback(sim2, p2, m3) {
-      const i = find4(sim2, m3.id), l = sim2.market.list[i];
+      const i = find5(sim2, m3.id), l = sim2.market.list[i];
       if (l?.by !== p2.c.name || !keeperNear(sim2, p2)) return;
       sim2.market.list.splice(i, 1);
       goods(postOf(sim2, l.by), l);
@@ -19920,9 +20271,9 @@ function newOrders(c2, rnd) {
   return out2;
 }
 function renew(sim2, p2) {
-  const { c: c2 } = p2, day = today2(sim2);
-  if (c2.daily?.day === day) return false;
-  c2.daily = { day, lvl: c2.lvl, on: 0, got: [], orders: newOrders(c2, seeded(`${day} ${c2.name}`)) };
+  const { c: c2 } = p2, day2 = today2(sim2);
+  if (c2.daily?.day === day2) return false;
+  c2.daily = { day: day2, lvl: c2.lvl, on: 0, got: [], orders: newOrders(c2, seeded(`${day2} ${c2.name}`)) };
   return true;
 }
 function rareStock(c2, shop2) {
@@ -19936,8 +20287,8 @@ function rareStock(c2, shop2) {
   for (let i = 0; i < RARE_OFFERS; i++) {
     const got = d.got.includes(`${shop2}:${i}`);
     if (goods2.length) {
-      const [mat, n] = rnd() < RARE_SCROLL ? [SCROLL(pick3(rnd, RECIPES.filter((r) => r.rare)).id), 1] : goods2.splice(Math.floor(rnd() * goods2.length), 1)[0];
-      out2.push({ mat, n, got, price: cut(c2, shop2, priceOf(mat) * n * RARE_MAT_PRICE) });
+      const [mat2, n] = rnd() < RARE_SCROLL ? [SCROLL(pick3(rnd, RECIPES.filter((r) => r.rare)).id), 1] : goods2.splice(Math.floor(rnd() * goods2.length), 1)[0];
+      out2.push({ mat: mat2, n, got, price: cut(c2, shop2, priceOf(mat2) * n * RARE_MAT_PRICE) });
     } else if (gear2.length) {
       const b = gear2.splice(Math.floor(rnd() * gear2.length), 1)[0], item = makeItem({ rnd, nextId: 0 }, b, Math.min(MAX_ILVL, d.lvl), rarity(rnd, RARE_Q), c2.cls);
       out2.push({ item, got, price: cut(c2, shop2, priceOf(item) * RARE_PRICE[item.q]) });
@@ -20168,12 +20519,12 @@ function puzzle(sim2, p2, o) {
   let z = sim2.puzzles.get(key);
   if (!z) {
     z = { o, room: o.q ? p2.room : null, turn: 0, open: 0, v: 1 };
-    fresh2(z);
+    fresh3(z);
     sim2.puzzles.set(key, z);
   }
   return z;
 }
-function fresh2(z) {
+function fresh3(z) {
   z.s = { runes: [], torches: TORCHES.starts[(z.o.i + z.turn) % TORCHES.starts.length], statues: [2, 5, 7, 4], head: (z.o.i + z.turn) % RIDDLES.length }[z.o.kind];
   if (Array.isArray(z.s)) z.s = [...z.s];
   z.open = 0;
@@ -20222,7 +20573,7 @@ function tickPuzzles(sim2) {
   for (const [key, z] of sim2.puzzles) {
     if (z.open && sim2.t > z.open + PUZZLE.reset - PUZZLE.open) {
       z.turn++;
-      fresh2(z);
+      fresh3(z);
       tellPuzzle(sim2, z);
     }
     if (z.room && !sim2.rooms.has(z.room)) sim2.puzzles.delete(key);
@@ -20698,10 +21049,10 @@ var fishing = {
     if (p2.fish) return;
     const o = p2.y > -0.8 && !p2.cast && spot5(p2);
     if (!o) return sim2.note(p2, ["Stand on the shore", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u043D\u0430 \u0431\u0440\u0435\u0433\u0430"]);
-    const [min, max] = FISHING.wait, luck = profOf(p2.c, "fishing").l / PROF_MAX, s4 = placeOf2(p2), good = s4 && profOf(p2.c, "fishing").l >= s4.lvl;
-    if (s4 && !good) sim2.note(p2, [`The special fish here needs Fishing ${s4.lvl}`, `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0430\u0442\u0430 \u0440\u0438\u0431\u0430 \u0442\u0443\u043A \u0438\u0441\u043A\u0430 \u0420\u0438\u0431\u043E\u043B\u043E\u0432 ${s4.lvl}`]);
+    const [min, max] = FISHING.wait, luck = profOf(p2.c, "fishing").l / PROF_MAX, s4 = placeOf2(p2), good2 = s4 && profOf(p2.c, "fishing").l >= s4.lvl;
+    if (s4 && !good2) sim2.note(p2, [`The special fish here needs Fishing ${s4.lvl}`, `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0430\u0442\u0430 \u0440\u0438\u0431\u0430 \u0442\u0443\u043A \u0438\u0441\u043A\u0430 \u0420\u0438\u0431\u043E\u043B\u043E\u0432 ${s4.lvl}`]);
     p2.auto = false;
-    p2.fish = { x: p2.x, z: p2.z, bite: sim2.t + (min + sim2.rnd() * (max - min)) * (1 - FISH_LUCK.wait * luck), late: FISHING.window + FISH_LUCK.window * luck, on: 0, at: good ? s4 : null };
+    p2.fish = { x: p2.x, z: p2.z, bite: sim2.t + (min + sim2.rnd() * (max - min)) * (1 - FISH_LUCK.wait * luck) * (stage(p2.c, "fishing") ? 1 - GAIN.fast : 1), late: FISHING.window + FISH_LUCK.window * luck, on: 0, at: good2 ? s4 : null };
     sim2.near(p2, { t: "work", a: p2.id, k: "fish", x: o.x, z: o.z }, 60);
     say(sim2, p2, { k: "cast", x: o.x, z: o.z });
   },
@@ -20723,13 +21074,14 @@ var fishing = {
     reel(sim2, p2) {
       if (!p2.fish || p2.dead) return;
       if (!p2.fish.on) return end3(sim2, p2, ["Too early. You scared the fish.", "\u0418\u0437\u0431\u044A\u0440\u0437\u0430. \u041F\u043E\u0434\u043F\u043B\u0430\u0448\u0438 \u0440\u0438\u0431\u0430\u0442\u0430."]);
-      const at5 = p2.fish.at, chance = ([a2, b]) => sim2.rnd() < a2 + b * profOf(p2.c, "fishing").l / PROF_MAX;
+      const at5 = p2.fish.at, own = specOf(p2.c, "fishing"), k = 1 + GAIN.extra[stage(p2.c, "fishing")], chance = ([a2, b], more = 0, x = 1) => sim2.rnd() < (a2 + b * profOf(p2.c, "fishing").l / PROF_MAX + more) * x;
       end3(sim2, p2, null, 1);
-      sim2.give(p2, { [at5 && chance(FISH_LUCK.fish) ? at5.fish : RECIPE.give]: RECIPE.n });
-      if (at5 && chance(FISH_LUCK.sunk)) sunk(sim2, p2, at5);
+      sim2.give(p2, { [at5 && chance(FISH_LUCK.fish, own.fish) ? at5.fish : RECIPE.give]: RECIPE.n });
+      if (at5 && chance(FISH_LUCK.sunk, 0, k * (own.sunk ?? 1))) sunk(sim2, p2, at5);
       train2(sim2, p2, RECIPE.prof);
       p2.send({ t: "crafted", id: RECIPE.id });
       sim2.emit("used", p2, "craft", RECIPE.id, 1);
+      sim2.emit("used", p2, "reeled", RECIPE.id, 1);
       sim2.me(p2);
     }
   }
@@ -20835,9 +21187,9 @@ function route(a2, b) {
   for (let i = 0; i < 4; i++) l = round3(l);
   const sum2 = [0];
   for (let i = 1; i < l.length; i++) sum2.push(sum2[i - 1] + len(l[i - 1], l[i]));
-  const all2 = sum2.at(-1), { speed: V, pace: P } = CARAVAN, up = V / P, slow = V * up / 2, dur = all2 / V + up;
+  const all3 = sum2.at(-1), { speed: V, pace: P } = CARAVAN, up = V / P, slow = V * up / 2, dur = all3 / V + up;
   const point = (s4) => {
-    s4 = Math.max(0, Math.min(all2, s4));
+    s4 = Math.max(0, Math.min(all3, s4));
     let i = 1, j = sum2.length - 1;
     while (i < j) {
       const m3 = i + j >> 1;
@@ -20848,12 +21200,12 @@ function route(a2, b) {
   };
   const at5 = (t) => {
     t = Math.max(0, Math.min(dur, t));
-    const e = dur - t, s4 = t < up ? P * t * t / 2 : e < up ? all2 - P * e * e / 2 : slow + (t - up) * V, [x, z] = point(s4), p2 = point(s4 - 3), q = point(s4 + 3);
+    const e = dur - t, s4 = t < up ? P * t * t / 2 : e < up ? all3 - P * e * e / 2 : slow + (t - up) * V, [x, z] = point(s4), p2 = point(s4 - 3), q = point(s4 + 3);
     let y = 0.5;
     for (let i = -9; i <= 9; i += 0.5) y = Math.max(y, terrainY(...point(s4 + i)) - 0.75 * Math.abs(i));
     return { x, y, z, yaw: Math.atan2(q[0] - p2[0], q[1] - p2[1]), v: Math.min(V, P * t, P * e) };
   };
-  const r = { len: all2, dur, at: at5 };
+  const r = { len: all3, dur, at: at5 };
   made.set(key, r);
   return r;
 }
@@ -20927,10 +21279,10 @@ var FAR = 300;
 var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex", "glide", "cart", "seed", "avatar"];
 var shownIn = (c2, list3) => {
   if (!Array.isArray(list3) || !list3.length || list3.length > 3) return null;
-  const all2 = [...c2.bag, ...Object.values(c2.eq), ...c2.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c2.inv, x) && c2.inv[x] > 0 ? { mat: x } : null : structuredClone(all2.find((i) => i && i.u === x) ?? null));
+  const all3 = [...c2.bag, ...Object.values(c2.eq), ...c2.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c2.inv, x) && c2.inv[x] > 0 ? { mat: x } : null : structuredClone(all3.find((i) => i && i.u === x) ?? null));
   return out2.includes(null) ? null : out2;
 };
-var PARTS2 = [hero, souls, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
+var PARTS2 = [hero, souls, combat, ai, basics, house, items, craft, research, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -20939,8 +21291,8 @@ for (const part2 of PARTS2) {
 }
 ADMIN.items = ADMIN["\u0435\u043A\u0438\u043F"];
 function whisper(sim2, p2, line, refs) {
-  const [, cmd, rest = ""] = /^\/(\S+)\s*(.*)$/s.exec(line), low2 = rest.toLowerCase(), re = /^(r|reply|о)$/i.test(cmd), all2 = [...sim2.players.values()];
-  const q = re ? all2.find((q2) => q2.c.name === p2.wfrom) : all2.filter((q2) => low2 === q2.c.name.toLowerCase() || low2.startsWith(q2.c.name.toLowerCase() + " ")).sort((a2, b) => b.c.name.length - a2.c.name.length)[0], text2 = re ? rest : q ? rest.slice(q.c.name.length).trim() : "";
+  const [, cmd, rest = ""] = /^\/(\S+)\s*(.*)$/s.exec(line), low2 = rest.toLowerCase(), re = /^(r|reply|о)$/i.test(cmd), all3 = [...sim2.players.values()];
+  const q = re ? all3.find((q2) => q2.c.name === p2.wfrom) : all3.filter((q2) => low2 === q2.c.name.toLowerCase() || low2.startsWith(q2.c.name.toLowerCase() + " ")).sort((a2, b) => b.c.name.length - a2.c.name.length)[0], text2 = re ? rest : q ? rest.slice(q.c.name.length).trim() : "";
   if (!q) return sim2.note(p2, re ? ["Nobody to reply to", "\u041D\u044F\u043C\u0430 \u043D\u0430 \u043A\u043E\u0433\u043E \u0434\u0430 \u043E\u0442\u0433\u043E\u0432\u043E\u0440\u0438\u0448"] : ["No such player in the game. Type /w name text", "\u041D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432 \u0438\u0433\u0440\u0430\u0447 \u0432 \u0438\u0433\u0440\u0430\u0442\u0430. \u041F\u0438\u0448\u0438 /w \u0438\u043C\u0435 \u0442\u0435\u043A\u0441\u0442"]);
   if (q === p2) return sim2.note(p2, ["You cannot whisper to yourself", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043F\u0438\u0448\u0435\u0448 \u043D\u0430 \u0441\u0435\u0431\u0435 \u0441\u0438"]);
   if (!text2 || sim2.t - p2.chatT <= 0.7) return;
@@ -21214,11 +21566,11 @@ var Sim = class {
   }
   snapshot(p2) {
     if (p2.stale) this.me(p2);
-    const e = [], fresh3 = [], r2 = (n) => Math.round(n * 100) / 100;
+    const e = [], fresh4 = [], r2 = (n) => Math.round(n * 100) / 100;
     const see = (o, desc) => {
       if (p2.seen.get(o.id) !== o.v) {
         p2.seen.set(o.id, o.v);
-        fresh3.push(desc());
+        fresh4.push(desc());
       }
     };
     const now = this.t, live2 = /* @__PURE__ */ new Set();
@@ -21233,7 +21585,7 @@ var Sim = class {
       e.push([m3.id, r2(m3.x), r2(m3.y), r2(m3.z), r2(m3.yaw), m3.hp, m3.maxHp, m3.dead ? 9 : m3.mv ?? 0, m3.flag, ...m3.aim && !m3.dead ? [m3.aim] : []]);
     }
     for (const id of p2.seen.keys()) if (!live2.has(id)) p2.seen.delete(id);
-    if (fresh3.length) p2.send({ t: "desc", list: fresh3 });
+    if (fresh4.length) p2.send({ t: "desc", list: fresh4 });
     const foe = this.mobs.get(p2.target) ?? this.players.get(p2.target);
     p2.send({ t: "s", time: r2(now), res: Math.round(p2.res), sta: Math.round(p2.sta), target: p2.target, auto: p2.auto, e, ...p2.air < p2.airMax && { air: [r2(p2.air), p2.airMax] }, ...foe?.buffs.size && { tbuffs: [...foe.buffs.values()].map(shown) } });
   }
@@ -21307,7 +21659,7 @@ for (const s4 of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(s4, () => {
   save();
   process.exit(0);
 });
-var page = gzipSync(fs.readFileSync(path2.join(here2, "igra.html")));
+var page2 = gzipSync(fs.readFileSync(path2.join(here2, "igra.html")));
 var BUGS = path2.join(DATA, "bugove");
 var bugs = /* @__PURE__ */ new Map();
 setInterval(() => bugs.clear(), 36e5);
@@ -21357,7 +21709,7 @@ var server = http.createServer((q, r) => {
   } else if (url === "/bug" && q.method === "POST") bug(q, r);
   else if (url === "/") {
     r.writeHead(200, { "content-type": "text/html; charset=utf-8", "content-encoding": "gzip" });
-    r.end(page);
+    r.end(page2);
   } else {
     r.writeHead(404);
     r.end();
@@ -21391,7 +21743,7 @@ async function login(m3, ip, far) {
   if (pass.length < 4 || pass.length > 72) throw "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043F\u043E\u043D\u0435 4 \u0437\u043D\u0430\u043A\u0430.";
   if ((tries.get(ip) ?? 0) >= 8) throw "\u0422\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043E\u043F\u0438\u0442\u0438. \u0418\u0437\u0447\u0430\u043A\u0430\u0439 \u0435\u0434\u043D\u0430 \u043C\u0438\u043D\u0443\u0442\u0430.";
   let u = users.get(key);
-  const old = !!u;
+  const old2 = !!u;
   if (!u) {
     if (far && !users.size) throw "\u0414\u043E\u043C\u0430\u043A\u0438\u043D\u044A\u0442 \u043E\u0449\u0435 \u043D\u0435 \u0435 \u0432\u043B\u044F\u0437\u044A\u043B. \u041E\u043F\u0438\u0442\u0430\u0439 \u0441\u043B\u0435\u0434 \u043C\u0438\u043D\u0443\u0442\u0430.";
     if (!Object.hasOwn(CLASSES, m3.cls)) throw NOBODY;
@@ -21410,7 +21762,7 @@ async function login(m3, ip, far) {
   if (!u.char) {
     if (!Object.hasOwn(CLASSES, m3.cls)) throw NOBODY;
     u.char = newChar(name, m3.cls, m3.body);
-  } else if (old && m3.cls) {
+  } else if (old2 && m3.cls) {
     const { name: n, cls, lvl } = u.char, c2 = CLASSES[cls].name;
     throw [`You already have a hero named ${n}: ${c2[0]}, level ${lvl}. Pick another name, or log in and later delete it from your list.`, `\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0433\u0435\u0440\u043E\u0439 ${n}: ${c2[1]}, \u043D\u0438\u0432\u043E ${lvl}. \u0418\u0437\u0431\u0435\u0440\u0438 \u0434\u0440\u0443\u0433\u043E \u0438\u043C\u0435 \u0438\u043B\u0438 \u0432\u043B\u0435\u0437 \u0441 \u043D\u0435\u0433\u043E \u0438 \u043F\u043E\u0441\u043B\u0435 \u0433\u043E \u0438\u0437\u0442\u0440\u0438\u0439 \u043E\u0442 \u0441\u043F\u0438\u0441\u044A\u043A\u0430.`];
   }
@@ -21450,7 +21802,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "866a813762") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "d7732ccd9e") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
