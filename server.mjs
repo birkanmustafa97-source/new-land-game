@@ -4140,11 +4140,11 @@ var SKINS = ["#f0c9a8", "#d9a17c", "#c08660", "#a06a48", "#7c4e35", "#573524"];
 var HAIR_COLORS = ["#1d1a22", "#3a2a22", "#5a4030", "#8a4a24", "#c0622c", "#c99a52", "#e6d2a0", "#c9c9c4"];
 var RACES = {
   human: { name: ["Human", "\u0427\u043E\u0432\u0435\u043A"], many: ["Humans", "\u0425\u043E\u0440\u0430"], classes: ["warrior", "ranger", "mage", "rogue", "shaman", "druid"], xp: 0.02, say: ["+2% experience", "+2% \u043E\u043F\u0438\u0442"] },
-  dwarf: { name: ["Dwarf", "\u0414\u0436\u0443\u0434\u0436\u0435"], many: ["Dwarves", "\u0414\u0436\u0443\u0434\u0436\u0435\u0442\u0430"], classes: ["warrior", "ranger", "mage", "shaman"], phys: 0.03, say: ["3% less physical damage taken", "3% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438 \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043A\u0438 \u0449\u0435\u0442\u0438"], head: "dwarfHead", scale: 0.77, wide: 1.24, skins: ["#f0c4a0", "#e0ab86", "#c98a64", "#a86c4a", "#85563a", "#5f3b28"] },
-  elf: { name: ["Elf", "\u0415\u043B\u0444"], many: ["Elves", "\u0415\u043B\u0444\u0438"], classes: ["ranger", "mage", "rogue", "druid"], crit: 0.02, say: ["+2% critical chance", "+2% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], head: "elfHead", scale: 1.05, wide: 0.92, skins: ["#f6e4d2", "#f2dcc6", "#cfae92", "#b08a9c", "#8f86b4", "#6a5a50"] },
-  orc: { name: ["Orc", "\u041E\u0440\u043A"], many: ["Orcs", "\u041E\u0440\u043A\u0438"], classes: ["warrior", "ranger", "shaman"], low: 0.03, say: ["+3% damage while below half health", "+3% \u0449\u0435\u0442\u0438, \u043A\u043E\u0433\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430"], head: "orcHead", scale: 1.08, wide: 1.16, skins: ["#8fa85e", "#6f8a48", "#55703a", "#7a7a50", "#8a6a4a", "#66707a"] },
-  risen: { name: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B"], many: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B\u0438"], classes: ["warrior", "mage", "rogue", "shaman"], poison: 0.15, say: ["Poison and bleeding last 15% less", "\u041E\u0442\u0440\u043E\u0432\u0430 \u0438 \u043A\u044A\u0440\u0432\u0435\u043D\u0435 \u0442\u0440\u0430\u044F\u0442 \u0441 15% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E"], head: "risenHead", scale: 1, wide: 0.92, skins: ["#b4c0b4", "#93a79c", "#7c93a0", "#a39a7c", "#8a7c94", "#5f6e6a"], glow: "#6fe8ff" },
-  wolfkin: { name: ["Wolfkin", "\u0412\u044A\u043B\u043A"], many: ["Wolfkin", "\u0412\u044A\u043B\u0447\u0438 \u043D\u0430\u0440\u043E\u0434"], classes: ["ranger", "rogue", "shaman", "druid"], run: 0.04, say: ["+4% speed out of combat", "+4% \u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u0438\u0437\u0432\u044A\u043D \u0431\u0438\u0442\u043A\u0430"], head: "wolfkinHead", scale: 1.06, wide: 1.06, skins: ["#8a8078", "#6f665e", "#3a3634", "#8a5a34", "#c0a67c", "#d8d6d0"], glow: "#ffc84a", fur: 1 }
+  dwarf: { name: ["Dwarf", "\u0414\u0436\u0443\u0434\u0436\u0435"], many: ["Dwarves", "\u0414\u0436\u0443\u0434\u0436\u0435\u0442\u0430"], classes: ["warrior", "ranger", "mage", "shaman"], phys: 0.03, say: ["3% less physical damage taken", "3% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438 \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043A\u0438 \u0449\u0435\u0442\u0438"], head: "dwarfHead", build: 3, scale: 0.77, wide: 1.24, skins: ["#f0c4a0", "#e0ab86", "#c98a64", "#a86c4a", "#85563a", "#5f3b28"] },
+  elf: { name: ["Elf", "\u0415\u043B\u0444"], many: ["Elves", "\u0415\u043B\u0444\u0438"], classes: ["ranger", "mage", "rogue", "druid"], crit: 0.02, say: ["+2% critical chance", "+2% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], head: "elfHead", build: 1, eye: 2, scale: 1.05, wide: 0.92, skins: ["#f6e4d2", "#f2dcc6", "#cfae92", "#b08a9c", "#8f86b4", "#6a5a50"] },
+  orc: { name: ["Orc", "\u041E\u0440\u043A"], many: ["Orcs", "\u041E\u0440\u043A\u0438"], classes: ["warrior", "ranger", "shaman"], low: 0.03, say: ["+3% damage while below half health", "+3% \u0449\u0435\u0442\u0438, \u043A\u043E\u0433\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430"], head: "orcHead", build: 2, eye: 3, scale: 1.08, wide: 1.16, skins: ["#8fa85e", "#6f8a48", "#55703a", "#7a7a50", "#8a6a4a", "#66707a"] },
+  risen: { name: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B"], many: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B\u0438"], classes: ["warrior", "mage", "rogue", "shaman"], poison: 0.15, say: ["Poison and bleeding last 15% less", "\u041E\u0442\u0440\u043E\u0432\u0430 \u0438 \u043A\u044A\u0440\u0432\u0435\u043D\u0435 \u0442\u0440\u0430\u044F\u0442 \u0441 15% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E"], head: "risenHead", build: 4, scale: 1, wide: 0.92, skins: ["#b4c0b4", "#93a79c", "#7c93a0", "#a39a7c", "#8a7c94", "#5f6e6a"], eye: 5 },
+  wolfkin: { name: ["Wolfkin", "\u0412\u044A\u043B\u043A"], many: ["Wolfkin", "\u0412\u044A\u043B\u0447\u0438 \u043D\u0430\u0440\u043E\u0434"], classes: ["ranger", "rogue", "shaman", "druid"], run: 0.04, say: ["+4% speed out of combat", "+4% \u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u0438\u0437\u0432\u044A\u043D \u0431\u0438\u0442\u043A\u0430"], head: "wolfkinHead", build: 5, scale: 1.06, wide: 1.06, skins: ["#8a8078", "#6f665e", "#3a3634", "#8a5a34", "#c0a67c", "#d8d6d0"], eye: 3, fur: 1 }
 };
 var raceOf = (c) => RACES[c.body?.race] ?? RACES.human;
 var HAIRS = {
@@ -15570,15 +15570,16 @@ function fire(sim2, p2, { id, a: a2, at: at4, foe: want, again }) {
       for (const b of mine2) sim2.unbuff(m3, b.id);
     }
     const n = hurt(sim2, p2, m3, x, { school, heavy: a2.heavy, kick: a2.kick, crit: a2.crit, leech: a2.leech, always: a2.sure?.some((e) => find2(m3, e)) });
-    if (!n) return;
-    landed ||= m3;
-    curse2(m3);
-    if (a2.yank && m3.m && !m3.dead && !m3.m.boss && !m3.m.legend && dist(p2, m3) > 2.2) {
+    if (a2.yank && m3.m && !m3.dead && m3.state !== "return" && !m3.m.boss && !m3.m.legend && dist(p2, m3) > 2.2) {
       const q = 2 / dist(p2, m3);
       [m3.x, m3.z] = sim2.map.collide(p2.x + (m3.x - p2.x) * q, p2.z + (m3.z - p2.z) * q, p2.y, 0.4);
       m3.y = sim2.map.groundAt(m3.x, m3.z, p2.y + 1);
       m3.hit = null;
+      sim2.near(p2, { t: "fx", k: "yank", a: m3.id, tx: m3.x, tz: m3.z, dur: 0.32 });
     }
+    if (!n) return;
+    landed ||= m3;
+    curse2(m3);
   };
   const splash = (o) => {
     if (a2.splash) {
@@ -19857,7 +19858,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "300543994a") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "28a717f9da") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
