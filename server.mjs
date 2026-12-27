@@ -6992,7 +6992,7 @@ var OLD_WEAPON = {
   shaman: ["mace", pairs("Gnarled Cudgel:\u0427\u0432\u043E\u0440\u0435\u0441\u0442\u0430 \u0441\u043E\u043F\u0430|Stone Mace:\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Copper Mace:\u041C\u0435\u0434\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Iron Mace:\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Frost Mace:\u041B\u0435\u0434\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D")]
 };
 var OLD_MAT = pairs("Tattered:\u0434\u0440\u0438\u043F\u0438|Leather:\u043A\u043E\u0436\u0430|Copper:\u043C\u0435\u0434|Iron:\u0436\u0435\u043B\u044F\u0437\u043E|Frost:\u043B\u0435\u0434");
-for (const [cls, [kind3, names]] of Object.entries(OLD_WEAPON)) names.forEach((name, t) => add(`old_${cls}_main${t}`, { name, slot: "main", kind: kind3, two: !!WEAPON_KINDS[kind3].two, cls: [cls], lvl: 1, look: t, old: 1, icon: WEAPON_KINDS[kind3].icon }));
+for (const [cls, [kind3, names]] of Object.entries(OLD_WEAPON)) names.forEach((name, t) => add(`old_${cls}_main${t}`, { name, slot: "main", kind: kind3, two: !!WEAPON_KINDS[kind3].two, cls: [cls], lvl: 1, look: t, old: 1, icon: !t && /Club|Cudgel/.test(name[0]) ? "woodclub" : WEAPON_KINDS[kind3].icon }));
 OLD_MAT.forEach((mat, t) => {
   for (const slot2 of oldSlots(t)) add(`old_${slot2}${t}`, { name: named(mat, ARMOR_NOUN.leather[slot2]), slot: slot2, kind: "leather", cls: CLASS_IDS, lvl: 1, look: t, old: 1, icon: ICONS[slot2] });
 });
@@ -10740,6 +10740,8 @@ var FOODS = {
   breathpot: { heal: 0, breath: 60, dur: 300, desc: ["+60 sec of breath underwater for 5 min.", "+60 \u0441\u0435\u043A \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430 \u0437\u0430 5 \u043C\u0438\u043D."] },
   elixir: { heal: 0.1, hp: 0.25, dur: 1200, desc: ["+25% health for 20 min.", "+25% \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 20 \u043C\u0438\u043D."] }
 };
+var DRINKS = ["healpot", "breathpot", "elixir"];
+var isMeal = (id) => Object.hasOwn(DISHES, id) || Object.hasOwn(FOODS, id) && !DRINKS.includes(id);
 var prof = (en, bg, icon, main = false) => ({ name: [en, bg], icon, main });
 var PROFESSIONS = {
   blacksmithing: prof("Blacksmithing", "\u041A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E", "anvil", true),
@@ -12336,7 +12338,32 @@ var FEET = [
   return { x: S2.x + c * o - k * s4, z: S2.z + k * o + c * s4, r, h: 2.4 };
 }));
 var GATE = { x: TREE2.x, z: TREE2.z, yaw: Math.PI / 7, w: 3.6, h: 8.6 };
-var WOOD = [...STRANDS, ...FEET, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 })), ...ROOTS.flatMap((f) => Array.from({ length: 17 }, (_, i) => f(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
+var LEGS = [...STRANDS, ...FEET, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 }))];
+var WOOD = [...LEGS, ...ROOTS.flatMap((f) => Array.from({ length: 17 }, (_, i) => f(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
+var limbs;
+function nearRoots(x, z, f) {
+  if (Math.abs(x - TREE2.x) > 68 || Math.abs(z - TREE2.z) > 68) return;
+  limbs ??= ROOTS.map((f2) => Array.from({ length: 41 }, (_, i) => {
+    const o = f2(i / 40);
+    return { ...o, y: terrainY(o.x, o.z) + o.h };
+  }));
+  for (const l of limbs) {
+    let best = 9, q = null, k = 0;
+    for (let i = 0; i < 40; i++) {
+      const a3 = l[i], b2 = l[i + 1], dx = b2.x - a3.x, dz = b2.z - a3.z, t = Math.min(1, Math.max(0, ((x - a3.x) * dx + (z - a3.z) * dz) / (dx * dx + dz * dz))), d = Math.hypot(a3.x + dx * t - x, a3.z + dz * t - z);
+      if (d < best) {
+        best = d;
+        q = i;
+        k = t;
+      }
+    }
+    if (q === null) continue;
+    const a2 = l[q], b = l[q + 1], m3 = (n) => a2[n] + (b[n] - a2[n]) * k;
+    f(best, m3("y"), m3("r"), x - m3("x"), z - m3("z"));
+  }
+}
+var RIM = 0.97;
+var SIDE2 = 0.243;
 var hash = (x, z) => {
   let h2 = Math.imul(x, 374761393) + Math.imul(z, 668265263) + 1274126177 | 0;
   h2 = Math.imul(h2 ^ h2 >>> 13, 1274126177);
@@ -12870,6 +12897,10 @@ var MapState = class {
       } else return;
       if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
     });
+    nearRoots(x, z, (d, h2, r) => {
+      const top2 = d < r * RIM ? h2 + Math.sqrt(r * r - d * d) : -99;
+      if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
+    });
     if (y > 2 && x < INSIDE_X) {
       for (const o of CLIMBS) if (Math.abs(o.v.x - x) < 9 && Math.abs(o.v.z - z) < 9) {
         const top2 = roofAt(o.v, x, z);
@@ -12973,7 +13004,14 @@ var MapState = class {
         }
       }
     }
-    if (Math.abs(x - TREE2.x) < 66 && Math.abs(z - TREE2.z) < 66) for (const o of WOOD) circle2(o.x, o.z, o.r);
+    nearRoots(x, z, (d, h2, w, dx, dz) => {
+      if (!(y + 0.75 >= h2 + w * SIDE2) && h2 - w < terrainY(x, z) + 1.9 && d < w * 0.85 + r && d > 1e-4) {
+        const k = (w * 0.85 + r) / d - 1;
+        out2[0] += dx * k;
+        out2[1] += dz * k;
+      }
+    });
+    if (Math.abs(x - TREE2.x) < 66 && Math.abs(z - TREE2.z) < 66) for (const o of LEGS) circle2(o.x, o.z, o.r);
     for (const a2 of ALTARS) circle2(a2.x, a2.z, 0.9);
     for (const q2 of INSIDE) circle2(q2.mound.x, q2.mound.z, q2.mound.r);
     for (const o of this.rocks) circle2(o.x, o.z, o.r);
@@ -14609,6 +14647,7 @@ function step(sim2, m3, tx, tz, speed, dt, ghost) {
 // src/sim/craft.js
 var STATION = { bench: ["workbench", "\u0440\u0430\u0431\u043E\u0442\u043D\u0430 \u043C\u0430\u0441\u0430"], fire: ["campfire", "\u043E\u0433\u043D\u0438\u0449\u0435"], forge: ["forge", "\u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], water: ["water", "\u0432\u043E\u0434\u0430"] };
 var BY_ID = new Map(RECIPES.map((r) => [r.id, r]));
+var midFight = (sim2, p2, id) => isMeal(id) && sim2.t - p2.combat < RULES.fight && (sim2.note(p2, ["You cannot eat while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u044F\u0434\u0435\u0448 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]), true);
 var profOf = (c, id) => c.prof?.[id] ?? { l: 1, x: 0 };
 var jobOf = (r) => r.at === "fire" ? "cook" : ["cooking", "woodcutting", "mining", "herbalism", void 0].includes(r.prof) ? "craft" : r.prof;
 var knows = (c, id) => !PROFESSIONS[id].main || !!c.prof?.[id];
@@ -14796,6 +14835,7 @@ var craft = {
     taste(sim2, p2, m3) {
       const c = p2.c, herb = typeof m3.id === "string" && Object.hasOwn(HERBS, m3.id);
       if (p2.dead || typeof m3.id !== "string" || !(herb || Object.hasOwn(POTIONS, m3.id)) || !(c.inv[m3.id] > 0) || sim2.t < (p2.eatT ?? 0)) return;
+      if (midFight(sim2, p2, m3.id)) return;
       const thing = herb ? HERBS[m3.id] : POTIONS[m3.id];
       const wait = thing.fx.mad ? (c.cd12?.[m3.id] ?? -Infinity) + MAD.cooldown - sim2.now() : 0;
       if (wait > 0) {
@@ -16588,6 +16628,7 @@ var basics = {
     eat(sim2, p2, { id }) {
       if (!has(FOODS, id) || !(p2.c.inv[id] > 0)) return;
       const f = FOODS[id];
+      if (midFight(sim2, p2, id)) return;
       if (p2.eatT > sim2.t) return sim2.note(p2, ["Still chewing", "\u041E\u0449\u0435 \u0434\u044A\u0432\u0447\u0435\u0448"]);
       p2.eatT = sim2.t + EAT_WAIT;
       p2.send({ t: "cd", id: "eat", cd: EAT_WAIT });
@@ -20123,6 +20164,14 @@ var server = http.createServer((q, r) => {
 var wss = new import_websocket_server.default({ server, maxPayload: 2048, perMessageDeflate: { threshold: 512 } });
 var tries = /* @__PURE__ */ new Map();
 setInterval(() => tries.clear(), 6e4);
+var NOBODY = ["There is no such hero. Choose a class and create one.", "\u041D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432 \u0433\u0435\u0440\u043E\u0439. \u0418\u0437\u0431\u0435\u0440\u0438 \u043A\u043B\u0430\u0441, \u0437\u0430 \u0434\u0430 \u0433\u043E \u0441\u044A\u0437\u0434\u0430\u0434\u0435\u0448."];
+function wipe(key, u) {
+  online2.get(key)?.quit();
+  u.char = null;
+  u.keys = [];
+  save();
+  return [key, null];
+}
 async function login(m3, ip, far) {
   const name = String(m3.name ?? "").trim(), pass = String(m3.pass ?? ""), key = name.toLowerCase();
   if (!/^[\p{L}\p{N}_-]{2,16}$/u.test(name)) throw "\u0418\u043C\u0435\u0442\u043E \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043E\u0442 2 \u0434\u043E 16 \u0431\u0443\u043A\u0432\u0438 \u0438\u043B\u0438 \u0446\u0438\u0444\u0440\u0438, \u0431\u0435\u0437 \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0438.";
@@ -20133,15 +20182,17 @@ async function login(m3, ip, far) {
       tries.set(ip, (tries.get(ip) ?? 0) + 1);
       throw ["This server does not recognise the saved login. Check the link or enter the password.", "\u0422\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430 \u0437\u0430\u043F\u0430\u0437\u0435\u043D\u0438\u044F \u0432\u0445\u043E\u0434. \u041F\u0440\u043E\u0432\u0435\u0440\u0438 \u043B\u0438\u043D\u043A\u0430 \u0438\u043B\u0438 \u043D\u0430\u043F\u0438\u0448\u0438 \u043F\u0430\u0440\u043E\u043B\u0430\u0442\u0430."];
     }
+    if (m3.wipe) return wipe(key, u2);
     online2.get(key)?.quit();
     return [key, u2.char];
   }
   if (pass.length < 4 || pass.length > 72) throw "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043F\u043E\u043D\u0435 4 \u0437\u043D\u0430\u043A\u0430.";
   if ((tries.get(ip) ?? 0) >= 8) throw "\u0422\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043E\u043F\u0438\u0442\u0438. \u0418\u0437\u0447\u0430\u043A\u0430\u0439 \u0435\u0434\u043D\u0430 \u043C\u0438\u043D\u0443\u0442\u0430.";
   let u = users.get(key);
+  const old = !!u;
   if (!u) {
     if (far && !users.size) throw "\u0414\u043E\u043C\u0430\u043A\u0438\u043D\u044A\u0442 \u043E\u0449\u0435 \u043D\u0435 \u0435 \u0432\u043B\u044F\u0437\u044A\u043B. \u041E\u043F\u0438\u0442\u0430\u0439 \u0441\u043B\u0435\u0434 \u043C\u0438\u043D\u0443\u0442\u0430.";
-    if (!Object.hasOwn(CLASSES, m3.cls)) throw "\u041D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432 \u0433\u0435\u0440\u043E\u0439. \u0418\u0437\u0431\u0435\u0440\u0438 \u043A\u043B\u0430\u0441, \u0437\u0430 \u0434\u0430 \u0433\u043E \u0441\u044A\u0437\u0434\u0430\u0434\u0435\u0448.";
+    if (!Object.hasOwn(CLASSES, m3.cls)) throw NOBODY;
     tries.set(ip, (tries.get(ip) ?? 0) + 1);
     const salt = randomBytes(16).toString("hex"), hash2 = (await kdf(pass, salt, 32)).toString("hex");
     if (users.has(key)) throw "\u0418\u043C\u0435\u0442\u043E \u0442\u043E\u043A\u0443-\u0449\u043E \u0431\u0435\u0448\u0435 \u0437\u0430\u0435\u0442\u043E.";
@@ -20152,6 +20203,14 @@ async function login(m3, ip, far) {
   } else if (!timingSafeEqual(await kdf(pass, u.salt, 32), Buffer.from(u.hash, "hex"))) {
     tries.set(ip, (tries.get(ip) ?? 0) + 1);
     throw "\u0413\u0440\u0435\u0448\u043D\u0430 \u043F\u0430\u0440\u043E\u043B\u0430 \u0438\u043B\u0438 \u0438\u043C\u0435\u0442\u043E \u0435 \u0437\u0430\u0435\u0442\u043E.";
+  }
+  if (m3.wipe) return wipe(key, u);
+  if (!u.char) {
+    if (!Object.hasOwn(CLASSES, m3.cls)) throw NOBODY;
+    u.char = newChar(name, m3.cls, m3.body);
+  } else if (old && m3.cls) {
+    const { name: n, cls, lvl } = u.char, c = CLASSES[cls].name;
+    throw [`You already have a hero named ${n}: ${c[0]}, level ${lvl}. Pick another name, or log in and later delete it from your list.`, `\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0433\u0435\u0440\u043E\u0439 ${n}: ${c[1]}, \u043D\u0438\u0432\u043E ${lvl}. \u0418\u0437\u0431\u0435\u0440\u0438 \u0434\u0440\u0443\u0433\u043E \u0438\u043C\u0435 \u0438\u043B\u0438 \u0432\u043B\u0435\u0437 \u0441 \u043D\u0435\u0433\u043E \u0438 \u043F\u043E\u0441\u043B\u0435 \u0433\u043E \u0438\u0437\u0442\u0440\u0438\u0439 \u043E\u0442 \u0441\u043F\u0438\u0441\u044A\u043A\u0430.`];
   }
   online2.get(key)?.quit();
   const pin = randomBytes(24).toString("base64url");
@@ -20185,10 +20244,11 @@ wss.on("connection", (ws, req) => {
       let char, pin;
       [key, char, pin] = await login(m3, ip, !!req.headers["cf-connecting-ip"]);
       if (ws.readyState !== 1) return;
+      if (!char) return send({ t: "wiped" });
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "66a44ec418") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "4cc7e9fe4c") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
