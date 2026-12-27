@@ -9779,9 +9779,9 @@ A(
   "Golden Acorn",
   "\u0417\u043B\u0430\u0442\u0435\u043D \u0436\u044A\u043B\u044A\u0434",
   "acorn",
-  { kind: "heal", range: 28, heal: 0.24, chain: 2, jump: 12, fall: 0.75, school: "nature", cast: 1.3, cost: 32, cd: 7 },
-  "Heals for {heal%} of your healing power and rolls on to {chain} more allies.",
-  "\u041B\u0435\u043A\u0443\u0432\u0430 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u0441\u0435 \u0442\u044A\u0440\u043A\u0443\u043B\u0432\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438."
+  { kind: "heal", range: 28, heal: 0.34, chain: 2, jump: 12, fall: 0.7, school: "nature", cast: 1.5, cost: 34, cd: 7 },
+  "Heals the selected ally, or yourself, for {heal%} of your healing power, then jumps to {chain} more wounded allies nearby.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u043F\u0440\u0438\u044F\u0442\u0435\u043B, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430. \u041F\u043E\u0441\u043B\u0435 \u0441\u043A\u0430\u0447\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u0440\u0430\u043D\u0435\u043D\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u043D\u0430\u0431\u043B\u0438\u0437\u043E."
 );
 A(
   "seed_rain",
@@ -20248,7 +20248,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "4cc7e9fe4c") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "d68b2b21ac") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
