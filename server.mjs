@@ -4922,145 +4922,6 @@ var SPOTS = {
 };
 var ODD = { bare: 3, eighth: 45, gift: 1, winters: 3 };
 
-// src/data/homes.js
-var HOME_X = 3950;
-var HOME_STEP = 150;
-var LOOK = {
-  home: ["#a08a6c", "#7a6048", "#5c4a38"],
-  gullhaven: ["#9fb0b0", "#8d7a5c", "#5f6a6a"],
-  reedhollow: ["#8f8a58", "#6a5a38", "#565030"],
-  stonewatch: ["#9a978c", "#75736c", "#5c5548"],
-  crimsonrest: ["#966850", "#6e4c38", "#523a2c"],
-  rimegate: ["#93a9b8", "#7c6a56", "#5a6c7a"],
-  cinderfall: ["#7c6a62", "#544a46", "#4a3a34"]
-};
-var TOWN = { home: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440", 0, 0], gullhaven: ["Gullhaven", "\u0427\u0430\u0439\u043A\u0438\u043D \u043F\u0440\u0438\u0441\u0442\u0430\u043D", 650, 40], reedhollow: ["Reedhollow", "\u0422\u0440\u044A\u0441\u0442\u0438\u043A\u043E\u0432\u0430 \u043F\u0430\u0434\u0438\u043D\u0430", -650, 40], stonewatch: ["Stonewatch", "\u041A\u0430\u043C\u0435\u043D\u043D\u0430 \u0441\u0442\u0440\u0430\u0436\u0430", -300, -700], crimsonrest: ["Crimson Rest", "\u0427\u0435\u0440\u0432\u0435\u043D \u0437\u0430\u0441\u043B\u043E\u043D", 300, -700], rimegate: ["Rimegate", "\u0421\u043A\u0440\u0435\u0436\u043D\u0430 \u043F\u043E\u0440\u0442\u0430", -330, -1330], cinderfall: ["Cinderfall", "\u041F\u0435\u043F\u0435\u043B\u043D\u0438\u043A", 330, -1330] };
-var N2 = Math.PI;
-var E2 = Math.PI / 2;
-var W2 = -Math.PI / 2;
-var GUILD = {
-  rooms: [[0, 0, 9, 7], [0, -14, 9, 5]],
-  ways: [[0, -8, 2.5, 3]],
-  stuff: [
-    ["p_rug", 0, 1, 0, 1.5],
-    ["p_table", -2.6, 2.6, 0, 1, 0.9],
-    ["p_chair", -2.6, 4, N2, 1],
-    ["p_chair", -2.6, 1.2, 0, 1],
-    ["p_banner", -5, -6.6, 0, 1],
-    ["p_banner", 5, -6.6, 0, 1],
-    ["p_shelf", -8.5, 3.6, E2, 1, 0.7],
-    ["p_shelf", 8.5, 3.6, W2, 1, 0.7],
-    ["p_shelf", 8.5, -5, W2, 1, 0.7],
-    ["p_table", -6.9, -3.6, E2, 1, 0.9],
-    ["p_shelf", -8.5, -5.4, E2, 1, 0.7],
-    ["p_fire", -7.1, 0, 0, 0.8, 0.8],
-    ["p_table", 6.9, -2.6, W2, 1, 0.9],
-    ["barrel", 7.9, 5.9, 0, 1, 0.5],
-    ["crate", 6.8, 6, 0.3, 1, 0.6],
-    ["sack", -7.6, 6, 0.5, 1, 0.5],
-    ["p_forge", -6.4, -17.2, 0, 1, 1.3],
-    ["barrel", -8.2, -13, 0, 1, 0.5],
-    ["p_bench", 0, -17.6, 0, 1, 1.1],
-    ["crate", 2.6, -18, 0.2, 1, 0.6],
-    ["p_bench", 6.4, -17.4, 0, 1, 1.1],
-    ["p_shelf", 8.5, -13.4, W2, 1, 0.7],
-    ["logs", -3.4, -18, E2, 0.7, 0.6],
-    ["p_rug", 5.2, -13, 0, 1]
-  ],
-  front: 7,
-  windows: [[-5, 6.95, Math.PI], [5, 6.95, Math.PI], [8.95, 1.2, -Math.PI / 2], [-8.95, 2, Math.PI / 2]],
-  lamps: [[-8.4, -1.6], [8.4, -1], [-3.4, -9.5], [3.4, -9.5], [8.4, -16.4], [-8.4, -15.6]],
-  fire: [-7.1, 0],
-  stations: { fire: [-7.1, 0], forge: [-6.4, -17.2], bench: [0, -17.6] }
-};
-var HEARTH = {
-  rooms: [[0, 0, 6, 5.5], [-10.5, -1, 3.5, 4]],
-  ways: [[-6.5, -1, 2.8, 1.5]],
-  stuff: [
-    ["p_rug", 0, 0.4, 0, 1.4],
-    ["p_table", 2.4, 0.6, 0, 1, 0.9],
-    ["p_chair", 2.4, 2, N2, 1],
-    ["p_chair", 2.4, -0.8, 0, 1],
-    ["p_chair", 0.7, 0.6, E2, 1],
-    ["p_fire", -2.4, -4, 0, 0.8, 0.8],
-    ["p_shelf", 5.5, -3, W2, 1, 0.7],
-    ["p_shelf", 5.5, 3.4, W2, 1, 0.7],
-    ["barrel", -5.2, 4.7, 0, 1, 0.5],
-    ["sack", -4.2, 4.8, 0.6, 1, 0.5],
-    ["crate", 4.8, -4.7, 0.2, 0.9, 0.6],
-    ["p_bed", -12, -3, 0, 1, 1.2],
-    ["p_chest", -9, -4.4, 0, 1, 0.7],
-    ["p_rug", -10.4, 0.4, E2, 1],
-    ["p_banner", -10.5, -4.75, 0, 1],
-    ["p_shelf", -13.5, 1.6, E2, 1, 0.7]
-  ],
-  front: 6,
-  windows: [[-3.8, 5.95, Math.PI], [3.8, 5.95, Math.PI], [5.95, 0.4, -Math.PI / 2], [-13.95, -1, Math.PI / 2]],
-  lamps: [[5.4, -1.4], [-5.4, -3.6], [-8.2, 2.4]],
-  fire: [-2.4, -4],
-  stations: { fire: [-2.4, -4] }
-};
-var MASTERS = [
-  { teach: ["blacksmithing", "mining"], also: ["woodcutting"], role: ["Teaches Blacksmithing and Mining", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u0434\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-4.2, -15.6], look: { cls: "warrior", armor: 2, weapon: 1 }, say: ["Every blade starts as a stone nobody wanted. Dig first, hammer second.", "\u0412\u0441\u044F\u043A\u043E \u043E\u0441\u0442\u0440\u0438\u0435 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u043A\u0430\u0442\u043E \u043A\u0430\u043C\u044A\u043A, \u043A\u043E\u0439\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0435 \u0438\u0441\u043A\u0430\u043B. \u041F\u044A\u0440\u0432\u043E \u043A\u043E\u043F\u0430\u0439, \u043F\u043E\u0441\u043B\u0435 \u043A\u043E\u0432\u0438."] },
-  { teach: ["leatherworking", "tailoring"], also: ["skinning"], role: ["Teaches Leatherworking and Tailoring", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0436\u0430\u0440\u0441\u0442\u0432\u043E \u0438 \u0448\u0438\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E"], at: [5.2, -15.4], look: { cls: "ranger", armor: 2, weapon: 0 }, say: ["Skin it clean and the hide forgives you. Tear it, and nothing will.", "\u041E\u0434\u0435\u0440\u0435\u0448 \u043B\u0438 \u0447\u0438\u0441\u0442\u043E, \u043A\u043E\u0436\u0430\u0442\u0430 \u0442\u0438 \u043F\u0440\u043E\u0449\u0430\u0432\u0430. \u0421\u043A\u044A\u0441\u0430\u0448 \u043B\u0438 \u044F, \u043D\u0438\u0449\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u043F\u043E\u043C\u043E\u0433\u043D\u0435."] },
-  { teach: ["alchemy", "herbalism"], also: ["cooking"], role: ["Teaches Alchemy and Herbalism", "\u0423\u0447\u0438 \u043D\u0430 \u0430\u043B\u0445\u0438\u043C\u0438\u044F \u0438 \u0431\u0438\u043B\u043A\u0430\u0440\u0441\u0442\u0432\u043E"], at: [-5.3, -2.6], look: { cls: "mage", armor: 1, weapon: 0 }, say: ["Taste before you brew. If you are still standing, write it down.", "\u041E\u043F\u0438\u0442\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0432\u0430\u0440\u0438\u0448. \u0410\u043A\u043E \u043E\u0449\u0435 \u0441\u0438 \u043D\u0430 \u043A\u0440\u0430\u043A\u0430, \u0437\u0430\u043F\u0438\u0448\u0438 \u0433\u043E."] },
-  { teach: ["jewelcrafting", "inscription"], also: ["archaeology"], role: ["Teaches Jewelcrafting and Runescribing", "\u0423\u0447\u0438 \u043D\u0430 \u0431\u0438\u0436\u0443\u0442\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u043D\u043E\u043F\u0438\u0441"], at: [5.3, -2.6], look: { cls: "mage", armor: 2, weapon: 0 }, say: ["A stone and a rune are the same thing: something small that refuses to be quiet.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u0438 \u0440\u0443\u043D\u0430\u0442\u0430 \u0441\u0430 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E: \u043D\u0435\u0449\u043E \u043C\u0430\u043B\u043A\u043E, \u043A\u043E\u0435\u0442\u043E \u043D\u0435 \u0449\u0435 \u0434\u0430 \u043C\u044A\u043B\u0447\u0438."] },
-  { teach: ["engineering", "cartography"], also: ["fishing"], role: ["Teaches Engineering and Cartography", "\u0423\u0447\u0438 \u043D\u0430 \u0438\u043D\u0436\u0435\u043D\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F"], at: [0, -15.4], look: { cls: "rogue", armor: 1, weapon: 0 }, say: ["It will not explode. If it does, stand further back next time.", "\u041D\u044F\u043C\u0430 \u0434\u0430 \u0433\u0440\u044A\u043C\u043D\u0435. \u0410\u043A\u043E \u0433\u0440\u044A\u043C\u043D\u0435, \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F \u043F\u044A\u0442 \u0441\u0442\u043E\u0439 \u043F\u043E-\u043D\u0430\u0437\u0430\u0434."] }
-];
-var NAMES = {
-  // по пет имена на град, в реда на MASTERS
-  home: [["Ragna", "\u0420\u0430\u0433\u043D\u0430", 1], ["Osric", "\u041E\u0441\u0440\u0438\u043A"], ["Linnea", "\u041B\u0438\u043D\u0435\u0430", 1], ["Corvin", "\u041A\u043E\u0440\u0432\u0438\u043D"], ["Tibb", "\u0422\u0438\u0431"]],
-  gullhaven: [["Hallam", "\u0425\u0430\u043B\u0430\u043C"], ["Signe", "\u0421\u0438\u0433\u043D\u0435", 1], ["Wendel", "\u0412\u0435\u043D\u0434\u0435\u043B"], ["Marisol", "\u041C\u0430\u0440\u0438\u0441\u043E\u043B", 1], ["Joss", "\u0414\u0436\u043E\u0441"]],
-  reedhollow: [["Bogdana", "\u0411\u043E\u0433\u0434\u0430\u043D\u0430", 1], ["Harl", "\u0425\u0430\u0440\u043B"], ["Sedge", "\u0421\u0435\u0434\u0436", 1], ["Ambrose", "\u0410\u043C\u0431\u0440\u043E\u0443\u0437"], ["Pim", "\u041F\u0438\u043C"]],
-  stonewatch: [["Grundar", "\u0413\u0440\u0443\u043D\u0434\u0430\u0440"], ["Yrsa", "\u0418\u0440\u0441\u0430", 1], ["Lorcan", "\u041B\u043E\u0440\u043A\u0430\u043D"], ["Opaline", "\u041E\u043F\u0430\u043B\u0438\u043D", 1], ["Dagny", "\u0414\u0430\u0433\u043D\u0438", 1]],
-  crimsonrest: [["Ferris", "\u0424\u0435\u0440\u0438\u0441"], ["Rowena", "\u0420\u043E\u0443\u0435\u043D\u0430", 1], ["Alder", "\u0410\u043B\u0434\u0435\u0440"], ["Garnetta", "\u0413\u0430\u0440\u043D\u0435\u0442\u0430", 1], ["Quill", "\u041A\u0443\u0438\u043B"]],
-  rimegate: [["Sturla", "\u0421\u0442\u0443\u0440\u043B\u0430"], ["Hedda", "\u0425\u0435\u0434\u0430", 1], ["Isolde", "\u0418\u0437\u043E\u043B\u0434\u0435", 1], ["Anselm", "\u0410\u043D\u0441\u0435\u043B\u043C"], ["Vidar", "\u0412\u0438\u0434\u0430\u0440"]],
-  cinderfall: [["Magda", "\u041C\u0430\u0433\u0434\u0430", 1], ["Torben", "\u0422\u043E\u0440\u0431\u0435\u043D"], ["Cassia", "\u041A\u0430\u0441\u0438\u044F", 1], ["Emeric", "\u0415\u043C\u0435\u0440\u0438\u043A"], ["Sparks", "\u0421\u043F\u0430\u0440\u043A\u0441"]]
-};
-var HOSTS = {
-  // домакините: [id, име, роля, реплики, вид]
-  home: ["hilde", ["Hilde", "\u0425\u0438\u043B\u0434\u0435"], ["Baker", "\u0425\u043B\u0435\u0431\u0430\u0440\u043A\u0430"], ["Wipe your boots. No, the other one too.", "\u0418\u0437\u0431\u044A\u0440\u0448\u0438 \u0441\u0438 \u0431\u043E\u0442\u0443\u0448\u0438\u0442\u0435. \u041D\u0435, \u0438 \u0434\u0440\u0443\u0433\u0438\u044F."], ["Thirty winters of bread and I have never once burned a loaf. Do not ask about last Tuesday.", "\u0422\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438 \u043C\u0435\u0441\u044F \u0445\u043B\u044F\u0431 \u0438 \u043D\u0438\u0442\u043E \u0432\u0435\u0434\u043D\u044A\u0436 \u043D\u0435 \u0441\u044A\u043C \u0433\u043E \u0438\u0437\u0433\u043E\u0440\u0438\u043B\u0430. \u041D\u0435 \u043F\u0438\u0442\u0430\u0439 \u0437\u0430 \u043C\u0438\u043D\u0430\u043B\u0438\u044F \u0432\u0442\u043E\u0440\u043D\u0438\u043A."], { cls: "mage", armor: 0, weapon: 0, f: 1, pal: { 6: "#c9a05a", 0: "#a8623c", 1: "#e0d2b0" } }],
-  gullhaven: ["edmar", ["Edmar", "\u0415\u0434\u043C\u0430\u0440"], ["Old lamplighter", "\u0421\u0442\u0430\u0440 \u0444\u0435\u043D\u0435\u0440\u0434\u0436\u0438\u044F"], ["Come in, come in. The wind is not invited.", "\u0412\u043B\u0438\u0437\u0430\u0439, \u0432\u043B\u0438\u0437\u0430\u0439. \u0412\u044F\u0442\u044A\u0440\u044A\u0442 \u043D\u0435 \u0435 \u043F\u043E\u043A\u0430\u043D\u0435\u043D."], ["I kept the big lamp for forty years. Now I keep a small one. It is less work and better company.", "\u0427\u0435\u0442\u0438\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0433\u043E\u0434\u0438\u043D\u0438 \u0433\u043B\u0435\u0434\u0430\u0445 \u0433\u043E\u043B\u044F\u043C\u0430\u0442\u0430 \u043B\u0430\u043C\u043F\u0430. \u0421\u0435\u0433\u0430 \u0433\u043B\u0435\u0434\u0430\u043C \u0435\u0434\u043D\u0430 \u043C\u0430\u043B\u043A\u0430. \u041F\u043E-\u043C\u0430\u043B\u043A\u043E \u0440\u0430\u0431\u043E\u0442\u0430 \u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u0430 \u043A\u043E\u043C\u043F\u0430\u043D\u0438\u044F."], { cls: "ranger", armor: 0, weapon: 0, pal: { 6: "#d9d6cc", 0: "#4a6a7a", 1: "#d8c9a0" } }],
-  reedhollow: ["wilona", ["Wilona", "\u0423\u0438\u043B\u043E\u043D\u0430"], ["Frog keeper", "\u0413\u043B\u0435\u0434\u0430\u0447\u043A\u0430 \u043D\u0430 \u0436\u0430\u0431\u0438"], ["Mind the floor. Some of it is frogs.", "\u0413\u043B\u0435\u0434\u0430\u0439 \u043A\u044A\u0434\u0435 \u0441\u0442\u044A\u043F\u0432\u0430\u0448. \u0427\u0430\u0441\u0442 \u043E\u0442 \u043F\u043E\u0434\u0430 \u0441\u0430 \u0436\u0430\u0431\u0438."], ["They tell me when the mist is coming. They are never wrong, only rude.", "\u041A\u0430\u0437\u0432\u0430\u0442 \u043C\u0438 \u043A\u043E\u0433\u0430 \u0438\u0434\u0435 \u043C\u044A\u0433\u043B\u0430\u0442\u0430. \u041D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0433\u0440\u0435\u0448\u0430\u0442, \u0441\u0430\u043C\u043E \u0441\u0430 \u043D\u0435\u0432\u044A\u0437\u043F\u0438\u0442\u0430\u043D\u0438."], { cls: "mage", armor: 1, weapon: 0, f: 1, pal: { 6: "#5a4a32", 0: "#5d7a4a", 1: "#8a7a4a" } }],
-  stonewatch: ["baldric", ["Baldric", "\u0411\u0430\u043B\u0434\u0440\u0438\u043A"], ["Retired sentry", "\u041F\u0435\u043D\u0441\u0438\u043E\u043D\u0438\u0440\u0430\u043D \u0441\u0442\u0440\u0430\u0436"], ["Password? I am joking. Sit down.", "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430? \u0428\u0435\u0433\u0443\u0432\u0430\u043C \u0441\u0435. \u0421\u044F\u0434\u0430\u0439."], ["I still wake for the third watch. My wife says I salute the cupboard.", "\u041E\u0449\u0435 \u0441\u0435 \u0431\u0443\u0434\u044F \u0437\u0430 \u0442\u0440\u0435\u0442\u0430\u0442\u0430 \u0441\u043C\u044F\u043D\u0430. \u0416\u0435\u043D\u0430 \u043C\u0438 \u043A\u0430\u0437\u0432\u0430, \u0447\u0435 \u043A\u043E\u0437\u0438\u0440\u0443\u0432\u0430\u043C \u043D\u0430 \u0448\u043A\u0430\u0444\u0430."], { cls: "warrior", armor: 1, weapon: 0, pal: { 6: "#b8b4aa" } }],
-  crimsonrest: ["petra", ["Petra", "\u041F\u0435\u0442\u0440\u0430"], ["Toymaker", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u043A\u0430 \u043D\u0430 \u0438\u0433\u0440\u0430\u0447\u043A\u0438"], ["Do not touch the wooden wolf. He bites.", "\u041D\u0435 \u043F\u0438\u043F\u0430\u0439 \u0434\u044A\u0440\u0432\u0435\u043D\u0438\u044F \u0432\u044A\u043B\u043A. \u0425\u0430\u043F\u0435."], ["The red wood keeps its shape for a hundred years. So do the things you carve into it. I am careful.", "\u0427\u0435\u0440\u0432\u0435\u043D\u043E\u0442\u043E \u0434\u044A\u0440\u0432\u043E \u043F\u0430\u0437\u0438 \u0444\u043E\u0440\u043C\u0430\u0442\u0430 \u0441\u0438 \u0441\u0442\u043E \u0433\u043E\u0434\u0438\u043D\u0438. \u041A\u0430\u043A\u0432\u043E\u0442\u043E \u0438\u0437\u0434\u044A\u043B\u0431\u0430\u0435\u0448 \u0432 \u043D\u0435\u0433\u043E, \u0441\u044A\u0449\u043E. \u0417\u0430\u0442\u043E\u0432\u0430 \u0432\u043D\u0438\u043C\u0430\u0432\u0430\u043C."], { cls: "ranger", armor: 1, weapon: 0, f: 1, pal: { 6: "#8a3a22", 0: "#4d5a2f", 1: "#c9a05a" } }],
-  rimegate: ["halvard", ["Halvard", "\u0425\u0430\u043B\u0432\u0430\u0440\u0434"], ["Storyteller", "\u0420\u0430\u0437\u043A\u0430\u0437\u0432\u0430\u0447"], ["Close the door behind you. The cold wants to hear this one too.", "\u0417\u0430\u0442\u0432\u043E\u0440\u0438 \u0441\u043B\u0435\u0434 \u0441\u0435\u0431\u0435 \u0441\u0438. \u0418 \u0441\u0442\u0443\u0434\u044A\u0442 \u0438\u0441\u043A\u0430 \u0434\u0430 \u0447\u0443\u0435 \u0442\u0430\u0437\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u044F."], ["Every story here ends in snow. I am looking for one that does not.", "\u0412\u0441\u044F\u043A\u0430 \u0438\u0441\u0442\u043E\u0440\u0438\u044F \u0442\u0443\u043A \u0441\u0432\u044A\u0440\u0448\u0432\u0430 \u0432 \u0441\u043D\u0435\u0433\u0430. \u0422\u044A\u0440\u0441\u044F \u0435\u0434\u043D\u0430, \u043A\u043E\u044F\u0442\u043E \u043D\u0435 \u0441\u0432\u044A\u0440\u0448\u0432\u0430 \u0442\u0430\u043A\u0430."], { cls: "mage", armor: 2, weapon: 0, pal: { 6: "#eef4f8", 0: "#27405f" } }],
-  cinderfall: ["ottilie", ["Ottilie", "\u041E\u0442\u0438\u043B\u0438\u0435"], ["Ash gardener", "\u0413\u0440\u0430\u0434\u0438\u043D\u0430\u0440\u043A\u0430 \u0432 \u043F\u0435\u043F\u0435\u043B\u0442\u0430"], ["Everything grows here, if you are stubborn enough.", "\u0422\u0443\u043A \u0440\u0430\u0441\u0442\u0435 \u0432\u0441\u0438\u0447\u043A\u043E, \u0441\u0442\u0438\u0433\u0430 \u0434\u0430 \u0441\u0438 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u0442\u0432\u044A\u0440\u0434\u043E\u0433\u043B\u0430\u0432."], ["People laugh at a garden under a volcano. Then they ask for my tomatoes.", "\u0425\u043E\u0440\u0430\u0442\u0430 \u0441\u0435 \u0441\u043C\u0435\u044F\u0442 \u043D\u0430 \u0433\u0440\u0430\u0434\u0438\u043D\u0430 \u043F\u043E\u0434 \u0432\u0443\u043B\u043A\u0430\u043D. \u041F\u043E\u0441\u043B\u0435 \u0438\u0434\u0432\u0430\u0442 \u0434\u0430 \u0438\u0441\u043A\u0430\u0442 \u0434\u043E\u043C\u0430\u0442\u0438."], { cls: "mage", armor: 1, weapon: 0, f: 1, pal: { 6: "#a5432a", 0: "#5a4a3a", 1: "#c4562a" } }]
-};
-var HOMES = Object.keys(TOWN).flatMap((town2, t) => [GUILD, HEARTH].map((plan, k) => {
-  const [en, bg] = TOWN[town2], ox = HOME_X + t * HOME_STEP, oz = k * HOME_STEP, id = `${k ? "hearth" : "guild"}_${town2}`, at5 = ([x, z]) => ({ x: ox + x, z: oz + z }), box = ([x, z, w, d]) => ({ ...at5([x, z]), w, d });
-  const host = HOSTS[town2], who2 = k ? [{ id: host[0], name: host[1], role: host[2], ...at5([-0.2, -2.6]), lines: [host[3], host[4]], look: host[5] }] : MASTERS.map((m3, i) => {
-    const [ne, nb, f] = NAMES[town2][i];
-    return { id: `master_${town2}${i}`, name: [ne, nb], role: m3.role, teach: m3.teach, also: m3.also ?? [], hello: m3.say, lines: [m3.say], ...at5(m3.at), look: { ...m3.look, ...f && { f: 1 }, pal: { 6: ["#3a2a1e", "#a5632a", "#c9a96a", "#5a5048", "#1f1d24"][(t + i * 2) % 5], 0: ["#7a4a2c", "#4a5a6a", "#5d6a3a", "#6a3a4a", "#8a6a34"][(t * 2 + i) % 5] } } };
-  });
-  return {
-    id,
-    town: town2,
-    kind: "home",
-    home: 1,
-    name: k ? [`${host[1][0]}'s House`, `\u041A\u044A\u0449\u0430\u0442\u0430 \u043D\u0430 ${host[1][1]}`] : [`${en} Crafters' Guild`, `\u0417\u0430\u043D\u0430\u044F\u0442\u0447\u0438\u0439\u0441\u043A\u0430\u0442\u0430 \u0433\u0438\u043B\u0434\u0438\u044F: ${bg}`],
-    pal: LOOK[town2],
-    ox,
-    oz,
-    h: k ? 4 : 4.8,
-    yaw: 0,
-    rooms: plan.rooms.map(box),
-    parts: [...plan.rooms, ...plan.ways].map(box),
-    stuff: plan.stuff.map(([m3, x, z, rot, s4 = 1]) => [m3, ox + x, oz + z, rot, s4]),
-    pillars: plan.stuff.filter((o) => o[5]).map(([, x, z, , , r]) => ({ ...at5([x, z]), r })),
-    front: oz + plan.front,
-    windows: plan.windows.map(([x, z, a2]) => ({ ...at5([x, z]), a: a2 })),
-    lamps: plan.lamps.map(at5),
-    fire: at5(plan.fire),
-    stations: Object.entries(plan.stations).map(([type, p2]) => ({ type, ...at5(p2) })),
-    start: at5([0, plan.front - 2.8]),
-    exit: at5([0, plan.front - 1.1]),
-    people: who2.map((p2) => ({ range: 3.5, face: [ox, oz + (p2.z < oz - 9 ? -11 : 2)], home: id, ...p2 }))
-  };
-}));
-var HEARTHS = HOMES.filter((h2) => h2.id.startsWith("hearth"));
-var HOME_FOLK = HOMES.flatMap((h2) => h2.people);
-
 // src/world/inside.js
 var INSIDE_X = 1700;
 var FLOOR = 40;
@@ -5202,14 +5063,7 @@ var VALE = { id: "vale", kind: "cave", name: ["Vale of the Lost Summer", "\u0414
   q.exit = { x: ox, z: oz + 12 };
 }
 var slots = new Map([...INSIDE, BURROW, ...SECRET, VALE].map((q) => [`${Math.round((q.ox - INSIDE_X - 250) / STEP)},${Math.round((q.oz - (q.vale ? 100 : 0)) / STEP)}`, q]));
-for (const q of HOMES) {
-  q.zone = 0;
-  q.deep = q.side = q.rooms[0];
-  const xs = q.parts.flatMap((p2) => [p2.x - p2.w, p2.x + p2.w]), zs = q.parts.flatMap((p2) => [p2.z - p2.d, p2.z + p2.d]);
-  q.box = [Math.min(...xs) - 3, Math.min(...zs) - 3, Math.max(...xs) + 3, Math.max(...zs) + 3];
-}
-var homes = new Map(HOMES.map((q) => [`${(q.ox - HOME_X) / HOME_STEP},${q.oz / HOME_STEP}`, q]));
-var indoors = (x, z) => x < INSIDE_X ? null : x > HOME_X - HOME_STEP / 2 ? homes.get(`${Math.round((x - HOME_X) / HOME_STEP)},${Math.round(z / HOME_STEP)}`) ?? null : slots.get(`${Math.round((x - INSIDE_X - 250) / STEP)},${Math.round(z / STEP)}`) ?? null;
+var indoors = (x, z) => x < INSIDE_X ? null : slots.get(`${Math.round((x - INSIDE_X - 250) / STEP)},${Math.round(z / STEP)}`) ?? null;
 function keepIn(q, out2, r) {
   for (const p2 of q.pillars) {
     const dx = out2[0] - p2.x, dz = out2[1] - p2.z, d = Math.hypot(dx, dz), m3 = p2.r + r;
@@ -6600,9 +6454,9 @@ var XP = 0.3;
 var LAST = 0.6;
 var HOME = 0.2;
 var COIN = 22;
-var TOWN_QUESTS = Object.fromEntries(Object.entries(Q).map(([town2, list3]) => [town2, list3.map(([by, ev, id, n, lvl, te, tb, xe, xb, se, sb, de, db2], i) => {
+var TOWN_QUESTS = Object.fromEntries(Object.entries(Q).map(([town2, list3]) => [town2, list3.map(([by2, ev, id, n, lvl, te, tb, xe, xb, se, sb, de, db2], i) => {
   const home = town2.startsWith("hearth") || town2 === "garden", last2 = !home && i === list3.length - 1;
-  return { town: town2, title: [te, tb], by, ev, id: [].concat(id), n, lvl, xp: Math.round(xpNeed(lvl) * (last2 ? LAST : home ? HOME : XP) / 10) * 10, coin: lvl * COIN * (last2 ? 3 : 1), ...last2 && { item: 1 }, text: [xe, xb], say: [se, sb], done: [de, db2] };
+  return { town: town2, title: [te, tb], by: by2, ev, id: [].concat(id), n, lvl, xp: Math.round(xpNeed(lvl) * (last2 ? LAST : home ? HOME : XP) / 10) * 10, coin: lvl * COIN * (last2 ? 3 : 1), ...last2 && { item: 1 }, text: [xe, xb], say: [se, sb], done: [de, db2] };
 })]));
 var TOWN_PREY = new Set(Object.values(TOWN_QUESTS).flat().filter((q) => q.ev === "kill").flatMap((q) => q.id));
 function townQuest(c2, town2) {
@@ -6825,6 +6679,56 @@ function mysts(c2, night2) {
   }
   return out2;
 }
+
+// src/data/homes.js
+var HOME_X = 3950;
+var HOME_STEP = 150;
+var LOOK = {
+  home: ["#a08a6c", "#7a6048", "#5c4a38"],
+  gullhaven: ["#9fb0b0", "#8d7a5c", "#5f6a6a"],
+  reedhollow: ["#8f8a58", "#6a5a38", "#565030"],
+  stonewatch: ["#9a978c", "#75736c", "#5c5548"],
+  crimsonrest: ["#966850", "#6e4c38", "#523a2c"],
+  rimegate: ["#93a9b8", "#7c6a56", "#5a6c7a"],
+  cinderfall: ["#7c6a62", "#544a46", "#4a3a34"]
+};
+var TOWN = { home: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440", 0, 0], gullhaven: ["Gullhaven", "\u0427\u0430\u0439\u043A\u0438\u043D \u043F\u0440\u0438\u0441\u0442\u0430\u043D", 650, 40], reedhollow: ["Reedhollow", "\u0422\u0440\u044A\u0441\u0442\u0438\u043A\u043E\u0432\u0430 \u043F\u0430\u0434\u0438\u043D\u0430", -650, 40], stonewatch: ["Stonewatch", "\u041A\u0430\u043C\u0435\u043D\u043D\u0430 \u0441\u0442\u0440\u0430\u0436\u0430", -300, -700], crimsonrest: ["Crimson Rest", "\u0427\u0435\u0440\u0432\u0435\u043D \u0437\u0430\u0441\u043B\u043E\u043D", 300, -700], rimegate: ["Rimegate", "\u0421\u043A\u0440\u0435\u0436\u043D\u0430 \u043F\u043E\u0440\u0442\u0430", -330, -1330], cinderfall: ["Cinderfall", "\u041F\u0435\u043F\u0435\u043B\u043D\u0438\u043A", 330, -1330] };
+var MASTERS = [
+  { teach: ["blacksmithing", "mining"], also: ["woodcutting"], role: ["Teaches Blacksmithing and Mining", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u0434\u0430\u0440\u0441\u0442\u0432\u043E"], look: { cls: "warrior", armor: 2, weapon: 1 }, say: ["Every blade starts as a stone nobody wanted. Dig first, hammer second.", "\u0412\u0441\u044F\u043A\u043E \u043E\u0441\u0442\u0440\u0438\u0435 \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u043A\u0430\u0442\u043E \u043A\u0430\u043C\u044A\u043A, \u043A\u043E\u0439\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0435 \u0438\u0441\u043A\u0430\u043B. \u041F\u044A\u0440\u0432\u043E \u043A\u043E\u043F\u0430\u0439, \u043F\u043E\u0441\u043B\u0435 \u043A\u043E\u0432\u0438."] },
+  { teach: ["leatherworking", "tailoring"], also: ["skinning"], role: ["Teaches Leatherworking and Tailoring", "\u0423\u0447\u0438 \u043D\u0430 \u043A\u043E\u0436\u0430\u0440\u0441\u0442\u0432\u043E \u0438 \u0448\u0438\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E"], look: { cls: "ranger", armor: 2, weapon: 0 }, say: ["Skin it clean and the hide forgives you. Tear it, and nothing will.", "\u041E\u0434\u0435\u0440\u0435\u0448 \u043B\u0438 \u0447\u0438\u0441\u0442\u043E, \u043A\u043E\u0436\u0430\u0442\u0430 \u0442\u0438 \u043F\u0440\u043E\u0449\u0430\u0432\u0430. \u0421\u043A\u044A\u0441\u0430\u0448 \u043B\u0438 \u044F, \u043D\u0438\u0449\u043E \u043D\u044F\u043C\u0430 \u0434\u0430 \u043F\u043E\u043C\u043E\u0433\u043D\u0435."] },
+  { teach: ["alchemy", "herbalism"], also: ["cooking"], role: ["Teaches Alchemy and Herbalism", "\u0423\u0447\u0438 \u043D\u0430 \u0430\u043B\u0445\u0438\u043C\u0438\u044F \u0438 \u0431\u0438\u043B\u043A\u0430\u0440\u0441\u0442\u0432\u043E"], look: { cls: "mage", armor: 1, weapon: 0 }, say: ["Taste before you brew. If you are still standing, write it down.", "\u041E\u043F\u0438\u0442\u0430\u0439, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0432\u0430\u0440\u0438\u0448. \u0410\u043A\u043E \u043E\u0449\u0435 \u0441\u0438 \u043D\u0430 \u043A\u0440\u0430\u043A\u0430, \u0437\u0430\u043F\u0438\u0448\u0438 \u0433\u043E."] },
+  { teach: ["jewelcrafting", "inscription"], also: ["archaeology"], role: ["Teaches Jewelcrafting and Runescribing", "\u0423\u0447\u0438 \u043D\u0430 \u0431\u0438\u0436\u0443\u0442\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u0440\u0443\u043D\u043E\u043F\u0438\u0441"], look: { cls: "mage", armor: 2, weapon: 0 }, say: ["A stone and a rune are the same thing: something small that refuses to be quiet.", "\u041A\u0430\u043C\u044A\u043A\u044A\u0442 \u0438 \u0440\u0443\u043D\u0430\u0442\u0430 \u0441\u0430 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E: \u043D\u0435\u0449\u043E \u043C\u0430\u043B\u043A\u043E, \u043A\u043E\u0435\u0442\u043E \u043D\u0435 \u0449\u0435 \u0434\u0430 \u043C\u044A\u043B\u0447\u0438."] },
+  { teach: ["engineering", "cartography"], also: ["fishing"], role: ["Teaches Engineering and Cartography", "\u0423\u0447\u0438 \u043D\u0430 \u0438\u043D\u0436\u0435\u043D\u0435\u0440\u0441\u0442\u0432\u043E \u0438 \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F"], look: { cls: "rogue", armor: 1, weapon: 0 }, say: ["It will not explode. If it does, stand further back next time.", "\u041D\u044F\u043C\u0430 \u0434\u0430 \u0433\u0440\u044A\u043C\u043D\u0435. \u0410\u043A\u043E \u0433\u0440\u044A\u043C\u043D\u0435, \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u044F \u043F\u044A\u0442 \u0441\u0442\u043E\u0439 \u043F\u043E-\u043D\u0430\u0437\u0430\u0434."] }
+];
+var NAMES = {
+  // по пет имена на град, в реда на MASTERS
+  home: [["Ragna", "\u0420\u0430\u0433\u043D\u0430", 1], ["Osric", "\u041E\u0441\u0440\u0438\u043A"], ["Linnea", "\u041B\u0438\u043D\u0435\u0430", 1], ["Corvin", "\u041A\u043E\u0440\u0432\u0438\u043D"], ["Tibb", "\u0422\u0438\u0431"]],
+  gullhaven: [["Hallam", "\u0425\u0430\u043B\u0430\u043C"], ["Signe", "\u0421\u0438\u0433\u043D\u0435", 1], ["Wendel", "\u0412\u0435\u043D\u0434\u0435\u043B"], ["Marisol", "\u041C\u0430\u0440\u0438\u0441\u043E\u043B", 1], ["Joss", "\u0414\u0436\u043E\u0441"]],
+  reedhollow: [["Bogdana", "\u0411\u043E\u0433\u0434\u0430\u043D\u0430", 1], ["Harl", "\u0425\u0430\u0440\u043B"], ["Sedge", "\u0421\u0435\u0434\u0436", 1], ["Ambrose", "\u0410\u043C\u0431\u0440\u043E\u0443\u0437"], ["Pim", "\u041F\u0438\u043C"]],
+  stonewatch: [["Grundar", "\u0413\u0440\u0443\u043D\u0434\u0430\u0440"], ["Yrsa", "\u0418\u0440\u0441\u0430", 1], ["Lorcan", "\u041B\u043E\u0440\u043A\u0430\u043D"], ["Opaline", "\u041E\u043F\u0430\u043B\u0438\u043D", 1], ["Dagny", "\u0414\u0430\u0433\u043D\u0438", 1]],
+  crimsonrest: [["Ferris", "\u0424\u0435\u0440\u0438\u0441"], ["Rowena", "\u0420\u043E\u0443\u0435\u043D\u0430", 1], ["Alder", "\u0410\u043B\u0434\u0435\u0440"], ["Garnetta", "\u0413\u0430\u0440\u043D\u0435\u0442\u0430", 1], ["Quill", "\u041A\u0443\u0438\u043B"]],
+  rimegate: [["Sturla", "\u0421\u0442\u0443\u0440\u043B\u0430"], ["Hedda", "\u0425\u0435\u0434\u0430", 1], ["Isolde", "\u0418\u0437\u043E\u043B\u0434\u0435", 1], ["Anselm", "\u0410\u043D\u0441\u0435\u043B\u043C"], ["Vidar", "\u0412\u0438\u0434\u0430\u0440"]],
+  cinderfall: [["Magda", "\u041C\u0430\u0433\u0434\u0430", 1], ["Torben", "\u0422\u043E\u0440\u0431\u0435\u043D"], ["Cassia", "\u041A\u0430\u0441\u0438\u044F", 1], ["Emeric", "\u0415\u043C\u0435\u0440\u0438\u043A"], ["Sparks", "\u0421\u043F\u0430\u0440\u043A\u0441"]]
+};
+var HOSTS = {
+  // домакините: [id, име, роля, реплики, вид]
+  home: ["hilde", ["Hilde", "\u0425\u0438\u043B\u0434\u0435"], ["Baker", "\u0425\u043B\u0435\u0431\u0430\u0440\u043A\u0430"], ["Wipe your boots. No, the other one too.", "\u0418\u0437\u0431\u044A\u0440\u0448\u0438 \u0441\u0438 \u0431\u043E\u0442\u0443\u0448\u0438\u0442\u0435. \u041D\u0435, \u0438 \u0434\u0440\u0443\u0433\u0438\u044F."], ["Thirty winters of bread and I have never once burned a loaf. Do not ask about last Tuesday.", "\u0422\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438 \u043C\u0435\u0441\u044F \u0445\u043B\u044F\u0431 \u0438 \u043D\u0438\u0442\u043E \u0432\u0435\u0434\u043D\u044A\u0436 \u043D\u0435 \u0441\u044A\u043C \u0433\u043E \u0438\u0437\u0433\u043E\u0440\u0438\u043B\u0430. \u041D\u0435 \u043F\u0438\u0442\u0430\u0439 \u0437\u0430 \u043C\u0438\u043D\u0430\u043B\u0438\u044F \u0432\u0442\u043E\u0440\u043D\u0438\u043A."], { cls: "mage", armor: 0, weapon: 0, f: 1, pal: { 6: "#c9a05a", 0: "#a8623c", 1: "#e0d2b0" } }],
+  gullhaven: ["edmar", ["Edmar", "\u0415\u0434\u043C\u0430\u0440"], ["Old lamplighter", "\u0421\u0442\u0430\u0440 \u0444\u0435\u043D\u0435\u0440\u0434\u0436\u0438\u044F"], ["Come in, come in. The wind is not invited.", "\u0412\u043B\u0438\u0437\u0430\u0439, \u0432\u043B\u0438\u0437\u0430\u0439. \u0412\u044F\u0442\u044A\u0440\u044A\u0442 \u043D\u0435 \u0435 \u043F\u043E\u043A\u0430\u043D\u0435\u043D."], ["I kept the big lamp for forty years. Now I keep a small one. It is less work and better company.", "\u0427\u0435\u0442\u0438\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0433\u043E\u0434\u0438\u043D\u0438 \u0433\u043B\u0435\u0434\u0430\u0445 \u0433\u043E\u043B\u044F\u043C\u0430\u0442\u0430 \u043B\u0430\u043C\u043F\u0430. \u0421\u0435\u0433\u0430 \u0433\u043B\u0435\u0434\u0430\u043C \u0435\u0434\u043D\u0430 \u043C\u0430\u043B\u043A\u0430. \u041F\u043E-\u043C\u0430\u043B\u043A\u043E \u0440\u0430\u0431\u043E\u0442\u0430 \u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u0430 \u043A\u043E\u043C\u043F\u0430\u043D\u0438\u044F."], { cls: "ranger", armor: 0, weapon: 0, pal: { 6: "#d9d6cc", 0: "#4a6a7a", 1: "#d8c9a0" } }],
+  reedhollow: ["wilona", ["Wilona", "\u0423\u0438\u043B\u043E\u043D\u0430"], ["Frog keeper", "\u0413\u043B\u0435\u0434\u0430\u0447\u043A\u0430 \u043D\u0430 \u0436\u0430\u0431\u0438"], ["Mind the floor. Some of it is frogs.", "\u0413\u043B\u0435\u0434\u0430\u0439 \u043A\u044A\u0434\u0435 \u0441\u0442\u044A\u043F\u0432\u0430\u0448. \u0427\u0430\u0441\u0442 \u043E\u0442 \u043F\u043E\u0434\u0430 \u0441\u0430 \u0436\u0430\u0431\u0438."], ["They tell me when the mist is coming. They are never wrong, only rude.", "\u041A\u0430\u0437\u0432\u0430\u0442 \u043C\u0438 \u043A\u043E\u0433\u0430 \u0438\u0434\u0435 \u043C\u044A\u0433\u043B\u0430\u0442\u0430. \u041D\u0438\u043A\u043E\u0433\u0430 \u043D\u0435 \u0433\u0440\u0435\u0448\u0430\u0442, \u0441\u0430\u043C\u043E \u0441\u0430 \u043D\u0435\u0432\u044A\u0437\u043F\u0438\u0442\u0430\u043D\u0438."], { cls: "mage", armor: 1, weapon: 0, f: 1, pal: { 6: "#5a4a32", 0: "#5d7a4a", 1: "#8a7a4a" } }],
+  stonewatch: ["baldric", ["Baldric", "\u0411\u0430\u043B\u0434\u0440\u0438\u043A"], ["Retired sentry", "\u041F\u0435\u043D\u0441\u0438\u043E\u043D\u0438\u0440\u0430\u043D \u0441\u0442\u0440\u0430\u0436"], ["Password? I am joking. Sit down.", "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430? \u0428\u0435\u0433\u0443\u0432\u0430\u043C \u0441\u0435. \u0421\u044F\u0434\u0430\u0439."], ["I still wake for the third watch. My wife says I salute the cupboard.", "\u041E\u0449\u0435 \u0441\u0435 \u0431\u0443\u0434\u044F \u0437\u0430 \u0442\u0440\u0435\u0442\u0430\u0442\u0430 \u0441\u043C\u044F\u043D\u0430. \u0416\u0435\u043D\u0430 \u043C\u0438 \u043A\u0430\u0437\u0432\u0430, \u0447\u0435 \u043A\u043E\u0437\u0438\u0440\u0443\u0432\u0430\u043C \u043D\u0430 \u0448\u043A\u0430\u0444\u0430."], { cls: "warrior", armor: 1, weapon: 0, pal: { 6: "#b8b4aa" } }],
+  crimsonrest: ["petra", ["Petra", "\u041F\u0435\u0442\u0440\u0430"], ["Toymaker", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u043A\u0430 \u043D\u0430 \u0438\u0433\u0440\u0430\u0447\u043A\u0438"], ["Do not touch the wooden wolf. He bites.", "\u041D\u0435 \u043F\u0438\u043F\u0430\u0439 \u0434\u044A\u0440\u0432\u0435\u043D\u0438\u044F \u0432\u044A\u043B\u043A. \u0425\u0430\u043F\u0435."], ["The red wood keeps its shape for a hundred years. So do the things you carve into it. I am careful.", "\u0427\u0435\u0440\u0432\u0435\u043D\u043E\u0442\u043E \u0434\u044A\u0440\u0432\u043E \u043F\u0430\u0437\u0438 \u0444\u043E\u0440\u043C\u0430\u0442\u0430 \u0441\u0438 \u0441\u0442\u043E \u0433\u043E\u0434\u0438\u043D\u0438. \u041A\u0430\u043A\u0432\u043E\u0442\u043E \u0438\u0437\u0434\u044A\u043B\u0431\u0430\u0435\u0448 \u0432 \u043D\u0435\u0433\u043E, \u0441\u044A\u0449\u043E. \u0417\u0430\u0442\u043E\u0432\u0430 \u0432\u043D\u0438\u043C\u0430\u0432\u0430\u043C."], { cls: "ranger", armor: 1, weapon: 0, f: 1, pal: { 6: "#8a3a22", 0: "#4d5a2f", 1: "#c9a05a" } }],
+  rimegate: ["halvard", ["Halvard", "\u0425\u0430\u043B\u0432\u0430\u0440\u0434"], ["Storyteller", "\u0420\u0430\u0437\u043A\u0430\u0437\u0432\u0430\u0447"], ["Close the door behind you. The cold wants to hear this one too.", "\u0417\u0430\u0442\u0432\u043E\u0440\u0438 \u0441\u043B\u0435\u0434 \u0441\u0435\u0431\u0435 \u0441\u0438. \u0418 \u0441\u0442\u0443\u0434\u044A\u0442 \u0438\u0441\u043A\u0430 \u0434\u0430 \u0447\u0443\u0435 \u0442\u0430\u0437\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u044F."], ["Every story here ends in snow. I am looking for one that does not.", "\u0412\u0441\u044F\u043A\u0430 \u0438\u0441\u0442\u043E\u0440\u0438\u044F \u0442\u0443\u043A \u0441\u0432\u044A\u0440\u0448\u0432\u0430 \u0432 \u0441\u043D\u0435\u0433\u0430. \u0422\u044A\u0440\u0441\u044F \u0435\u0434\u043D\u0430, \u043A\u043E\u044F\u0442\u043E \u043D\u0435 \u0441\u0432\u044A\u0440\u0448\u0432\u0430 \u0442\u0430\u043A\u0430."], { cls: "mage", armor: 2, weapon: 0, pal: { 6: "#eef4f8", 0: "#27405f" } }],
+  cinderfall: ["ottilie", ["Ottilie", "\u041E\u0442\u0438\u043B\u0438\u0435"], ["Ash gardener", "\u0413\u0440\u0430\u0434\u0438\u043D\u0430\u0440\u043A\u0430 \u0432 \u043F\u0435\u043F\u0435\u043B\u0442\u0430"], ["Everything grows here, if you are stubborn enough.", "\u0422\u0443\u043A \u0440\u0430\u0441\u0442\u0435 \u0432\u0441\u0438\u0447\u043A\u043E, \u0441\u0442\u0438\u0433\u0430 \u0434\u0430 \u0441\u0438 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u0442\u0432\u044A\u0440\u0434\u043E\u0433\u043B\u0430\u0432."], ["People laugh at a garden under a volcano. Then they ask for my tomatoes.", "\u0425\u043E\u0440\u0430\u0442\u0430 \u0441\u0435 \u0441\u043C\u0435\u044F\u0442 \u043D\u0430 \u0433\u0440\u0430\u0434\u0438\u043D\u0430 \u043F\u043E\u0434 \u0432\u0443\u043B\u043A\u0430\u043D. \u041F\u043E\u0441\u043B\u0435 \u0438\u0434\u0432\u0430\u0442 \u0434\u0430 \u0438\u0441\u043A\u0430\u0442 \u0434\u043E\u043C\u0430\u0442\u0438."], { cls: "mage", armor: 1, weapon: 0, f: 1, pal: { 6: "#a5432a", 0: "#5a4a3a", 1: "#c4562a" } }]
+};
+var HOMES = Object.keys(TOWN).flatMap((town2, t) => [0, 1].map((k) => {
+  const [en, bg] = TOWN[town2], id = `${k ? "hearth" : "guild"}_${town2}`, host = HOSTS[town2], who2 = k ? [{ id: host[0], name: host[1], role: host[2], lines: [host[3], host[4]], look: host[5] }] : MASTERS.map((m3, i) => {
+    const [ne, nb, f] = NAMES[town2][i];
+    return { id: `master_${town2}${i}`, name: [ne, nb], role: m3.role, teach: m3.teach, also: m3.also ?? [], hello: m3.say, lines: [m3.say], look: { ...m3.look, ...f && { f: 1 }, pal: { 6: ["#3a2a1e", "#a5632a", "#c9a96a", "#5a5048", "#1f1d24"][(t + i * 2) % 5], 0: ["#7a4a2c", "#4a5a6a", "#5d6a3a", "#6a3a4a", "#8a6a34"][(t * 2 + i) % 5] } } };
+  });
+  return { id, town: town2, home: 1, name: k ? [`${host[1][0]}'s House`, `\u041A\u044A\u0449\u0430\u0442\u0430 \u043D\u0430 ${host[1][1]}`] : [`${en} Crafters' Guild`, `\u0417\u0430\u043D\u0430\u044F\u0442\u0447\u0438\u0439\u0441\u043A\u0430\u0442\u0430 \u0433\u0438\u043B\u0434\u0438\u044F: ${bg}`], pal: LOOK[town2], people: who2.map((p2) => ({ range: 3.5, home: id, x: 0, z: 0, ...p2 })) };
+}));
+var HEARTHS = HOMES.filter((h2) => h2.id.startsWith("hearth"));
+var HOME_FOLK = HOMES.flatMap((h2) => h2.people);
 
 // src/data/economy.js
 var BANK_SIZE = 20;
@@ -13321,6 +13225,122 @@ var AIR = { max: 30, back: 8, deep: 4.5, press: 2, hurt: 0.08, pearl: 60 };
 var SUNK = { n: 6, depth: -5.2, apart: 80, open: 9, again: 900, name: ["Sunken Chest", "\u041F\u043E\u0442\u044A\u043D\u0430\u043B \u0441\u0430\u043D\u0434\u044A\u043A"] };
 var SIZE2 = { small: { dodge: 0.2, dealt: -0.3 }, big: { hp: 0.4, dealt: 0.25, speed: -0.2 } };
 
+// src/world/rooms.js
+var ROOM = {
+  house1: { w: 3.7, zb: -3.15, h: 3.1 },
+  house2: { w: 3.7, zb: -3.15, h: 3.1 },
+  house_coast: { w: 3.1, zb: -3.85, h: 3.2 },
+  house_stone: { w: 3.9, zb: -3.55, h: 3.2 },
+  house_keep: { w: 5.9, zb: -5.9, h: 4, gap: 0.85 },
+  house_lodge: { w: 4.5, zb: -6.8, h: 3.6, gap: 0.85 },
+  house_red: { w: 4, zb: -4, h: 3.1, top: 2.9 },
+  house_ice: { w: 3.6, zb: -5.1, h: 3.1, gap: 0.5 },
+  house_hall: { w: 6.2, zb: -7.4, h: 4, gap: 0.95 },
+  house_furnace: { w: 5.9, zb: -5.9, h: 3.8, gap: 1.6 },
+  house_ash: { w: 3.5, zb: -3.5, h: 3.1, gap: 1.1 },
+  house_reed: { r: 2.95, h: 2.5, lift: 0.15 },
+  house_reedhall: { r: 4.25, h: 2.7 }
+};
+var N2 = Math.PI;
+var E2 = Math.PI / 2;
+var W2 = -E2;
+var GUILD = {
+  stuff: [["p_forge", -1, -1, 1, 0, 0.8, 0.95], ["p_bench", 0.3, -1, 0.6, 0, 0.85, 0.8], ["p_shelf", 1, -0.55, 0.35, W2, 1, 0.55], ["p_table", 1, 0.3, 0.75, W2, 0.8, 0.7], ["p_shelf", -1, -0.05, 0.35, E2, 1, 0.55], ["p_fire", -1, 0.48, 0.85, 0, 0.65, 0.6], ["barrel", 1, 1, 0.5, 0, 0.9, 0.45], ["sack", -1, 1, 0.45, 0.5, 0.9, 0.4], ["p_banner", -0.28, -1, 0.2, 0, 0.9], ["p_rug", 0, 0.1, 1, 0, 1.1]],
+  lamps: [[1, -0.95, 0.4], [-1, 0.22, 0.4]],
+  fire: 5,
+  stations: { forge: 0, bench: 1, fire: 5 },
+  people: [[-0.28, -0.5, 1], [0.95, -0.12, 1.35], [-0.9, 0.2, 1.4], [0.95, 0.95, 1.2], [0.42, -0.42, 1]]
+};
+var HEARTH = {
+  stuff: [["p_fire", -0.5, -1, 0.85, 0, 0.7, 0.65], ["p_bed", 1, -1, 1.15, 0, 0.9, 1], ["p_table", 0.62, 0.25, 0.8, 0, 0.85, 0.75], ["p_chair", 0.62, 0.62, 0.8, N2, 1], ["p_chair", 0.1, 0.25, 0.8, E2, 1], ["p_shelf", -1, -0.1, 0.35, E2, 1, 0.55], ["barrel", -1, 1, 0.5, 0, 0.9, 0.45], ["p_chest", 0.2, -1, 0.5, 0, 0.9, 0.5], ["p_rug", -0.1, -0.1, 1, 0, 1.1]],
+  lamps: [[1, 0.1, 0.35], [-1, -0.75, 0.4]],
+  fire: 0,
+  stations: { fire: 0 },
+  people: [[-0.1, -0.45, 1]]
+};
+function furnish(q) {
+  const { house: v, door: D } = q, R2 = q.room = v.room = { ...ROOM[v.model] }, plan = q.id.startsWith("hearth") ? HEARTH : GUILD, s4 = Math.sin(v.rot), c2 = Math.cos(v.rot);
+  D.y += R2.lift ?? 0;
+  D.up += R2.lift ?? 0;
+  D.h = Math.min(D.h, R2.h - 0.1);
+  R2.zf = R2.r ? R2.r * Math.cos(Math.PI / 10) : D.f - (R2.gap ?? 0.4);
+  if (R2.r) {
+    R2.w = R2.zf;
+    R2.zb = -R2.zf;
+  }
+  const mid = (R2.zb + R2.zf) / 2, half = (R2.zf - R2.zb) / 2, at5 = (a2, b) => ({ x: v.x + a2 * c2 + b * s4, z: v.z - a2 * s4 + b * c2, a: a2, b });
+  const put = (u, w, m3) => {
+    if (R2.r) {
+      const k = Math.min(1, 1.12 / Math.max(1, Math.hypot(u, w)));
+      u *= k;
+      w *= k;
+      if (Math.hypot(u, w) > 1) {
+        const l = Math.hypot(u, w);
+        u /= l;
+        w /= l;
+      }
+    }
+    return at5(u * ((R2.top ?? R2.w) - m3) + (R2.top ? Math.sign(u) * Math.max(0, Math.abs(u) - 0.8) * 2.5 : 0), mid + w * (half - m3));
+  };
+  q.stuff = plan.stuff.map(([m3, u, w, inset, rot, k]) => {
+    const o = put(u, w, inset);
+    return [m3, o.x, o.z, rot + v.rot, k, o.a, o.b];
+  });
+  R2.block = plan.stuff.flatMap((o, i) => o[6] ? [{ a: q.stuff[i][5], b: q.stuff[i][6], r: o[6] }] : []);
+  const spot6 = (i) => {
+    const [, x, z, , , a2, b] = q.stuff[i];
+    return { x, z, a: a2, b };
+  };
+  q.lamps = plan.lamps.map(([u, w, m3]) => put(u, w, m3));
+  q.fire = spot6(plan.fire);
+  q.stations = Object.entries(plan.stations).map(([type, i]) => ({ type, ...spot6(i) }));
+  q.start = at5(D.a, R2.zf - 1);
+  q.people.forEach((p2, i) => {
+    const o = put(...plan.people[i]), f = at5(D.a * 0.6, R2.zf * 0.5);
+    Object.assign(p2, { x: o.x, z: o.z, face: [f.x, f.z] });
+  });
+}
+var local = (v, x, z) => {
+  const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = x - v.x, dz = z - v.z;
+  return [dx * c2 - dz * s4, dx * s4 + dz * c2];
+};
+var inside = (R2, a2, b, m3 = 0) => R2.r ? Math.hypot(a2, b) < R2.r + m3 : Math.abs(a2) < R2.w + m3 && b > R2.zb - m3 && b < R2.zf + m3;
+var within = (v, a2, b, m3 = 0) => inside(v.room, a2, b, m3) || Math.abs(a2 - v.door.a) < v.door.w / 2 + m3 && b >= v.room.zf - 0.3 && b < v.door.f;
+function walls(v, out2, y, r) {
+  const D = v.door, R2 = v.room;
+  if (y < D.y - 0.9) return false;
+  let [a2, b] = local(v, out2[0], out2[1]);
+  const lane = Math.abs(a2 - D.a) < D.w / 2 + 0.05 && b > R2.zf - r && b < Math.max(v.d || v.r, D.f) + r;
+  if (!lane && !inside(R2, a2, b, 0.15)) return false;
+  if (lane && (b > R2.zf - r + 0.15 || Math.abs(a2 - D.a) < D.w / 2 - r)) {
+    const m3 = D.w / 2 - r + Math.max(0, b - D.f);
+    a2 = Math.max(D.a - m3, Math.min(D.a + m3, a2));
+  } else {
+    for (const o of R2.block) {
+      const da = a2 - o.a, db2 = b - o.b, d = Math.hypot(da, db2), m3 = o.r + r;
+      if (d < m3 && d > 1e-4) {
+        a2 = o.a + da / d * m3;
+        b = o.b + db2 / d * m3;
+      }
+    }
+    if (R2.r) {
+      const d = Math.hypot(a2, b), m3 = R2.zf - r;
+      if (d > m3) {
+        a2 *= m3 / d;
+        b *= m3 / d;
+      }
+    } else {
+      const w = (R2.top ? (R2.w + R2.top) / 2 : R2.w) - r;
+      a2 = Math.max(-w, Math.min(w, a2));
+      b = Math.max(R2.zb + r, Math.min(R2.zf - r, b));
+    }
+  }
+  const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot);
+  out2[0] = v.x + a2 * c2 + b * s4;
+  out2[1] = v.z - a2 * s4 + b * c2;
+  return true;
+}
+
 // src/world.js
 var CELL = 3;
 var X0 = -1200;
@@ -13566,12 +13586,15 @@ for (const q of HOMES) {
   Object.assign(q, { x: d.x, z: d.z, yaw: q.house.rot, out: { x: d.x + Math.sin(q.house.rot) * 1.1, z: d.z + Math.cos(q.house.rot) * 1.1 } });
   const v = q.house, D = DOORS[v.model], k = v.s * (D[3] ?? 1), s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), f = D[2] * v.s + 0.04 * k;
   q.door = v.door = { x: v.x + D[0] * v.s * c2 + f * s4, z: v.z - D[0] * v.s * s4 + f * c2, y: terrainY(v.x, v.z) + D[1] * v.s + 0.05 * k, w: 1.1 * k, h: 1.88 * k, a: D[0] * v.s, f, up: D[1] * v.s + 0.05 * k };
+  furnish(q);
   [v.door.lip, v.door.foot] = PORCH[v.model]?.map((n) => n * v.s) ?? [f + 0.35, f + 0.35 + v.door.up * 1.3];
 }
+var homeAt = (x, z) => HOMES.find(({ house: v }) => Math.abs(v.x - x) < 12 && Math.abs(v.z - z) < 12 && within(v, ...local(v, x, z))) ?? null;
 var porch = (x, z) => {
   for (const { house: v } of HOMES) if (Math.abs(v.x - x) < 14 && Math.abs(v.z - z) < 14) {
-    const D = v.door, s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), dx = x - v.x, dz = z - v.z, b = dx * s4 + dz * c2;
-    if (Math.abs(dx * c2 - dz * s4 - D.a) < D.w / 2 + 0.1 && b > D.f - 0.8 && b < D.foot) return D.y - D.up * Math.max(0, (b - D.lip) / (D.foot - D.lip));
+    const D = v.door, s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), dx = x - v.x, dz = z - v.z, b = dx * s4 + dz * c2, a2 = dx * c2 - dz * s4;
+    if (within(v, a2, b, 0.3)) return D.y;
+    if (Math.abs(a2 - D.a) < D.w / 2 + 0.1 && b > D.f - 0.8 && b < D.foot) return D.y - D.up * Math.max(0, (b - D.lip) / (D.foot - D.lip));
   }
   return -Infinity;
 };
@@ -13824,7 +13847,7 @@ for (const t of TOWNS) for (const v of t.houses) if (ROOF[v.model]) {
   ROOFED.add(v);
 }
 var CLIMBS = TOWNS.flatMap((t) => {
-  const out2 = [], inside = (v, x, z, m3) => {
+  const out2 = [], inside2 = (v, x, z, m3) => {
     if (!v.w) return Math.hypot(v.x - x, v.z - z) < v.r + m3;
     const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), a2 = x - v.x, b = z - v.z;
     return Math.abs(a2 * c2 - b * s4) < v.w + m3 && Math.abs(a2 * s4 + b * c2) < v.d + m3;
@@ -13839,7 +13862,7 @@ var CLIMBS = TOWNS.flatMap((t) => {
         return [v.x + q[0] * c2 + q[1] * s4, v.z - q[0] * s4 + q[1] * c2];
       };
       const [x, z] = at5(0), foot = at5(1);
-      if ([[x, z], foot].some(([x2, z2]) => t.houses.some((o) => o !== v && inside(o, x2, z2, 0.7)) || t.fences.some((o) => Math.hypot(o.x - x2, o.z - z2) < 2.2) || t.stuff.some((o) => Math.hypot(t.x + o[1] - x2, t.z + o[2] - z2) < 1.3) || (t.shops ?? []).some((o) => Math.hypot(o.x - x2, o.z - z2) < 3) || NODE_LIST.some((o) => o.r && Math.hypot(o.x - x2, o.z - z2) < o.r + 0.8) || Math.abs(terrainY(x2, z2) - terrainY(v.x, v.z)) > 1)) continue;
+      if ([[x, z], foot].some(([x2, z2]) => t.houses.some((o) => o !== v && inside2(o, x2, z2, 0.7)) || t.fences.some((o) => Math.hypot(o.x - x2, o.z - z2) < 2.2) || t.stuff.some((o) => Math.hypot(t.x + o[1] - x2, t.z + o[2] - z2) < 1.3) || (t.shops ?? []).some((o) => Math.hypot(o.x - x2, o.z - z2) < 3) || NODE_LIST.some((o) => o.r && Math.hypot(o.x - x2, o.z - z2) < o.r + 0.8) || Math.abs(terrainY(x2, z2) - terrainY(v.x, v.z)) > 1)) continue;
       out2.push({ x, z, yaw: Math.atan2(v.x - x + (side ? a2 * c2 : b * s4), v.z - z + (side ? -a2 * s4 : b * c2)), y1: terrainY(v.x, v.z) + y, v });
       break;
     }
@@ -14016,11 +14039,11 @@ var MapState = class {
   }
   /** Вижда ли a към b ({ x, y, z } в краката): къщи, стени, скали, хълмове и стените под земята скриват; дървета, огради и ниски неща не. */
   sees(a2, b) {
-    const ay = (a2.y ?? b.y) + EYE, by = (b.y ?? a2.y) + EYE, dx = b.x - a2.x, dz = b.z - a2.z, len2 = Math.hypot(dx, dz);
+    const ay = (a2.y ?? b.y) + EYE, by2 = (b.y ?? a2.y) + EYE, dx = b.x - a2.x, dz = b.z - a2.z, len2 = Math.hypot(dx, dz);
     if (len2 < 0.5) return true;
     const ball = (x, z, r, top2) => {
       const t = Math.min(1, Math.max(0, ((x - a2.x) * dx + (z - a2.z) * dz) / (len2 * len2)));
-      return Math.hypot(a2.x + dx * t - x, a2.z + dz * t - z) < r - 0.2 && ay + (by - ay) * t < top2;
+      return Math.hypot(a2.x + dx * t - x, a2.z + dz * t - z) < r - 0.2 && ay + (by2 - ay) * t < top2;
     };
     const q = indoors(a2.x, a2.z), n = Math.ceil(len2 / (q ? 0.5 : 1.5));
     if (q) {
@@ -14028,11 +14051,15 @@ var MapState = class {
       for (let i = 1; i < n; i++) if (wallDist(q, a2.x + dx * i / n, a2.z + dz * i / n) > 0.3) return false;
       return true;
     }
-    for (let i = 1; i < n; i++) if (terrainY(a2.x + dx * i / n, a2.z + dz * i / n) > ay + (by - ay) * i / n + 0.2) return false;
+    for (let i = 1; i < n; i++) if (terrainY(a2.x + dx * i / n, a2.z + dz * i / n) > ay + (by2 - ay) * i / n + 0.2) return false;
     for (const t of TOWNS) if (ball(t.x, t.z, t.safe + 8, 1e9) || t.keep && ball(t.keep.x, t.keep.z, t.keep.r + 2, 1e9)) for (const v of t.houses) {
       if (v.top && [a2, b].some((o2) => (o2.y ?? 0) > roofAt(v, o2.x, o2.z) - 0.8 && roofAt(v, o2.x, o2.z) > 0)) continue;
       const top2 = terrainY(v.x, v.z) + v.h;
       if (!ball(v.x, v.z, v.r, top2)) continue;
+      if (v.room) {
+        const A2 = local(v, a2.x, a2.z), B2 = local(v, b.x, b.z), i = within(v, ...A2), j = within(v, ...B2), t2 = (v.door.f - A2[1]) / (B2[1] - A2[1]);
+        if (i && j || i !== j && t2 >= 0 && t2 <= 1 && Math.abs(A2[0] + (B2[0] - A2[0]) * t2 - v.door.a) < v.door.w / 2) continue;
+      }
       if (!v.w) return false;
       const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), ox = a2.x - v.x, oz = a2.z - v.z, o = [ox * c2 - oz * s4, ox * s4 + oz * c2], k = [dx * c2 - dz * s4, dx * s4 + dz * c2];
       let t0 = 0, t1 = 1;
@@ -14045,7 +14072,7 @@ var MapState = class {
         t0 = Math.max(t0, Math.min(u, e));
         t1 = Math.min(t1, Math.max(u, e));
       }
-      if (t0 < t1 && ay + (by - ay) * (t0 + t1) / 2 < top2) return false;
+      if (t0 < t1 && ay + (by2 - ay) * (t0 + t1) / 2 < top2) return false;
     }
     for (const { mound: m3 } of INSIDE) if (ball(m3.x, m3.z, m3.r, terrainY(m3.x, m3.z) + m3.r)) return false;
     if (ball(TREE2.x, TREE2.z, 66, 999)) {
@@ -14056,12 +14083,12 @@ var MapState = class {
     this.pieces.near((a2.x + b.x) / 2, (a2.z + b.z) / 2, len2 / 2 + 2, (p2) => {
       if (hid) return;
       if (kind2(p2.type) === "f" && p2.type !== "bridge") {
-        const t2 = (p2.y - ay) / (by - ay);
+        const t2 = (p2.y - ay) / (by2 - ay);
         hid = t2 > 0 && t2 < 1 && Math.abs(a2.x + dx * t2 - p2.x) < 1.5 && Math.abs(a2.z + dz * t2 - p2.z) < 1.5;
         return;
       }
       if (!blocks(p2)) return;
-      const v = p2.rot & 1, d = v ? dx : dz, t = (v ? p2.x - a2.x : p2.z - a2.z) / d, y = ay + (by - ay) * t;
+      const v = p2.rot & 1, d = v ? dx : dz, t = (v ? p2.x - a2.x : p2.z - a2.z) / d, y = ay + (by2 - ay) * t;
       hid = t > 0 && t < 1 && Math.abs(v ? a2.z + dz * t - p2.z : a2.x + dx * t - p2.x) < 1.5 && y > p2.y && y < p2.y + (PIECES[p2.type].h ?? 3);
     });
     return !hid;
@@ -14094,14 +14121,13 @@ var MapState = class {
     }
     if (t) {
       for (const v of t.houses) if (v.top && y > roofAt(v, x, z) - 0.8 && y > terrainY(v.x, v.z) + v.top[2] - 0.8) continue;
-      else if (!v.w) {
-        if (!(v.door && y > v.door.y - 0.9 && porch(x, z) > 0)) circle2(v.x, v.z, v.r);
-      } else if (Math.abs(v.x - out2[0]) < v.r + r && Math.abs(v.z - out2[1]) < v.r + r) {
+      else if (v.room && walls(v, out2, y, r)) continue;
+      else if (!v.w) circle2(v.x, v.z, v.r);
+      else if (Math.abs(v.x - out2[0]) < v.r + r && Math.abs(v.z - out2[1]) < v.r + r) {
         const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z;
         let a2 = dx * c2 - dz * s4, b = dx * s4 + dz * c2;
         const w = v.w + r, d = v.d + r;
         if (Math.abs(a2) >= w || Math.abs(b) >= d) continue;
-        if (v.door && Math.abs(a2 - v.door.a) < v.door.w / 2 - 0.2 && b > v.door.f - 0.6) continue;
         if (w - Math.abs(a2) < d - Math.abs(b)) a2 = a2 < 0 ? -w : w;
         else b = b < 0 ? -d : d;
         out2[0] = v.x + a2 * c2 + b * s4;
@@ -16088,7 +16114,8 @@ var capped = (c2, id) => {
   return !!s4 && MASTER_STEPS.includes(s4.l) && (s4.m ?? 0) < s4.l;
 };
 var lifts = (n) => [...n.teach ?? [], ...n.also ?? []];
-var masterNear = (p2, id) => NPCS.some((n) => lifts(n).includes(id) && Math.hypot(p2.x - n.x, p2.z - n.z) < n.range + 0.5);
+var by = (p2, n) => !n.home || homeAt(p2.x, p2.z)?.id === n.home;
+var masterNear = (p2, id) => NPCS.some((n) => lifts(n).includes(id) && by(p2, n) && Math.hypot(p2.x - n.x, p2.z - n.z) < n.range + 0.5);
 var goSee = (sim2, p2, id) => {
   p2.capT = sim2.t + 60;
   const [en, bg] = PROFESSIONS[id].name;
@@ -16115,7 +16142,7 @@ function produce(sim2, r, c2) {
   if (r.gear) return (r.gear === "weapon" ? ["main"] : oldSlots(r.tier)).map((s4) => oldItem(sim2, c2.cls, s4, r.tier));
   return [];
 }
-function quality(sim2, it, skill, lvl, by, low2 = 0) {
+function quality(sim2, it, skill, lvl, by2, low2 = 0) {
   let r = sim2.rnd() * 100, w = 0;
   for (const n of workOdds(skill, lvl)) {
     if (r < n) break;
@@ -16127,7 +16154,7 @@ function quality(sim2, it, skill, lvl, by, low2 = 0) {
   if (!top2) return it;
   it.w = w;
   for (const k in it.s) it.s[k] += Math.max(k === top2 ? 1 : 0, Math.round(it.s[k] * workUp(it)));
-  if (w === WORK.up.length - 1) it.by = by;
+  if (w === WORK.up.length - 1) it.by = by2;
   return it;
 }
 function needTool(c2, type) {
@@ -16182,8 +16209,8 @@ function robbed(sim2, victim, killer) {
   sim2.me(killer);
   return n;
 }
-function effect(sim2, p2, id, thing, by = {}) {
-  const long = by.long ?? 1;
+function effect(sim2, p2, id, thing, by2 = {}) {
+  const long = by2.long ?? 1;
   const fx = thing.fx;
   if (fx.mad) {
     const sec = Math.round(MAD.min + sim2.rnd() * (MAD.max - MAD.min));
@@ -16203,13 +16230,13 @@ function effect(sim2, p2, id, thing, by = {}) {
     cure(sim2, p2, fx.stop);
     sim2.unbuff(p2, fx.stop);
   }
-  if (fx.heal) p2.hp = Math.min(p2.d.maxHp, p2.hp + Math.round(p2.d.maxHp * fx.heal * (by.heal ?? 1)));
+  if (fx.heal) p2.hp = Math.min(p2.d.maxHp, p2.hp + Math.round(p2.d.maxHp * fx.heal * (by2.heal ?? 1)));
   if (fx.res) p2.res = Math.min(p2.d.maxRes, p2.res + fx.res / 100 * p2.d.maxRes);
   if (fx.regen) p2.regen = { rate: fx.regen, until: sim2.t + fx.dur };
   if (fx.dur) sim2.buff(p2, { id: fx.group ?? `herb_${id}`, name: thing.name, icon: thing.icon, until: sim2.t + fx.dur * long, bad: false, s: fx.s ?? { regen: fx.regen } });
 }
 var short = (c2, cost) => Object.entries(cost).find(([k, n]) => (c2.inv[k] ?? 0) < n);
-var teacherNear = (p2, id) => [...SHOPS, ...NPCS.filter((n) => n.teach?.includes(id))].some((s4) => Math.hypot(p2.x - s4.x, p2.z - s4.z) < s4.range + 0.5);
+var teacherNear = (p2, id) => [...SHOPS, ...NPCS.filter((n) => n.teach?.includes(id) && by(p2, n))].some((s4) => Math.hypot(p2.x - s4.x, p2.z - s4.z) < s4.range + 0.5);
 var crafted = (c2, r) => [...Object.values(c2.eq), ...c2.bag].some((x) => x && BASES[x.b].old && BASES[x.b].slot === (r.gear === "weapon" ? "main" : "chest") && BASES[x.b].look >= r.tier);
 var craft = {
   name: "craft",
@@ -16505,7 +16532,7 @@ var dismount = (sim2, p2) => {
 };
 var under2 = (p2) => {
   const q = indoors(p2.x, p2.z);
-  return !!q && !q.vale;
+  return !!q && !q.vale || !!homeAt(p2.x, p2.z);
 };
 var wet = (sim2, p2) => p2.y < sim2.map.level(p2.x, p2.z) - 0.8;
 var OFF = ["ab", "cast", "gather", "skin", "grave", "gadget", "craft"];
@@ -16663,10 +16690,10 @@ function meddles(sim2, from, to) {
 function beaten(sim2, from, to) {
   const d = to.duel;
   if (!d || sim2.t < d.at) return false;
-  const by = from?.owner ? sim2.players.get(from.owner) : from;
-  if (by?.duel !== d || by === to) return false;
+  const by2 = from?.owner ? sim2.players.get(from.owner) : from;
+  if (by2?.duel !== d || by2 === to) return false;
   to.hp = 1;
-  end(sim2, d, by);
+  end(sim2, d, by2);
   return true;
 }
 function end(sim2, d, won, why) {
@@ -16769,12 +16796,12 @@ function rival(sim2, p2, q) {
   const on = (u) => u.c.mad?.until > sim2.t && u.c.mad.armed <= sim2.t;
   return !!p2?.c && !!q?.c && p2 !== q && !p2.dead && !q.dead && (fighting(sim2, p2, q) || !p2.duel && !q.duel && (on(p2) || on(q)) && ![p2, q].some((u) => inTown(u) || u.c.lvl < MAD.lvl));
 }
-function foes(sim2, o, r, by) {
+function foes(sim2, o, r, by2) {
   const out2 = [];
-  if (by) {
-    for (const q of sim2.players.values()) if (rival(sim2, by, q) && dist(q, o) < r) out2.push(q);
+  if (by2) {
+    for (const q of sim2.players.values()) if (rival(sim2, by2, q) && dist(q, o) < r) out2.push(q);
   }
-  for (const m3 of sim2.mobs.values()) if (!m3.dead && (!m3.owner || by && rival(sim2, by, m3)) && m3.state !== "return" && dist(m3, o) < r + fat(m3)) out2.push(m3);
+  for (const m3 of sim2.mobs.values()) if (!m3.dead && (!m3.owner || by2 && rival(sim2, by2, m3)) && m3.state !== "return" && dist(m3, o) < r + fat(m3)) out2.push(m3);
   return out2;
 }
 function friends(sim2, o, r) {
@@ -16807,7 +16834,7 @@ var unshape = (sim2, p2) => {
     refresh(sim2, p2);
   }
 };
-var shown = ({ eff, by, hit, hot, next, left: left2, look, ...b }) => b;
+var shown = ({ eff, by: by2, hit, hot, next, left: left2, look, ...b }) => b;
 function refresh(sim2, u) {
   const mod = {}, is2 = { flag: 0, held: false, pin: false, mute: false, immune: false, defy: false, hidden: false, lost: false }, looks = /* @__PURE__ */ new Set();
   for (const b of u.buffs.values()) {
@@ -16892,12 +16919,12 @@ function proc(sim2, p2, on, foe) {
     const q = t.proc;
     if (!q || !(q.on === on || q.on.includes?.(on)) || (p2.procs[t.id] ?? 0) > sim2.t) continue;
     if (q.cd) p2.procs[t.id] = sim2.t + q.cd;
-    const by = ([d, v]) => [d, typeof v === "object" ? scale(v, r) : v * r];
+    const by2 = ([d, v]) => [d, typeof v === "object" ? scale(v, r) : v * r];
     if (q.res) p2.res = Math.min(p2.d.maxRes, p2.res + q.res * r);
     if (q.heal) heal(sim2, p2, p2, q.heal * r, 1);
     if (!q.self) flash(sim2, p2, t);
-    for (const k in q.self) affect(sim2, p2, p2, k, by(q.self[k]), t);
-    if (foe) for (const k in q.fx) affect(sim2, p2, foe, k, by(q.fx[k]), t, power2(p2));
+    for (const k in q.self) affect(sim2, p2, p2, k, by2(q.self[k]), t);
+    if (foe) for (const k in q.fx) affect(sim2, p2, foe, k, by2(q.fx[k]), t, power2(p2));
   }
 }
 function avoid(sim2, from, to, { school = "phys", zone }) {
@@ -17121,7 +17148,7 @@ function killPlayer(sim2, p2, m3, why) {
   refresh(sim2, p2);
   Object.assign(p2, { hp: 0, dead: true, auto: false, target: null, next: null, past: [] });
   p2.v++;
-  const who2 = sim2.players.get(m3?.owner) ?? m3, lost = {}, by = why ?? (who2 ? nameOf(who2) : ["the wild", "\u0434\u0438\u0432\u043E\u0442\u043E"]);
+  const who2 = sim2.players.get(m3?.owner) ?? m3, lost = {}, by2 = why ?? (who2 ? nameOf(who2) : ["the wild", "\u0434\u0438\u0432\u043E\u0442\u043E"]);
   if (who2?.c) robbed(sim2, p2, who2);
   else for (const [k, n] of Object.entries(p2.c.inv)) {
     const d = Math.floor(n / 3);
@@ -17140,8 +17167,8 @@ function killPlayer(sim2, p2, m3, why) {
   sim2.sendGraves(p2);
   sim2.emit("slain", p2, m3);
   sim2.emit("used", p2, "death", m3?.type === "boar" && p2.c.lvl >= 10 ? "boar10" : m3?.type ?? "", 1);
-  p2.send({ t: "dead", by, lost: Object.keys(lost).length > 0 });
-  sim2.sys([`${p2.c.name} was slain by ${by[0]}.`, `${p2.c.name} \u0437\u0430\u0433\u0438\u043D\u0430 \u043E\u0442 ${by[1]}.`]);
+  p2.send({ t: "dead", by: by2, lost: Object.keys(lost).length > 0 });
+  sim2.sys([`${p2.c.name} was slain by ${by2[0]}.`, `${p2.c.name} \u0437\u0430\u0433\u0438\u043D\u0430 \u043E\u0442 ${by2[1]}.`]);
 }
 var target = (sim2, p2) => {
   const m3 = unit(sim2, p2.target);
@@ -18079,7 +18106,7 @@ var fed = (sim2, p2) => {
 };
 function station(sim2, p2, type) {
   let ok = type === "fire" && TOWNS.some((t) => dist(p2, t) < 5);
-  ok ||= !!indoors(p2.x, p2.z)?.stations?.some((o) => o.type === type && dist(p2, o) < 5);
+  ok ||= !!homeAt(p2.x, p2.z)?.stations?.some((o) => o.type === type && dist(p2, o) < 5);
   sim2.map.pieces.near(p2.x, p2.z, 5, (q) => {
     if (q.type === type && dist(q, p2) < 5) ok = true;
   });
@@ -18088,9 +18115,11 @@ function station(sim2, p2, type) {
 function inFire(sim2, p2) {
   const S2 = RULES.scorch, on = (o, k = 1) => Math.hypot(p2.x - o.x, p2.z - o.z) < S2.r * k;
   let y = null;
-  if (TOWNS.some((t) => on(t, 1.3)) || sim2.ev?.kind === "storm" && sim2.ev.spots.some((o) => on(o)) || on(indoors(p2.x, p2.z)?.fire ?? { x: 1e9, z: 0 })) y = terrainY(p2.x, p2.z);
-  sim2.map.pieces.near(p2.x, p2.z, 2, (q) => {
-    if (q.type === "fire" && on(q)) y = q.y;
+  if (TOWNS.some((t) => on(t, 1.3)) || sim2.ev?.kind === "storm" && sim2.ev.spots.some((o) => on(o))) y = terrainY(p2.x, p2.z);
+  const q = homeAt(p2.x, p2.z);
+  if (q && on(q.fire)) y = q.door.y;
+  sim2.map.pieces.near(p2.x, p2.z, 2, (q2) => {
+    if (q2.type === "fire" && on(q2)) y = q2.y;
   });
   return y !== null && p2.y < y + S2.high;
 }
@@ -18319,7 +18348,7 @@ var paths = {
 };
 
 // src/sim/quests.js
-var giver = (by) => PEOPLE2.get(by) ?? NPC;
+var giver = (by2) => PEOPLE2.get(by2) ?? NPC;
 var ready = (q, on, n) => !!on && q.ev !== "talk" && n >= q.n;
 function finish3(sim2, p2, q) {
   const { c: c2 } = p2;
@@ -18632,7 +18661,6 @@ function light(fog, x, z, r = FOG.see) {
 }
 
 // src/sim/places.js
-var SILL = 0.7;
 var DOOR = 5;
 function found(sim2, p2, kind3, key, name, lvl) {
   if (p2.c.seen.includes(key)) return;
@@ -18664,9 +18692,8 @@ function copyOf(sim2, p2, q) {
 var enter = (sim2, p2, q) => {
   p2.room = q.kind === "dungeon" ? copyOf(sim2, p2, q) : null;
   sim2.teleport(p2, q.start.x, q.start.z);
-  if (!q.home) found(sim2, p2, q.kind, q.id, q.name, q.lvl);
+  found(sim2, p2, q.kind, q.id, q.name, q.lvl);
 };
-var aside = (p2, q) => Math.max(-0.6, Math.min(0.6, (p2.x - q.door.x) * Math.cos(q.yaw) - (p2.z - q.door.z) * Math.sin(q.yaw)));
 var list = (sim2, p2, all3, arg, to) => {
   const q = all3[(arg | 0) - 1];
   if (q) return to(q);
@@ -18683,6 +18710,15 @@ var places = {
     if (!p2.c.fog) {
       for (const t of TOWNS) if (t.id === "home" || p2.c.seen.includes(t.id)) p2.c.fog = light(p2.c.fog, t.x, t.z, FOG.town);
     }
+    const at5 = homeAt(p2.x, p2.z), old2 = p2.c.x > HOME_X - HOME_STEP / 2 && HOMES[Math.round((p2.c.x - HOME_X) / HOME_STEP) * 2 + Math.round(p2.c.z / HOME_STEP)];
+    if (at5) p2.y = at5.door.y;
+    else if (old2) {
+      p2.c.x = old2.out.x;
+      p2.c.z = old2.out.z;
+      Object.assign(p2, old2.out);
+      p2.y = sim2.map.groundAt(p2.x, p2.z, old2.door.y);
+    }
+    if (at5 || old2) return p2.send({ t: "tp", n: p2.tp, x: p2.x, y: p2.y, z: p2.z });
     const q = indoors(p2.c.x, p2.c.z);
     if (q?.realm || p2.c.x > INSIDE_X && !(q && wallDist(q, p2.c.x, p2.c.z) < 0)) {
       const h2 = q?.realm && p2.c.out ? p2.c.out : nearTown({ c: p2.c, x: 0, z: 0 });
@@ -18717,16 +18753,15 @@ var places = {
   },
   on: {
     enter(sim2, p2, { id }) {
-      const q = id === "vale" ? VALE : INSIDE.find((q2) => q2.id === id) ?? HOMES.find((q2) => q2.id === id);
+      const q = id === "vale" ? VALE : INSIDE.find((q2) => q2.id === id);
       if (!q || p2.held || dist(p2, q.out) >= DOOR) return;
-      if (q.home) sim2.teleport(p2, q.exit.x + aside(p2, q), q.front - SILL);
-      else enter(sim2, p2, q);
+      enter(sim2, p2, q);
     },
     leave(sim2, p2) {
       const q = indoors(p2.x, p2.z);
       if (q && !p2.held && dist(p2, q.exit) < DOOR + 1) {
-        const s4 = Math.sin(q.yaw), c2 = Math.cos(q.yaw), k = q.home ? Math.max(-0.3, Math.min(0.3, p2.x - q.exit.x)) : 0, o = q.home ? { x: q.door.x + s4 * SILL, z: q.door.z + c2 * SILL } : outside(p2);
-        sim2.teleport(p2, o.x + c2 * k, o.z - s4 * k);
+        const o = outside(p2);
+        sim2.teleport(p2, o.x, o.z);
       }
     }
   },
@@ -18743,7 +18778,7 @@ var places = {
       list(sim2, p2, INSIDE.filter((q) => q.kind === "cave"), arg, (q) => enter(sim2, p2, q));
     },
     "house \u043A\u044A\u0449\u0430"(sim2, p2, arg) {
-      list(sim2, p2, HOMES, arg, (q) => enter(sim2, p2, q));
+      list(sim2, p2, HOMES, arg, (q) => sim2.teleport(p2, q.start.x, q.start.z));
     },
     "vale \u0434\u043E\u043B\u0438\u043D\u0430"(sim2, p2) {
       enter(sim2, p2, VALE);
@@ -19281,7 +19316,7 @@ var lvlAt = (sim2, o) => {
 };
 var pub = (ev) => {
   if (!ev) return null;
-  const { by, mobs, ...o } = ev;
+  const { by: by2, mobs, ...o } = ev;
   return o;
 };
 var tell3 = (sim2) => sim2.all({ t: "world", ev: pub(sim2.ev), mad: madmen(sim2), season: seasonOf2(sim2) });
@@ -20056,11 +20091,11 @@ var legends = {
       if (first) p2.send({ t: "legend", k: "echo" });
     }
     if (!L) return;
-    const l = sim2.legends[m3.type], by = players.map((p2) => p2.c.name);
-    if (!l && by.length) {
-      sim2.legends[m3.type] = { by, back: sim2.t + LEGEND.back };
+    const l = sim2.legends[m3.type], by2 = players.map((p2) => p2.c.name);
+    if (!l && by2.length) {
+      sim2.legends[m3.type] = { by: by2, back: sim2.t + LEGEND.back };
       sim2.all(fallen2(sim2));
-      sim2.all({ t: "legend", k: "fall", id: m3.type, by });
+      sim2.all({ t: "legend", k: "fall", id: m3.type, by: by2 });
     } else if (l) l.back = sim2.t + LEGEND.back;
   },
   /** Предупреден удар по земята е паднал; hits: колко души е улучил. Празният удар отваря Таласъма, а Халата се задавя, ако всички са в окото. */
@@ -20241,13 +20276,13 @@ var skyroot = {
 };
 
 // src/sim/rares.js
-var homes2 = RARES.map((r) => CAMPS.filter((c2) => c2.x < INSIDE_X && c2.elite === void 0 && Math.hypot(c2.x, c2.z) > RARE.far && biome(c2.x, c2.z) === r.zone));
+var homes = RARES.map((r) => CAMPS.filter((c2) => c2.x < INSIDE_X && c2.elite === void 0 && Math.hypot(c2.x, c2.z) > RARE.far && biome(c2.x, c2.z) === r.zone));
 var span = (sim2, [a2, b]) => sim2.t + a2 + sim2.rnd() * (b - a2);
 var tell4 = (sim2, zone, text2) => {
   for (const p2 of sim2.players.values()) if (p2.x < INSIDE_X && biome(p2.x, p2.z) === zone) sim2.say(p2, text2);
 };
 function wake(sim2, i, at5) {
-  const r = RARES[i], c2 = at5 ?? homes2[i][sim2.rnd() * homes2[i].length | 0], m3 = sim2.spawn(r.mob, c2.x, c2.z, true, void 0, r.lvl);
+  const r = RARES[i], c2 = at5 ?? homes[i][sim2.rnd() * homes[i].length | 0], m3 = sim2.spawn(r.mob, c2.x, c2.z, true, void 0, r.lvl);
   m3.rare = i;
   m3.temp = 1;
   m3.hp = m3.maxHp = Math.round(m3.maxHp * RARE.hp);
@@ -20568,7 +20603,7 @@ var SPOT_AT = Object.fromEntries(Object.entries(SPOTS).map(([id, s4]) => [id, sp
 var slot = (i) => Number.isInteger(i) && i >= 0 && i < 4;
 var people2 = (sim2) => [...sim2.players.values()];
 var pick4 = (sim2, list3) => list3[Math.floor(sim2.rnd() * list3.length)];
-var within = (sim2, [a2, b]) => a2 + sim2.rnd() * (b - a2);
+var within2 = (sim2, [a2, b]) => a2 + sim2.rnd() * (b - a2);
 var campLvl = (c2) => (MOBS[c2.type].lvl[0] + MOBS[c2.type].lvl[1]) / 2;
 var outer = CAMPS.filter((c2) => !indoors(c2.x, c2.z));
 var nearCamp = (o) => outer.reduce((a2, b) => dist(b, o) < dist(a2, o) ? b : a2);
@@ -20614,7 +20649,7 @@ function dropHoard(sim2) {
   const h2 = sim2.hoard;
   if (!h2) return;
   sim2.hoard = null;
-  sim2.hoardAt = sim2.t + within(sim2, HOARD.gap);
+  sim2.hoardAt = sim2.t + within2(sim2, HOARD.gap);
   for (const id of h2.mobs) {
     const m3 = sim2.mobs.get(id);
     if (m3 && !m3.dead) sim2.mobs.delete(id);
@@ -20796,7 +20831,7 @@ function closePortal(sim2) {
   if (!sim2.portal) return;
   sim2.portal = null;
   sim2.map.rocks = [];
-  sim2.portalAt = sim2.t + within(sim2, PORTAL.gap);
+  sim2.portalAt = sim2.t + within2(sim2, PORTAL.gap);
 }
 function tickPortal(sim2) {
   let o = sim2.portal;
@@ -22021,7 +22056,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "3432e2e7f2") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "9d3e5c5eb8") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
@@ -22081,14 +22116,14 @@ async function live(host, gone) {
   }
 }
 async function invite() {
-  const win = process.platform === "win32", local = path2.join(DATA, win ? "cloudflared.exe" : "cloudflared");
-  if (win && !fs.existsSync(local)) {
+  const win = process.platform === "win32", local2 = path2.join(DATA, win ? "cloudflared.exe" : "cloudflared");
+  if (win && !fs.existsSync(local2)) {
     console.log("\u041F\u044A\u0440\u0432\u043E \u043F\u0443\u0441\u043A\u0430\u043D\u0435: \u0438\u0437\u0442\u0435\u0433\u043B\u044F\u043C cloudflared \u043E\u0442 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u043D\u0430 Cloudflare \u0432 GitHub, \u043E\u043A\u043E\u043B\u043E 55 MB...");
     tell5({ t: "load" });
     const f2 = await fetch("https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe");
     if (!f2.ok) throw Error(`HTTP ${f2.status}`);
-    fs.writeFileSync(local + ".tmp", Buffer.from(await f2.arrayBuffer()));
-    fs.renameSync(local + ".tmp", local);
+    fs.writeFileSync(local2 + ".tmp", Buffer.from(await f2.arrayBuffer()));
+    fs.renameSync(local2 + ".tmp", local2);
   }
   console.log("\u041F\u0440\u0430\u0432\u044F \u043B\u0438\u043D\u043A \u0437\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435...");
   tell5({ t: "link" });
@@ -22115,7 +22150,7 @@ async function invite() {
     } catch {
     }
   }
-  const f = fs.openSync(log, "w"), t = spawn2(fs.existsSync(local) ? local : "cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`], { stdio: ["ignore", "ignore", f], windowsHide: true, detached: !!KEY });
+  const f = fs.openSync(log, "w"), t = spawn2(fs.existsSync(local2) ? local2 : "cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`], { stdio: ["ignore", "ignore", f], windowsHide: true, detached: !!KEY });
   fs.closeSync(f);
   t.on("error", (e) => {
     console.error("cloudflared \u043D\u0435 \u0442\u0440\u044A\u0433\u043D\u0430:", e.message);
