@@ -4102,6 +4102,8 @@ var MANA = { base: 120, int: 2, regen: 6e-3, rest: 2.5 };
 var TOTEM = { int: 5e-3, max: 1.4 };
 var ATTR = { str: { dmg: 6e-3 }, agi: { dmg: 4e-3, crit: 1e-3, dodge: 5e-4 }, int: { spell: 7e-3 }, vit: { hp: 8e-3 } };
 var RULES = {
+  openAdmin: true,
+  // ВРЕМЕННО за тестовете: всеки, който напише /admin, получава админ панела; false го връща само на домакина
   rank: { every: 2, up: 0.01 },
   // през толкова нива всяко умение и обикновеният удар вдигат ранг: по толкова повече щети и лечение
   pool: { pw: 2.7, base: 35, lvl: 9.5, to: 10 },
@@ -4414,6 +4416,7 @@ var square = (half) => {
   for (const [g2, [dx, dz]] of Object.entries(DIR)) for (let t = -half + 5; t <= half - 5 + 0.01; t += 6) if (g2 === "s" || abs(t) > 7.5) out2.push(["wall_stone", dx * half + dz * t, dz * half + dx * t, atan2(dx, dz)]);
   return [...out2, ...[-1, 1].flatMap((a2) => [-1, 1].map((b) => ["tower_stone", a2 * half, b * half, 0]))];
 };
+var PORCH = { house_reed: [3.05, 4.05], house_reedhall: [4.75, 6.6] };
 var DOORS = { house1: [0, 0.35, 2.38], house2: [0, 0.35, 2.38], house_coast: [-0.9, 0.35, 2.84], house_stone: [0, 0.35, 2.63], house_red: [0, 0.35, 2.99], house_ice: [0, 0.35, 3.79], house_keep: [0, 0.3, 4.5, 1.75], house_lodge: [0, 0.3, 4.98, 1.5], house_hall: [0, 0.15, 5.54, 1.75], house_ash: [0, 0.2, 3.1, 1.15], house_furnace: [0, 0.25, 5, 1.9], house_reed: [0, 1.4, 2.34], house_reedhall: [0, 1.95, 3.36, 1.25] };
 var ROOF = {
   house1: [2.95, 3.1, 2.85, 2, 1],
@@ -6733,6 +6736,95 @@ var ENDS = {
     line: ['Light falls out of the heart like seeds. "It is lighter like this," the tree says. "I had forgotten I was a tree."', "\u041E\u0442 \u0441\u044A\u0440\u0446\u0435\u0442\u043E \u0441\u0435 \u0441\u0438\u043F\u0435 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u043A\u0430\u0442\u043E \u0441\u0435\u043C\u0435\u043D\u0430. \u201E\u0422\u0430\u043A\u0430 \u0435 \u043F\u043E-\u043B\u0435\u043A\u043E\u201C, \u043A\u0430\u0437\u0432\u0430 \u0434\u044A\u0440\u0432\u043E\u0442\u043E. \u201E\u0411\u044F\u0445 \u0437\u0430\u0431\u0440\u0430\u0432\u0438\u043B\u043E, \u0447\u0435 \u0441\u044A\u043C \u0434\u044A\u0440\u0432\u043E.\u201C"]
   }
 };
+var seen = (x, z, verb, head, text2) => ({ x, z, verb, head, text: text2 });
+var MYST = {
+  dream: {
+    lvl: 10,
+    night: 1,
+    xp: 0.4,
+    coin: 70,
+    title: ["The Dream of the Root", "\u0421\u044A\u043D\u044F\u0442 \u043D\u0430 \u043A\u043E\u0440\u0435\u043D\u0430"],
+    spots: [
+      seen(
+        581,
+        279.7,
+        ["Catch the falling light", "\u0425\u0432\u0430\u043D\u0438 \u043F\u0430\u0434\u0430\u0449\u0430\u0442\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430"],
+        ["A light that did not go out", "\u0421\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430, \u043A\u043E\u044F\u0442\u043E \u043D\u0435 \u0443\u0433\u0430\u0441\u043D\u0430"],
+        ['It comes down from the heart like all the others, but it does not go out. It lies in your palm, and for a moment the air smells of hay. "I dream the same day every night," the tree says. "The last one of the summer. Go where the light goes."', "\u0421\u043F\u0443\u0441\u043A\u0430 \u0441\u0435 \u043E\u0442 \u0441\u044A\u0440\u0446\u0435\u0442\u043E \u043A\u0430\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u0440\u0443\u0433\u0438, \u043D\u043E \u043D\u0435 \u0443\u0433\u0430\u0441\u0432\u0430. \u041B\u0435\u0436\u0438 \u0432 \u0434\u043B\u0430\u043D\u0442\u0430 \u0442\u0438 \u0438 \u0437\u0430 \u043C\u0438\u0433 \u0432\u044A\u0437\u0434\u0443\u0445\u044A\u0442 \u043C\u0438\u0440\u0438\u0448\u0435 \u043D\u0430 \u0441\u0435\u043D\u043E. \u201E\u0412\u0441\u044F\u043A\u0430 \u043D\u043E\u0449 \u0441\u044A\u043D\u0443\u0432\u0430\u043C \u0435\u0434\u0438\u043D \u0438 \u0441\u044A\u0449\u0438 \u0434\u0435\u043D\u201C, \u043A\u0430\u0437\u0432\u0430 \u0434\u044A\u0440\u0432\u043E\u0442\u043E. \u201E\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F \u043E\u0442 \u043B\u044F\u0442\u043E\u0442\u043E. \u0412\u044A\u0440\u0432\u0438, \u043D\u0430\u043A\u044A\u0434\u0435\u0442\u043E \u043E\u0442\u0438\u0432\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430.\u201C"]
+      ),
+      seen(
+        842,
+        -20,
+        ["Step into the dream", "\u0412\u043B\u0435\u0437 \u0432 \u0441\u044A\u043D\u044F"],
+        ["The Shore Without Ice", "\u0411\u0440\u0435\u0433\u044A\u0442 \u0431\u0435\u0437 \u043B\u0435\u0434"],
+        ["Nets are drying, and nobody is in a hurry. A woman counts the boats: seven went out, seven came back. She counts them again, only because it is pleasant.", "\u041C\u0440\u0435\u0436\u0438\u0442\u0435 \u0441\u044A\u0445\u043D\u0430\u0442 \u0438 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0431\u044A\u0440\u0437\u0430. \u0416\u0435\u043D\u0430 \u0431\u0440\u043E\u0438 \u043B\u043E\u0434\u043A\u0438\u0442\u0435: \u0441\u0435\u0434\u0435\u043C \u0438\u0437\u043B\u0435\u0437\u043B\u0438, \u0441\u0435\u0434\u0435\u043C \u0441\u0435 \u0432\u044A\u0440\u043D\u0430\u043B\u0438. \u0411\u0440\u043E\u0438 \u0433\u0438 \u043F\u0430\u043A, \u0441\u0430\u043C\u043E \u0437\u0430\u0449\u043E\u0442\u043E \u045D \u0435 \u043F\u0440\u0438\u044F\u0442\u043D\u043E."]
+      ),
+      seen(
+        144,
+        16,
+        ["Step into the dream", "\u0412\u043B\u0435\u0437 \u0432 \u0441\u044A\u043D\u044F"],
+        ["One Chair More", "\u0415\u0434\u0438\u043D \u0441\u0442\u043E\u043B \u043F\u043E\u0432\u0435\u0447\u0435"],
+        ["They are eating outside. Somebody has put out one chair more, for whoever might come. By the fence stands a girl with snow in her hair, although it is hot. Nobody has asked her in yet.", "\u042F\u0434\u0430\u0442 \u043D\u0430\u0432\u044A\u043D. \u041D\u044F\u043A\u043E\u0439 \u0435 \u0441\u043B\u043E\u0436\u0438\u043B \u0435\u0434\u0438\u043D \u0441\u0442\u043E\u043B \u043F\u043E\u0432\u0435\u0447\u0435, \u0437\u0430 \u043A\u043E\u0433\u043E\u0442\u043E \u0434\u043E\u0439\u0434\u0435. \u0414\u043E \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430 \u0441\u0442\u043E\u0438 \u043C\u043E\u043C\u0438\u0447\u0435 \u0441\u044A\u0441 \u0441\u043D\u044F\u0433 \u0432 \u043A\u043E\u0441\u0438\u0442\u0435, \u0430 \u0435 \u0433\u043E\u0440\u0435\u0449\u043E. \u041E\u0449\u0435 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u044F \u0435 \u043F\u043E\u043A\u0430\u043D\u0438\u043B."]
+      ),
+      seen(
+        152,
+        -284,
+        ["Step into the dream", "\u0412\u043B\u0435\u0437 \u0432 \u0441\u044A\u043D\u044F"],
+        ["The Orchard", "\u041E\u0432\u043E\u0449\u043D\u0430\u0442\u0430 \u0433\u0440\u0430\u0434\u0438\u043D\u0430"],
+        ['Where you see ice there are apple trees. An old woman with a watering can gives the girl an acorn. "Hold this for me until I need it," she says. "Close your hand. It does not like the cold."', "\u041A\u044A\u0434\u0435\u0442\u043E \u0432\u0438\u0436\u0434\u0430\u0448 \u043B\u0435\u0434, \u0438\u043C\u0430 \u044F\u0431\u044A\u043B\u043A\u0438. \u0421\u0442\u0430\u0440\u0438\u0446\u0430 \u0441 \u043B\u0435\u0439\u043A\u0430 \u0434\u0430\u0432\u0430 \u043D\u0430 \u043C\u043E\u043C\u0438\u0447\u0435\u0442\u043E \u0436\u044A\u043B\u044A\u0434. \u201E\u041F\u043E\u0434\u0440\u044A\u0436 \u043C\u0438 \u0433\u043E, \u0434\u043E\u043A\u0430\u0442\u043E \u043C\u0438 \u043F\u043E\u0442\u0440\u044F\u0431\u0432\u0430\u201C, \u043A\u0430\u0437\u0432\u0430 \u0442\u044F. \u201E\u0417\u0430\u0442\u0432\u043E\u0440\u0438 \u0441\u0438 \u0440\u044A\u043A\u0430\u0442\u0430. \u041D\u0435 \u043E\u0431\u0438\u0447\u0430 \u0441\u0442\u0443\u0434\u0430.\u201C"]
+      ),
+      seen(
+        581,
+        279.7,
+        ["Give the light back", "\u0412\u044A\u0440\u043D\u0438 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430"],
+        ["Who Planted the Tree", "\u041A\u043E\u0439 \u043F\u043E\u0441\u0430\u0434\u0438 \u0434\u044A\u0440\u0432\u043E\u0442\u043E"],
+        ['Now the dream is whole. The next morning the winter without an end began, and the girl was that winter. But she had promised, so she kept her hand closed. When the seven came with the rope and the old woman asked for the acorn, it was still warm. "She planted me," the tree says, "and Winter kept me alive. Somebody should tell her that."', "\u0421\u0435\u0433\u0430 \u0441\u044A\u043D\u044F\u0442 \u0435 \u0446\u044F\u043B. \u041D\u0430 \u0434\u0440\u0443\u0433\u0430\u0442\u0430 \u0441\u0443\u0442\u0440\u0438\u043D \u0437\u0430\u043F\u043E\u0447\u043D\u0430\u043B\u0430 \u0437\u0438\u043C\u0430\u0442\u0430 \u0431\u0435\u0437 \u043A\u0440\u0430\u0439 \u0438 \u0442\u0430\u0437\u0438 \u0437\u0438\u043C\u0430 \u0431\u0438\u043B\u0430 \u043C\u043E\u043C\u0438\u0447\u0435\u0442\u043E. \u041D\u043E \u0442\u044F \u0431\u0438\u043B\u0430 \u043E\u0431\u0435\u0449\u0430\u043B\u0430 \u0438 \u043D\u0435 \u043E\u0442\u0432\u043E\u0440\u0438\u043B\u0430 \u0440\u044A\u043A\u0430\u0442\u0430 \u0441\u0438. \u041A\u043E\u0433\u0430\u0442\u043E \u0441\u0435\u0434\u043C\u0438\u043D\u0430\u0442\u0430 \u0434\u043E\u0448\u043B\u0438 \u0441 \u0432\u044A\u0436\u0435\u0442\u043E \u0438 \u0441\u0442\u0430\u0440\u0438\u0446\u0430\u0442\u0430 \u0441\u0438 \u043F\u043E\u0438\u0441\u043A\u0430\u043B\u0430 \u0436\u044A\u043B\u044A\u0434\u0430, \u0442\u043E\u0439 \u043E\u0449\u0435 \u0431\u0438\u043B \u0442\u043E\u043F\u044A\u043B. \u201E\u041F\u043E\u0441\u0430\u0434\u0438 \u043C\u0435 \u0441\u0442\u0430\u0440\u0438\u0446\u0430\u0442\u0430\u201C, \u043A\u0430\u0437\u0432\u0430 \u0434\u044A\u0440\u0432\u043E\u0442\u043E, \u201E\u0430 \u0417\u0438\u043C\u0430\u0442\u0430 \u043C\u0435 \u043E\u043F\u0430\u0437\u0438. \u041D\u044F\u043A\u043E\u0439 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u045D \u0433\u043E \u043A\u0430\u0436\u0435.\u201C"]
+      )
+    ],
+    left: (got) => !got.length ? null : got.length < 4 ? ["At night, find the three places where the tree remembers the summer.", "\u041D\u043E\u0449\u0435\u043C \u043D\u0430\u043C\u0435\u0440\u0438 \u0442\u0440\u0438\u0442\u0435 \u043C\u0435\u0441\u0442\u0430, \u043A\u044A\u0434\u0435\u0442\u043E \u0434\u044A\u0440\u0432\u043E\u0442\u043E \u043F\u043E\u043C\u043D\u0438 \u043B\u044F\u0442\u043E\u0442\u043E."] : ["At night, take the dream back to the heart of the Skyroot.", "\u041D\u043E\u0449\u0435\u043C \u0432\u044A\u0440\u043D\u0438 \u0441\u044A\u043D\u044F \u043F\u0440\u0438 \u0441\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D."]
+  },
+  eighth: {
+    lvl: 1,
+    xp: 0.4,
+    coin: 90,
+    title: ["The Eighth Root", "\u041E\u0441\u043C\u0438\u044F\u0442 \u043A\u0440\u0430\u043A"],
+    spots: [
+      seen(
+        602.8,
+        274.3,
+        ["Look at the empty place", "\u041E\u0433\u043B\u0435\u0434\u0430\u0439 \u043F\u0440\u0430\u0437\u043D\u043E\u0442\u043E \u043C\u044F\u0441\u0442\u043E"],
+        ["Room for One More", "\u041C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u0438\u043D"],
+        ["Between two of the roots there is room for one more. The ground is cut flat, by somebody in a hurry. The cut still weeps, and the sap runs to the west, past every town, to where the ground is too soft to keep a secret.", "\u041C\u0435\u0436\u0434\u0443 \u0434\u0432\u0430 \u043E\u0442 \u043A\u043E\u0440\u0435\u043D\u0438\u0442\u0435 \u0438\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u0438\u043D. \u0417\u0435\u043C\u044F\u0442\u0430 \u0435 \u043E\u0442\u0441\u0435\u0447\u0435\u043D\u0430 \u0440\u0430\u0432\u043D\u043E, \u043E\u0442 \u043D\u044F\u043A\u043E\u0439, \u043A\u043E\u0439\u0442\u043E \u0435 \u0431\u044A\u0440\u0437\u0430\u043B. \u0420\u0430\u043D\u0430\u0442\u0430 \u043E\u0449\u0435 \u0441\u044A\u043B\u0437\u0438, \u0430 \u0441\u043E\u043A\u044A\u0442 \u0442\u0435\u0447\u0435 \u043D\u0430 \u0437\u0430\u043F\u0430\u0434, \u043F\u043E\u043A\u0440\u0430\u0439 \u0432\u0441\u0438\u0447\u043A\u0438 \u0433\u0440\u0430\u0434\u043E\u0432\u0435, \u0447\u0430\u043A \u0434\u043E\u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u0437\u0435\u043C\u044F\u0442\u0430 \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u0435\u043A\u0430, \u0437\u0430 \u0434\u0430 \u043F\u0430\u0437\u0438 \u0442\u0430\u0439\u043D\u0430."]
+      ),
+      seen(
+        -1020,
+        -160,
+        ["Read what is carved", "\u041F\u0440\u043E\u0447\u0435\u0442\u0438 \u0438\u0437\u0434\u044A\u043B\u0431\u0430\u043D\u043E\u0442\u043E"],
+        ["The Stump", "\u041F\u044A\u043D\u044A\u0442"],
+        ['The eighth root, dragged here and left. Somebody has carved into it: "We made the rope out of her. She said yes. Do not write down that she said yes." And below, in another hand: "I did write it. On a stone in the Eternal Ice."', "\u041E\u0441\u043C\u0438\u044F\u0442 \u043A\u043E\u0440\u0435\u043D, \u0434\u043E\u0432\u043B\u0435\u0447\u0435\u043D \u0442\u0443\u043A \u0438 \u043E\u0441\u0442\u0430\u0432\u0435\u043D. \u041D\u044F\u043A\u043E\u0439 \u0435 \u0438\u0437\u0434\u044A\u043B\u0431\u0430\u043B: \u201E\u041E\u0442 \u043D\u0435\u044F \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u0445\u043C\u0435 \u0432\u044A\u0436\u0435\u0442\u043E. \u0422\u044F \u043A\u0430\u0437\u0430 \u0434\u0430. \u041D\u0435 \u0437\u0430\u043F\u0438\u0441\u0432\u0430\u0439\u0442\u0435, \u0447\u0435 \u0435 \u043A\u0430\u0437\u0430\u043B\u0430 \u0434\u0430.\u201C \u0410 \u043E\u0442\u0434\u043E\u043B\u0443, \u0441 \u0434\u0440\u0443\u0433 \u043F\u043E\u0447\u0435\u0440\u043A: \u201E\u0410\u0437 \u0433\u043E \u0437\u0430\u043F\u0438\u0441\u0430\u0445. \u041D\u0430 \u043A\u0430\u043C\u044A\u043A \u0432\u044A\u0432 \u0412\u0435\u0447\u043D\u0438\u044F \u043B\u0435\u0434.\u201C"]
+      ),
+      seen(
+        -775,
+        -1321,
+        ["Say that you know about her", "\u041A\u0430\u0436\u0438, \u0447\u0435 \u0437\u043D\u0430\u0435\u0448 \u0437\u0430 \u043D\u0435\u044F"],
+        ["The Eighth", "\u041E\u0441\u043C\u0430\u0442\u0430"],
+        ['"People read as far as the word nothing and go away," says the wind around the stone. "I asked them to forget me. A rope with a name is somebody, and somebody gets tired. The Jarl gave Winter a name, and look how hard she pulls now. So do not ask me for mine." It is quiet for a while. "But it was nice that you came. Come at night, and I will stand beside you."', "\u201E\u0425\u043E\u0440\u0430\u0442\u0430 \u0447\u0435\u0442\u0430\u0442 \u0434\u043E \u0434\u0443\u043C\u0430\u0442\u0430 \u201E\u043D\u0438\u0449\u043E\u201C \u0438 \u0441\u0438 \u0442\u0440\u044A\u0433\u0432\u0430\u0442\u201C, \u043A\u0430\u0437\u0432\u0430 \u0432\u044F\u0442\u044A\u0440\u044A\u0442 \u043E\u043A\u043E\u043B\u043E \u043A\u0430\u043C\u044A\u043A\u0430. \u201E\u0410\u0437 \u043F\u043E\u0438\u0441\u043A\u0430\u0445 \u0434\u0430 \u043C\u0435 \u0437\u0430\u0431\u0440\u0430\u0432\u044F\u0442. \u0412\u044A\u0436\u0435 \u0441 \u0438\u043C\u0435 \u0435 \u043D\u044F\u043A\u043E\u0439, \u0430 \u0432\u0441\u0435\u043A\u0438 \u043D\u044F\u043A\u043E\u0439 \u0441\u0435 \u0443\u043C\u043E\u0440\u044F\u0432\u0430. \u042F\u0440\u043B\u044A\u0442 \u0434\u0430\u0434\u0435 \u0438\u043C\u0435 \u043D\u0430 \u0417\u0438\u043C\u0430\u0442\u0430 \u0438 \u0432\u0438\u0436 \u043A\u0430\u043A \u0434\u044A\u0440\u043F\u0430 \u0441\u0435\u0433\u0430. \u0417\u0430\u0442\u043E\u0432\u0430 \u043D\u0435 \u043C\u0435 \u043F\u0438\u0442\u0430\u0439 \u0437\u0430 \u043C\u043E\u0435\u0442\u043E.\u201C \u0418\u0437\u0432\u0435\u0441\u0442\u043D\u043E \u0432\u0440\u0435\u043C\u0435 \u0435 \u0442\u0438\u0445\u043E. \u201E\u041D\u043E \u0431\u0435\u0448\u0435 \u0445\u0443\u0431\u0430\u0432\u043E, \u0447\u0435 \u0434\u043E\u0439\u0434\u0435. \u0415\u043B\u0430 \u043D\u043E\u0449\u0435\u043C \u0438 \u0449\u0435 \u043F\u043E\u0441\u0442\u043E\u044F \u0434\u043E \u0442\u0435\u0431.\u201C"]
+      )
+    ],
+    left: (got) => [null, ["The sap of the cut root runs west, to where the ground is too soft to keep a secret.", "\u0421\u043E\u043A\u044A\u0442 \u043D\u0430 \u043E\u0442\u0441\u0435\u0447\u0435\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D \u0442\u0435\u0447\u0435 \u043D\u0430 \u0437\u0430\u043F\u0430\u0434, \u0434\u043E\u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u0437\u0435\u043C\u044F\u0442\u0430 \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u0435\u043A\u0430, \u0437\u0430 \u0434\u0430 \u043F\u0430\u0437\u0438 \u0442\u0430\u0439\u043D\u0430."], ["Somebody wrote about her on a stone in the Eternal Ice.", "\u041D\u044F\u043A\u043E\u0439 \u0435 \u043F\u0438\u0441\u0430\u043B \u0437\u0430 \u043D\u0435\u044F \u043D\u0430 \u043A\u0430\u043C\u044A\u043A \u0432\u044A\u0432 \u0412\u0435\u0447\u043D\u0438\u044F \u043B\u0435\u0434."]][got.length]
+  }
+};
+var mystDone = (c2, k) => (c2?.myst?.[k]?.length ?? 0) >= MYST[k].spots.length;
+function mysts(c2, night2) {
+  const out2 = [];
+  if (!c2) return out2;
+  for (const k in MYST) {
+    const M = MYST[k], got = c2.myst?.[k] ?? [], n = got.length;
+    if (c2.lvl < M.lvl || M.night && !night2 || n >= M.spots.length) continue;
+    for (const i of k === "dream" && n > 0 && n < 4 ? [1, 2, 3].filter((i2) => !got.includes(i2)) : [n]) out2.push([k, i, M.spots[i]]);
+  }
+  return out2;
+}
 
 // src/data/economy.js
 var BANK_SIZE = 20;
@@ -7639,8 +7731,8 @@ var WILD = {
   witch: { name: ["Swamp Witch", "\u0411\u043B\u0430\u0442\u043D\u0430 \u0432\u0435\u0449\u0438\u0446\u0430"], lvl: [14, 17], hp: 0.95, dmg: 1, speed: 4.8, aggro: 15, loot: { vial: [1, 1, 0.3] }, skills: [bolt("witch_hex", "Hex", "\u0423\u0440\u043E\u043A\u0438", "shadow", { fx: WEAK, hex: ["boar", 0.2] }), s2("witch_brew", "Mend", "\u0411\u0438\u043B\u043A\u043E\u0432 \u043B\u0435\u043A", "heart-plus", { cast: 2.4, heal: 0.2, kick: 1, every: 22, first: 9, max: 30 })] },
   karakondzhul: { name: ["Karakondzhul", "\u041A\u0430\u0440\u0430\u043A\u043E\u043D\u0434\u0436\u0443\u043B"], lvl: [17, 20], hp: 1.4, dmg: 1.2, speed: 5.6, aggro: 13, loot: { bone: [1, 2, 0.5], fang: [1, 2, 0.5] }, skills: [lunge("kara_leap", "Night Leap", "\u041D\u043E\u0449\u0435\u043D \u0441\u043A\u043E\u043A", { r: 3, mult: 1.6 }), stomp("kara_howl", "Mad Howl", "\u0411\u0435\u0441\u0435\u043D \u0432\u043E\u0439", { kick: 1, mult: 0.8, fx: WEAK })] },
   // Каменният хребет
-  ridgebear: { name: ["Ridge Bear", "\u041F\u043B\u0430\u043D\u0438\u043D\u0441\u043A\u0430 \u043C\u0435\u0447\u043A\u0430"], lvl: [20, 22], hp: 1.5, dmg: 1.15, speed: 5.4, aggro: 9, tame: 1, skin: [3, 5], loot: { meat: [2, 3, 0.9] }, skills: [cleave("ridge_swipe", "Mauling Swipe", "\u0417\u0430\u043C\u0430\u0445 \u0441 \u043B\u0430\u043F\u0430", { r: 3.2 })] },
-  hillgiant: { name: ["Mountain Giant", "\u041F\u043B\u0430\u043D\u0438\u043D\u0441\u043A\u0438 \u0432\u0435\u043B\u0438\u043A\u0430\u043D"], lvl: [22, 26], hp: 1.45, dmg: 1.15, speed: 4.6, aggro: 13, loot: { bone: [1, 3, 0.6], silver: [1, 2, 0.3] }, skills: [boulder("hill_rock", "Boulder", "\u0421\u043A\u0430\u043B\u0430"), stomp("hill_stomp", "Stomp", "\u0422\u0440\u043E\u043F\u043E\u0442", { fx: { stun: [1] } })] },
+  ridgebear: { name: ["Ridge Bear", "\u041F\u043B\u0430\u043D\u0438\u043D\u0441\u043A\u0430 \u043C\u0435\u0447\u043A\u0430"], lvl: [20, 22], hp: 1.4, dmg: 1.02, speed: 5.4, aggro: 9, tame: 1, skin: [3, 5], loot: { meat: [2, 3, 0.9] }, skills: [cleave("ridge_swipe", "Mauling Swipe", "\u0417\u0430\u043C\u0430\u0445 \u0441 \u043B\u0430\u043F\u0430", { r: 3.2 })] },
+  hillgiant: { name: ["Mountain Giant", "\u041F\u043B\u0430\u043D\u0438\u043D\u0441\u043A\u0438 \u0432\u0435\u043B\u0438\u043A\u0430\u043D"], lvl: [22, 26], hp: 1.4, dmg: 1.1, speed: 4.6, aggro: 13, loot: { bone: [1, 3, 0.6], silver: [1, 2, 0.3] }, skills: [boulder("hill_rock", "Boulder", "\u0421\u043A\u0430\u043B\u0430"), stomp("hill_stomp", "Stomp", "\u0422\u0440\u043E\u043F\u043E\u0442", { fx: { stun: [1] } })] },
   golem: { name: ["Stone Golem", "\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0433\u043E\u043B\u0435\u043C"], lvl: [26, 30], hp: 1.5, dmg: 1.1, speed: 4, aggro: 10, weak: { fire: 0.8, frost: 0.8, water: 1.25 }, loot: { stone: [4, 8, 1], gem: [1, 1, 0.15] }, skills: [stomp("golem_quake", "Quake", "\u0422\u0440\u0443\u0441", { r: 6, mult: 2 }), boulder("golem_shard", "Shard Throw", "\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u043A\u044A\u0441")] },
   // Червената гора
   bloodwolf: { name: ["Blood Wolf", "\u041A\u044A\u0440\u0432\u0430\u0432 \u0432\u044A\u043B\u043A"], lvl: [20, 23], hp: 1.1, dmg: 1.15, speed: 6.4, aggro: 12, tame: 1, dodge: 0.05, skin: [2, 3], loot: { meat: [1, 2, 0.5], fang: [1, 2, 0.5] }, skills: [lunge("blood_lunge", "Rending Lunge", "\u0420\u0430\u0437\u043A\u044A\u0441\u0432\u0430\u0449 \u0441\u043A\u043E\u043A", { fx: { bleed: [8, 1.5] } })] },
@@ -10213,9 +10305,9 @@ A(
   "Call Souls",
   "\u041F\u0440\u0438\u0437\u043E\u0432\u0438 \u0434\u0443\u0448\u0438\u0442\u0435",
   "wolf-head",
-  { kind: "bind", pack: 1, school: "shadow", cost: 20, cd: 12 },
-  "Calls all the souls you chose in your collection, with full health. They fight beside you until they fall. Choose them in the Souls window.",
-  "\u041F\u0440\u0438\u0437\u043E\u0432\u0430\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u0443\u0448\u0438, \u043A\u043E\u0438\u0442\u043E \u0441\u0438 \u0438\u0437\u0431\u0440\u0430\u043B \u0432 \u0441\u0431\u0438\u0440\u043A\u0430\u0442\u0430, \u0441 \u043F\u044A\u043B\u0435\u043D \u0436\u0438\u0432\u043E\u0442. \u0411\u0438\u044F\u0442 \u0441\u0435 \u0434\u043E \u0442\u0435\u0431, \u0434\u043E\u043A\u0430\u0442\u043E \u043F\u0430\u0434\u043D\u0430\u0442. \u0418\u0437\u0431\u0438\u0440\u0430\u0442 \u0441\u0435 \u0432 \u043F\u0440\u043E\u0437\u043E\u0440\u0435\u0446\u0430 \u201E\u0414\u0443\u0448\u0438\u201C."
+  { kind: "bind", pack: 1, school: "shadow", cast: 5, cost: 20, cd: 12 },
+  "Calls all the souls you chose in your collection, with full health. They fight beside you until they fall. Cannot be used in combat. Choose them in the Souls window.",
+  "\u041F\u0440\u0438\u0437\u043E\u0432\u0430\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u0443\u0448\u0438, \u043A\u043E\u0438\u0442\u043E \u0441\u0438 \u0438\u0437\u0431\u0440\u0430\u043B \u0432 \u0441\u0431\u0438\u0440\u043A\u0430\u0442\u0430, \u0441 \u043F\u044A\u043B\u0435\u043D \u0436\u0438\u0432\u043E\u0442. \u0411\u0438\u044F\u0442 \u0441\u0435 \u0434\u043E \u0442\u0435\u0431, \u0434\u043E\u043A\u0430\u0442\u043E \u043F\u0430\u0434\u043D\u0430\u0442. \u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430. \u0418\u0437\u0431\u0438\u0440\u0430\u0442 \u0441\u0435 \u0432 \u043F\u0440\u043E\u0437\u043E\u0440\u0435\u0446\u0430 \u201E\u0414\u0443\u0448\u0438\u201C."
 );
 A(
   "bind_soul",
@@ -11452,8 +11544,8 @@ var PROFESSIONS = {
   cooking: prof("Cooking", "\u0413\u043E\u0442\u0432\u0430\u0440\u0441\u0442\u0432\u043E", "cooking-pot"),
   archaeology: prof("Archaeology", "\u0410\u0440\u0445\u0435\u043E\u043B\u043E\u0433\u0438\u044F", "hourglass")
 };
-var MAIN_MAX = 4;
-var LEARN_PRICE = [100, 500, 2e3, 5e3];
+var MAIN_MAX = 10;
+var LEARN_PRICE = [100, 500, 2e3, ...Array(7).fill(5e3)];
 var MASTER_STEPS = [25, 50, 75];
 var PROF_MAX = 100;
 var profNeed = (l) => 4 + l;
@@ -11503,6 +11595,7 @@ var TOOLS = {
   rod: tool("Fishing Rod", "\u0412\u044A\u0434\u0438\u0446\u0430", "fishing-pole", 10, "fish")
 };
 var START_COIN = 25;
+var START_POTS = 3;
 var CRAFT_TIME = 1.8;
 var SKIN_TIME = 30;
 var SKIN_RANGE = 4;
@@ -12072,6 +12165,8 @@ var FEATS = [
   a("stable", "world", "Full Stable", "\u041F\u044A\u043B\u043D\u0430 \u043A\u043E\u043D\u044E\u0448\u043D\u044F", "Own all four mounts.", "\u0418\u043C\u0430\u0439 \u0438 \u0447\u0435\u0442\u0438\u0440\u0438\u0442\u0435 \u043C\u0430\u0443\u043D\u0442\u0430.", "stable", 40, { get: (c2) => c2.mounts?.length ?? 0, n: 4, coin: G.gold, title: ["Master of the Hunt", "\u0413\u043E\u0441\u043F\u043E\u0434\u0430\u0440 \u043D\u0430 \u043B\u043E\u0432\u0430"] }),
   a("ridden", "world", "The Long Road", "\u0414\u044A\u043B\u0433\u0438\u044F\u0442 \u043F\u044A\u0442", "Ride 25 kilometres.", "\u0418\u0437\u044F\u0437\u0434\u0438 25 \u043A\u0438\u043B\u043E\u043C\u0435\u0442\u0440\u0430.", "horizon-road", 20, { ev: "ridden", n: 25e3, coin: 15 * G.silver }),
   a("rosenna", "world", "Planted Yesterday", "\u041F\u043E\u0441\u0430\u0434\u0435\u043D\u043E \u0432\u0447\u0435\u0440\u0430", "Finish the story of the gardener at the Skyroot.", "\u0418\u0437\u043F\u044A\u043B\u043D\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0442\u0430 \u043D\u0430 \u0433\u0440\u0430\u0434\u0438\u043D\u0430\u0440\u043A\u0430\u0442\u0430 \u043F\u0440\u0438 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 15, { get: (c2) => +rested(c2), coin: 5 * G.silver, title: ["Friend of the Root", "\u041F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430 \u043A\u043E\u0440\u0435\u043D\u0430"] }),
+  a("dream", "secret", "The Last Day of Summer", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F\u0442 \u0434\u0435\u043D \u043D\u0430 \u043B\u044F\u0442\u043E\u0442\u043E", "Put the dream of the Skyroot together.", "\u0421\u0433\u043B\u043E\u0431\u0438 \u0441\u044A\u043D\u044F \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 25, { get: (c2) => +mystDone(c2, "dream"), secret: 1, coin: 20 * G.silver, title: ["Dreamwalker", "\u041F\u043E\u0437\u043D\u0430\u0432\u0430 \u0441\u044A\u043D\u044F"], hint: ["The tree does not sleep well at night.", "\u0414\u044A\u0440\u0432\u043E\u0442\u043E \u043D\u0435 \u0441\u043F\u0438 \u0434\u043E\u0431\u0440\u0435 \u043D\u043E\u0449\u0435\u043C."] }),
+  a("eighth", "secret", "There Was an Eighth", "\u0418\u043C\u0430\u0448\u0435 \u0438 \u043E\u0441\u043C\u0430", "Find out what happened to the eighth root.", "\u0420\u0430\u0437\u0431\u0435\u0440\u0438 \u043A\u0430\u043A\u0432\u043E \u0435 \u0441\u0442\u0430\u043D\u0430\u043B\u043E \u0441 \u043E\u0441\u043C\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 30, { get: (c2) => +mystDone(c2, "eighth"), secret: 1, coin: 40 * G.silver, title: ["Who Remembers the Eighth", "\u041F\u043E\u043C\u043D\u0438 \u043E\u0441\u043C\u0430\u0442\u0430"], hint: ["Count the roots. Then count the places.", "\u041F\u0440\u0435\u0431\u0440\u043E\u0439 \u043A\u043E\u0440\u0435\u043D\u0438\u0442\u0435. \u041F\u043E\u0441\u043B\u0435 \u043F\u0440\u0435\u0431\u0440\u043E\u0439 \u043C\u0435\u0441\u0442\u0430\u0442\u0430."] }),
   a("knot_tie", "secret", "It Will Hold", "\u0429\u0435 \u0438\u0437\u0434\u044A\u0440\u0436\u0438", "Tighten the knot of the Skyroot.", "\u0421\u0442\u0435\u0433\u043D\u0438 \u0432\u044A\u0437\u0435\u043B\u0430 \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 50, { get: (c2) => +(c2.knot?.end === "tie"), secret: 1, coin: G.gold, title: ["Keeper of the Knot", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B \u043D\u0430 \u0432\u044A\u0437\u0435\u043B\u0430"], hint: ["Seven roots, one rope.", "\u0421\u0435\u0434\u0435\u043C \u043A\u043E\u0440\u0435\u043D\u0430, \u0435\u0434\u043D\u043E \u0432\u044A\u0436\u0435."] }),
   a("knot_free", "secret", "Empty Wrists", "\u041F\u0440\u0430\u0437\u043D\u0438 \u043A\u0438\u0442\u043A\u0438", "Untie the knot of the Skyroot.", "\u0420\u0430\u0437\u0432\u044A\u0440\u0436\u0438 \u0432\u044A\u0437\u0435\u043B\u0430 \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 50, { get: (c2) => +(c2.knot?.end === "free"), secret: 1, coin: G.gold, title: ["Winter's Friend", "\u041F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430 \u0437\u0438\u043C\u0430\u0442\u0430"], hint: ["Seven roots, one rope.", "\u0421\u0435\u0434\u0435\u043C \u043A\u043E\u0440\u0435\u043D\u0430, \u0435\u0434\u043D\u043E \u0432\u044A\u0436\u0435."] }),
   a("craft1", "craft", "Made by Hand", "\u041D\u0430\u043F\u0440\u0430\u0432\u0435\u043D\u043E \u043D\u0430 \u0440\u044A\u043A\u0430", "Craft 10 things.", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u0438 10 \u043D\u0435\u0449\u0430.", "hand-saw", 5, { ev: "craft", n: 10, coin: 50 }),
@@ -13236,6 +13331,7 @@ var X1 = X0 + (NX - 1) * CELL;
 var Z1 = Z0 + (NZ - 1) * CELL;
 var SAFE = 34;
 var LEVEL_H = 3;
+var CLIMB = 1.5;
 var TREE2 = { id: "skyroot", x: 590, z: 280, hall: 18, calm: 140, name: ["The Skyroot", "\u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F\u0442 \u043A\u043E\u0440\u0435\u043D"], ring: (h2) => 8 + 19 * Math.exp(-((Math.max(0, h2) / 26) ** 1.6)) };
 var STRANDS = Array.from({ length: 7 }, (_, i) => {
   const a2 = i * Math.PI / 3.5 + Math.sin(i * 2.3) * 0.07, R2 = TREE2.ring(0);
@@ -13262,6 +13358,7 @@ var FEET = [
 }));
 var GATE = { x: TREE2.x, z: TREE2.z, yaw: Math.PI / 7, w: 3.6, h: 8.6 };
 var LEGS = [...STRANDS, ...FEET, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 }))];
+var STUMP = { x: -1020, z: -160, r: 1.9 };
 var WOOD = [...LEGS, ...ROOTS.flatMap((f) => Array.from({ length: 17 }, (_, i) => f(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
 var limbs;
 function nearRoots(x, z, f) {
@@ -13467,7 +13564,17 @@ for (const q of HOMES) {
   q.house = t.houses[OPEN[q.town][+q.id.startsWith("hearth")]];
   const d = doorOf(q.house);
   Object.assign(q, { x: d.x, z: d.z, yaw: q.house.rot, out: { x: d.x + Math.sin(q.house.rot) * 1.1, z: d.z + Math.cos(q.house.rot) * 1.1 } });
+  const v = q.house, D = DOORS[v.model], k = v.s * (D[3] ?? 1), s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), f = D[2] * v.s + 0.04 * k;
+  q.door = v.door = { x: v.x + D[0] * v.s * c2 + f * s4, z: v.z - D[0] * v.s * s4 + f * c2, y: terrainY(v.x, v.z) + D[1] * v.s + 0.05 * k, w: 1.1 * k, h: 1.88 * k, a: D[0] * v.s, f, up: D[1] * v.s + 0.05 * k };
+  [v.door.lip, v.door.foot] = PORCH[v.model]?.map((n) => n * v.s) ?? [f + 0.35, f + 0.35 + v.door.up * 1.3];
 }
+var porch = (x, z) => {
+  for (const { house: v } of HOMES) if (Math.abs(v.x - x) < 14 && Math.abs(v.z - z) < 14) {
+    const D = v.door, s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), dx = x - v.x, dz = z - v.z, b = dx * s4 + dz * c2;
+    if (Math.abs(dx * c2 - dz * s4 - D.a) < D.w / 2 + 0.1 && b > D.f - 0.8 && b < D.foot) return D.y - D.up * Math.max(0, (b - D.lip) / (D.foot - D.lip));
+  }
+  return -Infinity;
+};
 var DOCKS = TOWNS.flatMap((t) => (t.docks ?? []).map(([dx, dz]) => ({ x: t.x + dx, z: t.z + dz, y: 1.1 })));
 var calmAt = (x, z, more = 0) => !!townAt(x, z, more) || Math.hypot(x - TREE2.x, z - TREE2.z) < TREE2.calm + more;
 var castleAt = (x, z, more = 0) => TOWNS.find((t) => t.keep && Math.hypot(x - t.keep.x, z - t.keep.z) < t.keep.r + more)?.keep;
@@ -13497,11 +13604,11 @@ var BOSSES = [...BOSS_AT.map(([type, r, a2]) => {
       }
     }
     taken2.push([q.x, q.z, 90]);
-    let near3 = 1e9;
+    let near4 = 1e9;
     for (let a2 = 0; a2 < 6.28; a2 += 0.2) {
       const d = roadDist(q.x + Math.sin(a2) * 12, q.z + Math.cos(a2) * 12);
-      if (d < near3) {
-        near3 = d;
+      if (d < near4) {
+        near4 = d;
         q.yaw = a2;
       }
     }
@@ -13529,8 +13636,8 @@ var CAMPS = [];
     if (type) put(type, x, z, size, rot);
   }
   for (let t = 0; t < 900; t++) {
-    const near3 = t < 300, a2 = rand2() * Math.PI * 2, r = 42 + Math.sqrt(rand2()) * (near3 ? 105 : 340), x = Math.cos(a2) * r, z = Math.sin(a2) * r, k = rand2();
-    if (terrainY(x, z) < 1.2 || nearBoss(x, z, 26) || CAMPS.some((c2) => Math.hypot(c2.x - x, c2.z - z) < (near3 ? 19 : 25))) continue;
+    const near4 = t < 300, a2 = rand2() * Math.PI * 2, r = 42 + Math.sqrt(rand2()) * (near4 ? 105 : 340), x = Math.cos(a2) * r, z = Math.sin(a2) * r, k = rand2();
+    if (terrainY(x, z) < 1.2 || nearBoss(x, z, 26) || CAMPS.some((c2) => Math.hypot(c2.x - x, c2.z - z) < (near4 ? 19 : 25))) continue;
     const b = biome(x, z);
     if (roadDist(x, z) < 13 || nearDoor(x, z, 20)) continue;
     const type = b === 0 ? r < 85 ? "boar" : k < 0.35 ? "boar" : "wolf" : b === 1 ? k < 0.62 ? "draugr" : "bear" : k < 0.45 ? "icewolf" : "giant";
@@ -13880,17 +13987,23 @@ var MapState = class {
     if (g2 < 1.1 && y > 0.35 && x < INSIDE_X) {
       for (const o of DOCKS) if (Math.abs(x - o.x) < 1.7 && Math.abs(z - o.z) < 1.55) g2 = o.y;
     }
-    this.pieces.near(x, z, 2, (p2) => {
-      const dx = x - p2.x, dz = z - p2.z;
+    this.pieces.near(x, z, 2, (p3) => {
+      const dx = x - p3.x, dz = z - p3.z;
       if (Math.abs(dx) > 1.55 || Math.abs(dz) > 1.55) return;
-      let top2;
-      if (kind2(p2.type) === "f") top2 = p2.y + 0.1;
-      else if (p2.type === "stairs" || p2.type === "roof") {
-        const t = [-dz, -dx, dz, dx][p2.rot] / 3 + 0.5;
-        top2 = p2.y + Math.min(1, Math.max(0, t)) * (p2.type === "roof" ? 2 : LEVEL_H) + 0.1;
+      const base2 = !p3.level && p3.type !== "bridge";
+      let top2, step2 = 0.75;
+      if (kind2(p3.type) === "f") {
+        top2 = p3.y + 0.1;
+        if (base2) step2 = CLIMB;
+      } else if (p3.type === "stairs" || p3.type === "roof") {
+        const t = [-dz, -dx, dz, dx][p3.rot] / 3 + 0.5;
+        top2 = p3.y + Math.min(1, Math.max(0, t)) * (p3.type === "roof" ? 2 : LEVEL_H) + 0.1;
+        if (base2 && top2 < p3.y + 1) step2 = CLIMB;
       } else return;
-      if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
+      if (top2 <= y + step2 && top2 > g2) g2 = top2;
     });
+    const p2 = porch(x, z);
+    if (p2 > g2 && p2 <= y + 0.75) g2 = p2;
     nearRoots(x, z, (d, h2, r) => {
       const top2 = d < r * RIM ? h2 + Math.sqrt(r * r - d * d) : -99;
       if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
@@ -13981,12 +14094,14 @@ var MapState = class {
     }
     if (t) {
       for (const v of t.houses) if (v.top && y > roofAt(v, x, z) - 0.8 && y > terrainY(v.x, v.z) + v.top[2] - 0.8) continue;
-      else if (!v.w) circle2(v.x, v.z, v.r);
-      else if (Math.abs(v.x - out2[0]) < v.r + r && Math.abs(v.z - out2[1]) < v.r + r) {
+      else if (!v.w) {
+        if (!(v.door && y > v.door.y - 0.9 && porch(x, z) > 0)) circle2(v.x, v.z, v.r);
+      } else if (Math.abs(v.x - out2[0]) < v.r + r && Math.abs(v.z - out2[1]) < v.r + r) {
         const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z;
         let a2 = dx * c2 - dz * s4, b = dx * s4 + dz * c2;
         const w = v.w + r, d = v.d + r;
         if (Math.abs(a2) >= w || Math.abs(b) >= d) continue;
+        if (v.door && Math.abs(a2 - v.door.a) < v.door.w / 2 - 0.2 && b > v.door.f - 0.6) continue;
         if (w - Math.abs(a2) < d - Math.abs(b)) a2 = a2 < 0 ? -w : w;
         else b = b < 0 ? -d : d;
         out2[0] = v.x + a2 * c2 + b * s4;
@@ -14010,12 +14125,23 @@ var MapState = class {
       }
     });
     if (Math.abs(x - TREE2.x) < 66 && Math.abs(z - TREE2.z) < 66) for (const o of LEGS) circle2(o.x, o.z, o.r);
+    circle2(STUMP.x, STUMP.z, STUMP.r);
     for (const a2 of ALTARS) circle2(a2.x, a2.z, 0.9);
     for (const q2 of INSIDE) circle2(q2.mound.x, q2.mound.z, q2.mound.r);
     for (const o of this.rocks) circle2(o.x, o.z, o.r);
     this.pieces.near(x, z, 3.5, (p2) => {
       const D = PIECES[p2.type];
-      if (!D || y > p2.y + (D.h ?? 3) - 0.4 || y + 1.5 < p2.y) return;
+      if (!D) return;
+      if (D.k === "f" && !p2.level && p2.type !== "bridge" && y < p2.y + 0.1 - CLIMB && y > p2.y - 6) {
+        const a2 = out2[0] - p2.x, b = out2[1] - p2.z, w = 1.5 + r;
+        if (Math.abs(a2) < w && Math.abs(b) < w) {
+          if (Math.abs(a2) > Math.abs(b)) out2[0] = p2.x + (a2 < 0 ? -w : w);
+          else out2[1] = p2.z + (b < 0 ? -w : w);
+        }
+        return;
+      }
+      if (y > p2.y + (D.h ? D.h - 0.4 : LEVEL_H - 0.75) || // от горния край на стълбата се минава над стената под него
+      y + 1.5 < p2.y) return;
       if (D.k === "w") {
         if (D.gap || p2.open) {
           box(p2, -1.1, 0.4);
@@ -14313,7 +14439,7 @@ function share(sim2, e) {
   if (e.item?.q >= SHARE.q) e.roll = { until: sim2.t + SHARE.sec, picks: {} };
   const list3 = ground(sim2, SHARED);
   list3.push(e);
-  tellAll(sim2, e, { t: "drop", list: [seen(e)] });
+  tellAll(sim2, e, { t: "drop", list: [seen2(e)] });
   if (e.roll) for (const p2 of online(sim2, e)) ask(sim2, p2, e);
   const key = e.who.join(), own = list3.filter((x) => x.who.join() === key);
   if (own.length > LOOT_MAX) {
@@ -14326,14 +14452,14 @@ function share(sim2, e) {
   return e;
 }
 function split(sim2, p2, e) {
-  const near3 = online(sim2, e).filter((q) => q === p2 || !q.dead && (q.room ?? null) === (p2.room ?? null) && Math.hypot(q.x - e.x, q.z - e.z) < SHARE.range), part2 = Math.floor(e.coin / near3.length);
-  return near3.map((q) => [q, part2 + (q === p2 ? e.coin - part2 * near3.length : 0)]).filter((x) => x[1]);
+  const near4 = online(sim2, e).filter((q) => q === p2 || !q.dead && (q.room ?? null) === (p2.room ?? null) && Math.hypot(q.x - e.x, q.z - e.z) < SHARE.range), part2 = Math.floor(e.coin / near4.length);
+  return near4.map((q) => [q, part2 + (q === p2 ? e.coin - part2 * near4.length : 0)]).filter((x) => x[1]);
 }
 function finish(sim2, e) {
   const list3 = Object.entries(e.roll.picks).map(([name, [k, n]]) => ({ name, k, n })).sort((a2, b) => RANK[b.k] - RANK[a2.k] || b.n - a2.n), win = list3[0] && list3[0].k !== "pass" ? list3[0].name : null;
   e.roll = null;
   tellAll(sim2, e, { t: "rolled", id: e.id, item: e.item, win, list: list3 });
-  if (!win) return tellAll(sim2, e, { t: "drop", list: [seen(e)] });
+  if (!win) return tellAll(sim2, e, { t: "drop", list: [seen2(e)] });
   const all3 = ground(sim2, SHARED), p2 = online(sim2, e).find((q) => q.c.name === win), i = p2 ? p2.c.bag.indexOf(null) : -1;
   all3.splice(all3.indexOf(e), 1);
   tellAll(sim2, e, { t: "took", id: e.id, by: p2?.id ?? null });
@@ -14352,7 +14478,7 @@ var shared = {
   name: "shared",
   join(sim2, p2) {
     const list3 = ground(sim2, SHARED).filter((e) => e.who.includes(p2.c.name));
-    if (list3.length) p2.send({ t: "drop", list: list3.map(seen) });
+    if (list3.length) p2.send({ t: "drop", list: list3.map(seen2) });
     for (const e of list3) if (e.roll && !Object.hasOwn(e.roll.picks, p2.c.name)) ask(sim2, p2, e);
   },
   on: {
@@ -14517,11 +14643,11 @@ function setSpells(c2) {
   return Object.keys(n).filter((id) => n[id] >= 4 && SETS2[id].four[c2.cls]).map((id) => SETS2[id].four[c2.cls]);
 }
 function setCounts(c2) {
-  const n = {}, seen3 = /* @__PURE__ */ new Set();
+  const n = {}, seen4 = /* @__PURE__ */ new Set();
   for (const s4 of SLOTS2) {
     const b = c2.eq[s4]?.b, set = BASES2[b]?.set;
-    if (set && !seen3.has(b)) {
-      seen3.add(b);
+    if (set && !seen4.has(b)) {
+      seen4.add(b);
       n[set] = (n[set] ?? 0) + 1;
     }
   }
@@ -14572,8 +14698,9 @@ function equip(c2, i, want) {
   return null;
 }
 function migrate(sim2, c2) {
+  let fresh4 = false;
   if (!c2.tools) {
-    const fresh4 = !c2.eq && c2.lvl === 1 && !c2.xp && !c2.quest && !c2.qn && !Object.keys(c2.inv ?? {}).length;
+    fresh4 = !c2.eq && c2.lvl === 1 && !c2.xp && !c2.quest && !c2.qn && !Object.keys(c2.inv ?? {}).length;
     c2.tools = fresh4 ? {} : Object.fromEntries(Object.keys(TOOLS).map((k) => [k, 1]));
     if (fresh4) c2.coin = (c2.coin ?? 0) + START_COIN;
   }
@@ -14581,6 +14708,7 @@ function migrate(sim2, c2) {
   c2.bag ??= [];
   c2.coin ??= 0;
   c2.inv ??= {};
+  if (fresh4) c2.inv.healpot = START_POTS;
   const first = c2.eq.ranged === void 0;
   for (const s4 of SLOTS2) c2.eq[s4] ??= null;
   c2.bags ??= [];
@@ -14615,7 +14743,7 @@ var ground = (sim2, name) => {
   if (!l) sim2.loot.set(name, l = []);
   return l;
 };
-var seen = ({ who: who2, roll: roll3, ...e }) => roll3 ? { ...e, roll: 1 } : e;
+var seen2 = ({ who: who2, roll: roll3, ...e }) => roll3 ? { ...e, roll: 1 } : e;
 function dropLoot(sim2, p2, x, z, what, who2) {
   const a2 = sim2.rnd() * 6.28, r = 0.4 + sim2.rnd() * 0.8;
   const e = { id: sim2.nextId++, x: Math.round((x + Math.cos(a2) * r) * 100) / 100, z: Math.round((z + Math.sin(a2) * r) * 100) / 100, at: sim2.t + LOOT_TTL, ...what }, m3 = sim2.corpse;
@@ -14690,10 +14818,10 @@ var changed = (sim2, p2) => {
   sim2.me(p2);
 };
 function shopNear(sim2, p2, id, ok = () => true) {
-  const near3 = SHOPS.filter((s4) => (id === void 0 || s4.id === id) && dist2(p2, s4) < s4.range && ok(s4)).sort((a2, b) => dist2(p2, a2) - dist2(p2, b))[0];
-  if (!near3) sim2.note(p2, ["Find a trader first", "\u041D\u0430\u043C\u0435\u0440\u0438 \u0442\u044A\u0440\u0433\u043E\u0432\u0435\u0446"]);
-  else if (!served(p2, near3.id)) return void sim2.note(p2, ["Shoo! I do not trade with animals. A herbalist can help you.", "\u041A\u044A\u0448! \u0421 \u0436\u0438\u0432\u043E\u0442\u043D\u0438 \u043D\u0435 \u0442\u044A\u0440\u0433\u0443\u0432\u0430\u043C. \u0411\u0438\u043B\u043A\u0430\u0440\u0438\u0442\u0435 \u043C\u043E\u0433\u0430\u0442 \u0434\u0430 \u0442\u0438 \u043F\u043E\u043C\u043E\u0433\u043D\u0430\u0442."]);
-  return near3;
+  const near4 = SHOPS.filter((s4) => (id === void 0 || s4.id === id) && dist2(p2, s4) < s4.range && ok(s4)).sort((a2, b) => dist2(p2, a2) - dist2(p2, b))[0];
+  if (!near4) sim2.note(p2, ["Find a trader first", "\u041D\u0430\u043C\u0435\u0440\u0438 \u0442\u044A\u0440\u0433\u043E\u0432\u0435\u0446"]);
+  else if (!served(p2, near4.id)) return void sim2.note(p2, ["Shoo! I do not trade with animals. A herbalist can help you.", "\u041A\u044A\u0448! \u0421 \u0436\u0438\u0432\u043E\u0442\u043D\u0438 \u043D\u0435 \u0442\u044A\u0440\u0433\u0443\u0432\u0430\u043C. \u0411\u0438\u043B\u043A\u0430\u0440\u0438\u0442\u0435 \u043C\u043E\u0433\u0430\u0442 \u0434\u0430 \u0442\u0438 \u043F\u043E\u043C\u043E\u0433\u043D\u0430\u0442."]);
+  return near4;
 }
 var buyPrice = (id) => has2(BASES2, id) ? priceOf({ b: id, l: BASES2[id].lvl, q: 0 }) : priceOf(id);
 var gearFor = (c2) => Object.keys(BASES2).filter((k) => {
@@ -14850,12 +14978,12 @@ var items = {
     combine(sim2, p2, m3) {
       if (p2.dead) return;
       if (!ALTARS.some((a2) => dist2(p2, a2) < a2.range)) return sim2.note(p2, ["Stand by the Rune Altar", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440"]);
-      const c2 = p2.c, mats = m3.m ?? {}, seen3 = combinePreview(c2, m3.a, mats);
-      if (seen3.error) return sim2.note(p2, seen3.error);
+      const c2 = p2.c, mats = m3.m ?? {}, seen4 = combinePreview(c2, m3.a, mats);
+      if (seen4.error) return sim2.note(p2, seen4.error);
       const r = match(c2, m3.a.map((i) => c2.bag[i]), mats);
       for (const i of m3.a) c2.bag[i] = null;
       for (const k in mats) c2.inv[k] -= mats[k];
-      c2.coin -= seen3.price;
+      c2.coin -= seen4.price;
       const item = r.item.u ? r.item : { u: sim2.nextId++, ...r.item };
       c2.bag[m3.a[0]] = item;
       sim2.emit("used", p2, "combine", item.b, 1);
@@ -15303,7 +15431,7 @@ var hero = {
   },
   admin: {
     "level \u043D\u0438\u0432\u043E lvl"(sim2, p2, arg) {
-      setLevel(sim2, p2, clamp(arg | 0 || MAX_LEVEL, 1, MAX_LEVEL));
+      setLevel(sim2, p2, clamp(/^\+/.test(arg) ? p2.c.lvl + (arg | 0) : arg | 0 || MAX_LEVEL, 1, MAX_LEVEL));
       p2.c.xp = 0;
     },
     "learn \u043D\u0430\u0443\u0447\u0438"(sim2, p2) {
@@ -15351,6 +15479,7 @@ function spotNear(sim2, o, min, max, ok = () => true, dry2 = 1) {
 // src/data/duel.js
 var DUEL = { kneel: 3, range: 25, ask: 30, count: 3, field: 45 };
 Object.assign(DUEL, { soft: 0.33, heal: 0.5, cap: 0.2, big: 0.4, far: 0.7, near: 1.2 });
+DUEL.vs = { soulbinder: { warrior: 1.3 } };
 DUEL.deal = {
   warrior: 0.61,
   ranger: 1.65,
@@ -15480,10 +15609,10 @@ function special(sim2, p2, m3) {
     }
     if (s4.feed) for (const u of [p2, ...soulsOf(sim2, p2)]) heal(sim2, p2, u, s4.feed, 1);
   } else if (s4.kind === "slam") {
-    const near3 = foes(sim2, m3, s4.range).filter((f) => f.state === "chase");
-    if (!near3.length) return ["No enemies near it", "\u041D\u044F\u043C\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E \u043D\u0435\u0433\u043E"];
+    const near4 = foes(sim2, m3, s4.range).filter((f) => f.state === "chase");
+    if (!near4.length) return ["No enemies near it", "\u041D\u044F\u043C\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E \u043D\u0435\u0433\u043E"];
     sim2.near(m3, { t: "fx", k: "aoe", a: m3.id, ab: "ground_slam", school: "phys", x: m3.x, z: m3.z, r: s4.range }, 60);
-    for (const f of near3) {
+    for (const f of near4) {
       lay(sim2, m3, f, s4, pw);
       addThreat(sim2, f, m3, Math.max(0, ...f.threat.values()) + RULES.taunt);
     }
@@ -15856,7 +15985,7 @@ var petMult = (sim2, p2, m3) => m3.soul ? soulShare(m3.soul, weigh(soulsOf(sim2,
 var petHit = (sim2, p2, m3) => Math.max(p2.d.dmg, p2.d.spell) * petMult(sim2, p2, m3) * rankUp({}, p2.c.lvl) * (1 + p2.d.petDmg) * grown2(p2, m3, "dmg");
 var prey = (sim2, p2, id) => {
   const o = sim2.mobs.get(id), q = sim2.players.get(id);
-  return o && !o.dead && !o.owner && o.state !== "return" && dist(o, p2) < PET.far ? o : q && rival(sim2, p2, q) && dist(q, p2) < PET.far ? q : null;
+  return o && !o.dead && (!o.owner || rival(sim2, p2, o)) && o.state !== "return" && dist(o, p2) < PET.far ? o : q && rival(sim2, p2, q) && dist(q, p2) < PET.far ? q : null;
 };
 function tickPet(sim2, m3, dt) {
   const p2 = sim2.players.get(m3.owner), now = sim2.t;
@@ -15874,9 +16003,9 @@ function tickPet(sim2, m3, dt) {
   }
   const ok = (o) => o && !o.dead && !o.owner && o.state === "chase" && dist(o, p2) < PET.far, aim = sim2.mobs.get(p2.target), gap = dist(m3, p2);
   let foe = ok(aim) ? aim : sim2.mobs.get(m3.foe);
-  const man = sim2.players.get(p2.target);
-  if (man && p2.auto && rival(sim2, p2, man)) foe = man;
-  else if (!ok(foe)) foe = foes(sim2, p2, 20).find((o) => o.threat.has(p2.id) || o.threat.has(m3.id));
+  const man = unit(sim2, p2.target);
+  if ((man?.c || man?.owner) && p2.auto && rival(sim2, p2, man)) foe = man;
+  else if (!ok(foe)) foe = foes(sim2, p2, 20, p2).find((o) => o.c ? o.auto && (o.target === p2.id || o.target === m3.id) : o.threat.has(p2.id) || o.threat.has(m3.id));
   if (m3.order === "attack") {
     const o = prey(sim2, p2, m3.sic);
     if (o) foe = o;
@@ -15903,7 +16032,7 @@ function tickPet(sim2, m3, dt) {
     m3.swing = now + PET.every;
     nip(sim2, p2, m3, foe);
   } else {
-    if (m3.order !== "follow" || now - p2.combat > RULES.fight) m3.hp = Math.min(m3.maxHp, m3.hp + Math.ceil(m3.maxHp * PET.rest * dt));
+    if (!p2.duel && (m3.order !== "follow" || now - p2.combat > RULES.fight)) m3.hp = Math.min(m3.maxHp, m3.hp + Math.ceil(m3.maxHp * PET.rest * dt));
     if (m3.soul) return heel(sim2, p2, m3, gap, dt);
     if (gap > PET.near && !m3.decoy) step(sim2, m3, p2.x, p2.z, Math.min(10, gap * 1.6), dt);
     else m3.mv = 0;
@@ -16548,7 +16677,10 @@ function end(sim2, d, won, why) {
     p2.auto = false;
     p2.next = null;
     for (const x of [...p2.buffs.values()]) if (x.by === q.id && (x.bad || x.hit)) sim2.unbuff(p2, x.id);
-    if (p2.cast?.foe === q.id) stopCast(sim2, p2);
+    for (const m3 of sim2.mobs.values()) if (m3.owner === p2.id) {
+      for (const x of [...m3.buffs.values()]) if (x.bad && (x.by === q.id || sim2.mobs.get(x.by)?.owner === q.id)) sim2.unbuff(m3, x.id);
+    }
+    if (p2.cast?.foe === q.id || sim2.mobs.get(p2.cast?.foe)?.owner === q.id) stopCast(sim2, p2);
     if (!p2.dead) p2.hp = Math.min(p2.d.maxHp, Math.max(p2.hp, d.hp[i]));
     p2.send({ t: "duel", k: "end", id: q.id, name: q.c.name, won: won ? +(won === p2) : null });
     if (!p2.dead) sim2.me(p2);
@@ -16630,6 +16762,10 @@ var lvlOf = (u) => u.c?.lvl ?? u.lvl;
 var nameOf = (u) => u.c ? [u.c.name, u.c.name] : u.m.name;
 var fat = (u) => u.m?.legend ? 2.8 : u.m?.boss ? 1.5 : 0;
 function rival(sim2, p2, q) {
+  if (q?.owner) {
+    if (q.dead) return false;
+    q = sim2.players.get(q.owner);
+  }
   const on = (u) => u.c.mad?.until > sim2.t && u.c.mad.armed <= sim2.t;
   return !!p2?.c && !!q?.c && p2 !== q && !p2.dead && !q.dead && (fighting(sim2, p2, q) || !p2.duel && !q.duel && (on(p2) || on(q)) && ![p2, q].some((u) => inTown(u) || u.c.lvl < MAD.lvl));
 }
@@ -16638,7 +16774,7 @@ function foes(sim2, o, r, by) {
   if (by) {
     for (const q of sim2.players.values()) if (rival(sim2, by, q) && dist(q, o) < r) out2.push(q);
   }
-  for (const m3 of sim2.mobs.values()) if (!m3.dead && !m3.owner && m3.state !== "return" && dist(m3, o) < r + fat(m3)) out2.push(m3);
+  for (const m3 of sim2.mobs.values()) if (!m3.dead && (!m3.owner || by && rival(sim2, by, m3)) && m3.state !== "return" && dist(m3, o) < r + fat(m3)) out2.push(m3);
   return out2;
 }
 function friends(sim2, o, r) {
@@ -16812,7 +16948,7 @@ function turned(sim2, from, to, g2) {
 function hurt(sim2, from, to, n, o = {}) {
   if (to.dead || to.god || to.trip || to.state === "return") return 0;
   const man = from?.c ? from : sim2.players.get(from?.owner), pvp = !!to.c && !!man && man !== to && !!man.duel && man.duel === to.duel;
-  if (to.c && man && man !== to && !o.dot && !rival(sim2, man, to)) return 0;
+  if ((to.c || to.owner) && man && man !== to && man.id !== to.owner && !o.dot && !rival(sim2, man, to)) return 0;
   if (!from && !o.dot && to.safeT > sim2.t) return 0;
   const now = sim2.t, { school = "phys", dot } = o, me = from?.d, foe = to.m && !to.owner;
   let x = n;
@@ -16853,7 +16989,7 @@ function hurt(sim2, from, to, n, o = {}) {
   if (me) x *= 1 + (SUBCLASSES[from.c.sub]?.low ?? 0) * (1 - clamp2(from.hp / me.maxHp, 0, 1));
   if (me && (from.d.midnight || isNight(now))) x *= 1 + (SUBCLASSES[from.c.sub]?.moon ?? 0);
   if (from?.m && !from.owner && isNight(now)) x *= RULES.night;
-  if (to.c && pvp) x *= DUEL.soft * (DUEL.deal[man.c.sub] ?? DUEL.deal[man.c.cls] ?? 1);
+  if (to.c && pvp) x *= DUEL.soft * (DUEL.deal[man.c.sub] ?? DUEL.deal[man.c.cls] ?? 1) * (DUEL.vs[man.c.cls]?.[to.c.cls] ?? 1);
   const wide = o.spread ?? RULES.spread;
   x *= 1 - wide + sim2.rnd() * wide * 2;
   for (const b of [...to.buffs.values()]) if (b.left && x > 0) {
@@ -17009,7 +17145,7 @@ function killPlayer(sim2, p2, m3, why) {
 }
 var target = (sim2, p2) => {
   const m3 = unit(sim2, p2.target);
-  return m3 && !m3.dead && (m3.c ? rival(sim2, p2, m3) : !m3.owner) ? m3 : null;
+  return m3 && !m3.dead && (m3.c || m3.owner ? rival(sim2, p2, m3) : true) ? m3 : null;
 };
 var price = (p2, a2) => p2.free ? 0 : Math.round(a2.cost * (p2.d.surge ? 0.5 : 1));
 function poor(sim2, p2, a2) {
@@ -17076,7 +17212,7 @@ var pet = (sim2, p2) => {
   return m3 && !m3.dead ? m3 : null;
 };
 var NO = {
-  bind: (sim2, p2, m3, a2) => a2.dead && !corpse(sim2, p2) ? ["No fallen enemy nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433"] : a2.soul?.dur && weigh(soulsOf(sim2, p2).filter((m4) => m4.tame)) + a2.soul.w > soulCap(p2.c) ? ["No room for another soul", "\u041D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0434\u0443\u0448\u0430"] : null,
+  bind: (sim2, p2, m3, a2) => a2.pack && sim2.t - p2.combat < RULES.fight ? ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"] : a2.dead && !corpse(sim2, p2) ? ["No fallen enemy nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433"] : a2.soul?.dur && weigh(soulsOf(sim2, p2).filter((m4) => m4.tame)) + a2.soul.w > soulCap(p2.c) ? ["No room for another soul", "\u041D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0434\u0443\u0448\u0430"] : null,
   packstrike: (sim2, p2) => soulsOf(sim2, p2).length ? null : ["Call your souls first", "\u041F\u044A\u0440\u0432\u043E \u043F\u0440\u0438\u0437\u043E\u0432\u0438 \u0434\u0443\u0448\u0438\u0442\u0435 \u0441\u0438"],
   fusion: (sim2, p2) => soulsOf(sim2, p2).length > 1 ? null : ["You need two souls beside you", "\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 \u0434\u0432\u0435 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430 \u0434\u043E \u0442\u0435\u0431"],
   order: (sim2, p2) => pet(sim2, p2) ? null : ["Your beast is not here", "\u0417\u0432\u044F\u0440\u044A\u0442 \u0442\u0438 \u043D\u0435 \u0435 \u0442\u0443\u043A"],
@@ -17237,13 +17373,13 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
         hit(foe, mult, a2.schools?.[i]);
       });
       splash(foe);
-      const seen3 = [foe];
+      const seen4 = [foe];
       let k = mult;
       for (let i = 0; i < (a2.chain ?? 0); i++) {
-        const m3 = closest(foes2(sim2, seen3.at(-1), a2.jump).filter((m4) => !seen3.includes(m4)), seen3.at(-1));
+        const m3 = closest(foes2(sim2, seen4.at(-1), a2.jump).filter((m4) => !seen4.includes(m4)), seen4.at(-1));
         if (!m3) break;
-        say2("chain", { b: m3.id, from: seen3.at(-1).id, n: i + 1 });
-        seen3.push(m3);
+        say2("chain", { b: m3.id, from: seen4.at(-1).id, n: i + 1 });
+        seen4.push(m3);
         hit(m3, k *= a2.fall);
       }
     },
@@ -17665,7 +17801,7 @@ var combat = {
 };
 function draw(sim2, p2, m3) {
   if (!p2.c.eq?.ranged || p2.cast) return;
-  const close = !!m3 && !m3.dead && !m3.owner && dist(p2, m3) - fat(m3) < RULES.near[p2.close ? 1 : 0];
+  const close = !!m3 && !m3.dead && (!m3.owner || rival(sim2, p2, m3)) && dist(p2, m3) - fat(m3) < RULES.near[p2.close ? 1 : 0];
   if (close !== !!p2.close) {
     p2.close = close;
     p2.v++;
@@ -17740,7 +17876,7 @@ function tickPlayer(sim2, p2, dt) {
     }
     return;
   }
-  if (p2.auto && !m3.owner && !p2.cast && !p2.held && now >= p2.swing && dist(p2, m3) < d.range + fat(m3) && sim2.map.sees(p2, m3)) {
+  if (p2.auto && (!m3.owner || rival(sim2, p2, m3)) && !p2.cast && !p2.held && now >= p2.swing && dist(p2, m3) < d.range + fat(m3) && sim2.map.sees(p2, m3)) {
     const w = WEAPONS[kindOf(p2)];
     p2.swing = now + d.swing / (1 + d.haste);
     sim2.near(p2, { t: "fx", k: "auto", cls: p2.c.cls, a: p2.id, b: m3.id, school: w.school });
@@ -18496,6 +18632,7 @@ function light(fog, x, z, r = FOG.see) {
 }
 
 // src/sim/places.js
+var SILL = 0.7;
 var DOOR = 5;
 function found(sim2, p2, kind3, key, name, lvl) {
   if (p2.c.seen.includes(key)) return;
@@ -18529,7 +18666,7 @@ var enter = (sim2, p2, q) => {
   sim2.teleport(p2, q.start.x, q.start.z);
   if (!q.home) found(sim2, p2, q.kind, q.id, q.name, q.lvl);
 };
-var aside = (p2, q) => Math.max(-0.6, Math.min(0.6, (p2.x - q.x) * Math.cos(q.yaw) - (p2.z - q.z) * Math.sin(q.yaw)));
+var aside = (p2, q) => Math.max(-0.6, Math.min(0.6, (p2.x - q.door.x) * Math.cos(q.yaw) - (p2.z - q.door.z) * Math.sin(q.yaw)));
 var list = (sim2, p2, all3, arg, to) => {
   const q = all3[(arg | 0) - 1];
   if (q) return to(q);
@@ -18582,14 +18719,14 @@ var places = {
     enter(sim2, p2, { id }) {
       const q = id === "vale" ? VALE : INSIDE.find((q2) => q2.id === id) ?? HOMES.find((q2) => q2.id === id);
       if (!q || p2.held || dist(p2, q.out) >= DOOR) return;
-      if (q.home) sim2.teleport(p2, q.exit.x + aside(p2, q), q.exit.z - 0.1);
+      if (q.home) sim2.teleport(p2, q.exit.x + aside(p2, q), q.front - SILL);
       else enter(sim2, p2, q);
     },
     leave(sim2, p2) {
       const q = indoors(p2.x, p2.z);
       if (q && !p2.held && dist(p2, q.exit) < DOOR + 1) {
-        const o = outside(p2), k = q.home ? Math.max(-0.6, Math.min(0.6, p2.x - q.exit.x)) : 0;
-        sim2.teleport(p2, o.x + Math.cos(q.yaw) * k, o.z - Math.sin(q.yaw) * k);
+        const s4 = Math.sin(q.yaw), c2 = Math.cos(q.yaw), k = q.home ? Math.max(-0.3, Math.min(0.3, p2.x - q.exit.x)) : 0, o = q.home ? { x: q.door.x + s4 * SILL, z: q.door.z + c2 * SILL } : outside(p2);
+        sim2.teleport(p2, o.x + c2 * k, o.z - s4 * k);
       }
     }
   },
@@ -19269,18 +19406,18 @@ var puff = (sim2, m3) => {
   sim2.mobs.delete(m3.id);
 };
 function calendar(sim2) {
-  const t = sim2.t, e = eclipseAt(t), seen3 = !clock.real || e.kind === "solar" !== isNight(t);
+  const t = sim2.t, e = eclipseAt(t), seen4 = !clock.real || e.kind === "solar" !== isNight(t);
   let ev = sim2.ev;
   if (ev && t >= ev.until) {
     finish5(sim2);
     ev = null;
   }
-  if (seen3 && t >= e.from && ev?.kind !== e.kind && sim2.eclipsed !== e.from) {
+  if (seen4 && t >= e.from && ev?.kind !== e.kind && sim2.eclipsed !== e.from) {
     sim2.eclipsed = e.from;
     if (start3(sim2, e.kind, true)) sim2.ev.until = e.until;
     return;
   }
-  if (seen3 && e.from - t < DAY_LEN && e.from > t && sim2.foretold !== e.from) {
+  if (seen4 && e.from - t < DAY_LEN && e.from > t && sim2.foretold !== e.from) {
     sim2.foretold = e.from;
     sim2.sys(both2((i) => `${EVENTS[e.kind].name[i]}${[" is coming soon.", " \u043D\u0430\u0431\u043B\u0438\u0436\u0430\u0432\u0430."][i]}`));
   }
@@ -20055,6 +20192,17 @@ var skyroot = {
       sim2.emit("used", p2, "touch", id, 1);
       sim2.me(p2);
     },
+    myst(sim2, p2, { k, i }) {
+      const { c: c2 } = p2, o = !p2.dead && mysts(c2, isNight(sim2.t)).find((o2) => o2[0] === k && o2[1] === i);
+      if (!o || dist(p2, o[2]) > 5) return;
+      ((c2.myst ??= {})[k] ??= []).push(i);
+      p2.send({ t: "myst", k, i });
+      if (mystDone(c2, k)) {
+        c2.coin += MYST[k].coin * c2.lvl;
+        sim2.xp(p2, Math.round(xpNeed(c2.lvl) * MYST[k].xp));
+      }
+      sim2.me(p2);
+    },
     root(sim2, p2, { i }) {
       const { c: c2 } = p2, id = Number.isInteger(i) && LEGENDS[i]?.id, q = id && KNOT[id];
       if (p2.dead || !q || !c2.slain.includes(id) || dist(p2, STRANDS[i]) > 19) return;
@@ -20493,9 +20641,9 @@ function tickHoard(sim2) {
   if (sim2.t > (h2.open || h2.until) && !(!h2.open && h2.mobs.some((id) => sim2.mobs.get(id)?.state === "chase"))) dropHoard(sim2);
 }
 function newHunt(sim2, p2) {
-  const c2 = p2.c, near3 = [...outer].sort((a2, b) => Math.abs(campLvl(a2) - c2.lvl) - Math.abs(campLvl(b) - c2.lvl)).slice(0, 30);
+  const c2 = p2.c, near4 = [...outer].sort((a2, b) => Math.abs(campLvl(a2) - c2.lvl) - Math.abs(campLvl(b) - c2.lvl)).slice(0, 30);
   let s4 = null, camp2;
-  for (let i = 0; i < 30 && !s4; i++) s4 = spotNear(sim2, camp2 = pick4(sim2, near3), ...HUNT.far);
+  for (let i = 0; i < 30 && !s4; i++) s4 = spotNear(sim2, camp2 = pick4(sim2, near4), ...HUNT.far);
   if (!s4) return null;
   const others = people2(sim2).filter((q) => q !== p2).map((q) => q.c.cls), kinds = ["riddle", "night", "mats", ...others.length ? ["class"] : [], ...sim2.players.size > 2 ? ["three"] : []], lock = pick4(sim2, kinds);
   const tiles = [0, 1, 2, 3].map((i) => [i, 1 + Math.floor(sim2.rnd() * 3)]);
@@ -20507,11 +20655,11 @@ function newHunt(sim2, p2) {
 }
 var lockMats = (lvl) => LOCK_MATS.findLast((l) => l[0] <= Math.max(1, lvl))[1];
 function locked(sim2, p2, h2, text2) {
-  const near3 = people2(sim2).filter((q) => !q.dead && dist(q, h2) < 10), say2 = LOCKS[h2.lock];
+  const near4 = people2(sim2).filter((q) => !q.dead && dist(q, h2) < 10), say2 = LOCKS[h2.lock];
   if (h2.lock === "riddle") return guess(h2.q, text2) ? null : say2;
   if (h2.lock === "night") return isNight(sim2.t) ? null : say2;
-  if (h2.lock === "class") return !people2(sim2).some((q) => q.c.cls === h2.cls) || near3.some((q) => q.c.cls === h2.cls) ? null : say2;
-  if (h2.lock === "three") return near3.length >= Math.min(3, sim2.players.size) ? null : say2;
+  if (h2.lock === "class") return !people2(sim2).some((q) => q.c.cls === h2.cls) || near4.some((q) => q.c.cls === h2.cls) ? null : say2;
+  if (h2.lock === "three") return near4.length >= Math.min(3, sim2.players.size) ? null : say2;
   return sim2.pay(p2, lockMats(h2.lvl)) ? null : say2;
 }
 function puzzle(sim2, p2, o) {
@@ -21133,12 +21281,12 @@ function net() {
     for (let i = 0; i < N3; i++) ring3.push({ at: [t.x + Math.sin(i / N3 * 2 * Math.PI) * R2, t.z + Math.cos(i / N3 * 2 * Math.PI) * R2], to: [] });
     ring3.forEach((n, i) => {
       const m3 = ring3[(i + 1) % N3], y = terrainY(...n.at), dy = Math.abs(terrainY(...m3.at) - y);
-      const near3 = NODE_LIST.some((o) => o.r && len([o.x, o.z], n.at) < o.r + 2.5) ? 1.5 : 0;
-      link(n, m3, y < 1 ? 60 : near3 + 1.15 + Math.max(0, dy / len(n.at, m3.at) - 0.15) * 40);
+      const near4 = NODE_LIST.some((o) => o.r && len([o.x, o.z], n.at) < o.r + 2.5) ? 1.5 : 0;
+      link(n, m3, y < 1 ? 60 : near4 + 1.15 + Math.max(0, dy / len(n.at, m3.at) - 0.15) * 40);
     });
     for (const e of ends) {
-      const near3 = ring3.slice().sort((a2, b) => len(a2.at, e.n.at) - len(b.at, e.n.at));
-      for (const n of near3.slice(0, 5)) link(e.n, n, 1.1);
+      const near4 = ring3.slice().sort((a2, b) => len(a2.at, e.n.at) - len(b.at, e.n.at));
+      for (const n of near4.slice(0, 5)) link(e.n, n, 1.1);
     }
     nodes.push(...ring3);
   }
@@ -21273,6 +21421,66 @@ var caravan = {
   }
 };
 
+// src/sim/admin.js
+var near3 = (p2, d) => [p2.x + Math.sin(p2.yaw) * d, p2.z + Math.cos(p2.yaw) * d];
+var GOLD = 1e4;
+var admin = {
+  name: "admin",
+  admin: {
+    "camp \u043A\u0430\u043C\u043F"(sim2, p2, arg) {
+      const c2 = CAMPS[arg | 0];
+      if (c2) sim2.teleport(p2, c2.x + 9, c2.z + 3);
+    },
+    "heal \u0438\u0437\u043B\u0435\u043A\u0443\u0432\u0430\u0439"(sim2, p2) {
+      if (p2.dead) {
+        p2.dead = false;
+        sim2.stats(p2);
+        sim2.teleport(p2, p2.x, p2.z);
+        sim2.emit("respawn", p2);
+      }
+      p2.hp = sim2.stats(p2).maxHp;
+      p2.res = p2.d.maxRes;
+      p2.sta = 100;
+      p2.cds = {};
+      p2.send({ t: "cd0" });
+    },
+    "gold \u0437\u043B\u0430\u0442\u043E"(sim2, p2, arg) {
+      const n = Math.min(1e6, Math.max(1, Math.floor(+arg || 100))) * GOLD, k = p2.c.purse === void 0 ? "coin" : "purse";
+      p2.c[k] += n;
+      sim2.say(p2, [`Gold added: ${n / GOLD}`, `\u0414\u043E\u0431\u0430\u0432\u0435\u043D\u043E \u0437\u043B\u0430\u0442\u043E: ${n / GOLD}`]);
+    },
+    "professions \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u0438"(sim2, p2) {
+      p2.c.recipes = RECIPES.filter((r) => r.rare).map((r) => r.id);
+      p2.c.study = null;
+      p2.c.prof ??= {};
+      for (const k in PROFESSIONS) {
+        const s4 = p2.c.prof[k] ??= { l: 100, x: 0 };
+        s4.l = 100;
+        s4.x = 0;
+        s4.m = 100;
+        if (KNACKS[k]) {
+          s4.r = 5;
+          delete s4.u;
+          delete s4.next;
+        }
+      }
+      sim2.say(p2, ["All professions are maxed.", "\u0412\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u0438 \u0441\u0430 \u0434\u043E\u043A\u0440\u0430\u0439."]);
+    },
+    "kill \u0443\u0431\u0438\u0439"(sim2, p2) {
+      const m3 = unit(sim2, p2.target);
+      if (m3?.m && !m3.owner) hurt(sim2, p2, m3, 1e8, { plain: 1, always: 1 });
+      else sim2.note(p2, ["Select an enemy first", "\u041F\u044A\u0440\u0432\u043E \u0438\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433"]);
+    },
+    "spawn \u0438\u0437\u0432\u0438\u043A\u0430\u0439"(sim2, p2, arg) {
+      if (Object.hasOwn(MOBS, arg ?? "")) {
+        const m3 = sim2.spawn(arg, ...near3(p2, 9));
+        m3.temp = 1;
+      }
+    }
+    // временен: не се ражда пак
+  }
+};
+
 // src/sim/sim.js
 var VIEW = 95;
 var FAR = 300;
@@ -21282,7 +21490,7 @@ var shownIn = (c2, list3) => {
   const all3 = [...c2.bag, ...Object.values(c2.eq), ...c2.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c2.inv, x) && c2.inv[x] > 0 ? { mat: x } : null : structuredClone(all3.find((i) => i && i.u === x) ?? null));
   return out2.includes(null) ? null : out2;
 };
-var PARTS2 = [hero, souls, combat, ai, basics, house, items, craft, research, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
+var PARTS2 = [admin, hero, souls, combat, ai, basics, house, items, craft, research, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -21302,6 +21510,8 @@ function whisper(sim2, p2, line, refs) {
   q.send({ t: "chat", w: 1, from: [`${p2.c.name} whispers`, `${p2.c.name} \u0442\u0438 \u043F\u0438\u0448\u0435`], text: text2, ...more });
   p2.send({ t: "chat", w: 2, from: [`To ${q.c.name}`, `\u0414\u043E ${q.c.name}`], text: text2, ...more });
 }
+var WORK2 = ["chop", "dig", "work"];
+var NOT_WORK = ["eat", "loot"];
 var Sim = class {
   /** rnd: откъде идва случайното, за да може да се тества */
   constructor(save2, rnd = Math.random) {
@@ -21351,11 +21561,12 @@ var Sim = class {
     return o;
   }
   // ---------- играчи ----------
-  join(c2, send, admin2 = false) {
-    const p2 = { admin: admin2, id: "p" + this.nextId++, c: c2, send, x: c2.x, z: c2.z, y: terrainY(c2.x, c2.z), yaw: 0, an: 0, res: 0, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
+  join(c2, send, admin3 = false) {
+    admin3 ||= RULES.openAdmin && !!c2.adm;
+    const p2 = { admin: admin3, id: "p" + this.nextId++, c: c2, send, x: c2.x, z: c2.z, y: terrainY(c2.x, c2.z), yaw: 0, an: 0, res: 0, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
     p2.y = this.map.floatAt(p2.x, p2.z, p2.y + 4);
     this.players.set(p2.id, p2);
-    send({ t: "hi", id: p2.id, adm: admin2, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()], gone: [...this.map.gone] });
+    send({ t: "hi", id: p2.id, adm: admin3, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()], gone: [...this.map.gone] });
     if (clock.fix !== null) send({ t: "sky", h: clock.fix });
     this.emit("join", p2);
     this.stats(p2);
@@ -21380,6 +21591,7 @@ var Sim = class {
     for (const p2 of this.players.values()) p2.send(msg);
   }
   near(o, msg, r = VIEW) {
+    if (WORK2.includes(msg.t) && o.form && !NOT_WORK.includes(msg.k)) unshape(this, o);
     for (const p2 of this.players.values()) if (dist(p2, o) < r) p2.send(msg);
   }
   sys(text2) {
@@ -21442,7 +21654,7 @@ var Sim = class {
     if (!indoors(x, z)) p2.room = null;
     p2.x = x;
     p2.z = z;
-    const y = this.map.groundAt(x, z, dash ? p2.y + 1 : terrainY(x, z) + 1.6), top2 = this.map.level(x, z) - 1.05;
+    const y = this.map.groundAt(x, z, dash ? p2.y + 1 : Math.max(terrainY(x, z) + 1.6, porch(x, z))), top2 = this.map.level(x, z) - 1.05;
     p2.y = y >= top2 ? y : dash ? Math.max(y, Math.min(p2.y, top2)) : top2;
     p2.moveT = this.t;
     p2.budget = 8;
@@ -21466,7 +21678,13 @@ var Sim = class {
       if (text2[0] === "/" && gestureCmd(this, p2, text2)) return;
       if (/^\/(invite|inv|покани)(\s|$)/i.test(text2)) return inviteCmd(this, p2, text2.replace(/^\S+\s*/, ""));
       if (/^\/(w|whisper|tell|r|reply|шепни|лс|о)(\s|$)/i.test(text2)) return whisper(this, p2, text2, m3.links);
-      if (text2[0] === "/") return p2.admin ? this.admin(p2, text2) : this.note(p2, ["Only the administrator can use commands", "\u041A\u043E\u043C\u0430\u043D\u0434\u0438\u0442\u0435 \u0441\u0430 \u0441\u0430\u043C\u043E \u0437\u0430 \u0430\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440\u0430"]);
+      if (/^\/(admin|админ)$/i.test(text2) && (p2.admin || RULES.openAdmin)) {
+        p2.admin = true;
+        p2.c.adm = 1;
+        p2.send({ t: "adm" });
+        return this.say(p2, ["Admin panel is on: Esc or F8.", "\u0410\u0434\u043C\u0438\u043D \u043F\u0430\u043D\u0435\u043B\u044A\u0442 \u0435 \u0432\u043A\u043B\u044E\u0447\u0435\u043D: Esc \u0438\u043B\u0438 F8."]);
+      }
+      if (text2[0] === "/") return p2.admin ? this.admin(p2, text2) : this.note(p2, RULES.openAdmin ? ["Only the administrator can use commands. Type /admin first", "\u041A\u043E\u043C\u0430\u043D\u0434\u0438\u0442\u0435 \u0441\u0430 \u0441\u0430\u043C\u043E \u0437\u0430 \u0430\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440\u0430. \u041F\u044A\u0440\u0432\u043E \u043D\u0430\u043F\u0438\u0448\u0438 /admin"] : ["Only the administrator can use commands", "\u041A\u043E\u043C\u0430\u043D\u0434\u0438\u0442\u0435 \u0441\u0430 \u0441\u0430\u043C\u043E \u0437\u0430 \u0430\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440\u0430"]);
       if (text2 && this.t - p2.chatT > 0.7) {
         p2.chatT = this.t;
         const links = shownIn(p2.c, m3.links);
@@ -21627,15 +21845,15 @@ var tell5 = (m3) => {
 var KEY = process.env.NL_KEY;
 var ALONE = Number(process.env.NL_ALONE) || 300;
 var state = { t: "on" };
-var seen2 = Date.now();
+var seen3 = Date.now();
 var keep = false;
 var stop2 = () => {
   save();
   process.exit(0);
 };
 if (KEY) setInterval(() => {
-  if (online2.size) seen2 = Date.now();
-  if (Date.now() - seen2 > ALONE * 1e3) stop2();
+  if (online2.size) seen3 = Date.now();
+  if (Date.now() - seen3 > ALONE * 1e3) stop2();
 }, 1e3);
 boss2?.on("message", () => {
   save();
@@ -21644,14 +21862,14 @@ boss2?.on("message", () => {
 var kdf = promisify(scrypt);
 var db = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { world: null, users: {} };
 var users = new Map(Object.entries(db.users));
-var admin = db.admin ?? Object.keys(db.users).find((k) => !/^\d+$/.test(k)) ?? Object.keys(db.users)[0];
+var admin2 = db.admin ?? Object.keys(db.users).find((k) => !/^\d+$/.test(k)) ?? Object.keys(db.users)[0];
 var world2 = db.id ?? randomBytes(8).toString("hex");
 var sha = (k) => createHash("sha256").update(k).digest("hex");
 var sim = new Sim(db.world);
 var online2 = /* @__PURE__ */ new Map();
 function save() {
   for (const p2 of online2.values()) sim.store(p2);
-  fs.writeFileSync(FILE + ".tmp", JSON.stringify({ id: world2, world: sim.save(), admin, users: Object.fromEntries(users) }));
+  fs.writeFileSync(FILE + ".tmp", JSON.stringify({ id: world2, world: sim.save(), admin: admin2, users: Object.fromEntries(users) }));
   fs.renameSync(FILE + ".tmp", FILE);
 }
 setInterval(save, 3e4);
@@ -21702,7 +21920,7 @@ var server = http.createServer((q, r) => {
     r.writeHead(200, { "content-type": "application/json" });
     r.end(JSON.stringify({ game: "severni-zemi", online: online2.size, w: sha(world2).slice(0, 12) }));
   } else if (url === "/host" && KEY && q.headers["x-nl-key"] === KEY && !q.headers["cf-connecting-ip"]) {
-    seen2 = Date.now();
+    seen3 = Date.now();
     r.writeHead(200, { "content-type": "application/json" });
     keep = q.method === "POST" && q.headers["x-nl-keep"] === "1";
     r.end(JSON.stringify(state), q.method === "POST" ? stop2 : void 0);
@@ -21752,7 +21970,7 @@ async function login(m3, ip, far) {
     if (users.has(key)) throw "\u0418\u043C\u0435\u0442\u043E \u0442\u043E\u043A\u0443-\u0449\u043E \u0431\u0435\u0448\u0435 \u0437\u0430\u0435\u0442\u043E.";
     u = { salt, hash: hash2, char: newChar(name, m3.cls, m3.body) };
     users.set(key, u);
-    admin ??= key;
+    admin2 ??= key;
     save();
   } else if (!timingSafeEqual(await kdf(pass, u.salt, 32), Buffer.from(u.hash, "hex"))) {
     tries.set(ip, (tries.get(ip) ?? 0) + 1);
@@ -21800,9 +22018,10 @@ wss.on("connection", (ws, req) => {
       if (ws.readyState !== 1) return;
       if (!char) return send({ t: "wiped" });
       send({ t: "key", world: world2, key: pin });
-      p2 = sim.join(char, send, key === admin);
+      const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
+      p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "d7732ccd9e") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "3432e2e7f2") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
