@@ -12311,7 +12311,7 @@ var X1 = X0 + (NX - 1) * CELL;
 var Z1 = Z0 + (NZ - 1) * CELL;
 var SAFE = 34;
 var LEVEL_H = 3;
-var TREE2 = { id: "skyroot", x: 590, z: 280, hall: 18, name: ["The Skyroot", "\u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F\u0442 \u043A\u043E\u0440\u0435\u043D"], ring: (h2) => 8 + 19 * Math.exp(-((Math.max(0, h2) / 26) ** 1.6)) };
+var TREE2 = { id: "skyroot", x: 590, z: 280, hall: 18, calm: 140, name: ["The Skyroot", "\u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F\u0442 \u043A\u043E\u0440\u0435\u043D"], ring: (h2) => 8 + 19 * Math.exp(-((Math.max(0, h2) / 26) ** 1.6)) };
 var STRANDS = Array.from({ length: 7 }, (_, i) => {
   const a2 = i * Math.PI / 3.5 + Math.sin(i * 2.3) * 0.07, R2 = TREE2.ring(0);
   return { a: a2, x: TREE2.x + Math.cos(a2) * R2, z: TREE2.z + Math.sin(a2) * R2, r: 6.6 };
@@ -12508,6 +12508,7 @@ for (const q of HOMES) {
   Object.assign(q, { x: d.x, z: d.z, yaw: q.house.rot, out: { x: d.x + Math.sin(q.house.rot) * 1.1, z: d.z + Math.cos(q.house.rot) * 1.1 } });
 }
 var DOCKS = TOWNS.flatMap((t) => (t.docks ?? []).map(([dx, dz]) => ({ x: t.x + dx, z: t.z + dz, y: 1.1 })));
+var calmAt = (x, z, more = 0) => !!townAt(x, z, more) || Math.hypot(x - TREE2.x, z - TREE2.z) < TREE2.calm + more;
 var townAt = (x, z, more = 0) => TOWNS.find((t) => Math.hypot(x - t.x, z - t.z) < t.safe + more) ?? null;
 var BOSS_AT = [["boss1", 118, 0.9], ["boss2", 232, 3.6], ["boss3", 350, 5.2]];
 function dry(r, a2) {
@@ -14410,7 +14411,7 @@ function tickMob(sim2, m3, dt) {
       foe = u;
     }
   }
-  if (!foe || home > 48 || m3.stuck > 7 || townAt(foe.x, foe.z, -4)) {
+  if (!foe || home > 48 || m3.stuck > 7 || (m3.type === "leg_hunter" ? calmAt : townAt)(foe.x, foe.z, -4)) {
     stopCast(sim2, m3);
     m3.state = "return";
     m3.maxHp = fullHp(m3);
@@ -18153,7 +18154,7 @@ function hunt(sim2) {
     return;
   }
   if (m3) {
-    const prey = [...sim2.players.values()].filter((p2) => !p2.dead && !p2.hidden && !m3.fed?.includes(p2.c.name) && !townAt(p2.x, p2.z) && dist(p2, m3) < m3.m.sight).sort((a2, b) => dist(a2, m3) - dist(b, m3))[0];
+    const prey = [...sim2.players.values()].filter((p2) => !p2.dead && !p2.hidden && !m3.fed?.includes(p2.c.name) && !calmAt(p2.x, p2.z) && dist(p2, m3) < m3.m.sight).sort((a2, b) => dist(a2, m3) - dist(b, m3))[0];
     if (prey && m3.state === "idle") addThreat(sim2, m3, prey, 1);
     if (m3.state === "chase") {
       m3.hx = m3.x;
@@ -18162,7 +18163,7 @@ function hunt(sim2) {
     return;
   }
   if (sim2.huntDay === day) return;
-  const out2 = [...sim2.players.values()].filter((p2) => !p2.dead && p2.c.lvl >= H2.lvl && !townAt(p2.x, p2.z, 10) && !indoors(p2.x, p2.z));
+  const out2 = [...sim2.players.values()].filter((p2) => !p2.dead && p2.c.lvl >= H2.lvl && !calmAt(p2.x, p2.z, 10) && !indoors(p2.x, p2.z));
   if (!out2.length) return;
   sim2.huntDay = day;
   if (sim2.rnd() < H2.chance) stalk(sim2, out2[Math.floor(sim2.rnd() * out2.length)]);
@@ -18171,7 +18172,7 @@ function stalk(sim2, p2, real = !!p2.c.hunter && sim2.rnd() < LEGEND.hunter.real
   const H2 = LEGEND.hunter;
   for (let i = 0; i < 40; i++) {
     const a2 = sim2.rnd() * 6.28, r = H2.near[0] + sim2.rnd() * (H2.near[1] - H2.near[0]), x = p2.x + Math.cos(a2) * r, z = p2.z + Math.sin(a2) * r;
-    if (terrainY(x, z) < 1 || townAt(x, z, 5)) continue;
+    if (terrainY(x, z) < 1 || calmAt(x, z, 5)) continue;
     const m3 = rise(sim2, "leg_hunter", x, z, Math.max(real ? H2.real.min : H2.min, p2.c.lvl + (real ? H2.real : H2).over));
     if (real) {
       m3.m.hp *= H2.real.hp;
@@ -20187,7 +20188,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "7db6d15503") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "66a44ec418") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
