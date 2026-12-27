@@ -1198,8 +1198,8 @@ var require_receiver = __commonJS({
           return;
         }
         const buf = this.consume(8);
-        const num2 = buf.readUInt32BE(0);
-        if (num2 > Math.pow(2, 53 - 32) - 1) {
+        const num3 = buf.readUInt32BE(0);
+        if (num3 > Math.pow(2, 53 - 32) - 1) {
           const error = this.createError(
             RangeError,
             "Unsupported WebSocket frame: payload length > 2^53 - 1",
@@ -1210,7 +1210,7 @@ var require_receiver = __commonJS({
           cb(error);
           return;
         }
-        this._payloadLength = num2 * Math.pow(2, 32) + buf.readUInt32BE(4);
+        this._payloadLength = num3 * Math.pow(2, 32) + buf.readUInt32BE(4);
         this.haveLength(cb);
       }
       /**
@@ -4027,6 +4027,30 @@ var CLASSES = {
     weapons: ["livestaff", "mace"],
     spells: ["healing_sap", "plant_seed", "mossbed", "root_walk", "old_oak", "walking_saplings", "whole_forest"],
     bar: ["thorn_shot", "healing_sap", "plant_seed", "grasping_roots"]
+  },
+  soulbinder: {
+    // бие се заедно със съществата си: числата им са в souls.js
+    name: ["Soulbinder", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B \u043D\u0430 \u0434\u0443\u0448\u0438"],
+    mana: 1,
+    res: ["Soul Energy", "\u0414\u0443\u0448\u0435\u0432\u043D\u0430 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"],
+    color: "#8f8bff",
+    hp: 100,
+    hpLvl: 15,
+    dmg: 9.5,
+    dmgLvl: 2.15,
+    armor: 5,
+    armorLvl: 0.6,
+    regen: 5,
+    onHit: 0,
+    onHurt: 0,
+    threat: 0.9,
+    attr: { str: [3, 0.3], agi: [5, 0.5], int: [14, 1.6], vit: [7, 0.7] },
+    dodge: 0.03,
+    block: 0.02,
+    desc: ["The Keeper of Souls. Binds spirits and fallen beasts and sends them into battle. Victories bring Soul Essence for the strongest spells.", "\u041F\u0430\u0437\u0438 \u0434\u0443\u0448\u0438\u0442\u0435. \u0412\u0440\u044A\u0437\u0432\u0430 \u0434\u0443\u0445\u043E\u0432\u0435 \u0438 \u043F\u0430\u0434\u043D\u0430\u043B\u0438 \u0437\u0432\u0435\u0440\u043E\u0432\u0435 \u0438 \u0433\u0438 \u043F\u0440\u0430\u0449\u0430 \u0432 \u0431\u043E\u044F. \u041F\u043E\u0431\u0435\u0434\u0438\u0442\u0435 \u043D\u043E\u0441\u044F\u0442 \u0415\u0441\u0435\u043D\u0446\u0438\u044F \u043D\u0430 \u0434\u0443\u0448\u0438\u0442\u0435 \u0437\u0430 \u043D\u0430\u0439-\u0441\u0438\u043B\u043D\u0438\u0442\u0435 \u043C\u0430\u0433\u0438\u0438."],
+    weapons: ["soulstaff", "dagger"],
+    spells: ["summon_spirit_wolf", "soul_mend", "raise_dead_beast", "beast_guardian", "soul_empowerment", "spirit_fusion", "soul_storm"],
+    bar: ["soul_bolt", "summon_spirit_wolf", "soul_mend", "soul_drain", "bind_soul"]
   }
 };
 var SUBCLASSES = {
@@ -4047,6 +4071,9 @@ var SUBCLASSES = {
   seedbearer: { cls: "druid", role: ["heal"], name: ["Seedbearer", "\u0421\u0435\u043C\u0435\u043D\u043E\u0441\u0435\u0446"], swap: { 8: "golden_acorn", 13: "seed_rain", 19: "green_breath", 26: "from_the_root" }, garden: 1, s: { heal: 0.04, dealt: -0.2 }, desc: ["Heals the whole group. His seeds bloom sooner and never grow wild, and the fallen come back out of a tree. Deals little damage.", "\u041B\u0435\u043A\u0443\u0432\u0430 \u0446\u044F\u043B\u0430\u0442\u0430 \u0433\u0440\u0443\u043F\u0430. \u0421\u0435\u043C\u0435\u043D\u0430\u0442\u0430 \u043C\u0443 \u0446\u044A\u0444\u0442\u044F\u0442 \u043F\u043E-\u0440\u0430\u043D\u043E \u0438 \u043D\u0435 \u0438\u0437\u0431\u0443\u044F\u0432\u0430\u0442, \u0430 \u043F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430\u0442 \u043E\u0442 \u0434\u044A\u0440\u0432\u043E. \u041D\u0430\u043D\u0430\u0441\u044F \u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438."] },
   thornhide: { cls: "druid", role: ["tank"], name: ["Thornhide", "\u0422\u0440\u044A\u043D\u0435\u043D\u0438\u043A"], swap: { 8: "bristle", 13: "bramble_lash", 19: "living_hedge", 26: "heartwood" }, s: { armorPct: 0.45, taken: -0.1, dealt: -0.08, thorns: 0.22, threat: 2.2 }, desc: ["Protects the group. Whoever strikes his bark pricks himself.", "\u041F\u0430\u0437\u0438 \u0433\u0440\u0443\u043F\u0430\u0442\u0430. \u041A\u043E\u0439\u0442\u043E \u0443\u0434\u0430\u0440\u0438 \u043A\u043E\u0440\u0430\u0442\u0430 \u043C\u0443, \u0441\u0435 \u0443\u0431\u043E\u0436\u0434\u0430."] },
   moonbloom: { cls: "druid", role: ["dps"], name: ["Moonbloom", "\u041B\u0443\u043D\u043E\u0446\u0432\u0435\u0442"], swap: { 8: "moon_petals", 13: "night_pollen", 19: "moonfall", 26: "midnight_bloom" }, moon: 0.15, s: { heal: -0.35 }, desc: ["Damage from moonlight: 15% more at night. Heals weakly.", "\u0429\u0435\u0442\u0438 \u043E\u0442 \u043B\u0443\u043D\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430: \u043D\u043E\u0449\u0435\u043C \u0441 15% \u043F\u043E\u0432\u0435\u0447\u0435. \u041B\u0435\u043A\u0443\u0432\u0430 \u0441\u043B\u0430\u0431\u043E."] },
+  spiritkeeper: { cls: "soulbinder", role: ["dps"], name: ["Spirit Keeper", "\u0414\u0443\u0445\u043E\u0432\u043E\u0434\u0435\u0446"], swap: { 8: "guiding_howl", 13: "pack_strike", 19: "shared_spirit", 26: "ancient_pack" }, cap: 1, s: { petHp: 0.1 }, desc: ["Leads living spirits as one pack. Has room for one more soul.", "\u0412\u043E\u0434\u0438 \u0436\u0438\u0432\u0438\u0442\u0435 \u0434\u0443\u0445\u043E\u0432\u0435 \u043A\u0430\u0442\u043E \u0435\u0434\u043D\u0430 \u0433\u043B\u0443\u0442\u043D\u0438\u0446\u0430. \u0418\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0434\u0443\u0448\u0430."] },
+  gravewarden: { cls: "soulbinder", role: ["dps", "tank"], name: ["Grave Warden", "\u0413\u0440\u043E\u0431\u043E\u043F\u0430\u0437\u0438\u0442\u0435\u043B"], swap: { 8: "raise_fallen", 13: "bone_armor", 19: "plague_ground", 26: "forgotten_army" }, s: { armorPct: 0.3, taken: -0.08, petHp: 0.1, dealt: -0.05 }, desc: ["Raises every fallen enemy to fight for him, and wears bone for armor.", "\u0412\u0434\u0438\u0433\u0430 \u0432\u0441\u0435\u043A\u0438 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433 \u0434\u0430 \u0441\u0435 \u0431\u0438\u0435 \u0437\u0430 \u043D\u0435\u0433\u043E \u0438 \u043D\u043E\u0441\u0438 \u043A\u043E\u0441\u0442\u0438 \u0432\u043C\u0435\u0441\u0442\u043E \u0431\u0440\u043E\u043D\u044F."] },
+  soulreaper: { cls: "soulbinder", role: ["dps"], name: ["Soul Reaper", "\u0416\u044A\u0442\u0432\u0430\u0440 \u043D\u0430 \u0434\u0443\u0448\u0438"], swap: { 8: "soul_rend", 13: "soul_rupture", 19: "soul_tithe", 26: "avatar_of_souls" }, ess: 1.5, s: { dealt: 0.06, petDmg: -0.15 }, desc: ["Tears souls with his own hands and gathers half as much Essence again. His creatures only help.", "\u041A\u044A\u0441\u0430 \u0434\u0443\u0448\u0438\u0442\u0435 \u0441\u044A\u0441 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u0438\u0442\u0435 \u0441\u0438 \u0440\u044A\u0446\u0435 \u0438 \u0441\u044A\u0431\u0438\u0440\u0430 \u0441 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u043F\u043E\u0432\u0435\u0447\u0435 \u0415\u0441\u0435\u043D\u0446\u0438\u044F. \u0421\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0441\u0430\u043C\u043E \u043C\u0443 \u043F\u043E\u043C\u0430\u0433\u0430\u0442."] },
   remembrancer: { cls: "shaman", role: ["heal"], name: ["Remembrancer", "\u041F\u0430\u043C\u0435\u0442\u0430\u0440"], swap: { 8: "memory_keeper", 13: "the_river", 19: "their_cry", 26: "come_back" }, s: { heal: 0.15, dealt: -0.2 }, desc: ["The strongest healer. Remembers the fallen, and they guard the living. Deals little damage.", "\u041D\u0430\u0439-\u0441\u0438\u043B\u043D\u0438\u044F\u0442 \u043B\u0435\u0447\u0438\u0442\u0435\u043B. \u041F\u043E\u043C\u043D\u0438 \u043F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0438 \u0442\u0435 \u043F\u0430\u0437\u044F\u0442 \u0436\u0438\u0432\u0438\u0442\u0435. \u041D\u0430\u043D\u0430\u0441\u044F \u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438."] }
 };
 var subsOf = (cls) => Object.keys(SUBCLASSES).filter((id) => SUBCLASSES[id].cls === cls);
@@ -4063,6 +4090,7 @@ var WEAPONS = {
   waterstaff: { range: 23, swing: 2, auto: 0.95, school: "water" },
   airstaff: { range: 25, swing: 1.6, auto: 0.77, school: "air" },
   livestaff: { range: 23, swing: 2, auto: 0.95, school: "nature" },
+  soulstaff: { range: 24, swing: 2, auto: 0.95, school: "shadow" },
   stormstaff: { range: 21, swing: 1.9, auto: 0.92, school: "storm" },
   wolf: { range: 3.2, swing: 1.1, auto: 0.72, school: "phys" },
   bear: { range: 3.6, swing: 1.9, auto: 1.15, school: "phys" },
@@ -4141,14 +4169,14 @@ var RULES = {
 var SKINS = ["#f0c9a8", "#d9a17c", "#c08660", "#a06a48", "#7c4e35", "#573524"];
 var HAIR_COLORS = ["#1d1a22", "#3a2a22", "#5a4030", "#8a4a24", "#c0622c", "#c99a52", "#e6d2a0", "#c9c9c4"];
 var RACES = {
-  human: { name: ["Human", "\u0427\u043E\u0432\u0435\u043A"], many: ["Humans", "\u0425\u043E\u0440\u0430"], classes: ["warrior", "ranger", "mage", "rogue", "shaman", "druid"], xp: 0.02, say: ["+2% experience", "+2% \u043E\u043F\u0438\u0442"] },
+  human: { name: ["Human", "\u0427\u043E\u0432\u0435\u043A"], many: ["Humans", "\u0425\u043E\u0440\u0430"], classes: ["warrior", "ranger", "mage", "rogue", "shaman", "druid", "soulbinder"], xp: 0.02, say: ["+2% experience", "+2% \u043E\u043F\u0438\u0442"] },
   dwarf: { name: ["Dwarf", "\u0414\u0436\u0443\u0434\u0436\u0435"], many: ["Dwarves", "\u0414\u0436\u0443\u0434\u0436\u0435\u0442\u0430"], classes: ["warrior", "ranger", "mage", "shaman"], phys: 0.03, say: ["3% less physical damage taken", "3% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438 \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043A\u0438 \u0449\u0435\u0442\u0438"], head: "dwarfHead", build: 3, scale: 0.77, wide: 1.24, skins: ["#f0c4a0", "#e0ab86", "#c98a64", "#a86c4a", "#85563a", "#5f3b28"] },
-  elf: { name: ["Elf", "\u0415\u043B\u0444"], many: ["Elves", "\u0415\u043B\u0444\u0438"], classes: ["ranger", "mage", "rogue", "druid"], crit: 0.02, say: ["+2% critical chance", "+2% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], head: "elfHead", build: 1, eye: 2, scale: 1.05, wide: 0.92, skins: ["#f6e4d2", "#f2dcc6", "#cfae92", "#b08a9c", "#8f86b4", "#6a5a50"] },
+  elf: { name: ["Elf", "\u0415\u043B\u0444"], many: ["Elves", "\u0415\u043B\u0444\u0438"], classes: ["ranger", "mage", "rogue", "druid", "soulbinder"], crit: 0.02, say: ["+2% critical chance", "+2% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], head: "elfHead", build: 1, eye: 2, scale: 1.05, wide: 0.92, skins: ["#f6e4d2", "#f2dcc6", "#cfae92", "#b08a9c", "#8f86b4", "#6a5a50"] },
   orc: { name: ["Orc", "\u041E\u0440\u043A"], many: ["Orcs", "\u041E\u0440\u043A\u0438"], classes: ["warrior", "ranger", "shaman"], low: 0.03, say: ["+3% damage while below half health", "+3% \u0449\u0435\u0442\u0438, \u043A\u043E\u0433\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430"], head: "orcHead", build: 2, eye: 3, scale: 1.08, wide: 1.16, skins: ["#8fa85e", "#6f8a48", "#55703a", "#7a7a50", "#8a6a4a", "#66707a"] },
-  risen: { name: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B"], many: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B\u0438"], classes: ["warrior", "mage", "rogue", "shaman"], poison: 0.15, say: ["Poison and bleeding last 15% less", "\u041E\u0442\u0440\u043E\u0432\u0430 \u0438 \u043A\u044A\u0440\u0432\u0435\u043D\u0435 \u0442\u0440\u0430\u044F\u0442 \u0441 15% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E"], head: "risenHead", build: 4, scale: 1, wide: 0.92, skins: ["#b4c0b4", "#93a79c", "#7c93a0", "#a39a7c", "#8a7c94", "#5f6e6a"], eye: 5 },
+  risen: { name: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B"], many: ["Risen", "\u0412\u044A\u0437\u043A\u0440\u044A\u0441\u043D\u0430\u043B\u0438"], classes: ["warrior", "mage", "rogue", "shaman", "soulbinder"], poison: 0.15, say: ["Poison and bleeding last 15% less", "\u041E\u0442\u0440\u043E\u0432\u0430 \u0438 \u043A\u044A\u0440\u0432\u0435\u043D\u0435 \u0442\u0440\u0430\u044F\u0442 \u0441 15% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E"], head: "risenHead", build: 4, scale: 1, wide: 0.92, skins: ["#b4c0b4", "#93a79c", "#7c93a0", "#a39a7c", "#8a7c94", "#5f6e6a"], eye: 5 },
   wolfkin: { name: ["Wolfkin", "\u0412\u044A\u043B\u043A"], many: ["Wolfkin", "\u0412\u044A\u043B\u0447\u0438 \u043D\u0430\u0440\u043E\u0434"], classes: ["ranger", "rogue", "shaman", "druid"], run: 0.04, say: ["+4% speed out of combat", "+4% \u0441\u043A\u043E\u0440\u043E\u0441\u0442 \u0438\u0437\u0432\u044A\u043D \u0431\u0438\u0442\u043A\u0430"], head: "wolfkinHead", build: 5, scale: 1.06, wide: 1.06, skins: ["#8a8078", "#6f665e", "#3a3634", "#8a5a34", "#c0a67c", "#d8d6d0"], eye: 3, fur: 1 }
 };
-var raceOf = (c) => RACES[c.body?.race] ?? RACES.human;
+var raceOf = (c2) => RACES[c2.body?.race] ?? RACES.human;
 var HAIRS = {
   short: { name: ["Short", "\u041A\u044A\u0441\u0430"], model: "hairShort" },
   curly: { name: ["Curly", "\u041A\u044A\u0434\u0440\u0430\u0432\u0430"], model: "hairCurly" },
@@ -4175,12 +4203,83 @@ var PRESET = {
   mage: { f: 0, skin: 1, hair: "long", color: 7, beard: "long" },
   rogue: { f: 0, skin: 1, hair: "short", color: 0, beard: "none" },
   druid: { f: 0, skin: 2, hair: "long", color: 4, beard: "long" },
+  soulbinder: { f: 0, skin: 1, hair: "long", color: 7, beard: "none" },
   shaman: { f: 0, skin: 1, hair: "braids", color: 1, beard: "full" }
 };
 function cleanBody(b, cls) {
   const d = PRESET[cls], own = (o, k) => typeof k === "string" && Object.hasOwn(o, k), at5 = (list3, i) => Number.isInteger(i) && i >= 0 && i < list3.length;
   return { f: b?.f ? 1 : 0, skin: at5(SKINS, b?.skin) ? b.skin : d.skin, hair: own(HAIRS, b?.hair) ? b.hair : d.hair, color: at5(HAIR_COLORS, b?.color) ? b.color : d.color, beard: own(BEARDS, b?.beard) ? b.beard : d.beard, ...b?.race !== "human" && own(RACES, b?.race) && RACES[b.race].classes.includes(cls) && { race: b.race } };
 }
+
+// src/data/souls.js
+var SOUL = {
+  max: 100,
+  kill: 6,
+  elite: 15,
+  boss: 40,
+  // Есенция: най-много и колко носи победата (от враг, който вече не дава опит, нищо)
+  cap: [[1, 2], [12, 3], [24, 4], [36, 5]],
+  // [от ниво, капацитет]
+  dmg: 0.5,
+  base: 0.6,
+  // общият удар на всички същества като дял от силата на героя; base: толкова от него остава и с най-малкото същество
+  corpse: 25
+  // докъде се вдига паднал враг, в метри
+};
+var soulCap = (c2) => SOUL.cap.reduce((n, [l, k]) => c2.lvl >= l ? k : n, 0) + (SUBCLASSES[c2.sub]?.cap ?? 0);
+var soulShare = (w, sum2, cap2) => SOUL.dmg * (SOUL.base + (1 - SOUL.base) * Math.min(1, sum2 / cap2)) * w / sum2;
+
+// src/data/creatures.js
+var c = (en, bg, type, icon, from, w, share2, say2, where, more) => ({ name: [en, bg], type, icon, from, w, share: share2, say: say2, where, ...more });
+var CREATURES = {
+  wolf: c("Spirit Wolf", "\u0412\u044A\u043B\u0447\u0438 \u0434\u0443\u0445", "spiritwolf", "wolf-head", ["wolf", "icewolf"], 1, 0.5, ["Light and quick to call. It asks for the least room.", "\u041B\u0435\u043A \u0438 \u0431\u044A\u0440\u0437. \u0418\u0441\u043A\u0430 \u043D\u0430\u0439-\u043C\u0430\u043B\u043A\u043E \u043C\u044F\u0441\u0442\u043E."], ["Every Keeper starts with it", "\u0421 \u043D\u0435\u0433\u043E \u0437\u0430\u043F\u043E\u0447\u0432\u0430 \u0432\u0441\u0435\u043A\u0438 \u041F\u0430\u0437\u0438\u0442\u0435\u043B"], { role: "striker", special: { name: ["Pounce", "\u0421\u043A\u043E\u043A"], icon: "wolf-howl", kind: "pounce", cd: 12, range: 20, mult: 2.5, fx: { bleed: [6, 0.5] }, say: ["Leaps at your enemy, tears it and leaves it bleeding.", "\u0421\u043A\u0430\u0447\u0430 \u0432\u044A\u0440\u0445\u0443 \u0432\u0440\u0430\u0433\u0430 \u0442\u0438, \u0440\u0430\u0437\u043A\u044A\u0441\u0432\u0430 \u0433\u043E \u0438 \u0433\u043E \u043E\u0441\u0442\u0430\u0432\u044F \u0434\u0430 \u043A\u044A\u0440\u0432\u0438."] } }),
+  elk: c("Spirit Elk", "\u0414\u0443\u0445 \u043D\u0430 \u0435\u043B\u0435\u043D", "spiritelk", "stag-head", ["wildelk"], 2, 0.7, ["A fifth of the damage it deals returns to you as health.", "\u0415\u0434\u043D\u0430 \u043F\u0435\u0442\u0430 \u043E\u0442 \u0449\u0435\u0442\u0438\u0442\u0435 \u043C\u0443 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u0440\u0438 \u0442\u0435\u0431 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442."], ["Wild elk graze in the Dark Forest", "\u0414\u0438\u0432\u0438\u0442\u0435 \u0435\u043B\u0435\u043D\u0438 \u043F\u0430\u0441\u0430\u0442 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430"], { rare: 2, leech: 0.2, role: "healer", special: { name: ["Gentle Breath", "\u041A\u0440\u043E\u0442\u044A\u043A \u0434\u044A\u0445"], icon: "healing", kind: "mend", cd: 20, heal: 0.12, say: ["Heals you and all your souls for 12% of health.", "\u041B\u0435\u043A\u0443\u0432\u0430 \u0442\u0435\u0431 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0434\u0443\u0448\u0438 \u0441 12% \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430."] } }),
+  bear: c("Spirit Bear", "\u041C\u0435\u0447\u0438 \u0434\u0443\u0445", "spiritbear", "bear-head", ["bear"], 2, 1.1, ["It has the most health and is the hardest to bring down.", "\u0418\u043C\u0430 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E \u0436\u0438\u0432\u043E\u0442 \u0438 \u043D\u0430\u0439-\u0442\u0440\u0443\u0434\u043D\u043E \u043F\u0430\u0434\u0430."], ["Bears live in the Dark Forest", "\u041C\u0435\u0447\u043A\u0438\u0442\u0435 \u0436\u0438\u0432\u0435\u044F\u0442 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430"], { rare: 2, role: "guard", special: { name: ["Guarding Roar", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B\u0441\u043A\u0438 \u0440\u0435\u0432"], icon: "bear-head", kind: "roar", cd: 18, range: 12, dur: 6, taken: -0.4, say: ["Every enemy near it turns on the bear, which takes 40% less damage for 6 seconds.", "\u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u043C\u0435\u0447\u043A\u0430\u0442\u0430, \u0430 \u0442\u044F \u043F\u043E\u0435\u043C\u0430 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0437\u0430 6 \u0441\u0435\u043A\u0443\u043D\u0434\u0438."] } }),
+  fox: c("Spirit Fox", "\u0414\u0443\u0445 \u043D\u0430 \u043B\u0438\u0441\u0438\u0446\u0430", "spiritfox", "fox-head", ["fox"], 1, 0.5, ["Clever and slippery. It makes enemies weaker and easier to hurt.", "\u0425\u0438\u0442\u0440\u0430 \u0438 \u043D\u0435\u0443\u043B\u043E\u0432\u0438\u043C\u0430. \u041F\u0440\u0430\u0432\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043F\u043E-\u0441\u043B\u0430\u0431\u0438 \u0438 \u043F\u043E-\u0443\u044F\u0437\u0432\u0438\u043C\u0438."], ["Foxes roam the Green Meadows", "\u041B\u0438\u0441\u0438\u0446\u0438\u0442\u0435 \u0431\u0440\u043E\u0434\u044F\u0442 \u0438\u0437 \u0417\u0435\u043B\u0435\u043D\u0438\u0442\u0435 \u043F\u043E\u043B\u044F\u043D\u0438"], { role: "trickster", special: { name: ["Fox Hex", "\u041B\u0438\u0441\u0438\u0447\u0430 \u043C\u0430\u0433\u0438\u044F"], icon: "fox-tail", kind: "spit", cd: 18, range: 18, mult: 0.8, school: "shadow", fx: { weak: [8, { dealt: -0.15 }], sunder: [8] }, say: ["Your enemy deals 15% less damage and takes 6% more for 8 seconds.", "\u0412\u0440\u0430\u0433\u044A\u0442 \u0442\u0438 \u043D\u0430\u043D\u0430\u0441\u044F \u0441 15% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u043F\u043E\u0435\u043C\u0430 \u0441 6% \u043F\u043E\u0432\u0435\u0447\u0435 \u0437\u0430 8 \u0441\u0435\u043A\u0443\u043D\u0434\u0438."] } }),
+  spider: c("Spirit Spider", "\u0414\u0443\u0445 \u043D\u0430 \u043F\u0430\u044F\u043A", "spiritspider", "spider-alt", ["spider"], 1, 0.6, ["Its bite is poisoned and its web holds the enemy in place.", "\u0423\u0445\u0430\u043F\u0432\u0430\u043D\u0435\u0442\u043E \u043C\u0443 \u0435 \u043E\u0442\u0440\u043E\u0432\u043D\u043E, \u0430 \u043F\u0430\u044F\u0436\u0438\u043D\u0430\u0442\u0430 \u043C\u0443 \u0437\u0430\u0434\u044A\u0440\u0436\u0430 \u0432\u0440\u0430\u0433\u0430."], ["Spiders nest in the Dark Forest", "\u041F\u0430\u044F\u0446\u0438\u0442\u0435 \u0436\u0438\u0432\u0435\u044F\u0442 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430"], { rare: 1, role: "venom", rot: [6, 1.3], special: { name: ["Web Shot", "\u041F\u0430\u044F\u0436\u0438\u043D\u0430"], icon: "web-spit", kind: "spit", cd: 20, range: 18, mult: 0.8, school: "nature", fx: { root: [3], rot: [6, 1.6] }, say: ["Holds your enemy in place for 3 seconds and poisons it.", "\u0417\u0430\u0434\u044A\u0440\u0436\u0430 \u0432\u0440\u0430\u0433\u0430 \u0442\u0438 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 3 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0438 \u0433\u043E \u0442\u0440\u043E\u0432\u0438."] } }),
+  raven: c("Spirit Raven", "\u0414\u0443\u0445 \u043D\u0430 \u0433\u0430\u0440\u0432\u0430\u043D", "spiritraven", "raven", ["raven"], 1, 0.4, ["Strikes from afar and never comes close. It falls easily.", "\u0423\u0434\u0440\u044F \u043E\u0442\u0434\u0430\u043B\u0435\u0447 \u0438 \u043D\u0435 \u0441\u0435 \u0434\u043E\u0431\u043B\u0438\u0436\u0430\u0432\u0430. \u041F\u0430\u0434\u0430 \u043B\u0435\u0441\u043D\u043E."], ["Ravens circle over the Dark Forest", "\u0413\u0430\u0440\u0432\u0430\u043D\u0438\u0442\u0435 \u043A\u0440\u044A\u0436\u0430\u0442 \u043D\u0430\u0434 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430"], { rare: 1, role: "archer", reach: 14, school: "shadow", special: { name: ["Ill Omen", "\u041B\u043E\u0448\u0430 \u043F\u043E\u043B\u0438\u0447\u0431\u0430"], icon: "feathered-wing", kind: "spit", cd: 14, range: 22, mult: 1.9, school: "shadow", fx: { slow: [4, { speed: -0.4 }] }, say: ["A heavy strike from afar that slows your enemy by 40% for 4 seconds.", "\u0422\u0435\u0436\u044A\u043A \u0443\u0434\u0430\u0440 \u043E\u0442\u0434\u0430\u043B\u0435\u0447, \u043A\u043E\u0439\u0442\u043E \u0437\u0430\u0431\u0430\u0432\u044F \u0432\u0440\u0430\u0433\u0430 \u0442\u0438 \u0441 40% \u0437\u0430 4 \u0441\u0435\u043A\u0443\u043D\u0434\u0438."] } }),
+  eagle: c("Spirit Eagle", "\u0414\u0443\u0445 \u043D\u0430 \u043E\u0440\u0435\u043B", "spiriteagle", "eagle-head", ["eagle"], 2, 0.7, ["Strikes from the sky with wind and dives on your enemy.", "\u0423\u0434\u0440\u044F \u043E\u0442 \u043D\u0435\u0431\u0435\u0442\u043E \u0441 \u0432\u044F\u0442\u044A\u0440 \u0438 \u043F\u0438\u043A\u0438\u0440\u0430 \u0432\u044A\u0440\u0445\u0443 \u0432\u0440\u0430\u0433\u0430 \u0442\u0438."], ["Eagles hunt over the Frozen Lands", "\u041E\u0440\u043B\u0438\u0442\u0435 \u043B\u043E\u0432\u0443\u0432\u0430\u0442 \u043D\u0430\u0434 \u041B\u0435\u0434\u0435\u043D\u0438\u0442\u0435 \u0437\u0435\u043C\u0438"], { rare: 3, role: "archer", reach: 16, school: "storm", special: { name: ["Dive", "\u041F\u0438\u043A\u0438\u0440\u0430\u043D\u0435"], icon: "bird-claw", kind: "pounce", cd: 14, range: 28, mult: 2.7, fx: { stun: [1] }, say: ["Falls on your enemy from up to 28 meters and stuns it for a second.", "\u041F\u0430\u0434\u0430 \u0432\u044A\u0440\u0445\u0443 \u0432\u0440\u0430\u0433\u0430 \u0442\u0438 \u043E\u0442 \u0434\u043E 28 \u043C\u0435\u0442\u0440\u0430 \u0438 \u0433\u043E \u0437\u0430\u0448\u0435\u043C\u0435\u0442\u044F\u0432\u0430 \u0437\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."] } }),
+  serpent: c("Spirit Serpent", "\u0414\u0443\u0445 \u043D\u0430 \u0437\u043C\u0438\u044F", "spiritserpent", "cobra", ["snake"], 2, 0.8, ["Its poison works slowly but never stops while it bites.", "\u041E\u0442\u0440\u043E\u0432\u0430\u0442\u0430 \u045D \u0434\u0435\u0439\u0441\u0442\u0432\u0430 \u0431\u0430\u0432\u043D\u043E, \u043D\u043E \u043D\u0435 \u0441\u043F\u0438\u0440\u0430, \u0434\u043E\u043A\u0430\u0442\u043E \u0445\u0430\u043F\u0435."], ["Vipers hide in the Misty Swamps", "\u0423\u0441\u043E\u0439\u043D\u0438\u0446\u0438\u0442\u0435 \u0441\u0435 \u043A\u0440\u0438\u044F\u0442 \u0432 \u041C\u044A\u0433\u043B\u0438\u0432\u0438\u0442\u0435 \u0431\u043B\u0430\u0442\u0430"], { rare: 3, role: "venom", rot: [8, 1.9], special: { name: ["Venom Spit", "\u041E\u0442\u0440\u043E\u0432\u043D\u0430 \u043F\u043B\u044E\u043D\u043A\u0430"], icon: "snake-bite", kind: "spit", cd: 16, range: 16, mult: 0.6, school: "nature", fx: { poison: [10, 2.6] }, say: ["Poisons your enemy for 10 seconds.", "\u0422\u0440\u043E\u0432\u0438 \u0432\u0440\u0430\u0433\u0430 \u0442\u0438 \u0437\u0430 10 \u0441\u0435\u043A\u0443\u043D\u0434\u0438."] } }),
+  // Големите: душата им я пази бос (trophy) и идва при героя, щом той падне. side: къде върви (радиани) и на колко метра, за да не закрива екрана.
+  phantom: c("Phantom Beast", "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u0435\u043D \u0437\u0432\u044F\u0440", "phantombeast", "werewolf", [], 3, 1.15, ["Half here and half elsewhere. It walks through its prey.", "\u041D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u0442\u0443\u043A, \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u0434\u0440\u0443\u0433\u0430\u0434\u0435. \u041C\u0438\u043D\u0430\u0432\u0430 \u043F\u0440\u0435\u0437 \u043F\u043B\u044F\u0447\u043A\u0430\u0442\u0430 \u0441\u0438."], ["Abbess Nereth holds it in the Sunken Crypt", "\u0414\u044A\u0440\u0436\u0438 \u0433\u043E \u0438\u0433\u0443\u043C\u0435\u043D\u0438\u044F \u041D\u0435\u0440\u0435\u0442 \u0432 \u041F\u043E\u0442\u043E\u043F\u0435\u043D\u0430\u0442\u0430 \u043A\u0440\u0438\u043F\u0442\u0430"], { rare: 3, trophy: "boss_crypt", role: "striker", school: "shadow", side: [1.7, 3], special: { name: ["Pass Through", "\u041F\u0440\u0435\u0437 \u043F\u043B\u044A\u0442\u0442\u0430"], icon: "ghost", kind: "pounce", cd: 13, range: 22, mult: 2.5, school: "shadow", fx: { weak: [6, { dealt: -0.12 }] }, say: ["Leaps through your enemy, who then deals 12% less damage for 6 seconds.", "\u0421\u043A\u0430\u0447\u0430 \u043F\u0440\u0435\u0437 \u0432\u0440\u0430\u0433\u0430 \u0442\u0438, \u043A\u043E\u0439\u0442\u043E \u043F\u043E\u0441\u043B\u0435 \u043D\u0430\u043D\u0430\u0441\u044F \u0441 12% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0437\u0430 6 \u0441\u0435\u043A\u0443\u043D\u0434\u0438."] } }),
+  guardian: c("Forgotten Guardian", "\u0417\u0430\u0431\u0440\u0430\u0432\u0435\u043D\u0438\u044F\u0442 \u0441\u0442\u0440\u0430\u0436", "forgottenguardian", "templar-shield", [], 4, 2, ["It no longer knows whom it guarded. Now it guards you.", "\u0412\u0435\u0447\u0435 \u043D\u0435 \u043F\u043E\u043C\u043D\u0438 \u043A\u043E\u0433\u043E \u0435 \u043F\u0430\u0437\u0438\u043B. \u0421\u0435\u0433\u0430 \u043F\u0430\u0437\u0438 \u0442\u0435\u0431."], ["King Undrel holds it in the Barrow of Kings", "\u0414\u044A\u0440\u0436\u0438 \u0433\u043E \u043A\u0440\u0430\u043B \u0423\u043D\u0434\u0440\u0435\u043B \u0432 \u041C\u043E\u0433\u0438\u043B\u0430\u0442\u0430 \u043D\u0430 \u0446\u0430\u0440\u0435\u0442\u0435"], { rare: 3, trophy: "boss_barrow", role: "guard", side: [-0.8, 3], special: { name: ["The Old Oath", "\u0421\u0442\u0430\u0440\u0430\u0442\u0430 \u043A\u043B\u0435\u0442\u0432\u0430"], icon: "templar-shield", kind: "roar", cd: 20, range: 14, dur: 6, taken: -0.4, ward: -0.15, say: ["Enemies nearby turn on it. For 6 seconds it takes 40% less damage and you take 15% less.", "\u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u043D\u0435\u0433\u043E. 6 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0442\u043E\u0439 \u043F\u043E\u0435\u043C\u0430 \u0441 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438, \u0430 \u0442\u0438 \u0441 15%."] } }),
+  devourer: c("Soul Devourer", "\u041F\u043E\u0433\u043B\u044A\u0449\u0430\u0447 \u043D\u0430 \u0434\u0443\u0448\u0438", "souldevourer", "worm-mouth", [], 4, 1.4, ["A tenth of the damage it deals returns to you as health.", "\u0415\u0434\u043D\u0430 \u0434\u0435\u0441\u0435\u0442\u0430 \u043E\u0442 \u0449\u0435\u0442\u0438\u0442\u0435 \u043C\u0443 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u0440\u0438 \u0442\u0435\u0431 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442."], ["The Blood Samodiva of the wild lands keeps it", "\u041F\u0430\u0437\u0438 \u0433\u043E \u041A\u044A\u0440\u0432\u0430\u0432\u0430\u0442\u0430 \u0441\u0430\u043C\u043E\u0434\u0438\u0432\u0430 \u0432 \u0434\u0438\u0432\u0438\u0442\u0435 \u0437\u0435\u043C\u0438"], { rare: 3, trophy: "boss7", leech: 0.1, role: "venom", school: "shadow", side: [-1.9, 3.4], rot: [8, 1.9], special: { name: ["Devour", "\u041F\u043E\u0433\u043B\u044A\u0449\u0430\u043D\u0435"], icon: "swallow", kind: "spit", cd: 16, range: 16, mult: 2.4, school: "shadow", feed: 0.08, say: ["Tears a piece out of your enemy's soul and heals you and all your souls for 8% of health.", "\u041E\u0442\u043A\u044A\u0441\u0432\u0430 \u0447\u0430\u0441\u0442 \u043E\u0442 \u0434\u0443\u0448\u0430\u0442\u0430 \u043D\u0430 \u0432\u0440\u0430\u0433\u0430 \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 \u0442\u0435\u0431 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0434\u0443\u0448\u0438 \u0441 8% \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430."] } }),
+  colossus: c("Ancient Bone Colossus", "\u0414\u0440\u0435\u0432\u0435\u043D \u043A\u043E\u0441\u0442\u0435\u043D \u043A\u043E\u043B\u043E\u0441", "bonecolossus", "rock-golem", [], 5, 2.6, ["A battlefield that stood up. Nothing you command has more health.", "\u0411\u043E\u0439\u043D\u043E \u043F\u043E\u043B\u0435, \u043A\u043E\u0435\u0442\u043E \u0441\u0435 \u0435 \u0438\u0437\u043F\u0440\u0430\u0432\u0438\u043B\u043E. \u041D\u0438\u0449\u043E \u0442\u0432\u043E\u0435 \u043D\u044F\u043C\u0430 \u043F\u043E\u0432\u0435\u0447\u0435 \u0436\u0438\u0432\u043E\u0442."], ["Durgan holds it in the Deep Forge", "\u0414\u044A\u0440\u0436\u0438 \u0433\u043E \u0414\u0443\u0440\u0433\u0430\u043D \u0432 \u0414\u044A\u043B\u0431\u043E\u043A\u0430\u0442\u0430 \u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], { rare: 4, trophy: "boss_forge", role: "guard", side: [-1.1, 4], special: { name: ["Gravequake", "\u0413\u0440\u043E\u0431\u0435\u043D \u0442\u0440\u0443\u0441"], icon: "earth-spit", kind: "slam", cd: 18, range: 8, mult: 1.3, fx: { stun: [1] }, say: ["Strikes every enemy within 8 meters, stuns them for a second and draws them to itself.", "\u0423\u0434\u0440\u044F \u0432\u0441\u0438\u0447\u043A\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E 8 \u043C\u0435\u0442\u0440\u0430, \u0437\u0430\u0448\u0435\u043C\u0435\u0442\u044F\u0432\u0430 \u0433\u0438 \u0437\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0438 \u0433\u0438 \u043F\u0440\u0438\u0432\u043B\u0438\u0447\u0430 \u043A\u044A\u043C \u0441\u0435\u0431\u0435 \u0441\u0438."] } }),
+  dragon: c("Ancient Dragon", "\u0414\u0440\u0435\u0432\u0435\u043D \u0434\u0440\u0430\u043A\u043E\u043D", "ancientdragon", "dragon-head", [], 5, 1.9, ["Older than the island. It fills your whole soul.", "\u041F\u043E-\u0441\u0442\u0430\u0440 \u0435 \u043E\u0442 \u043E\u0441\u0442\u0440\u043E\u0432\u0430. \u0418\u0437\u043F\u044A\u043B\u0432\u0430 \u0446\u044F\u043B\u0430\u0442\u0430 \u0442\u0438 \u0434\u0443\u0448\u0430."], ["Vharzul holds it in the Cinder Halls", "\u0414\u044A\u0440\u0436\u0438 \u0433\u043E \u0412\u0445\u0430\u0440\u0437\u0443\u043B \u0432 \u0417\u0430\u043B\u0438\u0442\u0435 \u043D\u0430 \u0436\u0430\u0440\u0442\u0430"], { rare: 4, trophy: "boss_cinder", role: "archer", reach: 12, school: "fire", side: [1.35, 5], special: { name: ["Soulfire Breath", "\u0414\u044A\u0445 \u043E\u0442 \u0434\u0443\u0448\u0435\u0432\u0435\u043D \u043E\u0433\u044A\u043D"], icon: "dragon-breath", kind: "spit", cd: 16, range: 20, mult: 2, area: 5, school: "fire", fx: { burn: [6, 0.6] }, say: ["Burns your enemy and everyone within 5 meters of it, and they keep burning for 6 seconds.", "\u0418\u0437\u0433\u0430\u0440\u044F \u0432\u0440\u0430\u0433\u0430 \u0442\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E 5 \u043C\u0435\u0442\u0440\u0430 \u043E\u0442 \u043D\u0435\u0433\u043E, \u0430 \u043F\u043E\u0441\u043B\u0435 \u043E\u0449\u0435 \u0433\u043E\u0440\u044F\u0442 6 \u0441\u0435\u043A\u0443\u043D\u0434\u0438."] } })
+};
+var trophyOf = (type) => Object.keys(CREATURES).find((k) => CREATURES[k].trophy === type);
+var soulIn = (type) => Object.keys(CREATURES).find((k) => CREATURES[k].from.includes(type));
+var packWeight = (pack) => pack.reduce((n, k) => n + CREATURES[k].w, 0);
+var BIND_AT = 0.35;
+var SOUL_ROLES = {
+  striker: { name: ["Striker", "\u041D\u0430\u043F\u0430\u0434\u0430\u0442\u0435\u043B"], hits: 1.1, hold: 1.3, at: 1.7 },
+  healer: { name: ["Healer", "\u041B\u0435\u0447\u0438\u0442\u0435\u043B"], hits: 0.9, hold: 0.8, at: 3.1 },
+  guard: { name: ["Guardian", "\u041F\u0430\u0437\u0430\u0447"], hits: 0.9, hold: 4, at: -0.8 },
+  trickster: { name: ["Trickster", "\u0425\u0438\u0442\u0440\u0435\u0446"], hits: 1, hold: 1, at: 2.4 },
+  venom: { name: ["Poisoner", "\u041E\u0442\u0440\u043E\u0432\u0438\u0442\u0435\u043B"], hits: 0.75, hold: 1.2, at: -1.7 },
+  archer: { name: ["Ranged", "\u0421\u0442\u0440\u0435\u043B\u0435\u0446"], hits: 0.95, hold: 0.8, at: -2.6 }
+};
+var ORDERS = {
+  attack: ["F3", "crossed-swords", ["Attack", "\u041D\u0430\u043F\u0430\u0434\u043D\u0438"], ["They attack your target, even if it is calm. When it falls, they guard you again.", "\u041D\u0430\u043F\u0430\u0434\u0430\u0442 \u0446\u0435\u043B\u0442\u0430 \u0442\u0438, \u0434\u043E\u0440\u0438 \u0434\u0430 \u0435 \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0430. \u0429\u043E\u043C \u043F\u0430\u0434\u043D\u0435, \u043F\u0430\u043A \u0442\u0435 \u043F\u0430\u0437\u044F\u0442."]],
+  defend: ["F4", "shield", ["Defend", "\u041F\u0430\u0437\u0438"], ["They fight whoever fights you or them.", "\u0411\u0438\u044F\u0442 \u0441\u0435 \u0441 \u0432\u0441\u0435\u043A\u0438, \u043A\u043E\u0439\u0442\u043E \u043D\u0430\u043F\u0430\u0434\u0430 \u0442\u0435\u0431 \u0438\u043B\u0438 \u0442\u044F\u0445."]],
+  follow: ["F5", "footprint", ["Follow", "\u0421\u043B\u0435\u0434 \u043C\u0435\u043D"], ["They leave the fight and stay by you.", "\u041E\u0441\u0442\u0430\u0432\u044F\u0442 \u0431\u043E\u044F \u0438 \u0432\u044A\u0440\u0432\u044F\u0442 \u0434\u043E \u0442\u0435\u0431."]],
+  special: ["F6", "fangs", ["Special", "\u0423\u043C\u0435\u043D\u0438\u0435"], ["Each uses its own ability.", "\u0412\u0441\u044F\u043A\u043E \u043F\u0440\u0430\u0432\u0438 \u0441\u0432\u043E\u0435\u0442\u043E \u0443\u043C\u0435\u043D\u0438\u0435."]]
+};
+var RAISED = {
+  bonewolf: { type: "bonewolf", role: "striker" },
+  bonebear: { type: "bonebear", role: "guard" },
+  phantomraven: { type: "phantomraven", role: "archer", reach: 14, school: "shadow" },
+  bonespider: { type: "bonespider", role: "venom", rot: [6, 1.3] },
+  boneserpent: { type: "boneserpent", role: "venom", rot: [8, 1.9] },
+  cursedstag: { type: "cursedstag", role: "striker" },
+  bonewarrior: { type: "bonewarrior", role: "guard" }
+};
+var RISE = [[/bear/, "bonebear"], [/raven|eagle/, "phantomraven"], [/spider/, "bonespider"], [/snake|serpent/, "boneserpent"], [/elk/, "cursedstag"]];
+var MEN = /draugr|dead|drowned|smuggler|witch|cultist|karak|wraith|werewolf|giant|jotun|golem|magma|leshy/;
+var risenFrom = (type, any) => RISE.find(([r]) => r.test(type))?.[1] ?? (any && MEN.test(type) ? "bonewarrior" : "bonewolf");
+var KIN = Object.fromEntries([...Object.values(CREATURES), ...Object.values(RAISED)].map((o) => [o.type, o]));
+var kinOf = (type) => KIN[type];
+var roleOf = (type) => SOUL_ROLES[KIN[type]?.role];
 
 // src/data/items.js
 var items_exports = {};
@@ -4492,7 +4591,7 @@ var ZONES = [
 var ROLE = {
   // какво продава всеки
   tool: { sells: "tool", kinds: ["torch"], goods: ["axe", "pick", "knife", "sickle", "rod", "thread", "flux", "salt"] },
-  weapon: { sells: "weapon", kinds: ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "tome", "totem"], goods: [] },
+  weapon: { sells: "weapon", kinds: ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "soulstaff", "tome", "totem"], goods: [] },
   armor: { sells: "armor", kinds: ["plate", "mail", "leather", "shield", "quiver", "kit"], goods: ["flux"] },
   cloth: { sells: "cloth", kinds: ["cloth", "back", "bag", "neck", "ring"], goods: ["thread"] },
   potion: { sells: "potion", kinds: [], goods: ["cooked", "stew", "fishstew", "healpot", "manapot", "antidote_weak", "antidote_strong", "vial"] }
@@ -4977,7 +5076,7 @@ function buildLong(q) {
   q.h = 9;
 }
 var INSIDE = [
-  ...CAVES.map((c, i) => ({ ...c, id: "cave" + i, kind: "cave", lvl: ZONES[c.zone].lvl })),
+  ...CAVES.map((c2, i) => ({ ...c2, id: "cave" + i, kind: "cave", lvl: ZONES[c2.zone].lvl })),
   ...DUNGEONS.map((d) => ({ ...d, kind: "dungeon", zone: ZONES.findIndex((z) => z.lvl[1] >= d.lvl[1] && z.at && Math.hypot(z.at[0] - d.x, z.at[1] - d.z) < 520) }))
 ];
 function settle(q, i) {
@@ -6438,9 +6537,9 @@ var TOWN_QUESTS = Object.fromEntries(Object.entries(Q).map(([town2, list3]) => [
   return { town: town2, title: [te, tb], by, ev, id: [].concat(id), n, lvl, xp: Math.round(xpNeed(lvl) * (last2 ? LAST : home ? HOME : XP) / 10) * 10, coin: lvl * COIN * (last2 ? 3 : 1), ...last2 && { item: 1 }, text: [xe, xb], say: [se, sb], done: [de, db2] };
 })]));
 var TOWN_PREY = new Set(Object.values(TOWN_QUESTS).flat().filter((q) => q.ev === "kill").flatMap((q) => q.id));
-function townQuest(c, town2) {
-  const s4 = c.towns?.[town2], q = TOWN_QUESTS[town2][s4?.i ?? 0];
-  return q ? { town: town2, q, on: s4?.on ?? 0, n: Math.min(q.n, q.ev === "kill" ? c.prey?.[q.id[0]] ?? 0 : s4?.n ?? 0) } : null;
+function townQuest(c2, town2) {
+  const s4 = c2.towns?.[town2], q = TOWN_QUESTS[town2][s4?.i ?? 0];
+  return q ? { town: town2, q, on: s4?.on ?? 0, n: Math.min(q.n, q.ev === "kill" ? c2.prey?.[q.id[0]] ?? 0 : s4?.n ?? 0) } : null;
 }
 
 // src/data/skyroot.js
@@ -6475,13 +6574,13 @@ var ROSENNA = {
     ["You water a tree in the morning. If you do it at noon, it thinks you are sorry for it.", "\u0414\u044A\u0440\u0432\u043E \u0441\u0435 \u043F\u043E\u043B\u0438\u0432\u0430 \u0441\u0443\u0442\u0440\u0438\u043D. \u0410\u043A\u043E \u0433\u043E \u043F\u043E\u043B\u0438\u0432\u0430\u0448 \u043D\u0430 \u043E\u0431\u0435\u0434, \u0441\u0438 \u043C\u0438\u0441\u043B\u0438, \u0447\u0435 \u0433\u043E \u0441\u044A\u0436\u0430\u043B\u044F\u0432\u0430\u0448."]
   ]
 };
-var rested = (c) => (c?.towns?.garden?.i ?? 0) >= TOWN_QUESTS.garden.length;
-function touches(c) {
-  const o = c && townQuest(c, "garden");
+var rested = (c2) => (c2?.towns?.garden?.i ?? 0) >= TOWN_QUESTS.garden.length;
+function touches(c2) {
+  const o = c2 && townQuest(c2, "garden");
   if (!o?.on || o.q.ev !== "touch") return [];
-  return o.q.id.filter((id) => !c.towns.garden.got?.includes(id)).map((id) => [id, TOUCH[id]]);
+  return o.q.id.filter((id) => !c2.towns.garden.got?.includes(id)).map((id) => [id, TOUCH[id]]);
 }
-var knot = (id, gift, ev, ids, n, text2, say2, done3) => [id, { gift, ev, id: ids, n, text: text2, say: say2, done: done3 }];
+var knot = (id, gift2, ev, ids, n, text2, say2, done3) => [id, { gift: gift2, ev, id: ids, n, text: text2, say: say2, done: done3 }];
 var KNOT = Object.fromEntries([
   knot(
     "leg_hunter",
@@ -6554,7 +6653,7 @@ var KNOT = Object.fromEntries([
     ["The coal catches by itself. In the smoke there is a window, and in the window somebody is still awake.", "\u0412\u044A\u0433\u043B\u0438\u0449\u0430\u0442\u0430 \u043F\u043B\u0430\u043C\u0432\u0430\u0442 \u0441\u0430\u043C\u0438. \u0412 \u0434\u0438\u043C\u0430 \u0438\u043C\u0430 \u043F\u0440\u043E\u0437\u043E\u0440\u0435\u0446, \u0430 \u0437\u0430\u0434 \u043F\u0440\u043E\u0437\u043E\u0440\u0435\u0446\u0430 \u043D\u044F\u043A\u043E\u0439 \u043E\u0449\u0435 \u043D\u0435 \u0441\u043F\u0438."]
   )
 ]);
-var knotLeft = (c) => Object.keys(KNOT).filter((id) => c?.knot?.[id] !== -1).length;
+var knotLeft = (c2) => Object.keys(KNOT).filter((id) => c2?.knot?.[id] !== -1).length;
 var ENDS = {
   tie: {
     name: ["Tighten the knot", "\u0421\u0442\u0435\u0433\u043D\u0438 \u0432\u044A\u0437\u0435\u043B\u0430"],
@@ -6885,10 +6984,11 @@ var CLASS_GEAR = {
   mage: { name: ["Runemage", "\u0420\u0443\u043D\u0435\u043D \u043C\u0430\u0433"], armor: "cloth", weapons: ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff"], off: ["tome"], pool: ["int", "vit", "crit", "haste", "hit"] },
   rogue: { name: ["Rogue", "\u0420\u0430\u0437\u0431\u043E\u0439\u043D\u0438\u043A"], armor: "leather", weapons: ["dagger", "sword", "bow"], off: ["kit"], pool: ["agi", "str", "vit", "crit", "dodge", "hit"] },
   druid: { name: ["Oakspeaker", "\u0414\u044A\u0431\u043E\u0441\u043B\u043E\u0432"], armor: "leather", weapons: ["livestaff", "livestaff", "mace"], off: ["totem", "shield"], pool: ["int", "vit", "crit", "haste", "hit"] },
+  soulbinder: { name: ["Soulbinder", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B \u043D\u0430 \u0434\u0443\u0448\u0438"], armor: "cloth", weapons: ["soulstaff", "soulstaff", "dagger"], off: ["tome"], pool: ["int", "vit", "crit", "haste", "hit"] },
   shaman: { name: ["Shaman", "\u0428\u0430\u043C\u0430\u043D"], armor: "mail", weapons: ["stormstaff", "mace", "axe"], off: ["shield", "totem"], pool: ["int", "str", "vit", "crit", "haste"] }
 };
 var CLASS_IDS = Object.keys(CLASS_GEAR);
-var who = (f) => CLASS_IDS.filter((c) => f(CLASS_GEAR[c]));
+var who = (f) => CLASS_IDS.filter((c2) => f(CLASS_GEAR[c2]));
 var GRADES = 10;
 var gradeLvl = (g2) => g2 * 4 + 1;
 var gradeOf = (lvl) => Math.min(GRADES - 1, Math.max(0, Math.floor((lvl - 1) / 4)));
@@ -6919,6 +7019,7 @@ var WEAPON_KINDS = {
   waterstaff: { name: ["Water Staff", "\u0412\u043E\u0434\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "waterstaff" },
   airstaff: { name: ["Air Staff", "\u0412\u044A\u0437\u0434\u0443\u0448\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "airstaff" },
   livestaff: { name: ["Living Staff", "\u0416\u0438\u0432 \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "livestaff" },
+  soulstaff: { name: ["Soul Staff", "\u0414\u0443\u0448\u0435\u0432\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "soulstaff" },
   stormstaff: { name: ["Storm Staff", "\u0411\u0443\u0440\u0435\u043D \u0436\u0435\u0437\u044A\u043B"], two: 1, mat: "wood", icon: "lightning-helix" }
 };
 var OTHER = {
@@ -6943,11 +7044,11 @@ var add = (id, b) => {
 for (let g2 = 0; g2 < GRADES; g2++) {
   const lvl = gradeLvl(g2), look = g2 >> 1;
   for (const [type, nouns] of Object.entries(ARMOR_NOUN)) for (const [slot2, noun] of Object.entries(nouns))
-    add(`${type}_${slot2}${g2}`, { name: named(MAT[type][g2], noun), slot: slot2, kind: type, cls: who((c) => c.armor === type), lvl, look, icon: ICONS[slot2] });
+    add(`${type}_${slot2}${g2}`, { name: named(MAT[type][g2], noun), slot: slot2, kind: type, cls: who((c2) => c2.armor === type), lvl, look, icon: ICONS[slot2] });
   for (const [kind3, w] of Object.entries(WEAPON_KINDS))
-    add(`${kind3}${g2}`, { name: named(MAT[w.mat][g2], w.name), slot: "main", kind: kind3, two: !!w.two, cls: who((c) => c.weapons.includes(kind3)), lvl, look, icon: w.icon });
+    add(`${kind3}${g2}`, { name: named(MAT[w.mat][g2], w.name), slot: "main", kind: kind3, two: !!w.two, cls: who((c2) => c2.weapons.includes(kind3)), lvl, look, icon: w.icon });
   for (const [kind3, o] of Object.entries(OTHER))
-    add(`${kind3}${g2}`, { name: named(MAT[o.mat][g2], o.name), slot: o.slot, kind: kind3, cls: o.slot === "off" ? who((c) => c.off.includes(kind3)) : CLASS_IDS, lvl, look, icon: o.icon });
+    add(`${kind3}${g2}`, { name: named(MAT[o.mat][g2], o.name), slot: o.slot, kind: kind3, cls: o.slot === "off" ? who((c2) => c2.off.includes(kind3)) : CLASS_IDS, lvl, look, icon: o.icon });
 }
 add("torch", { name: ["Torch", "\u0424\u0430\u043A\u043B\u0430"], slot: "off", kind: "torch", cls: CLASS_IDS, lvl: 1, look: 0, icon: "torch" });
 add("lantern", { name: ["Iron Lantern", "\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0444\u0435\u043D\u0435\u0440"], slot: "belt", kind: "lantern", cls: CLASS_IDS, lvl: 12, look: 1, crafted: 1, icon: "lantern-flame" });
@@ -6989,6 +7090,7 @@ var OLD_WEAPON = {
   mage: ["firestaff", pairs("Withered Branch:\u0418\u0437\u0441\u044A\u0445\u043D\u0430\u043B \u043A\u043B\u043E\u043D|Stone Staff:\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0436\u0435\u0437\u044A\u043B|Copper Staff:\u041C\u0435\u0434\u0435\u043D \u0436\u0435\u0437\u044A\u043B|Iron Staff:\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0436\u0435\u0437\u044A\u043B|Frost Staff:\u041B\u0435\u0434\u0435\u043D \u0436\u0435\u0437\u044A\u043B")],
   rogue: ["dagger", pairs("Whittled Knives:\u0414\u044F\u043B\u0430\u043D\u0438 \u043D\u043E\u0436\u043E\u0432\u0435|Stone Knives:\u041A\u0430\u043C\u0435\u043D\u043D\u0438 \u043D\u043E\u0436\u043E\u0432\u0435|Copper Daggers:\u041C\u0435\u0434\u043D\u0438 \u043A\u0438\u043D\u0436\u0430\u043B\u0438|Iron Daggers:\u0416\u0435\u043B\u0435\u0437\u043D\u0438 \u043A\u0438\u043D\u0436\u0430\u043B\u0438|Frost Daggers:\u041B\u0435\u0434\u0435\u043D\u0438 \u043A\u0438\u043D\u0436\u0430\u043B\u0438")],
   druid: ["livestaff", pairs("Green Switch:\u0417\u0435\u043B\u0435\u043D\u0430 \u043F\u0440\u044A\u0447\u043A\u0430|Knotted Staff:\u0427\u0435\u043F\u0430\u0442 \u0436\u0435\u0437\u044A\u043B|Copper-Bound Bough:\u041A\u043B\u043E\u043D \u0441 \u043C\u0435\u0434\u0435\u043D \u043E\u0431\u043A\u043E\u0432|Iron-Bound Bough:\u041A\u043B\u043E\u043D \u0441 \u0436\u0435\u043B\u0435\u0437\u0435\u043D \u043E\u0431\u043A\u043E\u0432|Frostbitten Bough:\u0418\u0437\u043C\u0440\u044A\u0437\u043D\u0430\u043B \u043A\u043B\u043E\u043D")],
+  soulbinder: ["soulstaff", pairs("Hollow Stick:\u041A\u0443\u0445\u0430 \u043F\u0440\u044A\u0447\u043A\u0430|Bone-Tied Staff:\u0416\u0435\u0437\u044A\u043B \u0441 \u043A\u043E\u0441\u0442\u0438|Copper-Bound Soul Staff:\u0414\u0443\u0448\u0435\u0432\u0435\u043D \u0436\u0435\u0437\u044A\u043B \u0441 \u043C\u0435\u0434|Iron-Bound Soul Staff:\u0414\u0443\u0448\u0435\u0432\u0435\u043D \u0436\u0435\u0437\u044A\u043B \u0441 \u0436\u0435\u043B\u044F\u0437\u043E|Frozen Soul Staff:\u041B\u0435\u0434\u0435\u043D \u0434\u0443\u0448\u0435\u0432\u0435\u043D \u0436\u0435\u0437\u044A\u043B")],
   shaman: ["mace", pairs("Gnarled Cudgel:\u0427\u0432\u043E\u0440\u0435\u0441\u0442\u0430 \u0441\u043E\u043F\u0430|Stone Mace:\u041A\u0430\u043C\u0435\u043D\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Copper Mace:\u041C\u0435\u0434\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Iron Mace:\u0416\u0435\u043B\u0435\u0437\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D|Frost Mace:\u041B\u0435\u0434\u0435\u043D \u0431\u043E\u0437\u0434\u0443\u0433\u0430\u043D")]
 };
 var OLD_MAT = pairs("Tattered:\u0434\u0440\u0438\u043F\u0438|Leather:\u043A\u043E\u0436\u0430|Copper:\u043C\u0435\u0434|Iron:\u0436\u0435\u043B\u044F\u0437\u043E|Frost:\u043B\u0435\u0434");
@@ -7009,6 +7111,8 @@ var SET_SPELLS = {
   storm_totem: { name: ["Thunder Totem", "\u0413\u0440\u044A\u043C\u043E\u0432\u0435\u043D \u0442\u043E\u0442\u0435\u043C"], desc: ["A totem strikes a nearby enemy with lightning every second for 12 sec.", "\u0422\u043E\u0442\u0435\u043C \u0443\u0434\u0440\u044F \u0432\u0440\u0430\u0433 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441 \u043C\u044A\u043B\u043D\u0438\u044F \u0432\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 12 \u0441\u0435\u043A."], cd: 60 },
   grove_heart: { name: ["Heart of the Grove", "\u0421\u044A\u0440\u0446\u0435\u0442\u043E \u043D\u0430 \u0433\u043E\u0440\u0438\u0447\u043A\u0430\u0442\u0430"], desc: ["For 8 sec you and allies within 9 m regain 4.5% of your healing power each second.", "8 \u0441\u0435\u043A \u0442\u0438 \u0438 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 9 \u043C \u0441\u0438 \u0432\u0440\u044A\u0449\u0430\u0442\u0435 \u043F\u043E 4,5% \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."], cd: 90 },
   root_quake: { name: ["Rootquake", "\u041A\u043E\u0440\u0435\u043D\u043E\u0442\u0440\u044A\u0441"], desc: ["The roots under the ground rise: enemies within 9 m take heavy damage and are held for 2.5 sec.", "\u041A\u043E\u0440\u0435\u043D\u0438\u0442\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430 \u0441\u0435 \u043D\u0430\u0434\u0438\u0433\u0430\u0442: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0434\u043E 9 \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0442\u0435\u0436\u043A\u0438 \u0449\u0435\u0442\u0438 \u0438 \u0441\u0430 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0438 2,5 \u0441\u0435\u043A."], cd: 60 },
+  last_breath: { name: ["Last Breath", "\u041F\u043E\u0441\u043B\u0435\u0434\u0435\u043D \u0434\u044A\u0445"], desc: ["Enemies within 8 m take heavy damage and a third of it returns to you as health.", "\u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0434\u043E 8 \u043C \u043F\u043E\u0435\u043C\u0430\u0442 \u0442\u0435\u0436\u043A\u0438 \u0449\u0435\u0442\u0438, \u0430 \u0435\u0434\u043D\u0430 \u0442\u0440\u0435\u0442\u0430 \u043E\u0442 \u0442\u044F\u0445 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u0440\u0438 \u0442\u0435\u0431 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442."], cd: 60 },
+  open_grave: { name: ["Open Grave", "\u041E\u0442\u0432\u043E\u0440\u0435\u043D \u0433\u0440\u043E\u0431"], desc: ["The ground opens for 5 sec, pulls enemies in and wounds them every second.", "\u0417\u0435\u043C\u044F\u0442\u0430 \u0441\u0435 \u043E\u0442\u0432\u0430\u0440\u044F \u0437\u0430 5 \u0441\u0435\u043A, \u0434\u044A\u0440\u043F\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043D\u0430\u0432\u044A\u0442\u0440\u0435 \u0438 \u0433\u0438 \u0440\u0430\u043D\u044F\u0432\u0430 \u0432\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430."], cd: 75 },
   ancestor_call: { name: ["Ancestral Call", "\u0417\u043E\u0432 \u043D\u0430 \u043F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435"], desc: ["Instantly restores 40% of your healing power to you and allies within 10 m.", "\u0412\u0435\u0434\u043D\u0430\u0433\u0430 \u0432\u0440\u044A\u0449\u0430 40% \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u043D\u0430 \u0442\u0435\u0431 \u0438 \u043D\u0430 \u0441\u044A\u044E\u0437\u043D\u0438\u0446\u0438\u0442\u0435 \u0434\u043E 10 \u043C."], cd: 120 }
 };
 var SETS = {};
@@ -7026,6 +7130,8 @@ for (const [id, cls, en, bg, of, lvl, slots2, two, spell] of [
   ["thunder", "shaman", "Thundercaller", "\u0413\u0440\u044A\u043C\u043E\u0432\u0435\u0440\u0436\u0435\u0446\u0430", "\u043D\u0430 \u0413\u0440\u044A\u043C\u043E\u0432\u0435\u0440\u0436\u0435\u0446\u0430", 12, EARLY, { int: 8, haste: 3 }, "storm_totem"],
   ["grove", "druid", "the Grovekeeper", "\u0413\u043E\u0440\u0441\u043A\u0438\u044F \u043F\u0430\u0437\u0438\u0442\u0435\u043B", "\u043D\u0430 \u0413\u043E\u0440\u0441\u043A\u0438\u044F \u043F\u0430\u0437\u0438\u0442\u0435\u043B", 12, EARLY, { int: 8, vit: 4 }, "grove_heart"],
   ["moonroot", "druid", "the Moonroot", "\u041B\u0443\u043D\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D", "\u043D\u0430 \u041B\u0443\u043D\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D", 28, LATE, { int: 16, haste: 4 }, "root_quake"],
+  ["gravesong", "soulbinder", "the Gravesinger", "\u0413\u0440\u043E\u0431\u043E\u0432\u043D\u0438\u044F \u043F\u0435\u0432\u0435\u0446", "\u043D\u0430 \u0413\u0440\u043E\u0431\u043E\u0432\u043D\u0438\u044F \u043F\u0435\u0432\u0435\u0446", 12, EARLY, { int: 8, vit: 4 }, "last_breath"],
+  ["namebound", "soulbinder", "the Namebound", "\u0412\u0440\u044A\u0437\u0432\u0430\u043D\u0438\u0442\u0435 \u0438\u043C\u0435\u043D\u0430", "\u043D\u0430 \u0412\u0440\u044A\u0437\u0432\u0430\u043D\u0438\u0442\u0435 \u0438\u043C\u0435\u043D\u0430", 28, LATE, { int: 18, haste: 4 }, "open_grave"],
   ["ancestor", "shaman", "Ancestral Spirit", "\u041F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435", "\u043D\u0430 \u043F\u0440\u0430\u0434\u0435\u0434\u0438\u0442\u0435", 28, LATE, { int: 14, vit: 14 }, "ancestor_call"]
 ]) {
   const type = CLASS_GEAR[cls].armor;
@@ -7168,7 +7274,7 @@ var SHOPS = [
     "warrior",
     2,
     2,
-    ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "tome", "totem"],
+    ["axe", "sword", "mace", "dagger", "bow", "firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "soulstaff", "tome", "totem"],
     [],
     ["Pick it up. Feel the weight.", "\u0412\u0437\u0435\u043C\u0438 \u0433\u043E. \u0423\u0441\u0435\u0442\u0438 \u0442\u0435\u0436\u0435\u0441\u0442\u0442\u0430."],
     ["The Jarl's master smith. He has sworn never again to forge a blade without asking what it is for.", "\u041D\u044F\u043A\u043E\u0433\u0430\u0448\u043D\u0438\u044F\u0442 \u043C\u0430\u0439\u0441\u0442\u043E\u0440 \u043A\u043E\u0432\u0430\u0447 \u043D\u0430 \u044F\u0440\u043B\u0430. \u0417\u0430\u043A\u043B\u0435 \u0441\u0435 \u0432\u0435\u0447\u0435 \u0434\u0430 \u043D\u0435 \u043A\u043E\u0432\u0435 \u043E\u0440\u044A\u0436\u0438\u0435, \u0431\u0435\u0437 \u0434\u0430 \u043F\u0438\u0442\u0430 \u0437\u0430 \u043A\u0430\u043A\u0432\u043E \u0435."]
@@ -7395,6 +7501,19 @@ var NPCS = [
     ["When the dead rose, everyone ran. I sat down under the oak to think it over. By the time I had decided, spring had come and the oak had an opinion.", "\u041A\u043E\u0433\u0430\u0442\u043E \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435 \u0441\u0442\u0430\u043D\u0430\u0445\u0430, \u0432\u0441\u0438\u0447\u043A\u0438 \u0445\u0443\u043A\u043D\u0430\u0445\u0430. \u0410\u0437 \u0441\u0435\u0434\u043D\u0430\u0445 \u043F\u043E\u0434 \u0434\u044A\u0431\u0430 \u0434\u0430 \u0433\u043E \u043E\u0431\u043C\u0438\u0441\u043B\u044F. \u0414\u043E\u043A\u0430\u0442\u043E \u0440\u0435\u0448\u0430, \u0434\u043E\u0439\u0434\u0435 \u043F\u0440\u043E\u043B\u0435\u0442, \u0430 \u0434\u044A\u0431\u044A\u0442 \u0432\u0435\u0447\u0435 \u0438\u043C\u0430\u0448\u0435 \u043C\u043D\u0435\u043D\u0438\u0435."],
     ["Hespra sang to the forest. I only listened. It turns out that nobody had ever tried that.", "\u0425\u0435\u0441\u043F\u0440\u0430 \u043F\u0435\u0435\u0448\u0435 \u043D\u0430 \u0433\u043E\u0440\u0430\u0442\u0430. \u0410\u0437 \u0441\u0430\u043C\u043E \u0441\u043B\u0443\u0448\u0430\u0445. \u041E\u043A\u0430\u0437\u0430 \u0441\u0435, \u0447\u0435 \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u043E \u0435 \u043F\u0440\u043E\u0431\u0432\u0430\u043B."],
     ["Stand still. Mana does not rise in people who run.", "\u041F\u043E\u0441\u0442\u043E\u0439 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u041C\u0430\u043D\u0430\u0442\u0430 \u043D\u0435 \u0440\u0430\u0441\u0442\u0435 \u0443 \u0445\u043E\u0440\u0430, \u043A\u043E\u0438\u0442\u043E \u0442\u0438\u0447\u0430\u0442."]
+  ),
+  trainer(
+    "soulbinder",
+    "ashild",
+    "Ashild Namekeeper",
+    "\u0410\u0448\u0438\u043B\u0434 \u0418\u043C\u0435\u043D\u043E\u043F\u0430\u0437\u0438\u0442\u0435\u043B\u043A\u0430\u0442\u0430",
+    ["Soulbinder Trainer", "\u0423\u0447\u0438\u0442\u0435\u043B\u043A\u0430 \u043D\u0430 \u043F\u0430\u0437\u0438\u0442\u0435\u043B\u0438\u0442\u0435 \u043D\u0430 \u0434\u0443\u0448\u0438"],
+    16.4,
+    18,
+    { armor: 3, weapon: 3, ...she("#d9d4e8", "#2f2a44", "#5a4a8a") },
+    ["The Jarl kept the bodies. Somebody had to keep the names. I have four hundred and two, and I say every one of them before I sleep.", "\u042F\u0440\u043B\u044A\u0442 \u0437\u0430\u0434\u044A\u0440\u0436\u0430 \u0442\u0435\u043B\u0430\u0442\u0430. \u041D\u044F\u043A\u043E\u0439 \u0442\u0440\u044F\u0431\u0432\u0430\u0448\u0435 \u0434\u0430 \u0437\u0430\u0434\u044A\u0440\u0436\u0438 \u0438\u043C\u0435\u043D\u0430\u0442\u0430. \u0418\u043C\u0430\u043C \u0447\u0435\u0442\u0438\u0440\u0438\u0441\u0442\u043E\u0442\u0438\u043D \u0438 \u0434\u0432\u0435 \u0438 \u043A\u0430\u0437\u0432\u0430\u043C \u0432\u0441\u044F\u043A\u043E, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0437\u0430\u0441\u043F\u044F."],
+    ["Skarda asks me every winter whether her people are at peace. I tell her they are loud. She likes that better.", "\u0421\u043A\u0430\u0440\u0434\u0430 \u043C\u0435 \u043F\u0438\u0442\u0430 \u0432\u0441\u044F\u043A\u0430 \u0437\u0438\u043C\u0430 \u0434\u0430\u043B\u0438 \u0445\u043E\u0440\u0430\u0442\u0430 \u045D \u0441\u0430 \u043D\u0430\u043C\u0435\u0440\u0438\u043B\u0438 \u043F\u043E\u043A\u043E\u0439. \u041A\u0430\u0437\u0432\u0430\u043C \u045D, \u0447\u0435 \u0441\u0430 \u0448\u0443\u043C\u043D\u0438. \u0422\u0430\u043A\u0430 \u043F\u043E\u0432\u0435\u0447\u0435 \u045D \u0445\u0430\u0440\u0435\u0441\u0432\u0430."],
+    ["Never bind a soul that says no. Feed the ones that say yes, and stand behind them.", "\u041D\u0435 \u0432\u0440\u044A\u0437\u0432\u0430\u0439 \u0434\u0443\u0448\u0430, \u043A\u043E\u044F\u0442\u043E \u043A\u0430\u0437\u0432\u0430 \u043D\u0435. \u0413\u0440\u0438\u0436\u0438 \u0441\u0435 \u0437\u0430 \u043E\u043D\u0435\u0437\u0438, \u043A\u043E\u0438\u0442\u043E \u043A\u0430\u0437\u0432\u0430\u0442 \u0434\u0430, \u0438 \u0441\u0442\u043E\u0439 \u0437\u0430\u0434 \u0442\u044F\u0445."]
   ),
   trainer(
     "rogue",
@@ -8080,8 +8199,95 @@ var MOBS = {
       s3("thunderhoof_stomp", "Hooves on Stone", "\u041A\u043E\u043F\u0438\u0442\u0430 \u043F\u043E \u043A\u0430\u043C\u044A\u043A", "thunder-struck", { cast: 1.6, at: "self", r: 6.5, school: "storm", mult: 1.6, every: 13, first: 7, max: 7, fx: { stun: [1] } })
     ]
   },
+  wildelk: { name: ["Wild Elk", "\u0414\u0438\u0432 \u0435\u043B\u0435\u043D"], lvl: [9, 12], hp: 1.25, dmg: 1.05, speed: 6.2, dodge: 0.04, skin: [2, 3], loot: { meat: [2, 3, 0.9] } },
+  fox: { name: ["Fox", "\u041B\u0438\u0441\u0438\u0446\u0430"], lvl: [2, 4], hp: 0.85, dmg: 1, speed: 6.4, dodge: 0.08, skin: [1, 2], loot: { meat: [1, 1, 0.5] } },
+  raven: { name: ["Raven", "\u0413\u0430\u0440\u0432\u0430\u043D"], lvl: [6, 8], hp: 0.8, dmg: 1.05, speed: 6.2, dodge: 0.1, loot: { meat: [1, 1, 0.4] } },
+  spider: {
+    name: ["Forest Spider", "\u0413\u043E\u0440\u0441\u043A\u0438 \u043F\u0430\u044F\u043A"],
+    lvl: [7, 10],
+    hp: 1.05,
+    dmg: 1.1,
+    speed: 5.4,
+    aggro: 9,
+    loot: { fang: [1, 1, 0.4] },
+    skills: [s3("spider_bite", "Poison Bite", "\u041E\u0442\u0440\u043E\u0432\u043D\u043E \u0443\u0445\u0430\u043F\u0432\u0430\u043D\u0435", "spider-alt", { cast: 1.2, at: "front", r: 2.8, mult: 1, school: "nature", every: 11, first: 3, max: 4, fx: { poison: [6, 0.9] } })]
+  },
+  snake: {
+    name: ["Marsh Viper", "\u0411\u043B\u0430\u0442\u043D\u0430 \u0443\u0441\u043E\u0439\u043D\u0438\u0446\u0430"],
+    lvl: [11, 14],
+    hp: 1,
+    dmg: 1.1,
+    speed: 5,
+    aggro: 9,
+    loot: { fang: [1, 1, 0.4] },
+    skills: [s3("viper_strike", "Viper Strike", "\u0417\u043C\u0438\u0439\u0441\u043A\u0438 \u0443\u0434\u0430\u0440", "cobra", { cast: 1.1, at: "front", r: 3, mult: 1.2, school: "nature", every: 11, first: 3, max: 4, fx: { poison: [6, 1] } })]
+  },
+  eagle: {
+    name: ["Frost Eagle", "\u0421\u043D\u0435\u0436\u0435\u043D \u043E\u0440\u0435\u043B"],
+    lvl: [11, 14],
+    hp: 0.95,
+    dmg: 1.1,
+    speed: 6.8,
+    dodge: 0.06,
+    loot: { meat: [1, 2, 0.6] },
+    skills: [s3("eagle_dive", "Dive", "\u041F\u0438\u043A\u0438\u0440\u0430\u043D\u0435", "bird-claw", { cast: 1.1, at: "foe", r: 2.2, leap: 2, mult: 1.4, every: 11, first: 4, max: 12 })]
+  },
+  spiritelk: { name: ["Spirit Elk", "\u0414\u0443\u0445 \u043D\u0430 \u0435\u043B\u0435\u043D"], lvl: [1, 40], hp: 1, dmg: 1, speed: 7, loot: {} },
+  ...Object.fromEntries(Object.entries({ spiritfox: ["Spirit Fox", "\u0414\u0443\u0445 \u043D\u0430 \u043B\u0438\u0441\u0438\u0446\u0430"], spiritspider: ["Spirit Spider", "\u0414\u0443\u0445 \u043D\u0430 \u043F\u0430\u044F\u043A"], spiritraven: ["Spirit Raven", "\u0414\u0443\u0445 \u043D\u0430 \u0433\u0430\u0440\u0432\u0430\u043D"], spiriteagle: ["Spirit Eagle", "\u0414\u0443\u0445 \u043D\u0430 \u043E\u0440\u0435\u043B"], spiritserpent: ["Spirit Serpent", "\u0414\u0443\u0445 \u043D\u0430 \u0437\u043C\u0438\u044F"], bonebear: ["Skeletal Bear", "\u0421\u043A\u0435\u043B\u0435\u0442 \u043D\u0430 \u043C\u0435\u0447\u043A\u0430"], phantomraven: ["Phantom Raven", "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u0435\u043D \u0433\u0430\u0440\u0432\u0430\u043D"], bonespider: ["Bone Spider", "\u041A\u043E\u0441\u0442\u0435\u043D \u043F\u0430\u044F\u043A"], boneserpent: ["Undead Serpent", "\u041D\u0435\u043C\u044A\u0440\u0442\u0432\u0430 \u0437\u043C\u0438\u044F"], cursedstag: ["Cursed Stag", "\u041F\u0440\u043E\u043A\u044A\u043B\u043D\u0430\u0442 \u0435\u043B\u0435\u043D"], bonewarrior: ["Risen Warrior", "\u0412\u0434\u0438\u0433\u043D\u0430\u0442 \u0432\u043E\u0438\u043D"], phantombeast: ["Phantom Beast", "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u0435\u043D \u0437\u0432\u044F\u0440"], forgottenguardian: ["Forgotten Guardian", "\u0417\u0430\u0431\u0440\u0430\u0432\u0435\u043D \u0441\u0442\u0440\u0430\u0436"], souldevourer: ["Soul Devourer", "\u041F\u043E\u0433\u043B\u044A\u0449\u0430\u0447 \u043D\u0430 \u0434\u0443\u0448\u0438"], bonecolossus: ["Ancient Bone Colossus", "\u0414\u0440\u0435\u0432\u0435\u043D \u043A\u043E\u0441\u0442\u0435\u043D \u043A\u043E\u043B\u043E\u0441"], ancientdragon: ["Ancient Dragon", "\u0414\u0440\u0435\u0432\u0435\u043D \u0434\u0440\u0430\u043A\u043E\u043D"], ancientwolf: ["The First Wolf", "\u041F\u044A\u0440\u0432\u0438\u044F\u0442 \u0432\u044A\u043B\u043A"], ancientelk: ["The First Stag", "\u041F\u044A\u0440\u0432\u0438\u044F\u0442 \u0435\u043B\u0435\u043D"], ancientbear: ["The First Bear", "\u041F\u044A\u0440\u0432\u0430\u0442\u0430 \u043C\u0435\u0447\u043A\u0430"] }).map(([k, name]) => [k, { name, lvl: [1, 40], hp: 1, dmg: 1, speed: 7, loot: {} }])),
+  spiritwolf: { name: ["Spirit Wolf", "\u0412\u044A\u043B\u0447\u0438 \u0434\u0443\u0445"], lvl: [1, 40], hp: 1, dmg: 1, speed: 7, loot: {} },
+  spiritbear: { name: ["Spirit Bear", "\u041C\u0435\u0447\u0438 \u0434\u0443\u0445"], lvl: [1, 40], hp: 1, dmg: 1, speed: 6.6, loot: {} },
+  bonewolf: { name: ["Skeletal Wolf", "\u0421\u043A\u0435\u043B\u0435\u0442 \u043D\u0430 \u0432\u044A\u043B\u043A"], lvl: [1, 40], hp: 1, dmg: 1, speed: 6.6, loot: {} },
+  // само призовани от Пазителя на души
   sapling: { name: ["Sapling", "\u0424\u0438\u0434\u0430\u043D\u043A\u0430"], lvl: [1, 40], hp: 1, dmg: 1, speed: 6.6, weak: { fire: 1.4 }, loot: {} },
   // само призована от Дъбослов
+  trial_spiritkeeper: {
+    name: ["Whitecrown", "\u0411\u0435\u043B\u043E\u043A\u043E\u0440\u043E\u043D"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 2.8,
+    dmg: 0.9,
+    speed: 6,
+    weak: { shadow: 1.2 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("whitecrown_charge", "Out of My Forest", "\u0412\u044A\u043D \u043E\u0442 \u0433\u043E\u0440\u0430\u0442\u0430 \u043C\u0438", "charging-bull", { cast: 1.2, at: "foe", r: 3, leap: 0.12, mult: 1.4, every: 10, first: 1, min: 6, max: 34 }),
+      s3("whitecrown_stamp", "Stamp", "\u0422\u0440\u043E\u043F\u043E\u0442", "stag-head", { cast: 1.7, at: "self", r: 6.5, kick: 1, mult: 1.5, every: 13, first: 6, max: 8, fx: { slow: [3, { speed: -0.4 }] } })
+    ]
+  },
+  trial_gravewarden: {
+    name: ["Osgar Shallowgrave", "\u041E\u0441\u0433\u0430\u0440 \u041F\u043B\u0438\u0442\u043A\u043E\u0433\u0440\u043E\u0431\u0438\u044F"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 3.2,
+    dmg: 0.9,
+    speed: 4.8,
+    weak: { holy: 1.3, fire: 1.15 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("shallow_hands", "Hands Below", "\u0420\u044A\u0446\u0435 \u043E\u0442\u0434\u043E\u043B\u0443", "grab", { cast: 1.5, at: "many", n: 4, r: 3, school: "shadow", mult: 1.3, every: 11, first: 2, max: 30, fx: { root: [1.5] } }),
+      s3("shallow_pit", "Lie Down", "\u041B\u0435\u0433\u043D\u0438", "coffin", { cast: 1.8, at: "self", r: 6.5, mult: 1.6, every: 13, first: 7, max: 8 })
+    ]
+  },
+  trial_soulreaper: {
+    name: ["The Empty Sleeve", "\u041F\u0440\u0430\u0437\u043D\u0438\u044F\u0442 \u0440\u044A\u043A\u0430\u0432"],
+    boss: 1,
+    lvl: [20, 20],
+    hp: 2.7,
+    dmg: 0.9,
+    speed: 5,
+    weak: { holy: 1.3 },
+    phases: [0.5],
+    rage: { dealt: 0.15, haste: 0.15 },
+    loot: {},
+    skills: [
+      s3("sleeve_reach", "Reach In", "\u0411\u044A\u0440\u043A\u0430\u043D\u0435 \u043D\u0430\u0432\u044A\u0442\u0440\u0435", "grim-reaper", { cast: 2, bolt: 1, kick: 1, school: "shadow", mult: 1.6, every: 8, first: 1, max: 30, fx: { weak: [4] } }),
+      s3("sleeve_sweep", "Harvest", "\u0416\u044A\u0442\u0432\u0430", "reaper-scythe", { cast: 1.5, at: "front", r: 6, school: "shadow", mult: 1.5, every: 12, first: 5, max: 9 })
+    ]
+  },
   trial_seedbearer: {
     name: ["Mother Weed", "\u041C\u0430\u0439\u043A\u0430 \u041F\u043B\u0435\u0432\u0435\u043B"],
     boss: 1,
@@ -8259,7 +8465,7 @@ var FUSIONS = {
   frost_air: { name: ["Whiteout!", "\u0411\u044F\u043B\u0430 \u043C\u044A\u0433\u043B\u0430!"], school: "air", fx: { blind: [3] } }
 };
 var ABILITIES = {};
-var FOE_KINDS = ["hit", "charge", "rain", "curse", "order", "tame"];
+var FOE_KINDS = ["hit", "charge", "rain", "curse", "order", "packstrike", "tame", "capture"];
 var A = (id, en, bg, icon, o, den, dbg) => {
   ABILITIES[id] = { id, name: [en, bg], icon, school: "phys", cost: 0, cd: 0, lvl: 1, ...o, desc: [den, dbg] };
 };
@@ -9884,6 +10090,240 @@ A(
   "{midnight} \u0441\u0435\u043A \u0437\u0430 \u0442\u0435\u0431 \u0435 \u043D\u043E\u0449, \u0434\u043E\u0440\u0438 \u043F\u043E \u043E\u0431\u0435\u0434. \u041D\u0430\u043D\u0430\u0441\u044F\u0448 \u0438 \u0441 {fury.dealt} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0430\u0448 \u0441 {fury.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
 );
 A(
+  "soul_bolt",
+  "Soul Bolt",
+  "\u0414\u0443\u0448\u0435\u0432\u043D\u0430 \u0441\u0442\u0440\u0435\u043B\u0430",
+  "spark-spirit",
+  { kind: "hit", range: 25, mult: 1.35, school: "shadow", cost: 18, cd: 3 },
+  "A shard of soul light deals {mult%} damage.",
+  "\u041A\u044A\u0441\u0447\u0435 \u0434\u0443\u0448\u0435\u0432\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u043D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438."
+);
+A(
+  "soul_drain",
+  "Soul Drain",
+  "\u0418\u0437\u0442\u043E\u0447\u0432\u0430\u043D\u0435 \u043D\u0430 \u0434\u0443\u0448\u0430",
+  "soul-vessel",
+  { kind: "hit", range: 23, mult: 0.6, leech: 0.5, sip: 1, channel: 3, every: 1, school: "shadow", cost: 24, cd: 9 },
+  "Pulls at the soul of the target: {mult%} damage every {every} sec for {channel} sec. Half of it returns to you as health, and each pull brings {sip} Soul Essence.",
+  "\u0414\u044A\u0440\u043F\u0430 \u0434\u0443\u0448\u0430\u0442\u0430 \u043D\u0430 \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0432\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0437\u0430 {channel} \u0441\u0435\u043A. \u041F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u0440\u0438 \u0442\u0435\u0431 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442, \u0430 \u0432\u0441\u044F\u043A\u043E \u0434\u0440\u044A\u043F\u0432\u0430\u043D\u0435 \u043D\u043E\u0441\u0438 {sip} \u0415\u0441\u0435\u043D\u0446\u0438\u044F."
+);
+A(
+  "soul_detonation",
+  "Soul Detonation",
+  "\u0414\u0443\u0448\u0435\u0432\u0435\u043D \u0432\u0437\u0440\u0438\u0432",
+  "haunting",
+  { kind: "rain", range: 25, radius: 5.5, mult: 2.1, school: "shadow", cost: 28, souls: 10, cd: 10, after: { soul_bolt: 1.15 } },
+  "Released souls burst around the target: {mult%} damage within {radius} m.",
+  "\u041F\u0443\u0441\u043D\u0430\u0442\u0438 \u0434\u0443\u0448\u0438 \u0438\u0437\u0431\u0443\u0445\u0432\u0430\u0442 \u043E\u043A\u043E\u043B\u043E \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438 \u0434\u043E {radius} \u043C."
+);
+A(
+  "deaths_mark",
+  "Death's Mark",
+  "\u0417\u043D\u0430\u043A\u044A\u0442 \u043D\u0430 \u0441\u043C\u044A\u0440\u0442\u0442\u0430",
+  "grim-reaper",
+  { kind: "curse", range: 28, school: "shadow", cost: 14, cd: 20, fx: { mark: [14, { taken: 0.12 }] } },
+  "The target takes {mark.taken} more damage from everyone for {mark} sec.",
+  "\u0426\u0435\u043B\u0442\u0430 \u043F\u043E\u0435\u043C\u0430 \u0441 {mark.taken} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u043E\u0442 \u0432\u0441\u0438\u0447\u043A\u0438 \u0437\u0430 {mark} \u0441\u0435\u043A."
+);
+A(
+  "soul_cage",
+  "Soul Cage",
+  "\u041A\u043B\u0435\u0442\u043A\u0430 \u0437\u0430 \u0434\u0443\u0448\u0430",
+  "cage",
+  { kind: "hit", range: 24, mult: 1.1, school: "shadow", cost: 24, cd: 16, fx: { root: [3.5], weak: [6] } },
+  "Bars of cold light close around the target: {mult%} damage, held for {root} sec and weakened for {weak} sec.",
+  "\u0420\u0435\u0448\u0435\u0442\u043A\u0438 \u043E\u0442 \u0441\u0442\u0443\u0434\u0435\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0441\u0435 \u0437\u0430\u0442\u0432\u0430\u0440\u044F\u0442 \u043E\u043A\u043E\u043B\u043E \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438, \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0430 \u0437\u0430 {root} \u0441\u0435\u043A \u0438 \u043E\u0442\u0441\u043B\u0430\u0431\u0435\u043D\u0430 \u0437\u0430 {weak} \u0441\u0435\u043A."
+);
+A(
+  "soul_harvest",
+  "Soul Harvest",
+  "\u0416\u044A\u0442\u0432\u0430 \u043D\u0430 \u0434\u0443\u0448\u0438",
+  "reaper-scythe",
+  { kind: "cone", radius: 11, arc: 1, mult: 1.9, low: [0.35, 1.6], sip: 2, school: "shadow", cost: 34, cd: 14 },
+  "A ghostly scythe sweeps everyone in front of you for {mult%} damage, 60% more to those below 35% health. Each one struck brings {sip} Soul Essence.",
+  "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u043D\u0430 \u043A\u043E\u0441\u0430 \u043F\u043E\u043C\u0438\u0442\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u043F\u0440\u0435\u0434 \u0442\u0435\u0431: {mult%} \u0449\u0435\u0442\u0438, \u0441 60% \u043F\u043E\u0432\u0435\u0447\u0435 \u043D\u0430 \u043E\u043D\u0435\u0437\u0438 \u043F\u043E\u0434 35% \u0436\u0438\u0432\u043E\u0442. \u0412\u0441\u0435\u043A\u0438 \u0443\u0434\u0430\u0440\u0435\u043D \u043D\u043E\u0441\u0438 {sip} \u0415\u0441\u0435\u043D\u0446\u0438\u044F."
+);
+A(
+  "summon_spirit_wolf",
+  "Call Souls",
+  "\u041F\u0440\u0438\u0437\u043E\u0432\u0438 \u0434\u0443\u0448\u0438\u0442\u0435",
+  "wolf-head",
+  { kind: "bind", pack: 1, school: "shadow", cost: 20, cd: 12 },
+  "Calls all the souls you chose in your collection, with full health. They fight beside you until they fall. Choose them in the Souls window.",
+  "\u041F\u0440\u0438\u0437\u043E\u0432\u0430\u0432\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u0443\u0448\u0438, \u043A\u043E\u0438\u0442\u043E \u0441\u0438 \u0438\u0437\u0431\u0440\u0430\u043B \u0432 \u0441\u0431\u0438\u0440\u043A\u0430\u0442\u0430, \u0441 \u043F\u044A\u043B\u0435\u043D \u0436\u0438\u0432\u043E\u0442. \u0411\u0438\u044F\u0442 \u0441\u0435 \u0434\u043E \u0442\u0435\u0431, \u0434\u043E\u043A\u0430\u0442\u043E \u043F\u0430\u0434\u043D\u0430\u0442. \u0418\u0437\u0431\u0438\u0440\u0430\u0442 \u0441\u0435 \u0432 \u043F\u0440\u043E\u0437\u043E\u0440\u0435\u0446\u0430 \u201E\u0414\u0443\u0448\u0438\u201C."
+);
+A(
+  "bind_soul",
+  "Bind Soul",
+  "\u0412\u0440\u044A\u0437\u0432\u0430\u043D\u0435 \u043D\u0430 \u0434\u0443\u0448\u0430",
+  "imprisoned",
+  { kind: "capture", range: 20, cast: 2.5, cost: 25, souls: 10, cd: 6, school: "shadow" },
+  "Takes the soul of a wild beast that is below 35% health and adds it to your collection. Your souls hold back while you do it.",
+  "\u0412\u0437\u0438\u043C\u0430 \u0434\u0443\u0448\u0430\u0442\u0430 \u043D\u0430 \u0434\u0438\u0432 \u0437\u0432\u044F\u0440 \u043F\u043E\u0434 35% \u0436\u0438\u0432\u043E\u0442 \u0438 \u044F \u043F\u0440\u0438\u0431\u0438\u0440\u0430 \u0432 \u0441\u0431\u0438\u0440\u043A\u0430\u0442\u0430 \u0442\u0438. \u0414\u043E\u043A\u0430\u0442\u043E \u0433\u043E \u043F\u0440\u0430\u0432\u0438\u0448, \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u043D\u0435 \u0431\u0438\u044F\u0442."
+);
+A(
+  "soul_mend",
+  "Soul Mend",
+  "\u0418\u0437\u0446\u0435\u043B\u0435\u043D\u0438\u0435 \u043D\u0430 \u0434\u0443\u0448\u0438",
+  "ghost-ally",
+  { kind: "heal", own: 1, heal: 0.16, mend: 0.45, school: "shadow", cast: 1.4, cost: 24, cd: 7 },
+  "Heals you for {heal%} of your healing power and all your souls for {mend%} of their health.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0442\u0435\u0431 \u0441 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430 \u0441 {mend%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0438\u043C."
+);
+A(
+  "raise_dead_beast",
+  "Raise Dead Beast",
+  "\u0412\u0434\u0438\u0433\u043D\u0438 \u043C\u044A\u0440\u0442\u044A\u0432 \u0437\u0432\u044F\u0440",
+  "raise-zombie",
+  { kind: "bind", dead: 1, school: "shadow", cost: 26, souls: 8, cd: 14, soul: { type: "bonewolf", w: 1, share: 0.4, dur: 45 } },
+  "A fallen enemy nearby rises as a beast of bone and fights for you for 45 sec. A bear, raven, spider, viper or elk rises in its own shape. Each body rises only once. Takes 1 of your soul capacity.",
+  "\u041F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430 \u043A\u0430\u0442\u043E \u043A\u043E\u0441\u0442\u0435\u043D \u0437\u0432\u044F\u0440 \u0438 \u0441\u0435 \u0431\u0438\u0435 \u0437\u0430 \u0442\u0435\u0431 45 \u0441\u0435\u043A. \u041C\u0435\u0447\u043A\u0430, \u0433\u0430\u0440\u0432\u0430\u043D, \u043F\u0430\u044F\u043A, \u0443\u0441\u043E\u0439\u043D\u0438\u0446\u0430 \u0438 \u0435\u043B\u0435\u043D \u0441\u0435 \u0432\u0434\u0438\u0433\u0430\u0442 \u0432 \u0441\u0432\u043E\u044F \u0432\u0438\u0434. \u0412\u0441\u044F\u043A\u043E \u0442\u044F\u043B\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430 \u0441\u0430\u043C\u043E \u0432\u0435\u0434\u043D\u044A\u0436. \u0417\u0430\u0435\u043C\u0430 1 \u043E\u0442 \u043A\u0430\u043F\u0430\u0446\u0438\u0442\u0435\u0442\u0430 \u0442\u0438 \u0437\u0430 \u0434\u0443\u0448\u0438."
+);
+A(
+  "beast_guardian",
+  "Beast Guardian",
+  "\u0417\u0432\u044F\u0440 \u043F\u0430\u0437\u0438\u0442\u0435\u043B",
+  "bear-head",
+  { kind: "bind", school: "shadow", cost: 34, souls: 12, cd: 40, soul: { type: "spiritbear", w: 2, share: 0.9, dur: 30, guard: 20 }, self: { shield: [8, { taken: -0.15 }] } },
+  "A bear spirit stands guard for 30 sec: enemies turn to it, and you take {shield.taken} less damage for {shield} sec. Takes 2 of your soul capacity.",
+  "\u041C\u0435\u0447\u0438 \u0434\u0443\u0445 \u043F\u0430\u0437\u0438 30 \u0441\u0435\u043A: \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u043D\u0435\u0433\u043E, \u0430 \u0442\u0438 \u043F\u043E\u0435\u043C\u0430\u0448 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0437\u0430 {shield} \u0441\u0435\u043A. \u0417\u0430\u0435\u043C\u0430 2 \u043E\u0442 \u043A\u0430\u043F\u0430\u0446\u0438\u0442\u0435\u0442\u0430 \u0442\u0438 \u0437\u0430 \u0434\u0443\u0448\u0438."
+);
+A(
+  "soul_empowerment",
+  "Soul Empowerment",
+  "\u0421\u0438\u043B\u0430 \u0437\u0430 \u0434\u0443\u0448\u0438\u0442\u0435",
+  "embrassed-energy",
+  { kind: "buff", school: "shadow", cost: 24, cd: 45, self: { fury: [12, { petDmg: 0.4, haste: 0.1 }] } },
+  "For {fury} sec your souls deal {fury.petDmg} more damage and you act {fury.haste} faster.",
+  "{fury} \u0441\u0435\u043A \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u043D\u0430\u043D\u0430\u0441\u044F\u0442 \u0441 {fury.petDmg} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438, \u0430 \u0442\u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0430\u0448 \u0441 {fury.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."
+);
+A(
+  "spirit_fusion",
+  "Spirit Fusion",
+  "\u0421\u043B\u0438\u0432\u0430\u043D\u0435 \u043D\u0430 \u0434\u0443\u0445\u043E\u0432\u0435",
+  "two-shadows",
+  { kind: "fusion", school: "shadow", cost: 30, souls: 25, cd: 70, dur: 15, self: { fury: [15, { petDmg: 0.35, petLeech: 0.25 }] } },
+  "Two of your souls become one: fully healed, with the strength of both. For {fury} sec your souls deal {fury.petDmg} more damage and {fury.petLeech} of it returns to you as health.",
+  "\u0414\u0432\u0435 \u043E\u0442 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u0441\u0442\u0430\u0432\u0430\u0442 \u0435\u0434\u043D\u043E: \u0441 \u043F\u044A\u043B\u0435\u043D \u0436\u0438\u0432\u043E\u0442 \u0438 \u0441\u0438\u043B\u0430\u0442\u0430 \u043D\u0430 \u0434\u0432\u0435\u0442\u0435. {fury} \u0441\u0435\u043A \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u043D\u0430\u043D\u0430\u0441\u044F\u0442 \u0441 {fury.petDmg} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u0438 {fury.petLeech} \u043E\u0442 \u0442\u044F\u0445 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u0440\u0438 \u0442\u0435\u0431 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "soul_storm",
+  "Storm of Souls",
+  "\u0411\u0443\u0440\u044F \u043E\u0442 \u0434\u0443\u0448\u0438",
+  "spectre",
+  { kind: "zone", range: 25, school: "shadow", cost: 45, souls: 40, cd: 60, area: { r: 7, dur: 7, every: 1, mult: 0.85, fx: { slow: [1.5, { speed: -0.35 }] } } },
+  "Every soul you carry circles the place for {dur} sec: {amult%} damage each second, and enemies walk slower.",
+  "\u0412\u0441\u0438\u0447\u043A\u0438 \u0434\u0443\u0448\u0438, \u043A\u043E\u0438\u0442\u043E \u043D\u043E\u0441\u0438\u0448, \u043A\u0440\u044A\u0436\u0430\u0442 \u043D\u0430\u0434 \u043C\u044F\u0441\u0442\u043E\u0442\u043E {dur} \u0441\u0435\u043A: {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E."
+);
+A(
+  "guiding_howl",
+  "Guiding Howl",
+  "\u0412\u043E\u0434\u0435\u0449 \u0432\u043E\u0439",
+  "wolf-howl",
+  { kind: "buff", school: "shadow", cost: 20, cd: 28, party: 18, self: { haste: [8, { speed: 0.25, haste: 0.1 }] } },
+  "You and your friends within {party} m run {haste.speed} faster and act {haste.haste} faster for {haste} sec.",
+  "\u0422\u0438 \u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u0434\u043E {party} \u043C \u0442\u0438\u0447\u0430\u0442\u0435 \u0441 {haste.speed} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0430\u0442\u0435 \u0441 {haste.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0437\u0430 {haste} \u0441\u0435\u043A."
+);
+A(
+  "pack_strike",
+  "Pack Strike",
+  "\u0423\u0434\u0430\u0440 \u043D\u0430 \u0433\u043B\u0443\u0442\u043D\u0438\u0446\u0430\u0442\u0430",
+  "fangs-circle",
+  { kind: "packstrike", range: 25, mult: 2.6, school: "shadow", cost: 28, cd: 12 },
+  "All your souls leap at the target one after another. Each deals {mult} times its usual damage.",
+  "\u0412\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430 \u0441\u043A\u0430\u0447\u0430\u0442 \u0432\u044A\u0440\u0445\u0443 \u0446\u0435\u043B\u0442\u0430 \u0435\u0434\u043D\u043E \u0441\u043B\u0435\u0434 \u0434\u0440\u0443\u0433\u043E. \u0412\u0441\u044F\u043A\u043E \u043D\u0430\u043D\u0430\u0441\u044F {mult} \u043F\u044A\u0442\u0438 \u043E\u0431\u0438\u0447\u0430\u0439\u043D\u0438\u0442\u0435 \u0441\u0438 \u0449\u0435\u0442\u0438."
+);
+A(
+  "shared_spirit",
+  "Shared Spirit",
+  "\u0421\u043F\u043E\u0434\u0435\u043B\u0435\u043D \u0434\u0443\u0445",
+  "linked-rings",
+  { kind: "heal", own: 1, heal: 0.1, mend: 0.3, school: "shadow", cost: 26, cd: 40, self: { fury: [12, { petDmg: 0.4, petLeech: 0.15 }] } },
+  "Heals you for {heal%} and your souls for {mend%}. For {fury} sec they deal {fury.petDmg} more damage and {fury.petLeech} of it returns to you as health.",
+  "\u041B\u0435\u043A\u0443\u0432\u0430 \u0442\u0435\u0431 \u0441 {heal%}, \u0430 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u0441 {mend%}. {fury} \u0441\u0435\u043A \u0442\u0435 \u043D\u0430\u043D\u0430\u0441\u044F\u0442 \u0441 {fury.petDmg} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438 \u0438 {fury.petLeech} \u043E\u0442 \u0442\u044F\u0445 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u0440\u0438 \u0442\u0435\u0431 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442."
+);
+A(
+  "ancient_pack",
+  "Call of the Ancient Pack",
+  "\u0417\u043E\u0432\u044A\u0442 \u043D\u0430 \u0434\u0440\u0435\u0432\u043D\u0430\u0442\u0430 \u0433\u043B\u0443\u0442\u043D\u0438\u0446\u0430",
+  "direwolf",
+  { kind: "summon", range: 25, school: "shadow", cost: 40, souls: 40, cd: 90, summon: { type: ["ancientwolf", "ancientelk", "ancientbear"], n: 3, dur: 15, mult: 0.22 }, self: { fury: [15, { petDmg: 0.2 }] } },
+  "The first wolf, the first stag and the first bear answer you for 15 sec and take no soul capacity. All your souls deal {fury.petDmg} more damage beside them.",
+  "\u041F\u044A\u0440\u0432\u0438\u044F\u0442 \u0432\u044A\u043B\u043A, \u043F\u044A\u0440\u0432\u0438\u044F\u0442 \u0435\u043B\u0435\u043D \u0438 \u043F\u044A\u0440\u0432\u0430\u0442\u0430 \u043C\u0435\u0447\u043A\u0430 \u0441\u0435 \u043E\u0442\u0437\u043E\u0432\u0430\u0432\u0430\u0442 \u0437\u0430 15 \u0441\u0435\u043A \u0438 \u043D\u0435 \u0437\u0430\u0435\u043C\u0430\u0442 \u043A\u0430\u043F\u0430\u0446\u0438\u0442\u0435\u0442. \u0414\u043E \u0442\u044F\u0445 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0442\u0438 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430 \u043D\u0430\u043D\u0430\u0441\u044F\u0442 \u0441 {fury.petDmg} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438."
+);
+A(
+  "raise_fallen",
+  "Raise the Fallen",
+  "\u0412\u0434\u0438\u0433\u043D\u0438 \u043F\u0430\u0434\u043D\u0430\u043B\u0438\u044F",
+  "raise-skeleton",
+  { kind: "bind", dead: 1, any: 1, school: "shadow", cost: 24, souls: 6, cd: 10, soul: { type: "bonewolf", w: 1, share: 0.55, dur: 90 } },
+  "Any fallen enemy nearby rises for 90 sec, beasts in their own shape and warriors with a sword in hand. Each body rises only once. Takes 1 of your soul capacity.",
+  "\u0412\u0441\u0435\u043A\u0438 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430 \u0437\u0430 90 \u0441\u0435\u043A: \u0437\u0432\u0435\u0440\u043E\u0432\u0435\u0442\u0435 \u0432 \u0441\u0432\u043E\u044F \u0432\u0438\u0434, \u0430 \u0432\u043E\u0438\u043D\u0438\u0442\u0435 \u0441 \u043C\u0435\u0447 \u0432 \u0440\u044A\u043A\u0430. \u0412\u0441\u044F\u043A\u043E \u0442\u044F\u043B\u043E \u0441\u0435 \u0432\u0434\u0438\u0433\u0430 \u0441\u0430\u043C\u043E \u0432\u0435\u0434\u043D\u044A\u0436. \u0417\u0430\u0435\u043C\u0430 1 \u043E\u0442 \u043A\u0430\u043F\u0430\u0446\u0438\u0442\u0435\u0442\u0430 \u0442\u0438 \u0437\u0430 \u0434\u0443\u0448\u0438."
+);
+A(
+  "bone_armor",
+  "Bone Armor",
+  "\u041A\u043E\u0441\u0442\u043D\u0430 \u0431\u0440\u043E\u043D\u044F",
+  "ribcage",
+  { kind: "buff", school: "shadow", cost: 22, cd: 24, taunt: 10, self: { shield: [10, { taken: -0.3 }], thorns: [10, { thorns: 0.25 }] } },
+  "Bones close around you for {shield} sec: you take {shield.taken} less damage, whoever strikes you is cut, and enemies within {taunt} m turn to you.",
+  "\u041A\u043E\u0441\u0442\u0438 \u0441\u0435 \u0437\u0430\u0442\u0432\u0430\u0440\u044F\u0442 \u043E\u043A\u043E\u043B\u043E \u0442\u0435\u0431 \u0437\u0430 {shield} \u0441\u0435\u043A: \u043F\u043E\u0435\u043C\u0430\u0448 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438, \u043A\u043E\u0439\u0442\u043E \u0442\u0435 \u0443\u0434\u0430\u0440\u0438, \u0441\u0435 \u043F\u043E\u0440\u044F\u0437\u0432\u0430, \u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0434\u043E {taunt} \u043C \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u0442\u0435\u0431."
+);
+A(
+  "plague_ground",
+  "Plague Ground",
+  "\u0427\u0443\u043C\u043D\u0430 \u0437\u0435\u043C\u044F",
+  "graveyard",
+  { kind: "zone", own: 1, school: "nature", cost: 30, cd: 20, area: { r: 6.5, dur: 8, every: 1, mult: 0.42, heal: 0.012, fx: { slow: [1.5, { speed: -0.3 }] } } },
+  "The ground around you goes bad for {dur} sec: {amult%} damage each second, enemies walk slower, and you and your souls heal for {aheal%} of health.",
+  "\u0417\u0435\u043C\u044F\u0442\u0430 \u043E\u043A\u043E\u043B\u043E \u0442\u0435\u0431 \u0441\u0435 \u0440\u0430\u0437\u0432\u0430\u043B\u044F \u0437\u0430 {dur} \u0441\u0435\u043A: {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430, \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0445\u043E\u0434\u044F\u0442 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E, \u0430 \u0442\u0438 \u0438 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u0441\u0435 \u043B\u0435\u043A\u0443\u0432\u0430\u0442\u0435 \u0441 {aheal%} \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430."
+);
+A(
+  "forgotten_army",
+  "Army of the Forgotten",
+  "\u0410\u0440\u043C\u0438\u044F\u0442\u0430 \u043D\u0430 \u0437\u0430\u0431\u0440\u0430\u0432\u0435\u043D\u0438\u0442\u0435",
+  "dark-squad",
+  { kind: "summon", range: 25, school: "shadow", cost: 40, souls: 40, cd: 90, summon: { type: ["bonewarrior", "bonewolf", "bonewarrior", "bonebear", "bonewarrior"], n: 5, dur: 15, mult: 0.15 } },
+  "Five of the forgotten climb out of the ground and fight for you for 15 sec. They take no soul capacity.",
+  "\u041F\u0435\u0442\u0438\u043C\u0430 \u0437\u0430\u0431\u0440\u0430\u0432\u0435\u043D\u0438 \u0438\u0437\u043B\u0438\u0437\u0430\u0442 \u043E\u0442 \u0437\u0435\u043C\u044F\u0442\u0430 \u0438 \u0441\u0435 \u0431\u0438\u044F\u0442 \u0437\u0430 \u0442\u0435\u0431 15 \u0441\u0435\u043A. \u041D\u0435 \u0437\u0430\u0435\u043C\u0430\u0442 \u043A\u0430\u043F\u0430\u0446\u0438\u0442\u0435\u0442 \u0437\u0430 \u0434\u0443\u0448\u0438."
+);
+A(
+  "soul_rend",
+  "Soul Rend",
+  "\u0420\u0430\u0437\u043A\u044A\u0441\u0430\u043D\u0430 \u0434\u0443\u0448\u0430",
+  "shattered-heart",
+  { kind: "hit", range: 27, mult: 0.5, sip: 2, school: "shadow", cost: 18, cd: 8, fx: { curse: [12, 2.4] } },
+  "Tears the soul: {mult%} damage at once and {curse%} more over {curse} sec. The target also hits 10% weaker. Brings {sip} Soul Essence.",
+  "\u0420\u0430\u0437\u043A\u044A\u0441\u0432\u0430 \u0434\u0443\u0448\u0430\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438 \u0432\u0435\u0434\u043D\u0430\u0433\u0430 \u0438 \u043E\u0449\u0435 {curse%} \u0437\u0430 {curse} \u0441\u0435\u043A. \u0426\u0435\u043B\u0442\u0430 \u0443\u0434\u0440\u044F \u0438 \u0441 10% \u043F\u043E-\u0441\u043B\u0430\u0431\u043E. \u041D\u043E\u0441\u0438 {sip} \u0415\u0441\u0435\u043D\u0446\u0438\u044F."
+);
+A(
+  "soul_rupture",
+  "Soul Rupture",
+  "\u041F\u0440\u043E\u0431\u0438\u0432 \u043D\u0430 \u0434\u0443\u0448\u0430",
+  "explosion-rays",
+  { kind: "rain", range: 25, radius: 5.5, mult: 1.9, versus: { curse: 1.35 }, school: "shadow", cost: 28, cd: 12 },
+  "The soul of the target breaks open: {mult%} damage to everyone within {radius} m, 35% more to the cursed.",
+  "\u0414\u0443\u0448\u0430\u0442\u0430 \u043D\u0430 \u0446\u0435\u043B\u0442\u0430 \u0441\u0435 \u043F\u0440\u044A\u0441\u043A\u0430: {mult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E {radius} \u043C, \u0441 35% \u043F\u043E\u0432\u0435\u0447\u0435 \u043D\u0430 \u043F\u0440\u043E\u043A\u044A\u043B\u043D\u0430\u0442\u0438\u0442\u0435."
+);
+A(
+  "soul_tithe",
+  "Soul Tithe",
+  "\u0414\u0443\u0448\u0435\u0432\u0435\u043D \u0434\u0430\u043D\u044A\u043A",
+  "life-tap",
+  { kind: "buff", school: "shadow", cost: 0, gain: 40, pay: 0.12, cd: 26, self: { fury: [10, { dealt: 0.12, petDmg: 0.25 }] } },
+  "Costs 12% of your health and brings {gain} Soul Energy. For {fury} sec you deal {fury.dealt} more damage and your souls {fury.petDmg} more.",
+  "\u0412\u0437\u0438\u043C\u0430 12% \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430 \u0442\u0438 \u0438 \u043D\u043E\u0441\u0438 {gain} \u0434\u0443\u0448\u0435\u0432\u043D\u0430 \u0435\u043D\u0435\u0440\u0433\u0438\u044F. {fury} \u0441\u0435\u043A \u043D\u0430\u043D\u0430\u0441\u044F\u0448 \u0441 {fury.dealt} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438, \u0430 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u0441 {fury.petDmg} \u043F\u043E\u0432\u0435\u0447\u0435."
+);
+A(
+  "avatar_of_souls",
+  "Avatar of Souls",
+  "\u0412\u044A\u043F\u043B\u044A\u0449\u0435\u043D\u0438\u0435 \u043D\u0430 \u0434\u0443\u0448\u0438\u0442\u0435",
+  "spectre",
+  { kind: "buff", school: "shadow", cost: 40, souls: 40, cd: 90, self: { fury: [16, { dealt: 0.22, haste: 0.15, petDmg: 0.4, taken: -0.1, avatar: 1 }] } },
+  "For {fury} sec you are made of souls: you deal {fury.dealt} more damage, act {fury.haste} faster and take 10% less damage, and your souls deal {fury.petDmg} more.",
+  "{fury} \u0441\u0435\u043A \u0441\u0438 \u043E\u0442 \u0434\u0443\u0448\u0438: \u043D\u0430\u043D\u0430\u0441\u044F\u0448 \u0441 {fury.dealt} \u043F\u043E\u0432\u0435\u0447\u0435 \u0449\u0435\u0442\u0438, \u0434\u0435\u0439\u0441\u0442\u0432\u0430\u0448 \u0441 {fury.haste} \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0438 \u043F\u043E\u0435\u043C\u0430\u0448 \u0441 10% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E, \u0430 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0442\u0438 \u043D\u0430\u043D\u0430\u0441\u044F\u0442 \u0441 {fury.petDmg} \u043F\u043E\u0432\u0435\u0447\u0435."
+);
+A(
   "rake",
   "Rake",
   "\u041D\u043E\u043A\u0442\u0435\u0441\u0442\u0430 \u0440\u0430\u043D\u0430",
@@ -9949,6 +10389,8 @@ var SET = {
   storm_totem: { icon: "totem-mask", kind: "zone", own: 1, school: "storm", area: { r: 11, dur: 12, every: 1, mult: 0.9, one: 1, totem: 1 } },
   grove_heart: { icon: "solid-leaf", kind: "zone", own: 1, school: "nature", area: { r: 9, dur: 8, every: 1, heal: 0.045 } },
   root_quake: { icon: "plant-roots", kind: "aoe", radius: 9, mult: 2.8, school: "nature", fx: { root: [2.5] } },
+  last_breath: { icon: "haunting", kind: "aoe", radius: 8, mult: 2.6, leech: 0.33, school: "shadow" },
+  open_grave: { icon: "graveyard", kind: "zone", range: 25, school: "shadow", area: { r: 6.5, dur: 5, every: 1, mult: 1, pull: 1.4 } },
   ancestor_call: { icon: "heart-wings", kind: "heal", own: 1, school: "nature", heal: 0.4, party: 10 }
 };
 for (const [id, o] of Object.entries(SET)) ABILITIES[id] = { id, school: "phys", cost: 0, lvl: 1, set: 1, ...SET_SPELLS[id], ...o };
@@ -9966,6 +10408,7 @@ var WEAPON_ABILITIES = {
   stormstaff: ["lightning_bolt", "chain_lightning", "rain_cloud", "static_field", "thunderstep", "tempest"],
   waterstaff: ["water_bolt", "tidal_wave", "healing_spring", "geyser", "water_bubble", "maelstrom"],
   livestaff: ["thorn_shot", "grasping_roots", "full_bloom", "autumn_wind", "bark_skin", "sudden_forest"],
+  soulstaff: ["soul_bolt", "soul_drain", "soul_detonation", "deaths_mark", "soul_cage", "soul_harvest"],
   airstaff: ["wind_blade", "gust", "sky_lance", "cyclone", "tailwind", "hurricane"],
   wolf: ["rake", "pounce", "frenzy"],
   bear: ["maul", "paw_swipe", "bear_roar"]
@@ -9981,6 +10424,7 @@ var LOOKS = {
   memory_keeper: ["ward", 5],
   living_hedge: ["ward", 6],
   bristle: ["shield", 8],
+  bone_armor: ["shield", 8],
   heartwood: ["shield", 9],
   healing_sap: ["regen", 10],
   battle_cry: ["fury", 11],
@@ -10204,6 +10648,32 @@ var TREE = {
       ["d_again", "New Shoot", "\u041D\u043E\u0432 \u0444\u0438\u043B\u0438\u0437", "seedling", { proc: { on: "low", heal: 0.3, cd: 120 } }]
     ]]
   ],
+  soulbinder: [
+    [["Souls", "\u0414\u0443\u0448\u0438"], [
+      ["k_voice", "Voice of the Dead", "\u0413\u043B\u0430\u0441\u044A\u0442 \u043D\u0430 \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435", "haunting", { ab: { school: "shadow", who: ["Soul spells", "\u0414\u0443\u0448\u0435\u0432\u043D\u0438\u0442\u0435 \u043C\u0430\u0433\u0438\u0438"], mult: 0.02 } }],
+      ["k_haste", "Quick Whispers", "\u0411\u044A\u0440\u0437 \u0448\u0435\u043F\u043E\u0442", "spark-spirit", { s: { haste: 0.01 } }],
+      ["k_drain", "Deep Thirst", "\u0414\u044A\u043B\u0431\u043E\u043A\u0430 \u0436\u0430\u0436\u0434\u0430", "soul-vessel", { ab: { id: "soul_drain", mult: 0.06, leech: 0.05 } }],
+      ["k_crit", "Cold Eyes", "\u0421\u0442\u0443\u0434\u0435\u043D\u0438 \u043E\u0447\u0438", "spectre", { s: { crit: 0.015 } }],
+      ["k_well", "Overflow", "\u041F\u0440\u0435\u043B\u0438\u0432\u0430\u043D\u0435", "embrassed-energy", { proc: { on: "crit", res: 3 } }],
+      ["k_burst", "Loose Ends", "\u0420\u0430\u0437\u0432\u044A\u0440\u0437\u0430\u043D\u0438 \u0434\u0443\u0448\u0438", "grim-reaper", { ab: { id: "soul_detonation", cd: -2, mult: 0.15 } }]
+    ]],
+    [["Bonds", "\u0412\u0440\u044A\u0437\u043A\u0438"], [
+      ["k_fangs", "Ghost Fangs", "\u041F\u0440\u0438\u0437\u0440\u0430\u0447\u043D\u0438 \u0437\u044A\u0431\u0438", "fangs", { s: { petDmg: 0.04 } }],
+      ["k_hide", "Thick Shades", "\u0413\u044A\u0441\u0442\u0438 \u0441\u0435\u043D\u043A\u0438", "ghost-ally", { s: { petHp: 0.05 } }],
+      ["k_raise", "Restless Earth", "\u041D\u0435\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0430 \u043F\u0440\u044A\u0441\u0442", "raise-zombie", { ab: { id: "raise_dead_beast", cd: -1.5 } }],
+      ["k_guard", "Watchful Spirit", "\u0411\u0443\u0434\u0435\u043D \u0434\u0443\u0445", "bear-head", { ab: { id: "beast_guardian", cd: -4 } }],
+      ["k_call", "Long Howl", "\u0414\u044A\u043B\u044A\u0433 \u0432\u043E\u0439", "wolf-howl", { ab: { id: "soul_empowerment", dur: 0.1 } }],
+      ["k_pack", "One Pack", "\u0415\u0434\u043D\u0430 \u0433\u043B\u0443\u0442\u043D\u0438\u0446\u0430", "direwolf", { s: { petDmg: 0.1, petHp: 0.1 } }]
+    ]],
+    [["Vessel", "\u0421\u044A\u0441\u044A\u0434"], [
+      ["k_robe", "Stitched Robe", "\u041A\u044A\u0440\u043F\u0435\u043D\u0430 \u0440\u043E\u0431\u0430", "robe", { s: { hp: 0.02 } }],
+      ["k_flow", "Steady Breath", "\u0420\u0430\u0432\u0435\u043D \u0434\u044A\u0445", "sprout", { s: { resRegen: 0.04 } }],
+      ["k_mend", "Gentle Hands", "\u041D\u0435\u0436\u043D\u0438 \u0440\u044A\u0446\u0435", "paw-heart", { ab: { id: "soul_mend", heal: 0.08, cost: -2 } }],
+      ["k_share", "Shared Blood", "\u0421\u043F\u043E\u0434\u0435\u043B\u0435\u043D\u0430 \u043A\u0440\u044A\u0432", "heart-plus", { s: { petLeech: 0.04 } }],
+      ["k_mark", "Last Word", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0434\u0443\u043C\u0430", "death-skull", { ab: { id: ["deaths_mark", "soul_cage"], cd: -1.5 } }],
+      ["k_again", "Not My Name", "\u041D\u0435 \u0435 \u043C\u043E\u0435\u0442\u043E \u0438\u043C\u0435", "soul-vessel", { proc: { on: "low", heal: 0.3, cd: 120 } }]
+    ]]
+  ],
   shaman: [
     [["Storm", "\u0411\u0443\u0440\u044F"], [
       ["h_storm", "Storm's Fury", "\u042F\u0440\u043E\u0441\u0442 \u043D\u0430 \u0431\u0443\u0440\u044F\u0442\u0430", "lightning-storm", { ab: { school: "storm", who: ["Storm spells", "\u041C\u0430\u0433\u0438\u0438\u0442\u0435 \u043E\u0442 \u0431\u0443\u0440\u044F"], mult: 0.025 } }],
@@ -10367,6 +10837,30 @@ var SUB = {
     ["mb_dust", "Clinging Dust", "\u041F\u043E\u043B\u0435\u043F\u043D\u0430\u043B \u043F\u0440\u0430\u0448\u0435\u0446", "dandelion-flower", { ab: { id: "night_pollen", dur: 0.1 } }],
     ["mb_fall", "Low Moon", "\u041D\u0438\u0441\u043A\u0430 \u043B\u0443\u043D\u0430", "moon-orbit", { ab: { id: "moonfall", cd: -1, mult: 0.05 } }],
     ["mb_noon", "Moon at Noon", "\u041B\u0443\u043D\u0430 \u043F\u043E \u043E\u0431\u0435\u0434", "evil-moon", { ab: { id: "midnight_bloom", cd: -20, dur: 0.2 } }]
+  ]],
+  spiritkeeper: [["One Pack", "\u0415\u0434\u043D\u0430 \u0433\u043B\u0443\u0442\u043D\u0438\u0446\u0430"], [
+    ["sk_teeth", "Shared Teeth", "\u041E\u0431\u0449\u0438 \u0437\u044A\u0431\u0438", "fangs", { s: { petDmg: 0.03 } }],
+    ["sk_warm", "Sleep in a Heap", "\u0421\u043F\u044F\u0442 \u043D\u0430\u043A\u0443\u043F", "paw-print", { s: { petHp: 0.05 } }],
+    ["sk_howl", "Far Howl", "\u0414\u0430\u043B\u0435\u0447\u0435\u043D \u0432\u043E\u0439", "wolf-howl", { ab: { id: "guiding_howl", dur: 0.12, cd: -2 } }],
+    ["sk_strike", "All at Once", "\u0412\u0441\u0438\u0447\u043A\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436", "fangs-circle", { ab: { id: "pack_strike", cd: -0.8, mult: 0.05 } }],
+    ["sk_share", "One Breath, Many Chests", "\u0415\u0434\u0438\u043D \u0434\u044A\u0445, \u043C\u043D\u043E\u0433\u043E \u0433\u044A\u0440\u0434\u0438", "linked-rings", { ab: { id: "shared_spirit", cd: -4, dur: 0.08 } }],
+    ["sk_first", "The First Ones Listen", "\u041F\u044A\u0440\u0432\u0438\u0442\u0435 \u0441\u043B\u0443\u0448\u0430\u0442", "direwolf", { ab: { id: "ancient_pack", cd: -20 } }]
+  ]],
+  gravewarden: [["Grave Dirt", "\u0413\u0440\u043E\u0431\u043D\u0430 \u043F\u0440\u044A\u0441\u0442"], [
+    ["gw_marrow", "Hard Marrow", "\u0422\u0432\u044A\u0440\u0434 \u043A\u043E\u0441\u0442\u0435\u043D \u043C\u043E\u0437\u044A\u043A", "crossed-bones", { s: { petHp: 0.05 } }],
+    ["gw_shroud", "Heavy Shroud", "\u0422\u0435\u0436\u044A\u043A \u0441\u0430\u0432\u0430\u043D", "ribcage", { s: { armorPct: 0.04 } }],
+    ["gw_spade", "Quick Spade", "\u0411\u044A\u0440\u0437\u0430 \u043B\u043E\u043F\u0430\u0442\u0430", "raise-skeleton", { ab: { id: "raise_fallen", cd: -1.2 } }],
+    ["gw_ribs", "Extra Ribs", "\u041D\u044F\u043A\u043E\u043B\u043A\u043E \u0440\u0435\u0431\u0440\u0430 \u043F\u043E\u0432\u0435\u0447\u0435", "skull-shield", { ab: { id: "bone_armor", cd: -2, dur: 0.08 } }],
+    ["gw_rot", "Deep Rot", "\u0414\u044A\u043B\u0431\u043E\u043A\u043E \u0433\u043D\u0438\u0435\u043D\u0435", "graveyard", { ab: { id: "plague_ground", mult: 0.08, radius: 0.4 } }],
+    ["gw_roll", "Roll Call", "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043D\u0430 \u0441\u0442\u0440\u043E\u044F", "dark-squad", { ab: { id: "forgotten_army", cd: -20 } }]
+  ]],
+  soulreaper: [["The Harvest", "\u0416\u044A\u0442\u0432\u0430\u0442\u0430"], [
+    ["sr_edge", "Cold Edge", "\u0421\u0442\u0443\u0434\u0435\u043D\u043E \u043E\u0441\u0442\u0440\u0438\u0435", "scythe", { ab: { school: "shadow", who: ["Shadow spells", "\u0421\u0435\u043D\u0447\u0435\u0441\u0442\u0438\u0442\u0435 \u043C\u0430\u0433\u0438\u0438"], mult: 0.02 } }],
+    ["sr_sip", "Small Sips", "\u041C\u0430\u043B\u043A\u0438 \u0433\u043B\u044A\u0442\u043A\u0438", "life-tap", { s: { leech: 6e-3 } }],
+    ["sr_rend", "Ragged Tear", "\u041D\u0430\u0437\u044A\u0431\u0435\u043D\u0430 \u0440\u0430\u043D\u0430", "shattered-heart", { ab: { id: "soul_rend", mult: 0.06, cd: -0.5 } }],
+    ["sr_burst", "Wide Crack", "\u0428\u0438\u0440\u043E\u043A\u0430 \u043F\u0443\u043A\u043D\u0430\u0442\u0438\u043D\u0430", "explosion-rays", { ab: { id: "soul_rupture", cd: -0.8, radius: 0.4 } }],
+    ["sr_debt", "Paid in Full", "\u041F\u043B\u0430\u0442\u0435\u043D\u043E \u0434\u043E\u043A\u0440\u0430\u0439", "heart-bottle", { ab: { id: "soul_tithe", cd: -3, dur: 0.08 } }],
+    ["sr_many", "I Am Many", "\u041C\u043D\u043E\u0433\u043E \u0441\u044A\u043C", "spectre", { ab: { id: "avatar_of_souls", cd: -15, dur: 0.15 } }]
   ]],
   remembrancer: [["Memory", "\u041F\u0430\u043C\u0435\u0442"], [
     ["rm_names", "All Their Names", "\u0412\u0441\u0438\u0447\u043A\u0438\u0442\u0435 \u0438\u043C \u0438\u043C\u0435\u043D\u0430", "candle-light", { s: { heal: 0.03 } }],
@@ -10864,7 +11358,7 @@ for (const [g2, need, x, q] of CRAFT_GRADES) {
     rec(`lw_${s4}${g2}`, "leatherworking", need, "bench", { [skin]: 6 * x, thread: x, ...fine }, make(`leather_${s4}${g2}`, q));
     rec(`tl_${s4}${g2}`, "tailoring", need, "bench", { cloth: 5 * x, thread: x, ...fine }, make(`cloth_${s4}${g2}`, q));
   }
-  for (const k of ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff"]) rec(`tl_${k}${g2}`, "tailoring", need, "bench", { [wood]: plank * x, cloth: 3 * x, resin: x, ...fine }, make(`${k}${g2}`, q));
+  for (const k of ["firestaff", "waterstaff", "airstaff", "froststaff", "stormstaff", "livestaff", "soulstaff"]) rec(`tl_${k}${g2}`, "tailoring", need, "bench", { [wood]: plank * x, cloth: 3 * x, resin: x, ...fine }, make(`${k}${g2}`, q));
   rec(`jw_ring${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x, ...fine }, make(`ring${g2}`, q));
   rec(`jw_neck${g2}`, "jewelcrafting", need, "bench", { [metal]: 4 * x, gem: x, fang: x, ...fine }, make(`neck${g2}`, q));
 }
@@ -11247,6 +11741,77 @@ function questAt(i) {
   };
 }
 
+// src/data/evolve.js
+var GROW2 = {
+  max: 20,
+  need: (l) => 40 + l * 14,
+  // опит до следващото ниво
+  xp: { kill: 10, elite: 30, boss: 120 },
+  // за всяко същество от групата, което е живо до героя
+  dmg: 4e-3,
+  hp: 8e-3
+  // толкова повече щети и живот на ниво
+};
+var STAGES = [
+  { name: ["Wild", "\u0414\u0438\u0432"], bone: ["Dead", "\u041C\u044A\u0440\u0442\u044A\u0432"] },
+  {
+    name: ["Bound", "\u0412\u044A\u0440\u0437\u0430\u043D"],
+    bone: ["Skeletal", "\u041A\u043E\u0441\u0442\u0435\u043D"],
+    lvl: 4,
+    hero: 8,
+    essence: 30,
+    mats: { bone: 6 },
+    deed: ["kill", 15],
+    s: { cool: 0.85 },
+    task: ["Win 15 fights side by side.", "\u041F\u043E\u0431\u0435\u0434\u0435\u0442\u0435 \u0437\u0430\u0435\u0434\u043D\u043E 15 \u0432\u0440\u0430\u0433\u0430."],
+    gift: ["Its ability is ready 15% sooner.", "\u0423\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u043C\u0443 \u0435 \u0433\u043E\u0442\u043E\u0432\u043E \u0441 15% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."]
+  },
+  {
+    name: ["Awakened", "\u041F\u0440\u043E\u0431\u0443\u0434\u0435\u043D"],
+    bone: ["Undead", "\u041D\u0435\u043C\u044A\u0440\u0442\u044A\u0432"],
+    lvl: 8,
+    hero: 16,
+    essence: 50,
+    mats: { bone: 10, essence: 3 },
+    deed: ["elite", 3],
+    s: { power: 1.2 },
+    task: ["Bring down 3 named enemies side by side.", "\u041F\u043E\u0431\u0435\u0434\u0435\u0442\u0435 \u0437\u0430\u0435\u0434\u043D\u043E 3 \u0432\u0440\u0430\u0433\u0430 \u0441 \u0438\u043C\u0435."],
+    gift: ["Its ability is 20% stronger.", "\u0423\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u043C\u0443 \u0435 \u0441 20% \u043F\u043E-\u0441\u0438\u043B\u043D\u043E."]
+  },
+  {
+    name: ["Ancient", "\u0414\u0440\u0435\u0432\u0435\u043D"],
+    bone: ["Cursed", "\u041F\u0440\u043E\u043A\u044A\u043B\u043D\u0430\u0442"],
+    lvl: 13,
+    hero: 26,
+    essence: 80,
+    mats: { essence: 8, gem: 2 },
+    deed: ["boss", 1],
+    s: { rise: 90 },
+    task: ["Bring down a boss side by side.", "\u041F\u043E\u0431\u0435\u0434\u0435\u0442\u0435 \u0437\u0430\u0435\u0434\u043D\u043E \u0435\u0434\u0438\u043D \u0431\u043E\u0441."],
+    gift: ["Once every 90 seconds a deadly blow leaves it with a third of its health.", "\u0412\u0435\u0434\u043D\u044A\u0436 \u043D\u0430 90 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0441\u043C\u044A\u0440\u0442\u043E\u043D\u043E\u0441\u0435\u043D \u0443\u0434\u0430\u0440 \u043C\u0443 \u043E\u0441\u0442\u0430\u0432\u044F \u0435\u0434\u043D\u0430 \u0442\u0440\u0435\u0442\u0430 \u043E\u0442 \u0436\u0438\u0432\u043E\u0442\u0430."]
+  },
+  {
+    name: ["Legendary", "\u041B\u0435\u0433\u0435\u043D\u0434\u0430\u0440\u0435\u043D"],
+    bone: ["Ancient Bone", "\u0414\u0440\u0435\u0432\u043D\u0430 \u043A\u043E\u0441\u0442"],
+    lvl: 20,
+    hero: 34,
+    essence: 100,
+    mats: { essence: 15, gem: 5 },
+    deed: ["boss", 4],
+    s: { splash: 0.5 },
+    task: ["Bring down 4 bosses side by side.", "\u041F\u043E\u0431\u0435\u0434\u0435\u0442\u0435 \u0437\u0430\u0435\u0434\u043D\u043E 4 \u0431\u043E\u0441\u0430."],
+    gift: ["Its ability also strikes every enemy nearby for half.", "\u0423\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u043C\u0443 \u0443\u0434\u0440\u044F \u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u043D\u0430\u043E\u043A\u043E\u043B\u043E \u0441 \u043F\u043E\u043B\u043E\u0432\u0438\u043D \u0441\u0438\u043B\u0430."]
+  }
+];
+var BONES = "bones";
+var fresh = () => ({ l: 1, x: 0, s: 0, n: 0 });
+var gifts = (s4) => Object.assign({}, ...STAGES.slice(0, s4 + 1).map((o) => o.s));
+function evolveNeeds(c2, k) {
+  const o = c2.kin?.[k] ?? fresh(), next = STAGES[o.s + 1];
+  if (!next) return null;
+  return [["lvl", o.l, next.lvl], ["hero", c2.lvl, next.hero], ["deed", o.n, next.deed[1]], ["ess", c2.essence, next.essence], ...Object.entries(next.mats).map(([m3, n]) => [m3, c2.inv?.[m3] ?? 0, n])];
+}
+
 // src/data/mounts.js
 var m2 = (en, bg, lvl, price2, speed, icon, den, dbg, more) => ({ name: [en, bg], lvl, price: price2, speed, icon, desc: [den, dbg], ...more });
 var MOUNTS = {
@@ -11264,16 +11829,16 @@ var a = (id, cat, en, bg, den, dbg, icon, pts, o) => ({ id, cat, name: [en, bg],
 var top = (o) => Math.max(0, ...Object.values(o ?? {}).map((x) => x.l));
 var LORDS = ["boss1", "boss2", "boss3"];
 var FEATS = [
-  a("lvl5", "hero", "First Steps in Snow", "\u041F\u044A\u0440\u0432\u0438 \u0441\u0442\u044A\u043F\u043A\u0438 \u0432 \u0441\u043D\u0435\u0433\u0430", "Reach level 5.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 5.", "footprint", 5, { get: (c) => c.lvl, n: 5, coin: 50 }),
-  a("lvl10", "hero", "No Longer a Guest", "\u0412\u0435\u0447\u0435 \u043D\u0435 \u0441\u0438 \u0433\u043E\u0441\u0442", "Reach level 10.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 10.", "campfire", 10, { get: (c) => c.lvl, n: 10, coin: 3 * G.silver }),
-  a("lvl20", "hero", "Known in the North", "\u041F\u043E\u0437\u043D\u0430\u0442 \u043D\u0430 \u0441\u0435\u0432\u0435\u0440\u0430", "Reach level 20.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 20.", "viking-helmet", 20, { get: (c) => c.lvl, n: 20, coin: 10 * G.silver }),
-  a("lvl30", "hero", "Sung About", "\u0417\u0430 \u0442\u0435\u0431 \u0441\u0435 \u043F\u0435\u0435", "Reach level 30.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 30.", "harp", 30, { get: (c) => c.lvl, n: 30, coin: 50 * G.silver }),
-  a("lvl40", "hero", "Thirty Winters Strong", "\u0421\u0438\u043B\u0435\u043D \u0437\u0430 \u0442\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438", "Reach level 40.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 40.", "mountaintop", 50, { get: (c) => c.lvl, n: 40, coin: 2 * G.gold, title: ["Winterborn", "\u0420\u043E\u0434\u0435\u043D \u043E\u0442 \u0437\u0438\u043C\u0430\u0442\u0430"] }),
-  a("weapon", "hero", "One With the Blade", "\u0415\u0434\u043D\u043E \u0441 \u043E\u0440\u044A\u0436\u0438\u0435\u0442\u043E", "Raise any weapon skill to 20.", "\u0412\u0434\u0438\u0433\u043D\u0438 \u0443\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u0441 \u0435\u0434\u043D\u043E \u043E\u0440\u044A\u0436\u0438\u0435 \u0434\u043E 20.", "sword-brandish", 20, { get: (c) => top(c.skill), n: 20, coin: 10 * G.silver }),
-  a("gear", "hero", "Dressed for the Jarl", "\u041E\u0431\u043B\u0435\u0447\u0435\u043D \u043A\u0430\u0442\u043E \u0437\u0430 \u044F\u0440\u043B\u0430", "Wear something in 11 different places.", "\u041E\u0431\u043B\u0435\u0447\u0438 \u043D\u0435\u0449\u043E \u043D\u0430 11 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u043C\u0435\u0441\u0442\u0430.", "armor-upgrade", 15, { get: (c) => Object.values(c.eq ?? {}).filter(Boolean).length, n: 11, coin: 5 * G.silver }),
-  a("rich", "hero", "Heavy Purse", "\u0422\u0435\u0436\u043A\u0430 \u043A\u0435\u0441\u0438\u044F", "Have 5 gold at once.", "\u0418\u043C\u0430\u0439 5 \u0437\u043B\u0430\u0442\u043E \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.", "swap-bag", 20, { get: (c) => c.purse ?? c.coin, n: 5 * G.gold, coin: 0 }),
+  a("lvl5", "hero", "First Steps in Snow", "\u041F\u044A\u0440\u0432\u0438 \u0441\u0442\u044A\u043F\u043A\u0438 \u0432 \u0441\u043D\u0435\u0433\u0430", "Reach level 5.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 5.", "footprint", 5, { get: (c2) => c2.lvl, n: 5, coin: 50 }),
+  a("lvl10", "hero", "No Longer a Guest", "\u0412\u0435\u0447\u0435 \u043D\u0435 \u0441\u0438 \u0433\u043E\u0441\u0442", "Reach level 10.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 10.", "campfire", 10, { get: (c2) => c2.lvl, n: 10, coin: 3 * G.silver }),
+  a("lvl20", "hero", "Known in the North", "\u041F\u043E\u0437\u043D\u0430\u0442 \u043D\u0430 \u0441\u0435\u0432\u0435\u0440\u0430", "Reach level 20.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 20.", "viking-helmet", 20, { get: (c2) => c2.lvl, n: 20, coin: 10 * G.silver }),
+  a("lvl30", "hero", "Sung About", "\u0417\u0430 \u0442\u0435\u0431 \u0441\u0435 \u043F\u0435\u0435", "Reach level 30.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 30.", "harp", 30, { get: (c2) => c2.lvl, n: 30, coin: 50 * G.silver }),
+  a("lvl40", "hero", "Thirty Winters Strong", "\u0421\u0438\u043B\u0435\u043D \u0437\u0430 \u0442\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438", "Reach level 40.", "\u0421\u0442\u0438\u0433\u043D\u0438 \u043D\u0438\u0432\u043E 40.", "mountaintop", 50, { get: (c2) => c2.lvl, n: 40, coin: 2 * G.gold, title: ["Winterborn", "\u0420\u043E\u0434\u0435\u043D \u043E\u0442 \u0437\u0438\u043C\u0430\u0442\u0430"] }),
+  a("weapon", "hero", "One With the Blade", "\u0415\u0434\u043D\u043E \u0441 \u043E\u0440\u044A\u0436\u0438\u0435\u0442\u043E", "Raise any weapon skill to 20.", "\u0412\u0434\u0438\u0433\u043D\u0438 \u0443\u043C\u0435\u043D\u0438\u0435\u0442\u043E \u0441 \u0435\u0434\u043D\u043E \u043E\u0440\u044A\u0436\u0438\u0435 \u0434\u043E 20.", "sword-brandish", 20, { get: (c2) => top(c2.skill), n: 20, coin: 10 * G.silver }),
+  a("gear", "hero", "Dressed for the Jarl", "\u041E\u0431\u043B\u0435\u0447\u0435\u043D \u043A\u0430\u0442\u043E \u0437\u0430 \u044F\u0440\u043B\u0430", "Wear something in 11 different places.", "\u041E\u0431\u043B\u0435\u0447\u0438 \u043D\u0435\u0449\u043E \u043D\u0430 11 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u043C\u0435\u0441\u0442\u0430.", "armor-upgrade", 15, { get: (c2) => Object.values(c2.eq ?? {}).filter(Boolean).length, n: 11, coin: 5 * G.silver }),
+  a("rich", "hero", "Heavy Purse", "\u0422\u0435\u0436\u043A\u0430 \u043A\u0435\u0441\u0438\u044F", "Have 5 gold at once.", "\u0418\u043C\u0430\u0439 5 \u0437\u043B\u0430\u0442\u043E \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.", "swap-bag", 20, { get: (c2) => c2.purse ?? c2.coin, n: 5 * G.gold, coin: 0 }),
   // безкрайните пари не се броят
-  a("story", "hero", "The Fire Was Kept", "\u041E\u0433\u044A\u043D\u044F\u0442 \u0431\u0435\u0448\u0435 \u043E\u043F\u0430\u0437\u0435\u043D", "Finish the story of Lastember.", "\u0418\u0437\u043F\u044A\u043B\u043D\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0442\u0430 \u043D\u0430 \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440.", "flame", 50, { get: (c) => c.quest, n: 18, coin: G.gold, title: ["Emberkeeper", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B \u043D\u0430 \u0436\u0430\u0440\u0442\u0430"] }),
+  a("story", "hero", "The Fire Was Kept", "\u041E\u0433\u044A\u043D\u044F\u0442 \u0431\u0435\u0448\u0435 \u043E\u043F\u0430\u0437\u0435\u043D", "Finish the story of Lastember.", "\u0418\u0437\u043F\u044A\u043B\u043D\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0442\u0430 \u043D\u0430 \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440.", "flame", 50, { get: (c2) => c2.quest, n: 18, coin: G.gold, title: ["Emberkeeper", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B \u043D\u0430 \u0436\u0430\u0440\u0442\u0430"] }),
   a("kill10", "battle", "First Blood", "\u041F\u044A\u0440\u0432\u0430 \u043A\u0440\u044A\u0432", "Defeat 10 enemies.", "\u041F\u043E\u0431\u0435\u0434\u0438 10 \u0432\u0440\u0430\u0433\u043E\u0432\u0435.", "crossed-swords", 5, { ev: "kill", n: 10, coin: 30 }),
   a("kill250", "battle", "The Steady Hand", "\u0421\u0438\u0433\u0443\u0440\u043D\u0430 \u0440\u044A\u043A\u0430", "Defeat 250 enemies.", "\u041F\u043E\u0431\u0435\u0434\u0438 250 \u0432\u0440\u0430\u0433\u043E\u0432\u0435.", "sword-clash", 15, { ev: "kill", n: 250, coin: 10 * G.silver }),
   a("kill1000", "battle", "A Thousand Quiet Fields", "\u0425\u0438\u043B\u044F\u0434\u0430 \u0442\u0438\u0445\u0438 \u043F\u043E\u043B\u044F\u043D\u0438", "Defeat 1000 enemies.", "\u041F\u043E\u0431\u0435\u0434\u0438 1000 \u0432\u0440\u0430\u0433\u043E\u0432\u0435.", "skull-crossed-bones", 30, { ev: "kill", n: 1e3, coin: 50 * G.silver, title: ["the Relentless", "\u041D\u0435\u0443\u043C\u043E\u043B\u0438\u043C\u0438\u044F\u0442"] }),
@@ -11297,18 +11862,18 @@ var FEATS = [
   a("farlands", "world", "Beyond the Old Map", "\u041E\u0442\u0432\u044A\u0434 \u0441\u0442\u0430\u0440\u0430\u0442\u0430 \u043A\u0430\u0440\u0442\u0430", "Set foot on the coast, in the swamps, on the ridge, in the red forest, on the eternal ice and in the ash.", "\u0421\u0442\u044A\u043F\u0438 \u043D\u0430 \u0431\u0440\u0435\u0433\u0430, \u0432 \u0431\u043B\u0430\u0442\u0430\u0442\u0430, \u043D\u0430 \u0445\u0440\u0435\u0431\u0435\u0442\u0430, \u0432 \u0447\u0435\u0440\u0432\u0435\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430, \u043D\u0430 \u0432\u0435\u0447\u043D\u0438\u044F \u043B\u0435\u0434 \u0438 \u0432 \u043F\u0435\u043F\u0435\u043B\u0442\u0430.", "mountains", 25, { ev: "zone", of: ["3", "4", "5", "6", "7", "8"], kinds: 1, n: 6, coin: 30 * G.silver, title: ["Wayfarer", "\u041F\u044A\u0442\u0435\u0448\u0435\u0441\u0442\u0432\u0435\u043D\u0438\u043A"] }),
   a("wood", "world", "Warm for the Winter", "\u041D\u0430 \u0442\u043E\u043F\u043B\u043E \u043F\u0440\u0435\u0437 \u0437\u0438\u043C\u0430\u0442\u0430", "Gather 300 wood.", "\u0421\u044A\u0431\u0435\u0440\u0438 300 \u0434\u044A\u0440\u0432\u043E.", "wood-pile", 10, { ev: "gather", of: ["wood"], n: 300, coin: 3 * G.silver }),
   a("ore", "world", "Deep Veins", "\u0414\u044A\u043B\u0431\u043E\u043A\u0438 \u0436\u0438\u043B\u0438", "Mine 300 copper or iron ore.", "\u0418\u0437\u043A\u043E\u043F\u0430\u0439 300 \u043C\u0435\u0434\u043D\u0430 \u0438\u043B\u0438 \u0436\u0435\u043B\u044F\u0437\u043D\u0430 \u0440\u0443\u0434\u0430.", "mining", 15, { ev: "gather", of: ["copper", "iron"], n: 300, coin: 8 * G.silver }),
-  a("herbs", "world", "A Brave Tongue", "\u0421\u043C\u0435\u043B \u0435\u0437\u0438\u043A", "Taste 12 different herbs and mushrooms.", "\u041E\u043F\u0438\u0442\u0430\u0439 12 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0431\u0438\u043B\u043A\u0438 \u0438 \u0433\u044A\u0431\u0438.", "mushrooms-cluster", 20, { get: (c) => Object.keys(c.tried ?? {}).length, n: 12, coin: 10 * G.silver }),
+  a("herbs", "world", "A Brave Tongue", "\u0421\u043C\u0435\u043B \u0435\u0437\u0438\u043A", "Taste 12 different herbs and mushrooms.", "\u041E\u043F\u0438\u0442\u0430\u0439 12 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0431\u0438\u043B\u043A\u0438 \u0438 \u0433\u044A\u0431\u0438.", "mushrooms-cluster", 20, { get: (c2) => Object.keys(c2.tried ?? {}).length, n: 12, coin: 10 * G.silver }),
   a("skins", "world", "Nothing Wasted", "\u041D\u0438\u0449\u043E \u043D\u0435 \u0441\u0435 \u0445\u0432\u044A\u0440\u043B\u044F", "Skin 50 animals.", "\u041E\u0434\u0435\u0440\u0438 50 \u0436\u0438\u0432\u043E\u0442\u043D\u0438.", "animal-hide", 10, { ev: "skin", each: 1, n: 50, coin: 5 * G.silver }),
-  a("mount", "world", "Up in the Saddle", "\u041D\u0430 \u0441\u0435\u0434\u043B\u043E\u0442\u043E", "Buy your first mount.", "\u041A\u0443\u043F\u0438 \u043F\u044A\u0440\u0432\u0438\u044F \u0441\u0438 \u043C\u0430\u0443\u043D\u0442.", "saddle", 10, { get: (c) => c.mounts?.length ?? 0, coin: 3 * G.silver }),
-  a("stable", "world", "Full Stable", "\u041F\u044A\u043B\u043D\u0430 \u043A\u043E\u043D\u044E\u0448\u043D\u044F", "Own all four mounts.", "\u0418\u043C\u0430\u0439 \u0438 \u0447\u0435\u0442\u0438\u0440\u0438\u0442\u0435 \u043C\u0430\u0443\u043D\u0442\u0430.", "stable", 40, { get: (c) => c.mounts?.length ?? 0, n: 4, coin: G.gold, title: ["Master of the Hunt", "\u0413\u043E\u0441\u043F\u043E\u0434\u0430\u0440 \u043D\u0430 \u043B\u043E\u0432\u0430"] }),
+  a("mount", "world", "Up in the Saddle", "\u041D\u0430 \u0441\u0435\u0434\u043B\u043E\u0442\u043E", "Buy your first mount.", "\u041A\u0443\u043F\u0438 \u043F\u044A\u0440\u0432\u0438\u044F \u0441\u0438 \u043C\u0430\u0443\u043D\u0442.", "saddle", 10, { get: (c2) => c2.mounts?.length ?? 0, coin: 3 * G.silver }),
+  a("stable", "world", "Full Stable", "\u041F\u044A\u043B\u043D\u0430 \u043A\u043E\u043D\u044E\u0448\u043D\u044F", "Own all four mounts.", "\u0418\u043C\u0430\u0439 \u0438 \u0447\u0435\u0442\u0438\u0440\u0438\u0442\u0435 \u043C\u0430\u0443\u043D\u0442\u0430.", "stable", 40, { get: (c2) => c2.mounts?.length ?? 0, n: 4, coin: G.gold, title: ["Master of the Hunt", "\u0413\u043E\u0441\u043F\u043E\u0434\u0430\u0440 \u043D\u0430 \u043B\u043E\u0432\u0430"] }),
   a("ridden", "world", "The Long Road", "\u0414\u044A\u043B\u0433\u0438\u044F\u0442 \u043F\u044A\u0442", "Ride 25 kilometres.", "\u0418\u0437\u044F\u0437\u0434\u0438 25 \u043A\u0438\u043B\u043E\u043C\u0435\u0442\u0440\u0430.", "horizon-road", 20, { ev: "ridden", n: 25e3, coin: 15 * G.silver }),
-  a("rosenna", "world", "Planted Yesterday", "\u041F\u043E\u0441\u0430\u0434\u0435\u043D\u043E \u0432\u0447\u0435\u0440\u0430", "Finish the story of the gardener at the Skyroot.", "\u0418\u0437\u043F\u044A\u043B\u043D\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0442\u0430 \u043D\u0430 \u0433\u0440\u0430\u0434\u0438\u043D\u0430\u0440\u043A\u0430\u0442\u0430 \u043F\u0440\u0438 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 15, { get: (c) => +rested(c), coin: 5 * G.silver, title: ["Friend of the Root", "\u041F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430 \u043A\u043E\u0440\u0435\u043D\u0430"] }),
-  a("knot_tie", "secret", "It Will Hold", "\u0429\u0435 \u0438\u0437\u0434\u044A\u0440\u0436\u0438", "Tighten the knot of the Skyroot.", "\u0421\u0442\u0435\u0433\u043D\u0438 \u0432\u044A\u0437\u0435\u043B\u0430 \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 50, { get: (c) => +(c.knot?.end === "tie"), secret: 1, coin: G.gold, title: ["Keeper of the Knot", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B \u043D\u0430 \u0432\u044A\u0437\u0435\u043B\u0430"], hint: ["Seven roots, one rope.", "\u0421\u0435\u0434\u0435\u043C \u043A\u043E\u0440\u0435\u043D\u0430, \u0435\u0434\u043D\u043E \u0432\u044A\u0436\u0435."] }),
-  a("knot_free", "secret", "Empty Wrists", "\u041F\u0440\u0430\u0437\u043D\u0438 \u043A\u0438\u0442\u043A\u0438", "Untie the knot of the Skyroot.", "\u0420\u0430\u0437\u0432\u044A\u0440\u0436\u0438 \u0432\u044A\u0437\u0435\u043B\u0430 \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 50, { get: (c) => +(c.knot?.end === "free"), secret: 1, coin: G.gold, title: ["Winter's Friend", "\u041F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430 \u0437\u0438\u043C\u0430\u0442\u0430"], hint: ["Seven roots, one rope.", "\u0421\u0435\u0434\u0435\u043C \u043A\u043E\u0440\u0435\u043D\u0430, \u0435\u0434\u043D\u043E \u0432\u044A\u0436\u0435."] }),
+  a("rosenna", "world", "Planted Yesterday", "\u041F\u043E\u0441\u0430\u0434\u0435\u043D\u043E \u0432\u0447\u0435\u0440\u0430", "Finish the story of the gardener at the Skyroot.", "\u0418\u0437\u043F\u044A\u043B\u043D\u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0442\u0430 \u043D\u0430 \u0433\u0440\u0430\u0434\u0438\u043D\u0430\u0440\u043A\u0430\u0442\u0430 \u043F\u0440\u0438 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 15, { get: (c2) => +rested(c2), coin: 5 * G.silver, title: ["Friend of the Root", "\u041F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430 \u043A\u043E\u0440\u0435\u043D\u0430"] }),
+  a("knot_tie", "secret", "It Will Hold", "\u0429\u0435 \u0438\u0437\u0434\u044A\u0440\u0436\u0438", "Tighten the knot of the Skyroot.", "\u0421\u0442\u0435\u0433\u043D\u0438 \u0432\u044A\u0437\u0435\u043B\u0430 \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 50, { get: (c2) => +(c2.knot?.end === "tie"), secret: 1, coin: G.gold, title: ["Keeper of the Knot", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B \u043D\u0430 \u0432\u044A\u0437\u0435\u043B\u0430"], hint: ["Seven roots, one rope.", "\u0421\u0435\u0434\u0435\u043C \u043A\u043E\u0440\u0435\u043D\u0430, \u0435\u0434\u043D\u043E \u0432\u044A\u0436\u0435."] }),
+  a("knot_free", "secret", "Empty Wrists", "\u041F\u0440\u0430\u0437\u043D\u0438 \u043A\u0438\u0442\u043A\u0438", "Untie the knot of the Skyroot.", "\u0420\u0430\u0437\u0432\u044A\u0440\u0436\u0438 \u0432\u044A\u0437\u0435\u043B\u0430 \u043D\u0430 \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D.", "oak", 50, { get: (c2) => +(c2.knot?.end === "free"), secret: 1, coin: G.gold, title: ["Winter's Friend", "\u041F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430 \u0437\u0438\u043C\u0430\u0442\u0430"], hint: ["Seven roots, one rope.", "\u0421\u0435\u0434\u0435\u043C \u043A\u043E\u0440\u0435\u043D\u0430, \u0435\u0434\u043D\u043E \u0432\u044A\u0436\u0435."] }),
   a("craft1", "craft", "Made by Hand", "\u041D\u0430\u043F\u0440\u0430\u0432\u0435\u043D\u043E \u043D\u0430 \u0440\u044A\u043A\u0430", "Craft 10 things.", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u0438 10 \u043D\u0435\u0449\u0430.", "hand-saw", 5, { ev: "craft", n: 10, coin: 50 }),
   a("craft25", "craft", "Full Workshop", "\u041F\u044A\u043B\u043D\u0430 \u0440\u0430\u0431\u043E\u0442\u0438\u043B\u043D\u0438\u0446\u0430", "Craft 25 different things.", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u0438 25 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u043D\u0435\u0449\u0430.", "anvil", 25, { ev: "craft", kinds: 1, n: 25, coin: 20 * G.silver, title: ["the Maker", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440\u044A\u0442"] }),
   a("house", "craft", "A Roof of Your Own", "\u0421\u0432\u043E\u0439 \u043F\u043E\u043A\u0440\u0438\u0432", "Place 50 building pieces.", "\u041F\u043E\u0441\u0442\u0430\u0432\u0438 50 \u0447\u0430\u0441\u0442\u0438 \u043E\u0442 \u043F\u043E\u0441\u0442\u0440\u043E\u0439\u043A\u0438.", "wood-cabin", 10, { ev: "build", n: 50, coin: 5 * G.silver }),
-  a("prof", "craft", "Trusted Craft", "\u0414\u043E\u0432\u0435\u0440\u0435\u043D \u0437\u0430\u043D\u0430\u044F\u0442", "Raise any profession to 50.", "\u0412\u0434\u0438\u0433\u043D\u0438 \u0435\u0434\u043D\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F \u0434\u043E 50.", "gears", 25, { get: (c) => top(c.prof), n: 50, coin: 20 * G.silver }),
+  a("prof", "craft", "Trusted Craft", "\u0414\u043E\u0432\u0435\u0440\u0435\u043D \u0437\u0430\u043D\u0430\u044F\u0442", "Raise any profession to 50.", "\u0412\u0434\u0438\u0433\u043D\u0438 \u0435\u0434\u043D\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F \u0434\u043E 50.", "gears", 25, { get: (c2) => top(c2.prof), n: 50, coin: 20 * G.silver }),
   a("brew", "craft", "Bubble and Steam", "\u041A\u043B\u043E\u043A\u043E\u0447\u0438 \u0438 \u043F\u0443\u0448\u0438", "Brew 20 potions.", "\u0421\u0432\u0430\u0440\u0438 20 \u043E\u0442\u0432\u0430\u0440\u0438.", "cauldron", 15, { ev: "brew", n: 20, coin: 8 * G.silver }),
   a("altar", "craft", "Two Into One", "\u0414\u0432\u0435 \u0432 \u0435\u0434\u043D\u043E", "Combine 10 items at the Rune Altar.", "\u041A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0439 10 \u043F\u044A\u0442\u0438 \u043D\u0430 \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440.", "rune-stone", 15, { ev: "combine", n: 10, coin: 8 * G.silver }),
   a("cook", "craft", "Olbram Would Be Proud", "\u041E\u043B\u0431\u0440\u0430\u043C \u0431\u0438 \u0441\u0435 \u0433\u043E\u0440\u0434\u044F\u043B", "Cook 50 meals.", "\u0421\u0433\u043E\u0442\u0432\u0438 50 \u044F\u0441\u0442\u0438\u044F.", "cooking-pot", 10, { ev: "craft", of: ["cooked", "stew", "fishstew", "feast"], n: 50, coin: 5 * G.silver }),
@@ -11316,14 +11881,14 @@ var FEATS = [
   a("boardeath", "secret", "Humbled", "\u0421\u043C\u0438\u0440\u0435\u043D", "Be slain by a boar at level 10 or higher.", "\u0417\u0430\u0433\u0438\u043D\u0438 \u043E\u0442 \u0433\u043B\u0438\u0433\u0430\u043D \u043D\u0430 \u043D\u0438\u0432\u043E 10 \u0438\u043B\u0438 \u043F\u043E\u0432\u0435\u0447\u0435.", "boar", 10, { ev: "death", of: ["boar10"], secret: 1, hint: ["Pride comes before the tusk.", "\u0413\u043E\u0440\u0434\u043E\u0441\u0442\u0442\u0430 \u0432\u044A\u0440\u0432\u0438 \u043F\u0440\u0435\u0434 \u0431\u0438\u0432\u043D\u0438\u043A\u0430."], title: ["the Humble", "\u0421\u043C\u0438\u0440\u0435\u043D\u0438\u044F\u0442"] }),
   a("giantkill", "secret", "Not Supposed to Win", "\u041D\u0435 \u0442\u0440\u044F\u0431\u0432\u0430\u0448\u0435 \u0434\u0430 \u043F\u043E\u0431\u0435\u0434\u0438\u0448", "Alone, defeat an enemy 5 levels above you.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0441\u0430\u043C \u0432\u0440\u0430\u0433 \u0441 5 \u043D\u0438\u0432\u0430 \u043D\u0430\u0434 \u0442\u0435\u0431.", "giant", 25, { ev: "giantkill", secret: 1, coin: 10 * G.silver, hint: ["Look up. Then strike anyway.", "\u041F\u043E\u0433\u043B\u0435\u0434\u043D\u0438 \u043D\u0430\u0433\u043E\u0440\u0435. \u041F\u043E\u0441\u043B\u0435 \u043F\u0430\u043A \u0443\u0434\u0430\u0440\u0438."], title: ["Giantslayer", "\u0423\u0431\u0438\u0435\u0446 \u043D\u0430 \u0432\u0435\u043B\u0438\u043A\u0430\u043D\u0438"] }),
   a("mad", "secret", "What Mushroom?", "\u041A\u0430\u043A\u0432\u0430 \u0433\u044A\u0431\u0430?", "Eat the Madcap.", "\u0418\u0437\u044F\u0436 \u043B\u0443\u0434\u0430\u0442\u0430 \u0433\u044A\u0431\u0430.", "screaming", 15, { ev: "mad", secret: 1, hint: ["Hespra warned you about this one.", "\u0411\u0430\u0431\u0430 \u0425\u0435\u0441\u043F\u0440\u0430 \u0442\u0435 \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0434\u0438 \u0437\u0430 \u0442\u0430\u0437\u0438."], title: ["the Mad", "\u041B\u0443\u0434\u0438\u044F\u0442"] }),
-  a("secret", "secret", "The Altar Remembers", "\u041E\u043B\u0442\u0430\u0440\u044A\u0442 \u043F\u043E\u043C\u043D\u0438", "Discover a secret mixture at the Rune Altar.", "\u041E\u0442\u043A\u0440\u0438\u0439 \u0442\u0430\u0439\u043D\u0430 \u0441\u043C\u0435\u0441 \u043D\u0430 \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440.", "eye-of-horus", 20, { get: (c) => c.found?.length ?? 0, secret: 1, coin: 10 * G.silver, hint: ["Some mixtures give what no one expects.", "\u041D\u044F\u043A\u043E\u0438 \u0441\u043C\u0435\u0441\u0438 \u0434\u0430\u0432\u0430\u0442 \u043D\u0435\u043E\u0447\u0430\u043A\u0432\u0430\u043D\u043E."] }),
+  a("secret", "secret", "The Altar Remembers", "\u041E\u043B\u0442\u0430\u0440\u044A\u0442 \u043F\u043E\u043C\u043D\u0438", "Discover a secret mixture at the Rune Altar.", "\u041E\u0442\u043A\u0440\u0438\u0439 \u0442\u0430\u0439\u043D\u0430 \u0441\u043C\u0435\u0441 \u043D\u0430 \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440.", "eye-of-horus", 20, { get: (c2) => c2.found?.length ?? 0, secret: 1, coin: 10 * G.silver, hint: ["Some mixtures give what no one expects.", "\u041D\u044F\u043A\u043E\u0438 \u0441\u043C\u0435\u0441\u0438 \u0434\u0430\u0432\u0430\u0442 \u043D\u0435\u043E\u0447\u0430\u043A\u0432\u0430\u043D\u043E."] }),
   a("friend", "world", "One of Us", "\u0415\u0434\u0438\u043D \u043E\u0442 \u043D\u0430\u0441", "Win all five hearts of someone in the towns.", "\u0421\u043F\u0435\u0447\u0435\u043B\u0438 \u0438 \u043F\u0435\u0442\u0442\u0435 \u0441\u044A\u0440\u0446\u0430 \u043D\u0430 \u0447\u043E\u0432\u0435\u043A \u043E\u0442 \u0433\u0440\u0430\u0434\u043E\u0432\u0435\u0442\u0435.", "hearts", 20, { ev: "friend", coin: 10 * G.silver }),
   a("friends", "world", "A Chair in Every House", "\u0421\u0442\u043E\u043B \u0432\u044A\u0432 \u0432\u0441\u044F\u043A\u0430 \u043A\u044A\u0449\u0430", "Win all five hearts of 10 people.", "\u0421\u043F\u0435\u0447\u0435\u043B\u0438 \u0438 \u043F\u0435\u0442\u0442\u0435 \u0441\u044A\u0440\u0446\u0430 \u043D\u0430 10 \u0434\u0443\u0448\u0438.", "three-friends", 40, { ev: "friend", kinds: 1, n: 10, coin: 50 * G.silver, title: ["the Beloved", "\u041B\u044E\u0431\u0438\u043C\u0435\u0446\u044A\u0442"] }),
   a("hexed", "secret", "On All Fours", "\u041D\u0430 \u0447\u0435\u0442\u0438\u0440\u0438 \u043A\u0440\u0430\u043A\u0430", "Live through all three animal curses.", "\u041F\u0440\u0435\u0436\u0438\u0432\u0435\u0439 \u0438 \u0442\u0440\u0438\u0442\u0435 \u0436\u0438\u0432\u043E\u0442\u0438\u043D\u0441\u043A\u0438 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u044F.", "paw-print", 25, { ev: "hexed", kinds: 1, n: 3, secret: 1, coin: 15 * G.silver, hint: ["Witches, cultists and forest spirits do not like being looked at.", "\u0412\u0435\u0449\u0438\u0446\u0438\u0442\u0435, \u0441\u0435\u043A\u0442\u0430\u043D\u0442\u0438\u0442\u0435 \u0438 \u0433\u043E\u0440\u0441\u043A\u0438\u0442\u0435 \u0434\u0443\u0445\u043E\u0432\u0435 \u043D\u0435 \u043E\u0431\u0438\u0447\u0430\u0442 \u0434\u0430 \u0433\u0438 \u0433\u043B\u0435\u0434\u0430\u0442."] }),
   a("moonride", "secret", "Moonlit Ride", "\u0415\u0437\u0434\u0430 \u043F\u043E \u043B\u0443\u043D\u0430", "Ride 3 kilometres at night.", "\u0418\u0437\u044F\u0437\u0434\u0438 3 \u043A\u0438\u043B\u043E\u043C\u0435\u0442\u0440\u0430 \u043D\u043E\u0449\u0435\u043C.", "moon", 10, { ev: "moonride", n: 3e3, secret: 1, coin: 5 * G.silver, hint: ["The road is different when nobody sees it.", "\u041F\u044A\u0442\u044F\u0442 \u0435 \u0434\u0440\u0443\u0433, \u043A\u043E\u0433\u0430\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u043E \u0433\u043B\u0435\u0434\u0430."] })
 ];
 var featOf = (id) => FEATS.find((f) => f.id === id);
-var featAt = (c, f) => Math.min(f.n, f.get ? f.get(c) : Array.isArray(c.ach?.[f.id]) ? c.ach[f.id].length : c.ach?.[f.id] ?? 0);
+var featAt = (c2, f) => Math.min(f.n, f.get ? f.get(c2) : Array.isArray(c2.ach?.[f.id]) ? c2.ach[f.id].length : c2.ach?.[f.id] ?? 0);
 
 // src/data/paths.js
 var MUSHROOMS = Object.keys(HERBS).filter((id) => HERBS[id].type === "mushroom");
@@ -12132,6 +12697,148 @@ var PATHS = {
       done: ["She is asleep under the oak. I put my cloak over her. The moon is back where it belongs, but it seems to know your name. If you want its light, take it. And go to bed sometimes.", "\u0421\u043F\u0438 \u043F\u043E\u0434 \u0434\u044A\u0431\u0430. \u0417\u0430\u0432\u0438\u0445 \u044F \u0441 \u043D\u0430\u043C\u0435\u0442\u0430\u043B\u043E\u0442\u043E \u0441\u0438. \u041B\u0443\u043D\u0430\u0442\u0430 \u0441\u0438 \u0435 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E\u0442\u043E, \u043D\u043E \u043C\u0430\u0439 \u0432\u0435\u0447\u0435 \u0437\u043D\u0430\u0435 \u0438\u043C\u0435\u0442\u043E \u0442\u0438. \u0410\u043A\u043E \u0438\u0441\u043A\u0430\u0448 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430\u0442\u0430 \u045D, \u0432\u0437\u0435\u043C\u0438 \u044F. \u0418 \u043F\u043E\u043D\u044F\u043A\u043E\u0433\u0430 \u0441\u0438 \u043B\u044F\u0433\u0430\u0439."]
     }
   ],
+  spiritkeeper: [
+    {
+      title: ["Whose Dog Is That?", "\u0427\u0438\u0435 \u0435 \u0442\u043E\u0432\u0430 \u043A\u0443\u0447\u0435?"],
+      by: "ashild",
+      ev: "talk",
+      id: ["gancho"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Hunter Ulfarn in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u043B\u043E\u0432\u0435\u0446\u0430 \u0423\u043B\u0444\u0430\u0440\u043D \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["Your souls walk behind you. A pack does not walk behind anyone, it walks with someone. I keep names, not animals. Ulfarn keeps animals. Go and ask him how he does it.", "\u0414\u0443\u0448\u0438\u0442\u0435 \u0432\u044A\u0440\u0432\u044F\u0442 \u0437\u0430\u0434 \u0442\u0435\u0431. \u0413\u043B\u0443\u0442\u043D\u0438\u0446\u0430\u0442\u0430 \u043D\u0435 \u0432\u044A\u0440\u0432\u0438 \u0437\u0430\u0434 \u043D\u0438\u043A\u043E\u0433\u043E, \u0442\u044F \u0432\u044A\u0440\u0432\u0438 \u0441 \u043D\u044F\u043A\u043E\u0433\u043E. \u0410\u0437 \u043F\u0430\u0437\u044F \u0438\u043C\u0435\u043D\u0430, \u043D\u0435 \u0436\u0438\u0432\u043E\u0442\u043D\u0438. \u0423\u043B\u0444\u0430\u0440\u043D \u043F\u0430\u0437\u0438 \u0436\u0438\u0432\u043E\u0442\u043D\u0438. \u0418\u0434\u0438 \u0433\u043E \u043F\u0438\u0442\u0430\u0439 \u043A\u0430\u043A \u0433\u043E \u043F\u0440\u0430\u0432\u0438."],
+      done: ["How I do it? I feed the smallest one first. The big ones watch, and they learn that nobody goes hungry with me. After that you can take them anywhere. Mine is asleep on my foot, so I cannot get up to show you.", "\u041A\u0430\u043A \u0433\u043E \u043F\u0440\u0430\u0432\u044F \u043B\u0438? \u0425\u0440\u0430\u043D\u044F \u043D\u0430\u0439-\u043C\u0430\u043B\u043A\u043E\u0442\u043E \u043F\u044A\u0440\u0432\u043E. \u0413\u043E\u043B\u0435\u043C\u0438\u0442\u0435 \u0433\u043B\u0435\u0434\u0430\u0442 \u0438 \u0440\u0430\u0437\u0431\u0438\u0440\u0430\u0442, \u0447\u0435 \u043F\u0440\u0438 \u043C\u0435\u043D \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u043E\u0441\u0442\u0430\u0432\u0430 \u0433\u043B\u0430\u0434\u0435\u043D. \u041F\u043E\u0441\u043B\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0433\u0438 \u0432\u043E\u0434\u0438\u0448 \u043D\u0430\u0432\u0441\u044F\u043A\u044A\u0434\u0435. \u041C\u043E\u0435\u0442\u043E \u0441\u043F\u0438 \u0432\u044A\u0440\u0445\u0443 \u043A\u0440\u0430\u043A\u0430 \u043C\u0438, \u0442\u0430 \u043D\u0435 \u043C\u043E\u0433\u0430 \u0434\u0430 \u0441\u0442\u0430\u043D\u0430 \u0434\u0430 \u0442\u0438 \u043F\u043E\u043A\u0430\u0436\u0430."]
+    },
+    {
+      title: ["The Smallest First", "\u041F\u044A\u0440\u0432\u043E \u043D\u0430\u0439-\u043C\u0430\u043B\u043A\u043E\u0442\u043E"],
+      by: "gancho",
+      ev: "gather",
+      id: ["berry"],
+      n: 25,
+      xp: 2500,
+      text: ["Pick berries from the bushes.", "\u041D\u0430\u0431\u0435\u0440\u0438 \u0433\u043E\u0440\u0441\u043A\u0438 \u043F\u043B\u043E\u0434\u043E\u0432\u0435 \u043E\u0442 \u0445\u0440\u0430\u0441\u0442\u0438\u0442\u0435."],
+      say: ["Spirits do not eat, I hear. Feed them anyway. It is not about the berries. It is about who gets the first one.", "\u0414\u0443\u0445\u043E\u0432\u0435\u0442\u0435 \u043D\u0435 \u044F\u0434\u0435\u043B\u0438, \u043A\u0430\u0437\u0432\u0430\u0442. \u0422\u0438 \u0433\u0438 \u043D\u0430\u0445\u0440\u0430\u043D\u0438 \u0432\u0441\u0435 \u043F\u0430\u043A. \u041D\u0435 \u0435 \u0434\u043E \u043F\u043B\u043E\u0434\u043E\u0432\u0435\u0442\u0435. \u0414\u043E \u0442\u043E\u0432\u0430 \u0435 \u043A\u043E\u0439 \u043F\u043E\u043B\u0443\u0447\u0430\u0432\u0430 \u043F\u044A\u0440\u0432\u0438\u044F."],
+      done: ["And who got the first one? Good. Did you see the others? They sat down and waited. That is a pack. Now find out how they are when it is cold.", "\u0418 \u043A\u043E\u0439 \u043F\u043E\u043B\u0443\u0447\u0438 \u043F\u044A\u0440\u0432\u0438\u044F? \u0414\u043E\u0431\u0440\u0435. \u0412\u0438\u0434\u044F \u043B\u0438 \u0434\u0440\u0443\u0433\u0438\u0442\u0435? \u0421\u0435\u0434\u043D\u0430\u0445\u0430 \u0438 \u0437\u0430\u0447\u0430\u043A\u0430\u0445\u0430. \u0422\u043E\u0432\u0430 \u0435 \u0433\u043B\u0443\u0442\u043D\u0438\u0446\u0430. \u0421\u0435\u0433\u0430 \u0432\u0438\u0436 \u043A\u0430\u043A\u0432\u0438 \u0441\u0430, \u043A\u043E\u0433\u0430\u0442\u043E \u0435 \u0441\u0442\u0443\u0434\u0435\u043D\u043E."]
+    },
+    {
+      title: ["Backs to Each Other", "\u0413\u0440\u044A\u0431 \u0434\u043E \u0433\u0440\u044A\u0431"],
+      by: "gancho",
+      ev: "kill",
+      id: ["icewolf"],
+      n: 12,
+      when: { whole: 0.5 },
+      xp: 3500,
+      text: ["Defeat ice wolves without dropping below half health.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u044A\u043B\u0446\u0438, \u0431\u0435\u0437 \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u0434\u0430 \u043F\u0430\u0434\u043D\u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430."],
+      say: ["Ice wolves go for the one who stands apart. So stand close, all of you, and let nobody get badly hurt. Yourself included. Whoever leads always forgets that part.", "\u041B\u0435\u0434\u0435\u043D\u0438\u0442\u0435 \u0432\u044A\u043B\u0446\u0438 \u0442\u044A\u0440\u0441\u044F\u0442 \u043E\u043D\u0437\u0438, \u043A\u043E\u0439\u0442\u043E \u0441\u0442\u043E\u0438 \u043D\u0430\u0441\u0442\u0440\u0430\u043D\u0430. \u0417\u0430\u0442\u043E\u0432\u0430 \u0441\u0442\u043E\u0439\u0442\u0435 \u0431\u043B\u0438\u0437\u043E, \u0432\u0441\u0438\u0447\u043A\u0438, \u0438 \u043D\u0438\u043A\u043E\u0439 \u0434\u0430 \u043D\u0435 \u043F\u043E\u0441\u0442\u0440\u0430\u0434\u0430 \u0442\u0435\u0436\u043A\u043E. \u0418 \u0442\u0438 \u0441\u044A\u0449\u043E. \u041E\u043D\u0437\u0438, \u043A\u043E\u0439\u0442\u043E \u0432\u043E\u0434\u0438, \u0432\u0438\u043D\u0430\u0433\u0438 \u0433\u043E \u0437\u0430\u0431\u0440\u0430\u0432\u044F."],
+      done: ["All of you back, and all of you whole. I have nothing more to teach. Ashild has been standing at her door since morning, looking at the forest. Something there is looking back.", "\u0412\u0441\u0438\u0447\u043A\u0438 \u0441\u0442\u0435 \u0442\u0443\u043A \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u0441\u0442\u0435 \u0446\u0435\u043B\u0438. \u041D\u044F\u043C\u0430\u043C \u043D\u0430 \u043A\u0430\u043A\u0432\u043E \u043F\u043E\u0432\u0435\u0447\u0435 \u0434\u0430 \u0442\u0435 \u0443\u0447\u0430. \u0410\u0448\u0438\u043B\u0434 \u043E\u0442 \u0441\u0443\u0442\u0440\u0438\u043D\u0442\u0430 \u0441\u0442\u043E\u0438 \u043D\u0430 \u0432\u0440\u0430\u0442\u0430\u0442\u0430 \u0441\u0438 \u0438 \u0433\u043B\u0435\u0434\u0430 \u0433\u043E\u0440\u0430\u0442\u0430. \u041D\u0435\u0449\u043E \u043E\u0442\u0442\u0430\u043C \u0441\u044A\u0449\u043E \u044F \u0433\u043B\u0435\u0434\u0430."]
+    },
+    {
+      title: ["Whitecrown", "\u0411\u0435\u043B\u043E\u043A\u043E\u0440\u043E\u043D"],
+      by: "ashild",
+      ev: "trial",
+      id: ["trial_spiritkeeper"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Whitecrown will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u0411\u0435\u043B\u043E\u043A\u043E\u0440\u043E\u043D \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["He led the first herd, before there were people to name him. Every herd after that was smaller. Now he has none, and he drives away whoever comes with one. Do not come to win. Come so that he sees how you stand together.", "\u0412\u043E\u0434\u0435\u0448\u0435 \u043F\u044A\u0440\u0432\u043E\u0442\u043E \u0441\u0442\u0430\u0434\u043E, \u043A\u043E\u0433\u0430\u0442\u043E \u043E\u0449\u0435 \u043D\u044F\u043C\u0430\u0448\u0435 \u0445\u043E\u0440\u0430 \u0434\u0430 \u043C\u0443 \u0434\u0430\u0434\u0430\u0442 \u0438\u043C\u0435. \u0412\u0441\u044F\u043A\u043E \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u043E \u0431\u0435\u0448\u0435 \u043F\u043E-\u043C\u0430\u043B\u043A\u043E. \u0421\u0435\u0433\u0430 \u043D\u044F\u043C\u0430 \u043D\u0438\u043A\u043E\u0433\u043E \u0438 \u0433\u043E\u043D\u0438 \u0432\u0441\u0435\u043A\u0438, \u043A\u043E\u0439\u0442\u043E \u0432\u043E\u0434\u0438 \u0441\u0432\u043E\u0438. \u041D\u0435 \u043E\u0442\u0438\u0432\u0430\u0439, \u0437\u0430 \u0434\u0430 \u043F\u043E\u0431\u0435\u0434\u0438\u0448. \u041E\u0442\u0438\u0434\u0438, \u0437\u0430 \u0434\u0430 \u0432\u0438\u0434\u0438 \u043A\u0430\u043A \u0441\u0442\u043E\u0438\u0442\u0435 \u0437\u0430\u0435\u0434\u043D\u043E."],
+      done: ["He bowed? He has not bowed since the sea was a field. He says there is room behind you, and that the old ones will come if you call. I wrote his name down. It is a long one.", "\u041F\u043E\u043A\u043B\u043E\u043D\u0438\u043B \u0441\u0435 \u0435? \u041D\u0435 \u0441\u0435 \u0435 \u043F\u043E\u043A\u043B\u0430\u043D\u044F\u043B, \u043E\u0442\u043A\u0430\u043A\u0442\u043E \u043C\u043E\u0440\u0435\u0442\u043E \u0431\u0435\u0448\u0435 \u043F\u043E\u043B\u0435. \u041A\u0430\u0437\u0432\u0430, \u0447\u0435 \u0437\u0430\u0434 \u0442\u0435\u0431 \u0438\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0438 \u0447\u0435 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0449\u0435 \u0434\u043E\u0439\u0434\u0430\u0442, \u0430\u043A\u043E \u0433\u0438 \u043F\u043E\u0432\u0438\u043A\u0430\u0448. \u0417\u0430\u043F\u0438\u0441\u0430\u0445 \u043C\u0443 \u0438\u043C\u0435\u0442\u043E. \u0414\u044A\u043B\u0433\u043E \u0435."]
+    }
+  ],
+  gravewarden: [
+    {
+      title: ["Somebody Has to Dig", "\u041D\u044F\u043A\u043E\u0439 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u043A\u043E\u043F\u0430\u0435"],
+      by: "ashild",
+      ev: "talk",
+      id: ["mira"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Old Hespra in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 \u0431\u0430\u0431\u0430 \u0425\u0435\u0441\u043F\u0440\u0430 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["You raise them and they stand up at once. Did you ask yourself why? Nobody buried them well. Hespra buried half of this village. Ask her what a good grave is.", "\u0412\u0434\u0438\u0433\u0430\u0448 \u0433\u0438 \u0438 \u0442\u0435 \u0441\u0442\u0430\u0432\u0430\u0442 \u0432\u0435\u0434\u043D\u0430\u0433\u0430. \u041F\u0438\u0442\u0430\u0448 \u043B\u0438 \u0441\u0435 \u0437\u0430\u0449\u043E? \u041D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u0438 \u0435 \u043F\u043E\u0433\u0440\u0435\u0431\u0430\u043B \u043A\u0430\u043A\u0442\u043E \u0442\u0440\u044F\u0431\u0432\u0430. \u0425\u0435\u0441\u043F\u0440\u0430 \u0435 \u043F\u043E\u0433\u0440\u0435\u0431\u0430\u043B\u0430 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u0441\u0435\u043B\u043E. \u041F\u0438\u0442\u0430\u0439 \u044F \u043A\u0430\u043A\u0432\u043E \u0435 \u0434\u043E\u0431\u044A\u0440 \u0433\u0440\u043E\u0431."],
+      done: ["A good grave, child? Deep enough that the frost does not reach. And somebody who comes by. You will want the second more than the first. If you wake them, you owe them a visit.", "\u0414\u043E\u0431\u044A\u0440 \u0433\u0440\u043E\u0431 \u043B\u0438, \u0447\u0435\u0434\u043E? \u0422\u043E\u043B\u043A\u043E\u0432\u0430 \u0434\u044A\u043B\u0431\u043E\u043A, \u0447\u0435 \u0441\u0442\u0443\u0434\u044A\u0442 \u0434\u0430 \u043D\u0435 \u0441\u0442\u0438\u0433\u0430. \u0418 \u043D\u044F\u043A\u043E\u0439, \u043A\u043E\u0439\u0442\u043E \u0434\u0430 \u043C\u0438\u043D\u0430\u0432\u0430 \u043E\u0442\u0442\u0430\u043C. \u0412\u0442\u043E\u0440\u043E\u0442\u043E \u0435 \u043F\u043E-\u0432\u0430\u0436\u043D\u043E \u043E\u0442 \u043F\u044A\u0440\u0432\u043E\u0442\u043E. \u0421\u044A\u0431\u0443\u0434\u0438\u0448 \u043B\u0438 \u0433\u0438, \u0434\u044A\u043B\u0436\u0438\u0448 \u0438\u043C \u043F\u043E\u0441\u0435\u0449\u0435\u043D\u0438\u0435."]
+    },
+    {
+      title: ["Nails for the Lids", "\u0413\u0432\u043E\u0437\u0434\u0435\u0438 \u0437\u0430 \u043A\u0430\u043F\u0430\u0446\u0438\u0442\u0435"],
+      by: "mira",
+      ev: "gather",
+      id: ["iron"],
+      n: 20,
+      xp: 2500,
+      text: ["Mine iron in the snowlands.", "\u041A\u043E\u043F\u0430\u0439 \u0436\u0435\u043B\u044F\u0437\u043E \u0432 \u0421\u043D\u0435\u0436\u043D\u0438\u0442\u0435 \u0437\u0435\u043C\u0438."],
+      say: ["The lids in the old graveyard are loose. In winter they knock, and people pretend it is the wind. Bring iron for nails. I will do the hammering, I have the time.", "\u041A\u0430\u043F\u0430\u0446\u0438\u0442\u0435 \u0432 \u0441\u0442\u0430\u0440\u043E\u0442\u043E \u0433\u0440\u043E\u0431\u0438\u0449\u0435 \u0441\u0435 \u0440\u0430\u0437\u0445\u043B\u0430\u0431\u0438\u0445\u0430. \u0417\u0438\u043C\u0435 \u0447\u0443\u043A\u0430\u0442, \u0430 \u0445\u043E\u0440\u0430\u0442\u0430 \u0441\u0435 \u043F\u0440\u0430\u0432\u044F\u0442, \u0447\u0435 \u0435 \u0432\u044F\u0442\u044A\u0440\u044A\u0442. \u0414\u043E\u043D\u0435\u0441\u0438 \u0436\u0435\u043B\u044F\u0437\u043E \u0437\u0430 \u0433\u0432\u043E\u0437\u0434\u0435\u0438. \u0410\u0437 \u0449\u0435 \u043A\u043E\u0432\u0430, \u0438\u043C\u0430\u043C \u0432\u0440\u0435\u043C\u0435."],
+      done: ["That will do for all of them. I left one lid open. He asked me to, he does not like the dark. But the ones in the forest have no lids at all.", "\u0429\u0435 \u0441\u0442\u0438\u0433\u043D\u0435 \u0437\u0430 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435. \u0415\u0434\u0438\u043D \u043A\u0430\u043F\u0430\u043A \u043E\u0441\u0442\u0430\u0432\u0438\u0445 \u043E\u0442\u0432\u043E\u0440\u0435\u043D. \u0422\u043E\u0439 \u043C\u0435 \u043F\u043E\u043C\u043E\u043B\u0438, \u043D\u0435 \u043E\u0431\u0438\u0447\u0430 \u0442\u044A\u043C\u043D\u043E\u0442\u043E. \u041D\u043E \u043E\u043D\u0435\u0437\u0438 \u0432 \u0433\u043E\u0440\u0430\u0442\u0430 \u0438\u0437\u043E\u0431\u0449\u043E \u043D\u044F\u043C\u0430\u0442 \u043A\u0430\u043F\u0430\u0446\u0438."]
+    },
+    {
+      title: ["The Night Shift", "\u041D\u043E\u0449\u043D\u0430 \u0441\u043C\u044F\u043D\u0430"],
+      by: "mira",
+      ev: "kill",
+      id: ["draugr"],
+      n: 18,
+      when: { night: 1 },
+      xp: 3500,
+      text: ["Defeat draugr in the Dark Forest at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438 \u0432 \u0422\u044A\u043C\u043D\u0430\u0442\u0430 \u0433\u043E\u0440\u0430 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["Put them down properly. At night, when they are all up, so that nobody is missed. And talk to them while you work. They like to know who it is.", "\u0421\u043B\u043E\u0436\u0438 \u0433\u0438 \u0434\u0430 \u043B\u0435\u0433\u043D\u0430\u0442 \u043A\u0430\u043A\u0442\u043E \u0442\u0440\u044F\u0431\u0432\u0430. \u041D\u043E\u0449\u0435\u043C, \u043A\u043E\u0433\u0430\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u0438 \u0441\u0430 \u0441\u0442\u0430\u043D\u0430\u043B\u0438, \u0437\u0430 \u0434\u0430 \u043D\u0435 \u043F\u0440\u043E\u043F\u0443\u0441\u043D\u0435\u0448 \u043D\u0438\u043A\u043E\u0433\u043E. \u0418 \u0438\u043C \u0433\u043E\u0432\u043E\u0440\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0440\u0430\u0431\u043E\u0442\u0438\u0448. \u041E\u0431\u0438\u0447\u0430\u0442 \u0434\u0430 \u0437\u043D\u0430\u044F\u0442 \u043A\u043E\u0439 \u0435."],
+      done: ["Eighteen, and all of them quiet. You have good hands for this. Tell Ashild that there is one I could never keep down. She knows him.", "\u041E\u0441\u0435\u043C\u043D\u0430\u0434\u0435\u0441\u0435\u0442, \u0438 \u0432\u0441\u0438\u0447\u043A\u0438 \u043C\u044A\u043B\u0447\u0430\u0442. \u0420\u044A\u0446\u0435\u0442\u0435 \u0442\u0438 \u0441\u0442\u0430\u0432\u0430\u0442 \u0437\u0430 \u0442\u043E\u0432\u0430. \u041A\u0430\u0436\u0438 \u043D\u0430 \u0410\u0448\u0438\u043B\u0434, \u0447\u0435 \u0438\u043C\u0430 \u0435\u0434\u0438\u043D, \u043A\u043E\u0433\u043E\u0442\u043E \u0442\u0430\u043A\u0430 \u0438 \u043D\u0435 \u0443\u0441\u043F\u044F\u0445 \u0434\u0430 \u0437\u0430\u0434\u044A\u0440\u0436\u0430 \u0434\u043E\u043B\u0443. \u0422\u044F \u0433\u043E \u043F\u043E\u0437\u043D\u0430\u0432\u0430."]
+    },
+    {
+      title: ["Osgar Shallowgrave", "\u041E\u0441\u0433\u0430\u0440 \u041F\u043B\u0438\u0442\u043A\u043E\u0433\u0440\u043E\u0431\u0438\u044F"],
+      by: "ashild",
+      ev: "trial",
+      id: ["trial_gravewarden"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. Osgar will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u041E\u0441\u0433\u0430\u0440 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["He was the gravedigger here. Every grave a hand too shallow, because his back hurt. They all climbed out, and the first thing they did was to bury him, just as badly. He is up again. Dig it deep this time.", "\u0422\u043E\u0439 \u0431\u0435\u0448\u0435 \u0433\u0440\u043E\u0431\u0430\u0440\u044F\u0442 \u0442\u0443\u043A. \u0412\u0441\u0435\u043A\u0438 \u0433\u0440\u043E\u0431 \u0441 \u0435\u0434\u043D\u0430 \u043F\u0435\u0434\u044F \u043F\u043E-\u043F\u043B\u0438\u0442\u044A\u043A, \u0437\u0430\u0449\u043E\u0442\u043E \u0433\u043E \u0431\u043E\u043B\u0435\u0448\u0435 \u0433\u044A\u0440\u0431\u044A\u0442. \u0412\u0441\u0438\u0447\u043A\u0438 \u0438\u0437\u043B\u044F\u0437\u043E\u0445\u0430 \u0438 \u043F\u044A\u0440\u0432\u0430\u0442\u0430 \u0438\u043C \u0440\u0430\u0431\u043E\u0442\u0430 \u0431\u0435\u0448\u0435 \u0434\u0430 \u0437\u0430\u0440\u043E\u0432\u044F\u0442 \u043D\u0435\u0433\u043E, \u0441\u044A\u0449\u043E \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u0437\u043B\u0435. \u041F\u0430\u043A \u0435 \u0441\u0442\u0430\u043D\u0430\u043B. \u0422\u043E\u0437\u0438 \u043F\u044A\u0442 \u043A\u043E\u043F\u0430\u0439 \u0434\u044A\u043B\u0431\u043E\u043A\u043E."],
+      done: ["He lies still, and he thanked you for the depth. He left you his spade and everyone he ever buried. They say that they will come when you call. Visit them, too.", "\u041B\u0435\u0436\u0438 \u043C\u0438\u0440\u043D\u043E \u0438 \u0442\u0438 \u0431\u043B\u0430\u0433\u043E\u0434\u0430\u0440\u0438 \u0437\u0430 \u0434\u044A\u043B\u0431\u043E\u0447\u0438\u043D\u0430\u0442\u0430. \u041E\u0441\u0442\u0430\u0432\u0438 \u0442\u0438 \u043B\u043E\u043F\u0430\u0442\u0430\u0442\u0430 \u0441\u0438 \u0438 \u0432\u0441\u0438\u0447\u043A\u0438, \u043A\u043E\u0438\u0442\u043E \u043D\u044F\u043A\u043E\u0433\u0430 \u0435 \u0437\u0430\u0440\u0430\u0432\u044F\u043B. \u041A\u0430\u0437\u0432\u0430\u0442, \u0447\u0435 \u0449\u0435 \u0434\u043E\u0439\u0434\u0430\u0442, \u0449\u043E\u043C \u0433\u0438 \u043F\u043E\u0432\u0438\u043A\u0430\u0448. \u0418 \u0433\u0438 \u043D\u0430\u0432\u0435\u0441\u0442\u044F\u0432\u0430\u0439."]
+    }
+  ],
+  soulreaper: [
+    {
+      title: ["What You Take", "\u041A\u0430\u043A\u0432\u043E\u0442\u043E \u0432\u0437\u0435\u043C\u0430\u0448"],
+      by: "ashild",
+      ev: "talk",
+      id: ["zara"],
+      n: 1,
+      xp: 800,
+      text: ["Talk to Sairis of Nowhere in the village.", "\u0413\u043E\u0432\u043E\u0440\u0438 \u0441\u044A\u0441 \u0421\u0430\u0439\u0440\u0438\u0441 \u043E\u0442 \u041D\u0438\u043A\u044A\u0434\u0435 \u0432 \u0441\u0435\u043B\u043E\u0442\u043E."],
+      say: ["I have watched you drain a soul. You did it well, and that worries me. There is someone here from whom everything was taken. Ask Sairis what is left afterwards.", "\u0413\u043B\u0435\u0434\u0430\u0445 \u0442\u0435 \u043A\u0430\u043A \u0438\u0437\u0442\u043E\u0447\u0432\u0430\u0448 \u0434\u0443\u0448\u0430. \u0414\u043E\u0431\u0440\u0435 \u0433\u043E \u043F\u0440\u0430\u0432\u0438\u0448 \u0438 \u0442\u043E\u0432\u0430 \u043C\u0435 \u0442\u0440\u0435\u0432\u043E\u0436\u0438. \u0422\u0443\u043A \u0438\u043C\u0430 \u0447\u043E\u0432\u0435\u043A, \u043E\u0442 \u043A\u043E\u0433\u043E\u0442\u043E \u0435 \u0432\u0437\u0435\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u043E. \u041F\u0438\u0442\u0430\u0439 \u0421\u0430\u0439\u0440\u0438\u0441 \u043A\u0430\u043A\u0432\u043E \u043E\u0441\u0442\u0430\u0432\u0430 \u043F\u043E\u0441\u043B\u0435."],
+      done: ["What is left? The outline. You can stand in it, and it keeps the wind out for a while. If you take, take all of it and quickly. The half that stays behind is the part that hurts.", "\u041A\u0430\u043A\u0432\u043E \u043E\u0441\u0442\u0430\u0432\u0430 \u043B\u0438? \u041E\u0447\u0435\u0440\u0442\u0430\u043D\u0438\u0435\u0442\u043E. \u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0442\u043E\u0438\u0448 \u0432 \u043D\u0435\u0433\u043E \u0438 \u043C\u0430\u043B\u043A\u043E \u043F\u0430\u0437\u0438 \u0437\u0430\u0432\u0435\u0442. \u0410\u043A\u043E \u0432\u0437\u0435\u043C\u0430\u0448, \u0432\u0437\u0435\u043C\u0430\u0439 \u0432\u0441\u0438\u0447\u043A\u043E \u0438 \u0431\u044A\u0440\u0437\u043E. \u0411\u043E\u043B\u0438 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430, \u043A\u043E\u044F\u0442\u043E \u043E\u0441\u0442\u0430\u0432\u0430."]
+    },
+    {
+      title: ["All of It, Quickly", "\u0412\u0441\u0438\u0447\u043A\u043E \u0438 \u0431\u044A\u0440\u0437\u043E"],
+      by: "zara",
+      ev: "kill",
+      id: ["draugr"],
+      n: 18,
+      when: { night: 1 },
+      xp: 2500,
+      text: ["Defeat draugr at night.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u0434\u0440\u0430\u0443\u0433\u0440\u0438 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."],
+      say: ["The draugr are halves. Somebody took the rest and did not finish. Go at night, when they look for it. Finish it.", "\u0414\u0440\u0430\u0443\u0433\u0440\u0438\u0442\u0435 \u0441\u0430 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0438. \u041D\u044F\u043A\u043E\u0439 \u0435 \u0432\u0437\u0435\u043B \u043E\u0441\u0442\u0430\u043D\u0430\u043B\u043E\u0442\u043E \u0438 \u043D\u0435 \u0435 \u0434\u043E\u0432\u044A\u0440\u0448\u0438\u043B. \u0418\u0434\u0438 \u043D\u043E\u0449\u0435\u043C, \u043A\u043E\u0433\u0430\u0442\u043E \u0433\u043E \u0442\u044A\u0440\u0441\u044F\u0442. \u0414\u043E\u0432\u044A\u0440\u0448\u0438 \u0433\u043E."],
+      done: ["They are gone, and there is no cold where they stood. That is how you know it was done well. Do you feel heavier? You should.", "\u041D\u044F\u043C\u0430 \u0433\u0438, \u0430 \u043A\u044A\u0434\u0435\u0442\u043E \u0441\u0442\u043E\u044F\u0445\u0430, \u043D\u0435 \u0435 \u0441\u0442\u0443\u0434\u0435\u043D\u043E. \u041F\u043E \u0442\u043E\u0432\u0430 \u0441\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430, \u0447\u0435 \u0435 \u0441\u0432\u044A\u0440\u0448\u0435\u043D\u043E \u0434\u043E\u0431\u0440\u0435. \u0423\u0441\u0435\u0449\u0430\u0448 \u043B\u0438 \u0441\u0435 \u043F\u043E-\u0442\u0435\u0436\u043A\u043E? \u0422\u0430\u043A\u0430 \u0442\u0440\u044F\u0431\u0432\u0430."]
+    },
+    {
+      title: ["On an Empty Chest", "\u0421 \u043F\u0440\u0430\u0437\u043D\u0438 \u0433\u044A\u0440\u0434\u0438"],
+      by: "zara",
+      ev: "kill",
+      id: ["icewolf"],
+      n: 10,
+      when: { low: 0.5 },
+      xp: 3500,
+      text: ["Defeat ice wolves while your health is below half.", "\u041F\u043E\u0431\u0435\u0434\u0438 \u043B\u0435\u0434\u0435\u043D\u0438 \u0432\u044A\u043B\u0446\u0438, \u0434\u043E\u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u0435 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430."],
+      say: ["Now the other side of it. Let the wolves take from you until you are half. Then take it back. You must know the price before you name it to others.", "\u0421\u0435\u0433\u0430 \u0438 \u0434\u0440\u0443\u0433\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u043D\u0430. \u041E\u0441\u0442\u0430\u0432\u0438 \u0432\u044A\u043B\u0446\u0438\u0442\u0435 \u0434\u0430 \u0432\u0437\u0435\u043C\u0430\u0442 \u043E\u0442 \u0442\u0435\u0431, \u0434\u043E\u043A\u0430\u0442\u043E \u043E\u0441\u0442\u0430\u043D\u0435\u0448 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430. \u041F\u043E\u0441\u043B\u0435 \u0441\u0438 \u0433\u043E \u0432\u044A\u0440\u043D\u0438. \u0422\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0437\u043D\u0430\u0435\u0448 \u0446\u0435\u043D\u0430\u0442\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u044F \u043A\u0430\u0437\u0432\u0430\u0448 \u043D\u0430 \u0434\u0440\u0443\u0433\u0438\u0442\u0435."],
+      done: ["You are pale. It suits you. Ashild says that someone has been asking for you by the old names. He has one sleeve too many, she says. I did not understand it either.", "\u041F\u0440\u0435\u0431\u043B\u0435\u0434\u043D\u044F\u0432\u0430\u0448. \u041E\u0442\u0438\u0432\u0430 \u0442\u0438. \u0410\u0448\u0438\u043B\u0434 \u043A\u0430\u0437\u0432\u0430, \u0447\u0435 \u043D\u044F\u043A\u043E\u0439 \u0442\u0435 \u0442\u044A\u0440\u0441\u0438 \u043F\u043E \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0438\u043C\u0435\u043D\u0430. \u0418\u043C\u0430\u043B \u0435\u0434\u0438\u043D \u0440\u044A\u043A\u0430\u0432 \u0432 \u043F\u043E\u0432\u0435\u0447\u0435. \u0418 \u0430\u0437 \u043D\u0435 \u0433\u043E \u0440\u0430\u0437\u0431\u0440\u0430\u0445."]
+    },
+    {
+      title: ["The Empty Sleeve", "\u041F\u0440\u0430\u0437\u043D\u0438\u044F\u0442 \u0440\u044A\u043A\u0430\u0432"],
+      by: "ashild",
+      ev: "trial",
+      id: ["trial_soulreaper"],
+      n: 1,
+      xp: 6e3,
+      text: ["Walk out of the village, away from the fence. The Empty Sleeve will find you.", "\u0418\u0437\u043B\u0435\u0437 \u043E\u0442 \u0441\u0435\u043B\u043E\u0442\u043E, \u0434\u0430\u043B\u0435\u0447 \u043E\u0442 \u043E\u0433\u0440\u0430\u0434\u0430\u0442\u0430. \u041F\u0440\u0430\u0437\u043D\u0438\u044F\u0442 \u0440\u044A\u043A\u0430\u0432 \u0449\u0435 \u0442\u0435 \u043D\u0430\u043C\u0435\u0440\u0438."],
+      say: ["He was the best of us. He took so many souls that no room was left for his own, so he put it down somewhere and forgot where. What walks now is the coat. Take back what is in it. I have the names ready.", "\u0411\u0435\u0448\u0435 \u043D\u0430\u0439-\u0434\u043E\u0431\u0440\u0438\u044F\u0442 \u043E\u0442 \u043D\u0430\u0441. \u0412\u0437\u0435 \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u0434\u0443\u0448\u0438, \u0447\u0435 \u0437\u0430 \u043D\u0435\u0433\u043E\u0432\u0430\u0442\u0430 \u043D\u0435 \u043E\u0441\u0442\u0430\u043D\u0430 \u043C\u044F\u0441\u0442\u043E, \u0437\u0430\u0442\u043E\u0432\u0430 \u044F \u043E\u0441\u0442\u0430\u0432\u0438 \u043D\u044F\u043A\u044A\u0434\u0435 \u0438 \u0437\u0430\u0431\u0440\u0430\u0432\u0438 \u043A\u044A\u0434\u0435. \u0421\u0435\u0433\u0430 \u0445\u043E\u0434\u0438 \u0441\u0430\u043C\u043E \u0434\u0440\u0435\u0445\u0430\u0442\u0430. \u0412\u0437\u0435\u043C\u0438 \u0441\u0438 \u043E\u0431\u0440\u0430\u0442\u043D\u043E \u043A\u0430\u043A\u0432\u043E\u0442\u043E \u0435 \u0432 \u043D\u0435\u044F. \u0418\u043C\u0435\u043D\u0430\u0442\u0430 \u0441\u044A\u043C \u0433\u0438 \u043F\u0440\u0438\u0433\u043E\u0442\u0432\u0438\u043B\u0430."],
+      done: ["Two hundred and eleven names in one night. My hand hurts. The last one was his own, it was in the pocket the whole time. You may carry souls as he did, if you want. But check your pockets.", "\u0414\u0432\u0435\u0441\u0442\u0430 \u0438 \u0435\u0434\u0438\u043D\u0430\u0434\u0435\u0441\u0435\u0442 \u0438\u043C\u0435\u043D\u0430 \u0437\u0430 \u0435\u0434\u043D\u0430 \u043D\u043E\u0449. \u0411\u043E\u043B\u0438 \u043C\u0435 \u0440\u044A\u043A\u0430\u0442\u0430. \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u043E\u0442\u043E \u0431\u0435\u0448\u0435 \u043D\u0435\u0433\u043E\u0432\u043E\u0442\u043E, \u043F\u0440\u0435\u0437 \u0446\u044F\u043B\u043E\u0442\u043E \u0432\u0440\u0435\u043C\u0435 \u0435 \u0431\u0438\u043B\u043E \u0432 \u0434\u0436\u043E\u0431\u0430. \u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u0434\u0443\u0448\u0438 \u043A\u0430\u0442\u043E \u043D\u0435\u0433\u043E, \u0430\u043A\u043E \u0438\u0441\u043A\u0430\u0448. \u041D\u043E \u0441\u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0432\u0430\u0439 \u0434\u0436\u043E\u0431\u043E\u0432\u0435\u0442\u0435."]
+    }
+  ],
   remembrancer: [
     {
       title: ["The Names at Dusk", "\u0418\u043C\u0435\u043D\u0430\u0442\u0430 \u043F\u043E \u0437\u0434\u0440\u0430\u0447"],
@@ -12181,7 +12888,7 @@ var PATHS = {
   ]
 };
 var TRIAL = { out: 24, near: 9, again: 20 };
-var pathOf = (c) => c.path ? PATHS[c.path.id][c.path.i] ?? "end" : null;
+var pathOf = (c2) => c2.path ? PATHS[c2.path.id][c2.path.i] ?? "end" : null;
 
 // src/data/favor.js
 var taste = (love, like, back, en, bg) => ({ love, like, back, hint: [en, bg] });
@@ -12340,8 +13047,8 @@ var FEET = [
   [[6, 0, 3], [10.5, 0, 1.2], [15, 0, 0.8], [13, -5.6, 0.8], [13, 5.4, 0.8], [6, -8.6, 0.8], [6.8, 9, 0.8]],
   [[5, 0, 5], [10.5, 0, 2.6], [8.6, 6, 2.4], [8.6, -6, 2.4], [13, 0, 1.6]]
 ].flatMap((l, i) => l.map(([o, s4, r]) => {
-  const S2 = STRANDS[i], c = Math.cos(S2.a), k = Math.sin(S2.a);
-  return { x: S2.x + c * o - k * s4, z: S2.z + k * o + c * s4, r, h: 2.4 };
+  const S2 = STRANDS[i], c2 = Math.cos(S2.a), k = Math.sin(S2.a);
+  return { x: S2.x + c2 * o - k * s4, z: S2.z + k * o + c2 * s4, r, h: 2.4 };
 }));
 var GATE = { x: TREE2.x, z: TREE2.z, yaw: Math.PI / 7, w: 3.6, h: 8.6 };
 var LEGS = [...STRANDS, ...FEET, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 }))];
@@ -12380,8 +13087,8 @@ function noise(x, z) {
   let u = x - xi, v = z - zi;
   u = u * u * (3 - 2 * u);
   v = v * v * (3 - 2 * v);
-  const a2 = hash(xi, zi), b = hash(xi + 1, zi), c = hash(xi, zi + 1), d = hash(xi + 1, zi + 1);
-  return a2 + (b - a2) * u + (c - a2) * v + (a2 - b - c + d) * u * v;
+  const a2 = hash(xi, zi), b = hash(xi + 1, zi), c2 = hash(xi, zi + 1), d = hash(xi + 1, zi + 1);
+  return a2 + (b - a2) * u + (c2 - a2) * v + (a2 - b - c2 + d) * u * v;
 }
 var fbm = (x, z) => noise(x, z) * 0.6 + noise(x * 2.1 + 9, z * 2.1) * 0.28 + noise(x * 4.7, z * 4.7 + 5) * 0.12;
 var smooth = (a2, b, x) => {
@@ -12505,8 +13212,8 @@ function terrainY(x, z) {
   if (x > INSIDE_X) return floorY(indoors(x, z), x, z);
   const fx = Math.min(NX - 1.001, Math.max(0, (x - X0) / CELL)), fz = Math.min(NZ - 1.001, Math.max(0, (z - Z0) / CELL));
   const i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * NX + i;
-  const a2 = H[k], b = H[k + 1], c = H[k + NX], d = H[k + NX + 1];
-  return u + v <= 1 ? a2 + (b - a2) * u + (c - a2) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
+  const a2 = H[k], b = H[k + 1], c2 = H[k + NX], d = H[k + NX + 1];
+  return u + v <= 1 ? a2 + (b - a2) * u + (c2 - a2) * v : d + (c2 - d) * (1 - u) + (b - d) * (1 - v);
 }
 var NPC = {
   x: 4,
@@ -12612,7 +13319,7 @@ var CAMPS = [];
   }
   for (let t = 0; t < 900; t++) {
     const near3 = t < 300, a2 = rand2() * Math.PI * 2, r = 42 + Math.sqrt(rand2()) * (near3 ? 105 : 340), x = Math.cos(a2) * r, z = Math.sin(a2) * r, k = rand2();
-    if (terrainY(x, z) < 1.2 || nearBoss(x, z, 26) || CAMPS.some((c) => Math.hypot(c.x - x, c.z - z) < (near3 ? 19 : 25))) continue;
+    if (terrainY(x, z) < 1.2 || nearBoss(x, z, 26) || CAMPS.some((c2) => Math.hypot(c2.x - x, c2.z - z) < (near3 ? 19 : 25))) continue;
     const b = biome(x, z);
     if (roadDist(x, z) < 13 || nearDoor(x, z, 20)) continue;
     const type = b === 0 ? r < 85 ? "boar" : k < 0.35 ? "boar" : "wolf" : b === 1 ? k < 0.62 ? "draugr" : "bear" : k < 0.45 ? "icewolf" : "giant";
@@ -12639,7 +13346,7 @@ var CAMPS = [];
     }
     for (let t = 0, n = 0; t < 1200 && n < 46; t++) {
       const [x, z] = spot6(), k = rand2(), deep = Math.hypot(x - town2.x, z - town2.z) / far;
-      if (biome(x, z) !== i || terrainY(x, z) < 1 || townAt(x, z, 22) || nearBoss(x, z, 28) || roadDist(x, z) < 13 || nearDoor(x, z, 20) || CAMPS.some((c) => Math.hypot(c.x - x, c.z - z) < 30)) continue;
+      if (biome(x, z) !== i || terrainY(x, z) < 1 || townAt(x, z, 22) || nearBoss(x, z, 28) || roadDist(x, z) < 13 || nearDoor(x, z, 20) || CAMPS.some((c2) => Math.hypot(c2.x - x, c2.z - z) < 30)) continue;
       const fit = Z.mobs.filter((m3) => deep >= m3[1] && deep < m3[2]);
       if (!fit.length) continue;
       CAMPS.push({ type: fit[k * fit.length | 0][0], x, z, n: 2 + (k * 97 % 1 < 0.4 ? 1 : 0) });
@@ -12689,9 +13396,32 @@ var CAMPS = [];
   camp2("summerling", ridge, 0, -14, 5);
   camp2("vale_king", throne, 0, -6, 1, { r: 0 });
   for (const [x, z] of [[595, 218], [639, 321], [530, 296]]) CAMPS.push({ type: "rootgnaw", x, z, n: 3, r: 5, elite: 0 });
+  const herd = (type, zone, seed, many, n, [cx, cz], [lo, hi]) => {
+    const mine2 = rng(seed), out2 = [];
+    for (let i = 0; i < 9e3 && out2.length < many; i++) {
+      const a2 = mine2() * 6.28, d = lo + mine2() * (hi - lo), x = cx + Math.cos(a2) * d, z = cz + Math.sin(a2) * d;
+      if (biome(x, z) !== zone || terrainY(x, z) < 1.2 || roadDist(x, z) < 10 || townAt(x, z, 25) || BOSSES.some((b) => Math.hypot(b.x - x, b.z - z) < 28) || INSIDE.some((c2) => Math.hypot(c2.x - x, c2.z - z) < 20) || CAMPS.some((c2) => Math.hypot(c2.x - x, c2.z - z) < 18) || out2.some((c2) => Math.hypot(c2.x - x, c2.z - z) < 45)) continue;
+      out2.push({ type, x, z, n, r: 6, elite: 0 });
+    }
+    CAMPS.push(...out2);
+  };
+  {
+    const mine2 = rng(6121), herds = [];
+    for (let i = 0; i < 9e3 && herds.length < 4; i++) {
+      const a2 = mine2() * 6.28, d = 90 + mine2() * 280, x = Math.cos(a2) * d, z = Math.sin(a2) * d;
+      if (biome(x, z) !== 1 || terrainY(x, z) < 1.2 || roadDist(x, z) < 12 || townAt(x, z, 25) || BOSSES.some((b) => Math.hypot(b.x - x, b.z - z) < 28) || INSIDE.some((c2) => Math.hypot(c2.x - x, c2.z - z) < 20) || CAMPS.some((c2) => Math.hypot(c2.x - x, c2.z - z) < 20) || herds.some((c2) => Math.hypot(c2.x - x, c2.z - z) < 60)) continue;
+      herds.push({ type: "wildelk", x, z, n: 2, r: 7, elite: 0 });
+    }
+    CAMPS.push(...herds);
+  }
+  herd("fox", 0, 6122, 4, 2, [0, 0], [45, 170]);
+  herd("raven", 1, 6123, 4, 2, [0, 0], [90, 370]);
+  herd("spider", 1, 6124, 4, 2, [0, 0], [90, 370]);
+  herd("snake", 4, 6125, 4, 2, [-800, 60], [80, 380]);
+  herd("eagle", 2, 6126, 4, 2, [0, 0], [120, 380]);
   for (let i = 0; ; i++) {
     const a2 = i * 2.4, d = 64 + i * 0.25, x = Math.round(-650 + Math.cos(a2) * d), z = Math.round(40 + Math.sin(a2) * d), y = terrainY(x, z), flat2 = Math.max(...[[4, 0], [-4, 0], [0, 4], [0, -4]].map(([dx, dz]) => Math.abs(terrainY(x + dx, z + dz) - y)));
-    if (y > 1.6 && flat2 < 0.8 && roadDist(x, z) > 9 && CAMPS.every((c) => Math.hypot(c.x - x, c.z - z) > 16) && INSIDE.every((c) => Math.hypot(c.x - x, c.z - z) > 25) && NODE_LIST.every((n) => Math.hypot(n.x - x, n.z - z) > 5)) {
+    if (y > 1.6 && flat2 < 0.8 && roadDist(x, z) > 9 && CAMPS.every((c2) => Math.hypot(c2.x - x, c2.z - z) > 16) && INSIDE.every((c2) => Math.hypot(c2.x - x, c2.z - z) > 25) && NODE_LIST.every((n) => Math.hypot(n.x - x, n.z - z) > 5)) {
       q.x = x;
       q.z = z;
       q.out = { x, z: z + 2.6 };
@@ -12727,36 +13457,6 @@ var CAMPS = [];
     NODE_LIST.push({ i: NODE_LIST.length, type: "tidebloom", x, z, y, s: size, rot, r: 0, gone: false });
   }
 }
-var CLIMBS = TOWNS.flatMap((t) => {
-  const out2 = [], inside = (v, x, z, m3) => {
-    if (!v.w) return Math.hypot(v.x - x, v.z - z) < v.r + m3;
-    const c = Math.cos(v.rot), s4 = Math.sin(v.rot), a2 = x - v.x, b = z - v.z;
-    return Math.abs(a2 * c - b * s4) < v.w + m3 && Math.abs(a2 * s4 + b * c) < v.d + m3;
-  };
-  for (const v of [...t.houses].sort((a2, b) => Math.hypot(a2.x - t.x, a2.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z))) {
-    const R2 = ROOF[v.model];
-    if (!R2 || out2.length >= LADDERS) continue;
-    const [w, d, y, up, side] = R2.map((n, i) => i < 4 ? n * v.s : n), c = Math.cos(v.rot), s4 = Math.sin(v.rot), off = Math.max(w, side ? v.d : v.w) + 0.12;
-    for (const [k, l] of [[1, 0], [-1, 0], [1, 0.5], [-1, 0.5], [1, -0.5], [-1, -0.5]]) {
-      if (side && k > 0) continue;
-      const a2 = side ? l * d : k * off, b = side ? k * off : l * d, at5 = (m3) => {
-        const q = side ? [a2, b + k * m3] : [a2 + k * m3, b];
-        return [v.x + q[0] * c + q[1] * s4, v.z - q[0] * s4 + q[1] * c];
-      };
-      const [x, z] = at5(0), foot = at5(1);
-      if ([[x, z], foot].some(([x2, z2]) => t.houses.some((o) => o !== v && inside(o, x2, z2, 0.7)) || t.fences.some((o) => Math.hypot(o.x - x2, o.z - z2) < 2.2) || t.stuff.some((o) => Math.hypot(t.x + o[1] - x2, t.z + o[2] - z2) < 1.3) || (t.shops ?? []).some((o) => Math.hypot(o.x - x2, o.z - z2) < 3) || NODE_LIST.some((o) => o.r && Math.hypot(o.x - x2, o.z - z2) < o.r + 0.8) || Math.abs(terrainY(x2, z2) - terrainY(v.x, v.z)) > 1)) continue;
-      v.top = [w, d, y, up, side];
-      out2.push({ x, z, yaw: Math.atan2(v.x - x + (side ? a2 * c : b * s4), v.z - z + (side ? -a2 * s4 : b * c)), y1: terrainY(v.x, v.z) + y, v });
-      break;
-    }
-  }
-  return out2;
-});
-var roofAt = (v, x, z) => {
-  if (!v.top) return -Infinity;
-  const [w, d, y, up, side] = v.top, c = Math.cos(v.rot), s4 = Math.sin(v.rot), p2 = x - v.x, q = z - v.z, a2 = Math.abs(side ? p2 * s4 + q * c : p2 * c - q * s4), b = Math.abs(side ? p2 * c - q * s4 : p2 * s4 + q * c);
-  return a2 > w || b > d ? -Infinity : terrainY(v.x, v.z) + y + up * (1 - a2 / w);
-};
 var Grid = class {
   constructor() {
     this.m = /* @__PURE__ */ new Map();
@@ -12779,6 +13479,39 @@ var Grid = class {
       if (l) for (const o of l) fn(o);
     }
   }
+};
+var ROOFED = new Grid();
+for (const t of TOWNS) for (const v of t.houses) if (ROOF[v.model]) {
+  v.top = ROOF[v.model].map((n, i) => i < 4 ? n * v.s : n);
+  ROOFED.add(v);
+}
+var CLIMBS = TOWNS.flatMap((t) => {
+  const out2 = [], inside = (v, x, z, m3) => {
+    if (!v.w) return Math.hypot(v.x - x, v.z - z) < v.r + m3;
+    const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), a2 = x - v.x, b = z - v.z;
+    return Math.abs(a2 * c2 - b * s4) < v.w + m3 && Math.abs(a2 * s4 + b * c2) < v.d + m3;
+  };
+  for (const v of [...t.houses].sort((a2, b) => Math.hypot(a2.x - t.x, a2.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z))) {
+    if (!v.top || out2.length >= LADDERS) continue;
+    const [w, d, y, up, side] = v.top, c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), off = Math.max(w, side ? v.d : v.w) + 0.12;
+    for (const [k, l] of [[1, 0], [-1, 0], [1, 0.5], [-1, 0.5], [1, -0.5], [-1, -0.5]]) {
+      if (side && k > 0) continue;
+      const a2 = side ? l * d : k * off, b = side ? k * off : l * d, at5 = (m3) => {
+        const q = side ? [a2, b + k * m3] : [a2 + k * m3, b];
+        return [v.x + q[0] * c2 + q[1] * s4, v.z - q[0] * s4 + q[1] * c2];
+      };
+      const [x, z] = at5(0), foot = at5(1);
+      if ([[x, z], foot].some(([x2, z2]) => t.houses.some((o) => o !== v && inside(o, x2, z2, 0.7)) || t.fences.some((o) => Math.hypot(o.x - x2, o.z - z2) < 2.2) || t.stuff.some((o) => Math.hypot(t.x + o[1] - x2, t.z + o[2] - z2) < 1.3) || (t.shops ?? []).some((o) => Math.hypot(o.x - x2, o.z - z2) < 3) || NODE_LIST.some((o) => o.r && Math.hypot(o.x - x2, o.z - z2) < o.r + 0.8) || Math.abs(terrainY(x2, z2) - terrainY(v.x, v.z)) > 1)) continue;
+      out2.push({ x, z, yaw: Math.atan2(v.x - x + (side ? a2 * c2 : b * s4), v.z - z + (side ? -a2 * s4 : b * c2)), y1: terrainY(v.x, v.z) + y, v });
+      break;
+    }
+  }
+  return out2;
+});
+var roofAt = (v, x, z) => {
+  if (!v.top) return -Infinity;
+  const [w, d, y, up, side] = v.top, c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), p2 = x - v.x, q = z - v.z, a2 = Math.abs(side ? p2 * s4 + q * c2 : p2 * c2 - q * s4), b = Math.abs(side ? p2 * c2 - q * s4 : p2 * s4 + q * c2);
+  return a2 > w || b > d ? -Infinity : terrainY(v.x, v.z) + y + up * (1 - a2 / w);
 };
 var kind2 = (type) => PIECES[type]?.k;
 var EYE = 1.5;
@@ -12927,12 +13660,10 @@ var MapState = class {
       const top2 = d < r * RIM ? h2 + Math.sqrt(r * r - d * d) : -99;
       if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
     });
-    if (y > 2 && x < INSIDE_X) {
-      for (const o of CLIMBS) if (Math.abs(o.v.x - x) < 9 && Math.abs(o.v.z - z) < 9) {
-        const top2 = roofAt(o.v, x, z);
-        if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
-      }
-    }
+    if (y > 2 && x < INSIDE_X) ROOFED.near(x, z, 9, (v) => {
+      const top2 = roofAt(v, x, z);
+      if (top2 <= y + 0.75 && top2 > g2) g2 = top2;
+    });
     return g2;
   }
   /** Вижда ли a към b ({ x, y, z } в краката): къщи, стени, скали, хълмове и стените под земята скриват; дървета, огради и ниски неща не. */
@@ -12955,7 +13686,7 @@ var MapState = class {
       const top2 = terrainY(v.x, v.z) + v.h;
       if (!ball(v.x, v.z, v.r, top2)) continue;
       if (!v.w) return false;
-      const c = Math.cos(v.rot), s4 = Math.sin(v.rot), ox = a2.x - v.x, oz = a2.z - v.z, o = [ox * c - oz * s4, ox * s4 + oz * c], k = [dx * c - dz * s4, dx * s4 + dz * c];
+      const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), ox = a2.x - v.x, oz = a2.z - v.z, o = [ox * c2 - oz * s4, ox * s4 + oz * c2], k = [dx * c2 - dz * s4, dx * s4 + dz * c2];
       let t0 = 0, t1 = 1;
       for (const [i, w] of [v.w - 0.2, v.d - 0.2].entries()) {
         if (Math.abs(k[i]) < 1e-6) {
@@ -13011,22 +13742,22 @@ var MapState = class {
       for (const v of t.houses) if (v.top && y > roofAt(v, x, z) - 0.8 && y > terrainY(v.x, v.z) + v.top[2] - 0.8) continue;
       else if (!v.w) circle2(v.x, v.z, v.r);
       else if (Math.abs(v.x - out2[0]) < v.r + r && Math.abs(v.z - out2[1]) < v.r + r) {
-        const c = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z;
-        let a2 = dx * c - dz * s4, b = dx * s4 + dz * c;
+        const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z;
+        let a2 = dx * c2 - dz * s4, b = dx * s4 + dz * c2;
         const w = v.w + r, d = v.d + r;
         if (Math.abs(a2) >= w || Math.abs(b) >= d) continue;
         if (w - Math.abs(a2) < d - Math.abs(b)) a2 = a2 < 0 ? -w : w;
         else b = b < 0 ? -d : d;
-        out2[0] = v.x + a2 * c + b * s4;
-        out2[1] = v.z - a2 * s4 + b * c;
+        out2[0] = v.x + a2 * c2 + b * s4;
+        out2[1] = v.z - a2 * s4 + b * c2;
       }
     }
     if (t && from) {
       for (const v of t.fences) if (Math.abs(v.x - out2[0]) < 4 && Math.abs(v.z - out2[1]) < 4) {
-        const c = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z, a2 = dx * c - dz * s4, b = dx * s4 + dz * c, side = (from[0] - v.x) * s4 + (from[1] - v.z) * c < 0 ? -1 : 1, d = (v.d + r) * side;
+        const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z, a2 = dx * c2 - dz * s4, b = dx * s4 + dz * c2, side = (from[0] - v.x) * s4 + (from[1] - v.z) * c2 < 0 ? -1 : 1, d = (v.d + r) * side;
         if (Math.abs(a2) < v.w + r * 0.5 && b * side < v.d + r && y < terrainY(v.x, v.z) + HURDLE) {
-          out2[0] = v.x + a2 * c + d * s4;
-          out2[1] = v.z - a2 * s4 + d * c;
+          out2[0] = v.x + a2 * c2 + d * s4;
+          out2[1] = v.z - a2 * s4 + d * c2;
         }
       }
     }
@@ -13054,12 +13785,12 @@ var MapState = class {
     });
     function box(p2, off, half) {
       const v = p2.rot & 1, along2 = v ? 1 : 0, across = v ? 0 : 1;
-      const c = [p2.x, p2.z];
-      const a2 = out2[along2] - c[along2] - off, b = out2[across] - c[across];
+      const c2 = [p2.x, p2.z];
+      const a2 = out2[along2] - c2[along2] - off, b = out2[across] - c2[across];
       const ha = half + r * 0.6, hb = 0.12 + r;
       if (Math.abs(a2) < ha && Math.abs(b) < hb) {
-        if (hb - Math.abs(b) <= ha - Math.abs(a2)) out2[across] = c[across] + (b < 0 ? -hb : hb);
-        else out2[along2] = c[along2] + off + (a2 < 0 ? -ha : ha);
+        if (hb - Math.abs(b) <= ha - Math.abs(a2)) out2[across] = c2[across] + (b < 0 ? -hb : hb);
+        else out2[along2] = c2[along2] + off + (a2 < 0 ? -ha : ha);
       }
     }
     out2[0] = Math.min(X1 - 12, Math.max(X0 + 12, out2[0]));
@@ -13070,26 +13801,26 @@ var MapState = class {
 
 // src/sim/favor.js
 var PEOPLE2 = new Map([...SHOPS, ...NPCS].map((o) => [o.id, o]));
-var hearts = (c, id) => {
-  const f = c.favor && has(c.favor, id) ? c.favor[id] : null;
+var hearts = (c2, id) => {
+  const f = c2.favor && has(c2.favor, id) ? c2.favor[id] : null;
   return f ? HEARTS.filter((n) => f.p >= n).length : 0;
 };
-var cut = (c, id, price2) => Math.max(1, Math.ceil(price2 * (1 - CUT * hearts(c, id)) - 1e-9));
+var cut = (c2, id, price2) => Math.max(1, Math.ceil(price2 * (1 - CUT * hearts(c2, id)) - 1e-9));
 var giftable = (mat) => has(PRICE, mat) && !mat.startsWith("scroll_");
 var likes = (id, mat) => {
   const t = tasteOf(id);
   return t.love.includes(mat) ? "love" : t.like.includes(mat) ? "like" : "no";
 };
 var today = (t) => Math.floor(t / DAY_LEN);
-var giftsLeft = (c, id, t) => {
-  const f = c.favor?.[id];
+var giftsLeft = (c2, id, t) => {
+  const f = c2.favor?.[id];
   return GIFT.day - (f?.d === today(t) ? f.n : 0);
 };
-var rec2 = (c, id) => c.favor[id] ??= { p: 0, d: -1, n: 0, got: 0, know: {} };
+var rec2 = (c2, id) => c2.favor[id] ??= { p: 0, d: -1, n: 0, got: 0, know: {} };
 function raise(sim2, p2, id, n) {
-  const { c } = p2, was = hearts(c, id), f = rec2(c, id);
+  const { c: c2 } = p2, was = hearts(c2, id), f = rec2(c2, id);
   f.p = Math.min(HEARTS.at(-1), f.p + n);
-  const now = hearts(c, id);
+  const now = hearts(c2, id);
   for (const [at5, times] of Object.entries(THANKS)) if (now >= at5 && f.got < at5) {
     f.got = +at5;
     sim2.give(p2, Object.fromEntries(Object.entries(tasteOf(id).back).map(([k, v]) => [k, v * times])));
@@ -13102,22 +13833,22 @@ function raise(sim2, p2, id, n) {
 var favor = {
   name: "favor",
   join(sim2, p2) {
-    const { c } = p2;
-    if (c.favor) return;
-    c.favor = {};
-    for (const q of QUESTS.slice(0, c.quest ?? 0)) if (PEOPLE2.has(q.by)) rec2(c, q.by).p = Math.min(HEARTS.at(-1), rec2(c, q.by).p + GIFT.helped);
+    const { c: c2 } = p2;
+    if (c2.favor) return;
+    c2.favor = {};
+    for (const q of QUESTS.slice(0, c2.quest ?? 0)) if (PEOPLE2.has(q.by)) rec2(c2, q.by).p = Math.min(HEARTS.at(-1), rec2(c2, q.by).p + GIFT.helped);
   },
   used(sim2, p2, ev, id) {
     if (ev === "helped" && PEOPLE2.has(id)) raise(sim2, p2, id, GIFT.helped);
   },
   on: {
     gift(sim2, p2, { id, mat }) {
-      const { c } = p2, who2 = typeof id === "string" && PEOPLE2.get(id);
-      if (!who2 || typeof mat !== "string" || !giftable(mat) || !has(c.inv, mat) || !(c.inv[mat] > 0)) return;
+      const { c: c2 } = p2, who2 = typeof id === "string" && PEOPLE2.get(id);
+      if (!who2 || typeof mat !== "string" || !giftable(mat) || !has(c2.inv, mat) || !(c2.inv[mat] > 0)) return;
       if (dist(p2, who2) > who2.range + 1) return sim2.note(p2, ["Come closer", "\u041F\u0440\u0438\u0431\u043B\u0438\u0436\u0438 \u0441\u0435"]);
       const k = likes(id, mat), say2 = (k2, more) => p2.send({ t: "gift", id, k: k2, say: SAYS[k2][Math.floor(sim2.rnd() * SAYS[k2].length)], ...more });
-      if (k !== "no" && giftsLeft(c, id, sim2.t) < 1) return say2("full");
-      const f = rec2(c, id);
+      if (k !== "no" && giftsLeft(c2, id, sim2.t) < 1) return say2("full");
+      const f = rec2(c2, id);
       f.know[mat] = k;
       if (k === "no") {
         say2(k);
@@ -13128,7 +13859,7 @@ var favor = {
         f.n = 0;
       }
       f.n++;
-      c.inv[mat]--;
+      c2.inv[mat]--;
       say2(k, { hearts: raise(sim2, p2, id, GIFT[k]) });
       sim2.emit("used", p2, "gift", mat, 1);
       sim2.me(p2);
@@ -13165,33 +13896,33 @@ function enchanted(it) {
   const e = (it.e ?? 0) + 1, { stat, n } = RUNES[it.r], rn = runeSize(n, e);
   return { ...it, e, rn, s: plus(it.s, stat, rn - it.rn) };
 }
-function nextStep(c, it, l) {
+function nextStep(c2, it, l) {
   if (!RUNES[it.r]) return { bad: ["Put a rune on it first", "\u041F\u044A\u0440\u0432\u043E \u043C\u0443 \u0441\u043B\u043E\u0436\u0438 \u0440\u0443\u043D\u0430"] };
   const step2 = STEPS[it.e ?? 0];
   if (!step2) return { bad: ["It is as strong as it can be", "\u041F\u043E-\u0441\u0438\u043B\u043D\u043E \u043E\u0442 \u0442\u043E\u0432\u0430 \u043D\u0435 \u0441\u0442\u0430\u0432\u0430"] };
-  const scroll = l < (step2.skill ?? 0) ? step2.scroll : null, need = { ...step2.cost, ...scroll && { [scroll]: 1 } }, miss = Object.keys(need).find((k) => !((c.inv[k] ?? 0) >= need[k]));
+  const scroll = l < (step2.skill ?? 0) ? step2.scroll : null, need = { ...step2.cost, ...scroll && { [scroll]: 1 } }, miss = Object.keys(need).find((k) => !((c2.inv[k] ?? 0) >= need[k]));
   const bad = !miss ? null : miss === scroll ? [`Requires Runescribing ${step2.skill} or: ${SCRIPTS[miss][0]}`, `\u0418\u0441\u043A\u0430 \u0420\u0443\u043D\u043E\u043F\u0438\u0441 ${step2.skill} \u0438\u043B\u0438: ${SCRIPTS[miss][1]}`] : [`Not enough ${DUST[miss][0]}`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${DUST[miss][1]}`];
   return { step: step2, need, scroll, bad };
 }
-function gemsFit(c, it, out2 = []) {
+function gemsFit(c2, it, out2 = []) {
   if (!it.g?.length) return null;
-  const all2 = [...it.g, ...Object.keys(c.eq).filter((s4) => !out2.includes(s4) && c.eq[s4]?.u !== it.u).flatMap((s4) => c.eq[s4]?.g ?? [])].map((g2) => GEMS[g2[0]].kind);
+  const all2 = [...it.g, ...Object.keys(c2.eq).filter((s4) => !out2.includes(s4) && c2.eq[s4]?.u !== it.u).flatMap((s4) => c2.eq[s4]?.g ?? [])].map((g2) => GEMS[g2[0]].kind);
   if (all2.length > GEM_MAX) return [`You can wear only ${GEM_MAX} gems`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_MAX} \u043A\u0430\u043C\u044A\u043A\u0430`];
   return it.g.some((g2) => all2.filter((k) => k === GEMS[g2[0]].kind).length > GEM_SAME) ? [`You can wear only ${GEM_SAME} gems of one kind`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u043D\u043E\u0441\u0438\u0448 \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E ${GEM_SAME} \u043A\u0430\u043C\u044A\u043A\u0430 \u043E\u0442 \u0435\u0434\u0438\u043D \u0432\u0438\u0434`] : null;
 }
-function withGem(c, id, it) {
-  const { stat, n } = GEMS[id], k = stat === "main" ? CLASS_GEAR[c.cls].pool[0] : stat;
+function withGem(c2, id, it) {
+  const { stat, n } = GEMS[id], k = stat === "main" ? CLASS_GEAR[c2.cls].pool[0] : stat;
   return { ...it, g: [...it.g ?? [], [id, k, n]], s: plus(it.s, k, n) };
 }
-function gemBad(c, id, it) {
+function gemBad(c2, id, it) {
   if (it.l < GEMS[id].ilvl) return [`The item must be level ${GEMS[id].ilvl}`, `\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044A\u0442 \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0435 \u043D\u0438\u0432\u043E ${GEMS[id].ilvl}`];
   if ((it.g?.length ?? 0) >= sockets(it)) return ["It has no empty socket", "\u041D\u044F\u043C\u0430 \u043F\u0440\u0430\u0437\u043D\u043E \u0433\u043D\u0435\u0437\u0434\u043E"];
-  return Object.values(c.eq).some((x) => x?.u === it.u) ? gemsFit(c, withGem(c, id, it)) : null;
+  return Object.values(c2.eq).some((x) => x?.u === it.u) ? gemsFit(c2, withGem(c2, id, it)) : null;
 }
 var gemOut = (id) => CUTS[GEMS[id].cut].out;
-var find = (c, u) => {
+var find = (c2, u) => {
   if (Number.isInteger(u)) {
-    for (const box of [c.eq, c.bag]) for (const k in box) if (box[k]?.u === u) return [box, k];
+    for (const box of [c2.eq, c2.bag]) for (const k in box) if (box[k]?.u === u) return [box, k];
   }
 };
 var atAltar = (sim2, p2) => ALTARS.some((a2) => dist(p2, a2) < a2.range) || void sim2.note(p2, ["Stand by the Rune Altar", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440"]);
@@ -13216,11 +13947,11 @@ var enchant = {
       work(sim2, p2);
     },
     enchant(sim2, p2, { u }) {
-      const { c } = p2, [box, k] = find(c, u) ?? [];
+      const { c: c2 } = p2, [box, k] = find(c2, u) ?? [];
       if (p2.dead || !box || !atAltar(sim2, p2)) return;
-      const { need, bad } = nextStep(c, box[k], c.prof?.inscription?.l ?? 0);
+      const { need, bad } = nextStep(c2, box[k], c2.prof?.inscription?.l ?? 0);
       if (bad) return sim2.note(p2, bad);
-      for (const m3 in need) c.inv[m3] -= need[m3];
+      for (const m3 in need) c2.inv[m3] -= need[m3];
       box[k] = enchanted(box[k]);
       const n = BASES[box[k].b].name;
       sim2.note(p2, [`${n[0]} is now +${box[k].e}`, `${n[1]} \u0432\u0435\u0447\u0435 \u0435 +${box[k].e}`], 0);
@@ -13228,22 +13959,22 @@ var enchant = {
       work(sim2, p2);
     },
     gem(sim2, p2, { id, u }) {
-      const { c } = p2, [box, k] = find(c, u) ?? [];
-      if (p2.dead || !box || typeof id !== "string" || !has(GEMS, id) || !(c.inv[id] > 0)) return;
-      const bad = gemBad(c, id, box[k]);
+      const { c: c2 } = p2, [box, k] = find(c2, u) ?? [];
+      if (p2.dead || !box || typeof id !== "string" || !has(GEMS, id) || !(c2.inv[id] > 0)) return;
+      const bad = gemBad(c2, id, box[k]);
       if (bad) return sim2.note(p2, bad);
-      c.inv[id]--;
-      box[k] = withGem(c, id, box[k]);
+      c2.inv[id]--;
+      box[k] = withGem(c2, id, box[k]);
       sim2.emit("used", p2, "gem", id, 1);
       work(sim2, p2);
     },
     ungem(sim2, p2, { u, i }) {
-      const { c } = p2, [box, k] = find(c, u) ?? [], g2 = box && Number.isInteger(i) && box[k].g?.[i];
+      const { c: c2 } = p2, [box, k] = find(c2, u) ?? [], g2 = box && Number.isInteger(i) && box[k].g?.[i];
       if (p2.dead || !g2 || !atAltar(sim2, p2)) return;
       const price2 = gemOut(g2[0]);
-      if (c.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
+      if (c2.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
       const left2 = box[k].g.filter((_2, j) => j !== i), { g: _, ...it } = box[k];
-      c.coin -= price2;
+      c2.coin -= price2;
       box[k] = { ...it, s: plus(it.s, g2[1], -g2[2]), ...left2.length && { g: left2 } };
       sim2.give(p2, { [g2[0]]: 1 });
       const t = coinText(price2);
@@ -13261,7 +13992,7 @@ var enchant = {
 
 // src/sim/curses.js
 var served = (p2, shop2) => !p2.d?.hex || hearts(p2.c, shop2) >= HEX.trust;
-var unhexPrice = (c, id) => SHOPS.find((s4) => s4.id === id)?.sells !== "potion" ? void 0 : hearts(c, id) >= HEX.trust ? 0 : cut(c, id, HEX.price(c.lvl));
+var unhexPrice = (c2, id) => SHOPS.find((s4) => s4.id === id)?.sells !== "potion" ? void 0 : hearts(c2, id) >= HEX.trust ? 0 : cut(c2, id, HEX.price(c2.lvl));
 function hexOn(sim2, p2, id) {
   const h2 = HEXES[id];
   p2.hexNext = null;
@@ -13289,14 +14020,14 @@ var curses = {
   },
   on: {
     unhex(sim2, p2, { id }) {
-      const { c } = p2, who2 = SHOPS.find((s4) => s4.id === id), price2 = who2 && unhexPrice(c, id);
+      const { c: c2 } = p2, who2 = SHOPS.find((s4) => s4.id === id), price2 = who2 && unhexPrice(c2, id);
       if (price2 === void 0 || !p2.d.hex) return;
       if (dist(p2, who2) > who2.range + 1) return sim2.note(p2, ["Come closer", "\u041F\u0440\u0438\u0431\u043B\u0438\u0436\u0438 \u0441\u0435"]);
-      if (c.coin < price2) {
+      if (c2.coin < price2) {
         const [en, bg] = coinText(price2);
         return sim2.note(p2, [`You need ${en}`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${bg}`]);
       }
-      c.coin -= price2;
+      c2.coin -= price2;
       sim2.unbuff(p2, "hex");
       sim2.note(p2, ["The curse is lifted", "\u041F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u0435\u0442\u043E \u0435 \u0440\u0430\u0437\u0432\u0430\u043B\u0435\u043D\u043E"], 0);
       sim2.me(p2);
@@ -13404,18 +14135,18 @@ var has2 = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
 var dist2 = (a2, b) => Math.hypot(a2.x - b.x, a2.z - b.z);
 var ri = (rnd, a2, b) => a2 + Math.floor(rnd() * (b - a2 + 1));
 var pick = (rnd, list3) => list3[Math.floor(rnd() * list3.length)];
-var index = (c, i) => Number.isInteger(i) && i >= 0 && i < c.bag.length;
+var index = (c2, i) => Number.isInteger(i) && i >= 0 && i < c2.bag.length;
 var NO_ROOM = ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"];
-function pilesOf(c, k) {
-  const l = has2(c.piles ?? {}, k) ? [...c.piles[k]] : [], all2 = has2(c.inv, k) ? c.inv[k] : 0;
+function pilesOf(c2, k) {
+  const l = has2(c2.piles ?? {}, k) ? [...c2.piles[k]] : [], all2 = has2(c2.inv, k) ? c2.inv[k] : 0;
   while (l.length && l.reduce((a2, b) => a2 + b, 0) >= all2) l.pop();
   return l;
 }
-function tidyPiles(c) {
-  for (const k in c.piles) {
-    const l = pilesOf(c, k);
-    if (l.length) c.piles[k] = l;
-    else delete c.piles[k];
+function tidyPiles(c2) {
+  for (const k in c2.piles) {
+    const l = pilesOf(c2, k);
+    if (l.length) c2.piles[k] = l;
+    else delete c2.piles[k];
   }
 }
 function rarity(rnd, weights) {
@@ -13471,24 +14202,24 @@ function oldItem(sim2, cls, part2, tier) {
   }
   return makeItem(sim2, `old_${part2}${tier}`, 1, tier ? 1 : 0, cls, { armor });
 }
-var freeSlots = (c) => c.bag.reduce((n, x) => n + !x, 0);
+var freeSlots = (c2) => c2.bag.reduce((n, x) => n + !x, 0);
 var sizeWith = (bags) => bags.reduce((n, b) => n + (BASES2[b?.b]?.slots ?? 0), BAG_BASE2);
-var bagSize = (c) => sizeWith(c.bags);
-function rebag(c, bags, content) {
+var bagSize = (c2) => sizeWith(c2.bags);
+function rebag(c2, bags, content) {
   const size = sizeWith(bags), next = content.slice(0, size), tail = content.slice(size).filter(Boolean);
   while (next.length < size) next.push(null);
   if (tail.length > next.reduce((n, x) => n + !x, 0)) return false;
   for (const it of tail) next[next.indexOf(null)] = it;
-  c.bags = bags;
-  c.bag = next;
+  c2.bags = bags;
+  c2.bag = next;
   return true;
 }
-function equipBag(c, i, want) {
-  const k = BAG_PLACES2.includes(want) ? BAG_PLACES2.indexOf(want) : c.bags.indexOf(null);
+function equipBag(c2, i, want) {
+  const k = BAG_PLACES2.includes(want) ? BAG_PLACES2.indexOf(want) : c2.bags.indexOf(null);
   if (k < 0) return ["All bag slots are taken", "\u0412\u0441\u0438\u0447\u043A\u0438 \u043C\u0435\u0441\u0442\u0430 \u0437\u0430 \u0447\u0430\u043D\u0442\u0438 \u0441\u0430 \u0437\u0430\u0435\u0442\u0438"];
-  const content = [...c.bag];
-  content[i] = c.bags[k];
-  return rebag(c, c.bags.with(k, c.bag[i]), content) ? null : NO_ROOM;
+  const content = [...c2.bag];
+  content[i] = c2.bags[k];
+  return rebag(c2, c2.bags.with(k, c2.bag[i]), content) ? null : NO_ROOM;
 }
 var count = (v) => Number.isInteger(v) && v > 0;
 var sameAs = (a2, b) => a2.length === b.length && a2.every((x, i) => x === b[i]);
@@ -13498,9 +14229,9 @@ function seeded2(text2) {
   for (const ch of text2) h2 = (h2 * 31 + ch.charCodeAt(0)) % 2147483646;
   return () => (h2 = (h2 || 1) * 48271 % 2147483647) / 2147483647;
 }
-function match(c, list3, m3) {
+function match(c2, list3, m3) {
   const bases = list3.map((x) => BASES2[x.b]), mats = Object.keys(m3), l = Math.max(...list3.map((x) => x.l));
-  const top2 = list3.find((x) => x.l === l), made2 = (b, q2) => ({ b, q: q2, l, up: 1, s: statsFor(seeded2(list3.map((x) => x.u) + b + q2), b, l, q2, c.cls) });
+  const top2 = list3.find((x) => x.l === l), made2 = (b, q2) => ({ b, q: q2, l, up: 1, s: statsFor(seeded2(list3.map((x) => x.u) + b + q2), b, l, q2, c2.cls) });
   const kinds = bases.map((b) => b.kind).sort();
   const secret = !bases.some((b) => b.relic) && SECRETS.find((r) => sameAs([...r.in].sort(), kinds) && sameMats(m3, r.m));
   if (secret) return { item: made2(`relic_${secret.id}`, 3), mult: SECRET_PRICE, secret };
@@ -13516,38 +14247,38 @@ function match(c, list3, m3) {
   const trio = list3.length === 3 && q === 3 && mats.length === 1 && BOSS_MATS.includes(mats[0]) && m3[mats[0]] === 1;
   return pair || trio ? { item: made2(top2.b, q + 1), mult: UP_PRICE[q + 1] } : null;
 }
-function combinePreview(c, a2, m3 = {}) {
+function combinePreview(c2, a2, m3 = {}) {
   const none = { error: ["Nothing happens with these", "\u041E\u0442 \u0442\u0435\u0437\u0438 \u043D\u0435\u0449\u0430 \u043D\u0438\u0449\u043E \u043D\u0435 \u0441\u0442\u0430\u0432\u0430"] };
-  if (!Array.isArray(a2) || a2.length < 1 || a2.length > 3 || new Set(a2).size !== a2.length || !a2.every((i) => index(c, i) && c.bag[i])) return none;
+  if (!Array.isArray(a2) || a2.length < 1 || a2.length > 3 || new Set(a2).size !== a2.length || !a2.every((i) => index(c2, i) && c2.bag[i])) return none;
   if (!m3 || typeof m3 !== "object" || !Object.keys(m3).every((k) => has2(MATS, k) && count(m3[k]))) return none;
-  const list3 = a2.map((i) => c.bag[i]);
+  const list3 = a2.map((i) => c2.bag[i]);
   if (list3.some((x) => x.fav)) return { error: FAV };
   if (list3.some((x) => BASES2[x.b].set || BASES2[x.b].slot === "bag")) return { error: ["Set items and bags cannot be combined", "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u0438 \u043E\u0442 \u0441\u0435\u0442 \u0438 \u0447\u0430\u043D\u0442\u0438 \u043D\u0435 \u0441\u0435 \u043A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0442"] };
   if (list3.length > 1 && list3.some((x) => x.g?.length || x.e)) return { error: ["Enchanted items and items with gems cannot be combined", "\u041E\u043C\u0430\u0433\u044C\u043E\u0441\u0430\u043D \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442 \u0441 \u043A\u0430\u043C\u044A\u043D\u0438 \u043D\u0435 \u0441\u0435 \u043A\u043E\u043C\u0431\u0438\u043D\u0438\u0440\u0430\u0442"] };
-  const r = match(c, list3, m3);
+  const r = match(c2, list3, m3);
   if (!r) return none;
   const price2 = altarPrice(r.item.l, r.mult);
-  if (Object.keys(m3).some((k) => (c.inv[k] ?? 0) < m3[k])) return { error: ["Not enough materials", "\u041D\u0435 \u0441\u0442\u0438\u0433\u0430\u0442 \u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u0438\u0442\u0435"], price: price2 };
-  if (c.coin < price2) return { error: ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"], price: price2 };
-  return r.secret && !c.found?.includes(r.secret.id) ? { hidden: true, price: price2 } : { item: r.item, price: price2 };
+  if (Object.keys(m3).some((k) => (c2.inv[k] ?? 0) < m3[k])) return { error: ["Not enough materials", "\u041D\u0435 \u0441\u0442\u0438\u0433\u0430\u0442 \u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u0438\u0442\u0435"], price: price2 };
+  if (c2.coin < price2) return { error: ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"], price: price2 };
+  return r.secret && !c2.found?.includes(r.secret.id) ? { hidden: true, price: price2 } : { item: r.item, price: price2 };
 }
-var DUAL = (c) => CLASS_GEAR[c.cls].dual;
-var bowOut = (c, close) => !close && !!c.eq?.ranged;
+var DUAL = (c2) => CLASS_GEAR[c2.cls].dual;
+var bowOut = (c2, close) => !close && !!c2.eq?.ranged;
 var epicOf = (eq) => Object.fromEntries(Object.entries(eq).filter(([, x]) => x?.q > 2).map(([s4, x]) => [s4, x.q]));
 var glowOf = (eq) => Object.fromEntries(["main", "off", "ranged"].filter((s4) => eq[s4]?.e >= GLOW).map((s4) => [s4, [eq[s4].e, RUNES[eq[s4].r].stat]]));
-function lookOf(c, close) {
-  const bow = bowOut(c, close), at5 = (s4) => BASES2[c.eq[s4]?.b], off = at5("off");
-  return { weapon: at5(bow ? "ranged" : "main")?.look ?? 0, armor: at5("chest")?.look ?? 0, ...DUAL(c) && !bow && { hands: [at5("main")?.kind, off?.slot === "main" ? off.kind : null, off?.look ?? 0] }, .../staff$/.test(at5("main")?.kind) && c.cls === "mage" && { staff: at5("main").kind }, ...c.body && { body: c.body }, gear: Object.fromEntries(Object.entries(c.eq).filter(([, x]) => x).map(([s4, x]) => [s4, x.b])), epic: epicOf(c.eq), ...Object.keys(glowOf(c.eq)).length && { ench: glowOf(c.eq) } };
+function lookOf(c2, close) {
+  const bow = bowOut(c2, close), at5 = (s4) => BASES2[c2.eq[s4]?.b], off = at5("off");
+  return { weapon: at5(bow ? "ranged" : "main")?.look ?? 0, armor: at5("chest")?.look ?? 0, ...DUAL(c2) && !bow && { hands: [at5("main")?.kind, off?.slot === "main" ? off.kind : null, off?.look ?? 0] }, .../staff$/.test(at5("main")?.kind) && c2.cls === "mage" && { staff: at5("main").kind }, ...c2.body && { body: c2.body }, ...c2.cls === "soulbinder" && c2.sub && { sub: c2.sub }, gear: Object.fromEntries(Object.entries(c2.eq).filter(([, x]) => x).map(([s4, x]) => [s4, x.b])), epic: epicOf(c2.eq), ...Object.keys(glowOf(c2.eq)).length && { ench: glowOf(c2.eq) } };
 }
-var lightOf = (c) => BASES2[c.eq.off?.b]?.kind === "torch" ? 1 : BASES2[c.eq.belt?.b]?.kind === "lantern" ? 2 : 0;
-function setSpells(c) {
-  const n = setCounts(c);
-  return Object.keys(n).filter((id) => n[id] >= 4 && SETS2[id].four[c.cls]).map((id) => SETS2[id].four[c.cls]);
+var lightOf = (c2) => BASES2[c2.eq.off?.b]?.kind === "torch" ? 1 : BASES2[c2.eq.belt?.b]?.kind === "lantern" ? 2 : 0;
+function setSpells(c2) {
+  const n = setCounts(c2);
+  return Object.keys(n).filter((id) => n[id] >= 4 && SETS2[id].four[c2.cls]).map((id) => SETS2[id].four[c2.cls]);
 }
-function setCounts(c) {
+function setCounts(c2) {
   const n = {}, seen3 = /* @__PURE__ */ new Set();
   for (const s4 of SLOTS2) {
-    const b = c.eq[s4]?.b, set = BASES2[b]?.set;
+    const b = c2.eq[s4]?.b, set = BASES2[b]?.set;
     if (set && !seen3.has(b)) {
       seen3.add(b);
       n[set] = (n[set] ?? 0) + 1;
@@ -13556,17 +14287,17 @@ function setCounts(c) {
   return n;
 }
 var offFits = (main, off) => !main || !off || !BASES2[main.b].two || BASES2[off.b].kind === "quiver" && BASES2[main.b].kind === "bow" || BASES2[off.b].kind === "tome" && /staff$/.test(BASES2[main.b].kind);
-function slotFor(c, item, want) {
-  const { slot: slot2, kind: kind3, two } = BASES2[item.b], { main, off } = c.eq;
-  if (DUAL(c) && kind3 === "bow") return "ranged";
-  if (DUAL(c) && slot2 === "main" && !two) return want === "main" || want === "off" ? want : main && !off && !BASES2[main.b].two ? "off" : "main";
+function slotFor(c2, item, want) {
+  const { slot: slot2, kind: kind3, two } = BASES2[item.b], { main, off } = c2.eq;
+  if (DUAL(c2) && kind3 === "bow") return "ranged";
+  if (DUAL(c2) && slot2 === "main" && !two) return want === "main" || want === "off" ? want : main && !off && !BASES2[main.b].two ? "off" : "main";
   if (slot2 !== "ring") return slot2;
-  return want === "ring1" || want === "ring2" ? want : !c.eq.ring1 ? "ring1" : !c.eq.ring2 || worth2(c.cls, c.eq.ring2) < worth2(c.cls, c.eq.ring1) ? "ring2" : "ring1";
+  return want === "ring1" || want === "ring2" ? want : !c2.eq.ring1 ? "ring1" : !c2.eq.ring2 || worth2(c2.cls, c2.eq.ring2) < worth2(c2.cls, c2.eq.ring1) ? "ring2" : "ring1";
 }
-function replaced(c, item, slot2 = slotFor(c, item)) {
-  const out2 = c.eq[slot2] ? [slot2] : [];
-  if (slot2 === "main" && !offFits(item, c.eq.off)) out2.push("off");
-  if (slot2 === "off" && !offFits(c.eq.main, item)) out2.push("main");
+function replaced(c2, item, slot2 = slotFor(c2, item)) {
+  const out2 = c2.eq[slot2] ? [slot2] : [];
+  if (slot2 === "main" && !offFits(item, c2.eq.off)) out2.push("off");
+  if (slot2 === "off" && !offFits(c2.eq.main, item)) out2.push("main");
   return out2;
 }
 function worth2(cls, item) {
@@ -13575,67 +14306,67 @@ function worth2(cls, item) {
   for (const [k, v] of Object.entries(item.s)) n += v * (POWER2.worth[k] ?? (k === pool[0] ? POWER2.worth.main : pool.includes(k) ? PERCENT.includes(k) ? POWER2.worth.percent : 1 : 0));
   return n;
 }
-function canWear(c, item) {
+function canWear(c2, item) {
   const b = BASES2[item.b];
-  if (!b.cls.includes(c.cls)) return ["Your class cannot use that", "\u041A\u043B\u0430\u0441\u044A\u0442 \u0442\u0438 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u043E\u043B\u0437\u0432\u0430 \u0442\u043E\u0432\u0430"];
-  if (item.l > c.lvl) return [`Requires level ${item.l}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${item.l}`];
+  if (!b.cls.includes(c2.cls)) return ["Your class cannot use that", "\u041A\u043B\u0430\u0441\u044A\u0442 \u0442\u0438 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u043E\u043B\u0437\u0432\u0430 \u0442\u043E\u0432\u0430"];
+  if (item.l > c2.lvl) return [`Requires level ${item.l}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${item.l}`];
   return null;
 }
-function equip(c, i, want) {
-  const item = c.bag[i];
+function equip(c2, i, want) {
+  const item = c2.bag[i];
   if (!item) return ["Nothing there", "\u0422\u0430\u043C \u043D\u044F\u043C\u0430 \u043D\u0438\u0449\u043E"];
-  const bad = canWear(c, item);
+  const bad = canWear(c2, item);
   if (bad) return bad;
-  if (BASES2[item.b].slot === "bag") return equipBag(c, i, want);
-  const slot2 = slotFor(c, item, want), out2 = replaced(c, item, slot2);
-  if (slot2 === c.mark) return ["The Hunter's mark burns through any armour here", "\u0411\u0435\u043B\u0435\u0433\u044A\u0442 \u043D\u0430 \u043B\u043E\u0432\u0435\u0446\u0430 \u043F\u0440\u043E\u0433\u0430\u0440\u044F \u0432\u0441\u044F\u043A\u0430 \u0431\u0440\u043E\u043D\u044F \u0442\u0443\u043A"];
-  if (out2.length - 1 > freeSlots(c)) return NO_ROOM;
-  const gems = gemsFit(c, item, out2);
+  if (BASES2[item.b].slot === "bag") return equipBag(c2, i, want);
+  const slot2 = slotFor(c2, item, want), out2 = replaced(c2, item, slot2);
+  if (slot2 === c2.mark) return ["The Hunter's mark burns through any armour here", "\u0411\u0435\u043B\u0435\u0433\u044A\u0442 \u043D\u0430 \u043B\u043E\u0432\u0435\u0446\u0430 \u043F\u0440\u043E\u0433\u0430\u0440\u044F \u0432\u0441\u044F\u043A\u0430 \u0431\u0440\u043E\u043D\u044F \u0442\u0443\u043A"];
+  if (out2.length - 1 > freeSlots(c2)) return NO_ROOM;
+  const gems = gemsFit(c2, item, out2);
   if (gems) return gems;
-  const old = out2.map((s4) => c.eq[s4]);
-  for (const s4 of out2) c.eq[s4] = null;
-  c.eq[slot2] = item;
-  c.bag[i] = old[0] ?? null;
-  if (old[1]) c.bag[c.bag.indexOf(null)] = old[1];
+  const old = out2.map((s4) => c2.eq[s4]);
+  for (const s4 of out2) c2.eq[s4] = null;
+  c2.eq[slot2] = item;
+  c2.bag[i] = old[0] ?? null;
+  if (old[1]) c2.bag[c2.bag.indexOf(null)] = old[1];
   return null;
 }
-function migrate(sim2, c) {
-  if (!c.tools) {
-    const fresh2 = !c.eq && c.lvl === 1 && !c.xp && !c.quest && !c.qn && !Object.keys(c.inv ?? {}).length;
-    c.tools = fresh2 ? {} : Object.fromEntries(Object.keys(TOOLS).map((k) => [k, 1]));
-    if (fresh2) c.coin = (c.coin ?? 0) + START_COIN;
+function migrate(sim2, c2) {
+  if (!c2.tools) {
+    const fresh3 = !c2.eq && c2.lvl === 1 && !c2.xp && !c2.quest && !c2.qn && !Object.keys(c2.inv ?? {}).length;
+    c2.tools = fresh3 ? {} : Object.fromEntries(Object.keys(TOOLS).map((k) => [k, 1]));
+    if (fresh3) c2.coin = (c2.coin ?? 0) + START_COIN;
   }
-  c.eq ??= {};
-  c.bag ??= [];
-  c.coin ??= 0;
-  c.inv ??= {};
-  const first = c.eq.ranged === void 0;
-  for (const s4 of SLOTS2) c.eq[s4] ??= null;
-  c.bags ??= [];
-  c.found ??= [];
-  c.sold ??= [];
-  for (let i = 0; i < BAG_PLACES2.length; i++) c.bags[i] ??= null;
-  for (let i = 0; i < bagSize(c); i++) c.bag[i] ??= null;
-  if (c.weapon !== void 0 || c.armor !== void 0) oldGear(sim2, c);
-  if (first && DUAL(c)) {
-    if (BASES2[c.eq.main?.b]?.kind === "bow") {
-      c.eq.ranged = c.eq.main;
-      c.eq.main = null;
+  c2.eq ??= {};
+  c2.bag ??= [];
+  c2.coin ??= 0;
+  c2.inv ??= {};
+  const first = c2.eq.ranged === void 0;
+  for (const s4 of SLOTS2) c2.eq[s4] ??= null;
+  c2.bags ??= [];
+  c2.found ??= [];
+  c2.sold ??= [];
+  for (let i = 0; i < BAG_PLACES2.length; i++) c2.bags[i] ??= null;
+  for (let i = 0; i < bagSize(c2); i++) c2.bag[i] ??= null;
+  if (c2.weapon !== void 0 || c2.armor !== void 0) oldGear(sim2, c2);
+  if (first && DUAL(c2)) {
+    if (BASES2[c2.eq.main?.b]?.kind === "bow") {
+      c2.eq.ranged = c2.eq.main;
+      c2.eq.main = null;
     }
-    c.eq.main ??= makeItem(sim2, `dagger${gradeOf(c.lvl)}`, Math.min(MAX_ILVL, c.lvl), 0, c.cls);
+    c2.eq.main ??= makeItem(sim2, `dagger${gradeOf(c2.lvl)}`, Math.min(MAX_ILVL, c2.lvl), 0, c2.cls);
   }
 }
-function oldGear(sim2, c) {
-  const tier = (v) => Math.min(4, Math.max(0, v | 0)), w = tier(c.weapon), a2 = tier(c.armor);
-  const items2 = [oldItem(sim2, c.cls, "main", w), ...oldSlots(a2).map((s4) => oldItem(sim2, c.cls, s4, a2))];
+function oldGear(sim2, c2) {
+  const tier = (v) => Math.min(4, Math.max(0, v | 0)), w = tier(c2.weapon), a2 = tier(c2.armor);
+  const items2 = [oldItem(sim2, c2.cls, "main", w), ...oldSlots(a2).map((s4) => oldItem(sim2, c2.cls, s4, a2))];
   for (const it of items2) {
-    const s4 = slotFor(c, it);
-    if (!c.eq[s4]) c.eq[s4] = it;
-    else if (c.bag.includes(null)) c.bag[c.bag.indexOf(null)] = it;
+    const s4 = slotFor(c2, it);
+    if (!c2.eq[s4]) c2.eq[s4] = it;
+    else if (c2.bag.includes(null)) c2.bag[c2.bag.indexOf(null)] = it;
   }
-  delete c.weapon;
-  delete c.armor;
-  c.v ??= 2;
+  delete c2.weapon;
+  delete c2.armor;
+  c2.v ??= 2;
 }
 var ground = (sim2, name) => {
   sim2.loot ??= /* @__PURE__ */ new Map();
@@ -13708,8 +14439,8 @@ function chestLoot(sim2, p2, kind3, lvl) {
     mats[m3] = (mats[m3] ?? 0) + 1;
   }
   if (rnd() < t.recipe) {
-    const fresh2 = RECIPES.filter((r) => r.rare && !r.rift && !p2.c.recipes?.includes(r.id) && !p2.c.inv[SCROLL(r.id)]);
-    if (fresh2.length) mats[SCROLL(pick(rnd, fresh2).id)] = 1;
+    const fresh3 = RECIPES.filter((r) => r.rare && !r.rift && !p2.c.recipes?.includes(r.id) && !p2.c.inv[SCROLL(r.id)]);
+    if (fresh3.length) mats[SCROLL(pick(rnd, fresh3).id)] = 1;
   }
   spill(sim2, p2, kind3, lvl, p2.x, p2.z, mats);
 }
@@ -13724,15 +14455,15 @@ function shopNear(sim2, p2, id, ok = () => true) {
   return near3;
 }
 var buyPrice = (id) => has2(BASES2, id) ? priceOf({ b: id, l: BASES2[id].lvl, q: 0 }) : priceOf(id);
-var gearFor = (c) => Object.keys(BASES2).filter((k) => {
+var gearFor = (c2) => Object.keys(BASES2).filter((k) => {
   const b = BASES2[k];
-  return !b.set && !b.old && !b.crafted && b.cls.includes(c.cls) && b.lvl <= c.lvl;
+  return !b.set && !b.old && !b.crafted && b.cls.includes(c2.cls) && b.lvl <= c2.lvl;
 });
-function shopStock(c, shop2) {
-  if (shop2 === void 0) return gearFor(c);
+function shopStock(c2, shop2) {
+  if (shop2 === void 0) return gearFor(c2);
   const s4 = SHOPS.find((x) => x.id === shop2);
   if (!s4) return [];
-  return [...s4.goods.filter((id) => !(has2(TOOLS, id) && c.tools?.[id])), ...gearFor(c).filter((id) => s4.kinds.includes(BASES2[id].kind))];
+  return [...s4.goods.filter((id) => !(has2(TOOLS, id) && c2.tools?.[id])), ...gearFor(c2).filter((id) => s4.kinds.includes(BASES2[id].kind))];
 }
 var items = {
   name: "items",
@@ -13742,16 +14473,16 @@ var items = {
     if (list3.length) p2.send({ t: "drop", list: list3 });
   },
   stats(sim2, p2, d) {
-    const c = p2.c;
-    if (!c.eq) return;
-    const bow = bowOut(c, p2.close), idle = (s4) => s4 === "ranged" ? !bow : bow && (s4 === "main" || s4 === "off");
+    const c2 = p2.c;
+    if (!c2.eq) return;
+    const bow = bowOut(c2, p2.close), idle = (s4) => s4 === "ranged" ? !bow : bow && (s4 === "main" || s4 === "off");
     const add3 = (s4, dmg = 1) => {
       for (const [k, v] of Object.entries(s4)) if (k === "dmg") d.dmg = (d.dmg ?? 0) + v * dmg;
       else d[k] = (d[k] ?? 0) + (PERCENT.includes(k) ? v / 100 : v);
     };
-    for (const s4 of SLOTS2) if (c.eq[s4]) add3(c.eq[s4].s, idle(s4) ? 0 : s4 === "off" ? POWER2.offhand : 1);
-    for (const [id, n] of Object.entries(setCounts(c))) if (n >= 2) add3(SETS2[id].two);
-    d.setSpells = setSpells(c);
+    for (const s4 of SLOTS2) if (c2.eq[s4]) add3(c2.eq[s4].s, idle(s4) ? 0 : s4 === "off" ? POWER2.offhand : 1);
+    for (const [id, n] of Object.entries(setCounts(c2))) if (n >= 2) add3(SETS2[id].two);
+    d.setSpells = setSpells(c2);
   },
   on: {
     eq(sim2, p2, m3) {
@@ -13761,10 +14492,10 @@ var items = {
       changed(sim2, p2);
     },
     uneq(sim2, p2, m3) {
-      const k = BAG_PLACES2.indexOf(m3.slot), c = p2.c;
+      const k = BAG_PLACES2.indexOf(m3.slot), c2 = p2.c;
       if (k >= 0) {
-        if (p2.dead || !c.bags[k]) return;
-        if (!rebag(c, c.bags.with(k, null), [...c.bag, c.bags[k]])) return sim2.note(p2, NO_ROOM);
+        if (p2.dead || !c2.bags[k]) return;
+        if (!rebag(c2, c2.bags.with(k, null), [...c2.bag, c2.bags[k]])) return sim2.note(p2, NO_ROOM);
         return sim2.me(p2);
       }
       if (p2.dead || !SLOTS2.includes(m3.slot) || !p2.c.eq[m3.slot]) return;
@@ -13792,21 +14523,21 @@ var items = {
     },
     /** Купчини в раницата: n отделя толкова от купчина i (без i от първата), без n купчина i се събира в първата. */
     pile(sim2, p2, { mat, i, n }) {
-      const c = p2.c;
-      if (p2.dead || !has2(c.inv, mat)) return;
-      const l = pilesOf(c, mat), one2 = i === void 0;
+      const c2 = p2.c;
+      if (p2.dead || !has2(c2.inv, mat)) return;
+      const l = pilesOf(c2, mat), one2 = i === void 0;
       if (!one2 && !(Number.isInteger(i) && i >= 0 && i < l.length)) return;
       if (n === void 0) {
         if (one2) return;
         l.splice(i, 1);
       } else {
-        const from = one2 ? c.inv[mat] - l.reduce((a2, b) => a2 + b, 0) : l[i];
+        const from = one2 ? c2.inv[mat] - l.reduce((a2, b) => a2 + b, 0) : l[i];
         if (!Number.isInteger(n) || n < 1 || n >= from) return;
         if (l.length >= PILES) return sim2.note(p2, ["That is enough piles of one thing", "\u0421\u0442\u0438\u0433\u0430 \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u043A\u0443\u043F\u0447\u0438\u043D\u0438 \u043E\u0442 \u0435\u0434\u043D\u043E \u0438 \u0441\u044A\u0449\u043E"]);
         if (!one2) l[i] -= n;
         l.push(n);
       }
-      (c.piles ??= {})[mat] = l;
+      (c2.piles ??= {})[mat] = l;
       sim2.me(p2);
     },
     /** Подрежда раницата: любимите първи, после по цвят от сиво нагоре, а в един цвят по вид и ниво. */
@@ -13829,16 +14560,16 @@ var items = {
       sim2.me(p2);
     },
     drop(sim2, p2, m3) {
-      const c = p2.c, mat = typeof m3.mat === "string" && has2(c.inv, m3.mat) ? m3.mat : null;
-      if (p2.dead || (mat ? !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c.inv[mat] : !index(c, m3.i) || !c.bag[m3.i])) return;
-      if (!mat && c.bag[m3.i].fav) return sim2.note(p2, FAV);
-      if ((sim2.loot?.get(OPEN2) ?? []).filter((e) => e.by === c.name).length >= LOOT_MAX) return sim2.note(p2, ["Too many things lie on the ground already", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0449\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430"]);
+      const c2 = p2.c, mat = typeof m3.mat === "string" && has2(c2.inv, m3.mat) ? m3.mat : null;
+      if (p2.dead || (mat ? !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c2.inv[mat] : !index(c2, m3.i) || !c2.bag[m3.i])) return;
+      if (!mat && c2.bag[m3.i].fav) return sim2.note(p2, FAV);
+      if ((sim2.loot?.get(OPEN2) ?? []).filter((e) => e.by === c2.name).length >= LOOT_MAX) return sim2.note(p2, ["Too many things lie on the ground already", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0449\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430"]);
       if (mat) {
-        c.inv[mat] -= m3.n;
+        c2.inv[mat] -= m3.n;
         dropOpen(sim2, p2, { mats: { [mat]: m3.n } });
       } else {
-        const item = c.bag[m3.i];
-        c.bag[m3.i] = null;
+        const item = c2.bag[m3.i];
+        c2.bag[m3.i] = null;
         dropOpen(sim2, p2, { item });
       }
       sim2.emit("used", p2, "drop", mat ?? "item", 1);
@@ -13878,17 +14609,17 @@ var items = {
     combine(sim2, p2, m3) {
       if (p2.dead) return;
       if (!ALTARS.some((a2) => dist2(p2, a2) < a2.range)) return sim2.note(p2, ["Stand by the Rune Altar", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0420\u0443\u043D\u043D\u0438\u044F \u043E\u043B\u0442\u0430\u0440"]);
-      const c = p2.c, mats = m3.m ?? {}, seen3 = combinePreview(c, m3.a, mats);
+      const c2 = p2.c, mats = m3.m ?? {}, seen3 = combinePreview(c2, m3.a, mats);
       if (seen3.error) return sim2.note(p2, seen3.error);
-      const r = match(c, m3.a.map((i) => c.bag[i]), mats);
-      for (const i of m3.a) c.bag[i] = null;
-      for (const k in mats) c.inv[k] -= mats[k];
-      c.coin -= seen3.price;
+      const r = match(c2, m3.a.map((i) => c2.bag[i]), mats);
+      for (const i of m3.a) c2.bag[i] = null;
+      for (const k in mats) c2.inv[k] -= mats[k];
+      c2.coin -= seen3.price;
       const item = r.item.u ? r.item : { u: sim2.nextId++, ...r.item };
-      c.bag[m3.a[0]] = item;
+      c2.bag[m3.a[0]] = item;
       sim2.emit("used", p2, "combine", item.b, 1);
-      if (r.secret && !c.found.includes(r.secret.id)) {
-        c.found.push(r.secret.id);
+      if (r.secret && !c2.found.includes(r.secret.id)) {
+        c2.found.push(r.secret.id);
         const [en, bg] = BASES2[item.b].name;
         sim2.note(p2, [`Secret discovered: ${en}!`, `\u041E\u0442\u043A\u0440\u0438\u0442\u0430 \u0442\u0430\u0439\u043D\u0430: ${bg}!`], 0);
       }
@@ -13907,13 +14638,13 @@ var items = {
         return sim2.me(p2);
       }
       if (Array.isArray(m3.trash)) {
-        const { c } = p2, list3 = [...new Set(m3.trash.slice(0, c.bag.length))].filter((i) => index(c, i) && isTrash(c.bag[i]));
+        const { c: c2 } = p2, list3 = [...new Set(m3.trash.slice(0, c2.bag.length))].filter((i) => index(c2, i) && isTrash(c2.bag[i]));
         if (p2.dead || !list3.length || !shopNear(sim2, p2, m3.shop)) return;
-        const items2 = list3.map((i) => c.bag[i]).sort((a2, b) => sellPrice(b) - sellPrice(a2)), price3 = items2.reduce((n, it) => n + sellPrice(it), 0), [en2, bg2] = coinText(price3);
-        for (const i of list3) c.bag[i] = null;
-        c.coin += price3;
-        c.sold.unshift(...items2);
-        c.sold.length = Math.min(BUYBACK, c.sold.length);
+        const items2 = list3.map((i) => c2.bag[i]).sort((a2, b) => sellPrice(b) - sellPrice(a2)), price3 = items2.reduce((n, it) => n + sellPrice(it), 0), [en2, bg2] = coinText(price3);
+        for (const i of list3) c2.bag[i] = null;
+        c2.coin += price3;
+        c2.sold.unshift(...items2);
+        c2.sold.length = Math.min(BUYBACK, c2.sold.length);
         p2.send({ t: "gain", text: [`+${en2}`, `+${bg2}`] });
         return sim2.me(p2);
       }
@@ -13929,30 +14660,30 @@ var items = {
     },
     // връщане на продаденото за същата сума
     buyback(sim2, p2, m3) {
-      const c = p2.c;
-      if (p2.dead || !Number.isInteger(m3.i) || !c.sold[m3.i] || !shopNear(sim2, p2, m3.shop)) return;
-      const price2 = sellPrice(c.sold[m3.i]);
-      if (c.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
-      if (!c.bag.includes(null)) return sim2.note(p2, NO_ROOM);
-      c.coin -= price2;
-      c.bag[c.bag.indexOf(null)] = c.sold.splice(m3.i, 1)[0];
+      const c2 = p2.c;
+      if (p2.dead || !Number.isInteger(m3.i) || !c2.sold[m3.i] || !shopNear(sim2, p2, m3.shop)) return;
+      const price2 = sellPrice(c2.sold[m3.i]);
+      if (c2.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
+      if (!c2.bag.includes(null)) return sim2.note(p2, NO_ROOM);
+      c2.coin -= price2;
+      c2.bag[c2.bag.indexOf(null)] = c2.sold.splice(m3.i, 1)[0];
       sim2.me(p2);
     },
     buy(sim2, p2, m3) {
-      const c = p2.c;
+      const c2 = p2.c;
       if (p2.dead || typeof m3.id !== "string") return;
-      const sells = (s4) => shopStock(c, s4.id).includes(m3.id);
+      const sells = (s4) => shopStock(c2, s4.id).includes(m3.id);
       if (!SHOPS.some(sells)) return;
       const shop2 = shopNear(sim2, p2, m3.shop, sells);
       if (!shop2) return;
-      const price2 = cut(c, shop2.id, buyPrice(m3.id)), gear2 = has2(BASES2, m3.id), tool2 = has2(TOOLS, m3.id);
-      if (c.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
-      if (gear2 && !c.bag.includes(null)) return sim2.note(p2, NO_ROOM);
-      c.coin -= price2;
+      const price2 = cut(c2, shop2.id, buyPrice(m3.id)), gear2 = has2(BASES2, m3.id), tool2 = has2(TOOLS, m3.id);
+      if (c2.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
+      if (gear2 && !c2.bag.includes(null)) return sim2.note(p2, NO_ROOM);
+      c2.coin -= price2;
       if (tool2) {
-        c.tools[m3.id] = 1;
+        c2.tools[m3.id] = 1;
         sim2.emit("used", p2, "buy", m3.id, 1);
-      } else if (gear2) c.bag[c.bag.indexOf(null)] = makeItem(sim2, m3.id, BASES2[m3.id].lvl, 0, c.cls);
+      } else if (gear2) c2.bag[c2.bag.indexOf(null)] = makeItem(sim2, m3.id, BASES2[m3.id].lvl, 0, c2.cls);
       else sim2.give(p2, { [m3.id]: 1 });
       sim2.me(p2);
     }
@@ -13986,15 +14717,15 @@ var items = {
   // телата не се пазят
   admin: {
     "\u0435\u043A\u0438\u043F"(sim2, p2, arg) {
-      const t = Math.min(4, Math.max(0, arg === void 0 || arg === "" ? 4 : arg | 0)), c = p2.c;
+      const t = Math.min(4, Math.max(0, arg === void 0 || arg === "" ? 4 : arg | 0)), c2 = p2.c;
       for (const part2 of ["main", ...oldSlots(t)]) {
-        const i = c.bag.indexOf(null);
+        const i = c2.bag.indexOf(null);
         if (i < 0) {
           sim2.note(p2, NO_ROOM);
           break;
         }
-        c.bag[i] = oldItem(sim2, c.cls, part2, t);
-        equip(c, i);
+        c2.bag[i] = oldItem(sim2, c2.cls, part2, t);
+        equip(c2, i);
       }
       changed(sim2, p2);
     },
@@ -14003,11 +14734,11 @@ var items = {
       sim2.me(p2);
     },
     "rich \u0431\u043E\u0433\u0430\u0442"(sim2, p2) {
-      const c = p2.c, on = c.purse === void 0;
-      if (on) c.purse = c.coin;
+      const c2 = p2.c, on = c2.purse === void 0;
+      if (on) c2.purse = c2.coin;
       else {
-        c.coin = c.purse;
-        delete c.purse;
+        c2.coin = c2.purse;
+        delete c2.purse;
       }
       sim2.say(p2, on ? ["Your money never runs out.", "\u041F\u0430\u0440\u0438\u0442\u0435 \u0442\u0438 \u0441\u0430 \u0431\u0435\u0437\u043A\u0440\u0430\u0439\u043D\u0438."] : ["Your money is back to normal.", "\u041F\u0430\u0440\u0438\u0442\u0435 \u0442\u0438 \u043F\u0430\u043A \u0441\u0430 \u0438\u0441\u0442\u0438\u043D\u0441\u043A\u0438\u0442\u0435."]);
     },
@@ -14045,40 +14776,40 @@ var byId = (list3, id) => list3.find((t) => t.id === id);
 function newChar(name, cls, body) {
   return { v: 2, name, cls, ...body && { body: cleanBody(body, cls) }, sub: null, subs: [], lvl: 1, xp: 0, inv: {}, weapon: 0, armor: 0, skill: {}, known: [CLASSES[cls].spells[0]], tal: {}, tp: 0, quest: 0, qn: 0, x: 0, z: 6, hp: null, bed: null, food: null };
 }
-function migrate2(c) {
-  const k = CLASSES[c.cls], had = k.bar.filter((_, i) => OLD_AT[i] <= c.lvl);
-  c.v = 2;
-  c.sub ??= null;
-  c.subs ??= [];
-  c.tal ??= {};
-  c.tp ??= 0;
-  if (c.stats) c.tp += (c.pts ?? 0) + sum(c.stats);
-  delete c.stats;
-  delete c.pts;
-  if (c.body) c.body = cleanBody(c.body, c.cls);
-  c.known ??= k.spells.filter((id, i) => SPELL_AT[i] <= c.lvl || had.includes(id));
-  c.skill ??= { [k.weapons[0]]: { l: clamp(Math.max(c.lvl, ...had.map((id) => ABILITIES[id].skill ?? 1)), 1, SKILL_MAX), x: 0 } };
-  c.bar ??= k.bar.map(code);
-  for (let i = 0; i < BAR; i++) c.bar[i] ??= null;
-  for (const id of [...c.known, "hearthstone", ...c.mounts?.length ? ["ride"] : []]) place(c, id);
+function migrate2(c2) {
+  const k = CLASSES[c2.cls], had = k.bar.filter((_, i) => OLD_AT[i] <= c2.lvl);
+  c2.v = 2;
+  c2.sub ??= null;
+  c2.subs ??= [];
+  c2.tal ??= {};
+  c2.tp ??= 0;
+  if (c2.stats) c2.tp += (c2.pts ?? 0) + sum(c2.stats);
+  delete c2.stats;
+  delete c2.pts;
+  if (c2.body) c2.body = cleanBody(c2.body, c2.cls);
+  c2.known ??= k.spells.filter((id, i) => SPELL_AT[i] <= c2.lvl || had.includes(id));
+  c2.skill ??= { [k.weapons[0]]: { l: clamp(Math.max(c2.lvl, ...had.map((id) => ABILITIES[id].skill ?? 1)), 1, SKILL_MAX), x: 0 } };
+  c2.bar ??= k.bar.map(code);
+  for (let i = 0; i < BAR; i++) c2.bar[i] ??= null;
+  for (const id of [...c2.known, "hearthstone", ...c2.mounts?.length ? ["ride"] : []]) place(c2, id);
 }
 var code = (id) => {
   const w = ABILITIES[id].weapon;
   return w ? "w" + WEAPON_ABILITIES[w].indexOf(id) : id;
 };
-function place(c, id) {
-  const k = code(id), i = c.bar.findIndex((x, j) => x === null && !c.quick?.[j]);
-  if (!c.off?.includes(k) && !c.bar.includes(k) && i >= 0 && i < FREE) c.bar[i] = k;
+function place(c2, id) {
+  const k = code(id), i = c2.bar.findIndex((x, j) => x === null && !c2.quick?.[j]);
+  if (!c2.off?.includes(k) && !c2.bar.includes(k) && i >= 0 && i < FREE) c2.bar[i] = k;
 }
 var kindOf = (p2) => p2.form ?? (p2.mod?.hex ? "fist" : null) ?? BASES[p2.c.eq?.[bowOut(p2.c, p2.close) ? "ranged" : "main"]?.b]?.kind ?? "fist";
-var skillOf = (c, kind3) => c.skill[kind3]?.l ?? 1;
+var skillOf = (c2, kind3) => c2.skill[kind3]?.l ?? 1;
 var reach2 = (p2, kind3) => {
   const n = CLASSES[p2.c.cls].melee;
   return !n || kind3 === "bow" || p2.form ? Infinity : talents(p2).reduce((a2, { t, r }) => a2 + (t.melee ?? 0) * r, n);
 };
 function knownOf(p2) {
   const kind3 = kindOf(p2);
-  return [...(WEAPON_ABILITIES[kind3] ?? []).filter((id, i) => i < reach2(p2, kind3) && skillOf(p2.c, kind3) >= ABILITIES[id].skill), ...p2.c.known, ...p2.d?.setSpells ?? [], "hearthstone", ...p2.c.mounts?.length ? ["ride"] : []];
+  return [...(WEAPON_ABILITIES[kind3] ?? []).filter((id, i) => i < reach2(p2, kind3) && skillOf(p2.c, kind3) >= ABILITIES[id].skill), ...p2.c.known, ...p2.d?.setSpells ?? [], "hearthstone", ...p2.c.cls === "soulbinder" ? ["bind_soul"] : [], ...p2.c.mounts?.length ? ["ride"] : []];
 }
 function barOf(p2, known) {
   const w = WEAPON_ABILITIES[kindOf(p2)] ?? [];
@@ -14088,9 +14819,9 @@ function barOf(p2, known) {
     return known.includes(id) ? id : null;
   });
 }
-var attrs = (c) => Object.fromEntries(Object.entries(CLASSES[c.cls].attr).map(([a2, [at1, per]]) => [a2, Math.round(at1 + per * (c.lvl - 1))]));
+var attrs = (c2) => Object.fromEntries(Object.entries(CLASSES[c2.cls].attr).map(([a2, [at1, per]]) => [a2, Math.round(at1 + per * (c2.lvl - 1))]));
 function base(p2) {
-  const { c } = p2, k = CLASSES[c.cls], l = c.lvl - 1, w = WEAPONS[kindOf(p2)], young = early(RULES.early.hero, c.lvl);
+  const { c: c2 } = p2, k = CLASSES[c2.cls], l = c2.lvl - 1, w = WEAPONS[kindOf(p2)], young = early(RULES.early.hero, c2.lvl);
   return {
     maxHp: (k.hp + k.hpLvl * l) * young,
     maxRes: 100,
@@ -14103,7 +14834,7 @@ function base(p2) {
     hit: 0,
     haste: 0,
     speed: 1,
-    ...attrs(c),
+    ...attrs(c2),
     spell: 0,
     dealt: 0,
     taken: 0,
@@ -14154,7 +14885,7 @@ function talents(p2) {
 var WHOLE = ["burn", "poison", "bleed", "curse", "regen"];
 var SHIELD = ["ward", "regen"];
 var each = (o, f) => o && Object.fromEntries(Object.entries(o).map(([k, [d, v, ch]]) => [k, [...f(k, d, v), ch]]));
-var listed = (want, is) => want === void 0 || want === 1 || [].concat(want).includes(is);
+var listed = (want, is2) => want === void 0 || want === 1 || [].concat(want).includes(is2);
 var fits = (a2, m3) => listed(m3.id, a2.id) && listed(m3.school, a2.school) && listed(m3.kind, a2.kind) && (!m3.weapon || a2.weapon && listed(m3.weapon, a2.weapon)) && (!m3.has || a2.fx?.[m3.has] || m3.has === "poison" && a2.self?.coat) && (!m3.casts || a2.cast) && (!m3.spends || a2.spend) && (!m3.totem || a2.area?.totem);
 function tuned(p2, id) {
   if (p2.tunedAt !== p2.c.lvl) {
@@ -14206,9 +14937,9 @@ function take(sim2, p2, price2) {
   sim2.note(p2, [`You need ${en}`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${bg}`]);
 }
 function train(sim2, p2, foe) {
-  const kind3 = kindOf(p2), { c } = p2;
+  const kind3 = kindOf(p2), { c: c2 } = p2;
   if (!WEAPON_KINDS[kind3] || foe.owner || !foe.m) return;
-  const s4 = c.skill[kind3] ??= { l: 1, x: 0 };
+  const s4 = c2.skill[kind3] ??= { l: 1, x: 0 };
   if (s4.l >= SKILL_MAX || foe.lvl + 5 < s4.l || ++s4.x < skillNeed(s4.l)) return;
   s4.l++;
   s4.x = 0;
@@ -14217,58 +14948,58 @@ function train(sim2, p2, foe) {
   sim2.note(p2, [`${en}: skill ${s4.l}`, `${bg}: \u0432\u043B\u0430\u0434\u0435\u0435\u043D\u0435 ${s4.l}`], 0);
   if (id && knownOf(p2).includes(id)) {
     const { name } = ABILITIES[id];
-    place(c, id);
+    place(c2, id);
     sim2.note(p2, [`New ability: ${name[0]}`, `\u041D\u043E\u0432\u043E \u0443\u043C\u0435\u043D\u0438\u0435: ${name[1]}`], 0);
   }
 }
 var byName = (cls, arg) => arg ? subsOf(cls).find((s4) => [s4, ...SUBCLASSES[s4].name].some((n) => n.toLowerCase().startsWith(arg))) : subsOf(cls)[0];
 function subclass(sim2, p2, id = null) {
-  const { c } = p2;
-  if (id === c.sub || id && !(has(SUBCLASSES, id) && SUBCLASSES[id].cls === c.cls)) return false;
-  const from = spellsOf(c.cls, c.sub), to = spellsOf(c.cls, id), swap = (x) => to[from.indexOf(x)] ?? x, keep2 = talentsOf({ ...c, sub: id });
-  for (const t of talentsOf(c)) if (c.tal[t.id] && !keep2.some((k) => k.id === t.id)) {
-    c.tp += c.tal[t.id];
-    delete c.tal[t.id];
+  const { c: c2 } = p2;
+  if (id === c2.sub || id && !(has(SUBCLASSES, id) && SUBCLASSES[id].cls === c2.cls)) return false;
+  const from = spellsOf(c2.cls, c2.sub), to = spellsOf(c2.cls, id), swap = (x) => to[from.indexOf(x)] ?? x, keep2 = talentsOf({ ...c2, sub: id });
+  for (const t of talentsOf(c2)) if (c2.tal[t.id] && !keep2.some((k) => k.id === t.id)) {
+    c2.tp += c2.tal[t.id];
+    delete c2.tal[t.id];
   }
-  c.known = c.known.map(swap);
-  c.bar = c.bar.map(swap);
-  c.sub = id;
-  if (id && !c.subs.includes(id)) c.subs.push(id);
+  c2.known = c2.known.map(swap);
+  c2.bar = c2.bar.map(swap);
+  c2.sub = id;
+  if (id && !c2.subs.includes(id)) c2.subs.push(id);
   sim2.emit("subclass", p2);
   rework(p2);
   sim2.stats(p2);
   p2.v++;
   p2.stale = 1;
-  const { name } = id ? SUBCLASSES[id] : CLASSES[c.cls];
+  const { name } = id ? SUBCLASSES[id] : CLASSES[c2.cls];
   sim2.note(p2, [`You are now ${/^[AEIOU]/.test(name[0]) ? "an" : "a"} ${name[0]}`, `\u0412\u0435\u0447\u0435 \u0441\u0438 ${name[1]}`], 0);
   return true;
 }
 function xp(sim2, p2, n) {
-  const { c } = p2;
-  if (c.lvl >= MAX_LEVEL || (n = Math.round(n * (1 + (raceOf(c).xp ?? 0)))) <= 0) return;
-  c.xp += n;
+  const { c: c2 } = p2;
+  if (c2.lvl >= MAX_LEVEL || (n = Math.round(n * (1 + (raceOf(c2).xp ?? 0)))) <= 0) return;
+  c2.xp += n;
   p2.send({ t: "gain", text: [`+${n} XP`, `+${n} \u043E\u043F\u0438\u0442`] });
-  while (c.lvl < MAX_LEVEL && c.xp >= xpNeed(c.lvl)) {
-    c.xp -= xpNeed(c.lvl);
-    setLevel(sim2, p2, c.lvl + 1);
+  while (c2.lvl < MAX_LEVEL && c2.xp >= xpNeed(c2.lvl)) {
+    c2.xp -= xpNeed(c2.lvl);
+    setLevel(sim2, p2, c2.lvl + 1);
   }
-  if (c.lvl === MAX_LEVEL) c.xp = 0;
+  if (c2.lvl === MAX_LEVEL) c2.xp = 0;
 }
 function setLevel(sim2, p2, l) {
-  const { c } = p2, i = SPELL_AT.indexOf(l), id = spellsOf(c.cls, c.sub)[i];
-  for (const it of c.bag ?? []) if (it?.fav && it.l > c.lvl && it.l <= l) sim2.note(p2, both2((i2) => `${["You can now wear", "\u0412\u0435\u0447\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u043B\u043E\u0436\u0438\u0448"][i2]}: ${BASES[it.b].name[i2]}`), 0);
-  c.tp += l - c.lvl;
-  c.lvl = l;
+  const { c: c2 } = p2, i = SPELL_AT.indexOf(l), id = spellsOf(c2.cls, c2.sub)[i];
+  for (const it of c2.bag ?? []) if (it?.fav && it.l > c2.lvl && it.l <= l) sim2.note(p2, both2((i2) => `${["You can now wear", "\u0412\u0435\u0447\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u043B\u043E\u0436\u0438\u0448"][i2]}: ${BASES[it.b].name[i2]}`), 0);
+  c2.tp += l - c2.lvl;
+  c2.lvl = l;
   p2.v++;
-  if (c.tp < 0) {
-    c.tp = Math.max(0, c.tp + sum(c.tal));
-    c.tal = {};
+  if (c2.tp < 0) {
+    c2.tp = Math.max(0, c2.tp + sum(c2.tal));
+    c2.tal = {};
     rework(p2);
   }
   p2.hp = sim2.stats(p2).maxHp;
   sim2.near(p2, { t: "lvl", id: p2.id, lvl: l });
-  if (id && !c.known.includes(id)) {
-    const { name } = ABILITIES[id], who2 = trainerOf(c.cls).name;
+  if (id && !c2.known.includes(id)) {
+    const { name } = ABILITIES[id], who2 = trainerOf(c2.cls).name;
     sim2.note(p2, [`${who2[0]} can teach you ${name[0]}`, `${who2[1]} \u043C\u043E\u0436\u0435 \u0434\u0430 \u0442\u0435 \u043D\u0430\u0443\u0447\u0438: ${name[1]}`], 0);
   }
 }
@@ -14284,12 +15015,12 @@ var hero = {
   },
   on: {
     learn(sim2, p2, { id }) {
-      const { c } = p2, i = spellsOf(c.cls, c.sub).indexOf(id);
-      if (i < 0 || c.known.includes(id)) return;
-      if (c.lvl < SPELL_AT[i]) return sim2.note(p2, [`Requires level ${SPELL_AT[i]}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${SPELL_AT[i]}`]);
-      if (!atTrainer(sim2, p2) || !take(sim2, p2, cut(c, trainerOf(c.cls, p2).id, ABILITIES[id].price))) return;
-      c.known.push(id);
-      place(c, id);
+      const { c: c2 } = p2, i = spellsOf(c2.cls, c2.sub).indexOf(id);
+      if (i < 0 || c2.known.includes(id)) return;
+      if (c2.lvl < SPELL_AT[i]) return sim2.note(p2, [`Requires level ${SPELL_AT[i]}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${SPELL_AT[i]}`]);
+      if (!atTrainer(sim2, p2) || !take(sim2, p2, cut(c2, trainerOf(c2.cls, p2).id, ABILITIES[id].price))) return;
+      c2.known.push(id);
+      place(c2, id);
       sim2.me(p2);
       sim2.note(p2, [`Learned: ${ABILITIES[id].name[0]}`, `\u041D\u0430\u0443\u0447\u0438: ${ABILITIES[id].name[1]}`], 0);
     },
@@ -14305,27 +15036,27 @@ var hero = {
       sim2.me(p2);
     },
     tal(sim2, p2, { id }) {
-      const { c } = p2, list3 = talentsOf(c), t = byId(list3, id);
-      if (!t || c.tp < 1 || (c.tal[id] ?? 0) >= t.max || t.req.some((r) => (c.tal[r] ?? 0) < byId(list3, r).max)) return;
-      c.tp--;
-      c.tal[id] = (c.tal[id] ?? 0) + 1;
+      const { c: c2 } = p2, list3 = talentsOf(c2), t = byId(list3, id);
+      if (!t || c2.tp < 1 || (c2.tal[id] ?? 0) >= t.max || t.req.some((r) => (c2.tal[r] ?? 0) < byId(list3, r).max)) return;
+      c2.tp--;
+      c2.tal[id] = (c2.tal[id] ?? 0) + 1;
       rework(p2);
       if (t.melee) {
-        for (const w of knownOf(p2)) if (ABILITIES[w].weapon) place(c, w);
+        for (const w of knownOf(p2)) if (ABILITIES[w].weapon) place(c2, w);
       }
       sim2.me(p2);
     },
     respec(sim2, p2) {
-      const { c } = p2, n = sum(c.tal);
-      if (!n || sim2.t - p2.combat < RULES.fight || !take(sim2, p2, respecPrice(c.lvl))) return;
-      c.tp += n;
-      c.tal = {};
+      const { c: c2 } = p2, n = sum(c2.tal);
+      if (!n || sim2.t - p2.combat < RULES.fight || !take(sim2, p2, respecPrice(c2.lvl))) return;
+      c2.tp += n;
+      c2.tal = {};
       rework(p2);
       sim2.me(p2);
     },
     sub(sim2, p2, { id }) {
-      const { c } = p2, want = id ?? null;
-      if (want === c.sub || want && !c.subs.includes(want) || c.lvl < SUB_LVL || sim2.t - p2.combat < RULES.fight) return;
+      const { c: c2 } = p2, want = id ?? null;
+      if (want === c2.sub || want && !c2.subs.includes(want) || c2.lvl < SUB_LVL || sim2.t - p2.combat < RULES.fight) return;
       if (atTrainer(sim2, p2) && take(sim2, p2, SUB_PRICE)) subclass(sim2, p2, want);
     }
   },
@@ -14335,10 +15066,10 @@ var hero = {
       p2.c.xp = 0;
     },
     "learn \u043D\u0430\u0443\u0447\u0438"(sim2, p2) {
-      const { c } = p2, k = CLASSES[c.cls];
-      for (const w of k.weapons) c.skill[w] = { l: SKILL_MAX, x: 0 };
-      for (const id of spellsOf(c.cls, c.sub)) if (!c.known.includes(id)) c.known.push(id);
-      for (const id of [...WEAPON_ABILITIES[k.weapons[0]], ...c.known]) place(c, id);
+      const { c: c2 } = p2, k = CLASSES[c2.cls];
+      for (const w of k.weapons) c2.skill[w] = { l: SKILL_MAX, x: 0 };
+      for (const id of spellsOf(c2.cls, c2.sub)) if (!c2.known.includes(id)) c2.known.push(id);
+      for (const id of [...WEAPON_ABILITIES[k.weapons[0]], ...c2.known]) place(c2, id);
       sim2.say(p2, ["You know every ability.", "\u0417\u043D\u0430\u0435\u0448 \u0432\u0441\u0438\u0447\u043A\u0438 \u0443\u043C\u0435\u043D\u0438\u044F."]);
     },
     "talents \u0442\u0430\u043B\u0430\u043D\u0442\u0438"(sim2, p2, arg) {
@@ -14375,6 +15106,284 @@ function spotNear(sim2, o, min, max, ok = () => true, dry2 = 1) {
   }
   return null;
 }
+
+// src/data/duel.js
+var DUEL = { kneel: 3, range: 25, ask: 30, count: 3, field: 45 };
+Object.assign(DUEL, { soft: 0.33, heal: 0.5, cap: 0.2, big: 0.4, far: 0.7, near: 1.2 });
+DUEL.deal = {
+  warrior: 0.61,
+  ranger: 1.65,
+  mage: 0.82,
+  rogue: 1.05,
+  shaman: 0.82,
+  druid: 0.94,
+  soulbinder: 1.3,
+  spiritkeeper: 1.3,
+  gravewarden: 1.1,
+  soulreaper: 1.2,
+  knight: 0.5,
+  bannerheart: 0.48,
+  thornhide: 0.38,
+  moonbloom: 0.82,
+  seedbearer: 1.12,
+  twinrune: 0.63,
+  blackmage: 1.09,
+  hourthief: 1.04,
+  shadow: 1.12,
+  werewolf: 0.88,
+  thunderherd: 0.9,
+  remembrancer: 0.93,
+  warden: 1.45,
+  snarewright: 1.65,
+  farglint: 1.33
+};
+
+// src/sim/souls.js
+var num2 = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(v) || 0));
+var is = (p2) => p2.c.cls === "soulbinder";
+var soulsOf = (sim2, p2) => [...sim2.mobs.values()].filter((m3) => m3.owner === p2.id && m3.soul && !m3.dead);
+var weigh = (list3) => list3.reduce((n, m3) => n + m3.soul, 0);
+function essence(sim2, p2, n) {
+  p2.c.essence = Math.max(0, Math.min(SOUL.max, p2.c.essence + n));
+}
+function bind(sim2, p2, s4, x, z) {
+  const cap2 = soulCap(p2.c), old = soulsOf(sim2, p2).filter((m3) => !m3.tame);
+  while (old.length && weigh(soulsOf(sim2, p2)) + s4.w > cap2) sim2.mobs.delete(old.shift().id);
+  const kin = Object.keys(CREATURES).find((k) => CREATURES[k].type === s4.type) ?? BONES, o = p2.c.kin[kin] ??= fresh(), [en, bg] = STAGES[o.s].name, name = MOBS[s4.type].name;
+  return summon(sim2, p2, s4.type, { soul: s4.w, kin, st: o.s, ...o.s && kin !== BONES && { alias: [`${en} ${name[0]}`, `${bg} ${name[1][0].toLowerCase()}${name[1].slice(1)}`] }, share: s4.share, ...s4.leech && { leech: s4.leech }, ...s4.dur ? { until: sim2.t + s4.dur } : { tame: 1 }, x, z });
+}
+function callPack(sim2, p2) {
+  for (const m3 of soulsOf(sim2, p2)) if (m3.tame) sim2.mobs.delete(m3.id);
+  const list3 = p2.c.pack.map((k) => bind(sim2, p2, CREATURES[k]));
+  p2.c.pet = { type: "spiritwolf" };
+  p2.pet = list3[0]?.id ?? null;
+  return list3[0];
+}
+var tidy = (c2, list3) => {
+  const out2 = [];
+  for (const k of Array.isArray(list3) ? list3 : []) if (c2.souls.includes(k) && !out2.includes(k) && packWeight([...out2, k]) <= soulCap(c2)) out2.push(k);
+  return out2;
+};
+function collect(p2, k) {
+  const { c: c2 } = p2;
+  if (c2.souls.includes(k)) return;
+  c2.souls.push(k);
+  c2.pack = tidy(c2, [...c2.pack, k]);
+}
+var corpse = (sim2, p2) => [...sim2.mobs.values()].filter((m3) => m3.dead && !m3.owner && !m3.by && !m3.risen && (m3.room ?? null) === (p2.room ?? null) && sim2.t < m3.gone && !m3.m.boss && dist(m3, p2) < SOUL.corpse).sort((a2, b) => dist(a2, p2) - dist(b, p2))[0];
+var gift = (m3) => gifts(m3.st ?? 0);
+function rises(sim2, m3) {
+  const p2 = sim2.players.get(m3.owner), { rise: rise2 } = gift(m3), at5 = p2 && (p2.rose ??= {});
+  if (!rise2 || !at5 || at5[m3.kin] > sim2.t) return false;
+  at5[m3.kin] = sim2.t + rise2;
+  m3.hp = Math.round(m3.maxHp / 3);
+  sim2.near(m3, { t: "fx", k: "heal", a: m3.id, b: m3.id, school: "shadow" }, 60);
+  return true;
+}
+function grow(sim2, p2, m3) {
+  const what = m3.m.boss ? "boss" : m3.elite ? "elite" : "kill";
+  for (const k of new Set(soulsOf(sim2, p2).map((o) => o.kin))) {
+    const o = p2.c.kin[k], next = STAGES[o.s + 1], name = k === BONES ? ["Your risen", "\u0412\u0434\u0438\u0433\u043D\u0430\u0442\u0438\u0442\u0435"] : CREATURES[k].name;
+    if (!o) continue;
+    if (next && o.n < next.deed[1] && (next.deed[0] === "kill" || next.deed[0] === what) && ++o.n === next.deed[1]) sim2.note(p2, [`${name[0]}: the trial is done`, `${name[1]}: \u0438\u0437\u043F\u0438\u0442\u0430\u043D\u0438\u0435\u0442\u043E \u0435 \u043C\u0438\u043D\u0430\u0442\u043E`], 0);
+    if (o.l < GROW2.max) {
+      const was = o.l;
+      o.x += GROW2.xp[what];
+      while (o.l < GROW2.max && o.x >= GROW2.need(o.l)) o.x -= GROW2.need(o.l++);
+      if (o.l === GROW2.max) o.x = 0;
+      if (o.l > was) {
+        p2.send({ t: "gain", text: [`${name[0]}: level ${o.l}`, `${name[1]}: \u043D\u0438\u0432\u043E ${o.l}`] });
+        for (const q of soulsOf(sim2, p2)) if (q.kin === k) {
+          const more = petHp(p2, q) - q.maxHp;
+          q.maxHp += more;
+          q.hp += more;
+          q.v++;
+        }
+      }
+    }
+  }
+}
+var duels = (m3, foe) => foe?.c ? kinOf(m3.type)?.reach ? DUEL.far : DUEL.near : 1;
+function lay(sim2, m3, foe, s4, pw) {
+  const a2 = { id: "soul_" + m3.type, name: s4.name, icon: s4.icon, school: s4.school ?? "phys" };
+  if (hurt(sim2, m3, foe, pw * s4.mult * (foe.c && m3.soul > 2 ? DUEL.big : 1), { heavy: 1, school: a2.school })) {
+    for (const k in s4.fx) if (!foe.dead) affect(sim2, m3, foe, k, s4.fx[k], a2, pw);
+  }
+}
+function nip(sim2, p2, m3, foe) {
+  const kin = m3.soul && kinOf(m3.type), pw = petHit(sim2, p2, m3) * (kin ? duels(m3, foe) : 1), school = kin?.school;
+  sim2.near(m3, { t: "fx", k: kin?.reach ? "hit" : "bite", a: m3.id, b: foe.id, ...school && { school } }, 50);
+  if (hurt(sim2, m3, foe, pw, school ? { school } : void 0) && kin?.rot && !foe.dead) affect(sim2, m3, foe, "rot", kin.rot, { id: "soul_rot", name: ["Rot", "\u0413\u043D\u0438\u043B\u043E\u0447"], icon: "dart", school: "nature" }, pw);
+}
+function special(sim2, p2, m3) {
+  const s4 = kinOf(m3.type)?.special;
+  if (!s4) return ["It has no ability of its own", "\u041D\u044F\u043C\u0430 \u0441\u0432\u043E\u0435 \u0443\u043C\u0435\u043D\u0438\u0435"];
+  if (m3.held) return ["It cannot move", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043C\u0440\u044A\u0434\u043D\u0435"];
+  if (m3.cd > sim2.t) return ["Not ready yet", "\u041E\u0449\u0435 \u043D\u0435 \u0435 \u0433\u043E\u0442\u043E\u0432\u043E"];
+  const aimed = s4.kind === "pounce" || s4.kind === "spit", foe = aimed && (prey(sim2, p2, p2.target) ?? prey(sim2, p2, m3.foe)), full2 = petHit(sim2, p2, m3) * duels(m3, foe), G2 = gift(m3), pw = full2 * (G2.power ?? 1);
+  if (aimed) {
+    if (!foe) return ["Select an enemy first", "\u041F\u044A\u0440\u0432\u043E \u0438\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433"];
+    if (dist(m3, foe) > s4.range) return ["Too far for it", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0434\u0430\u043B\u0435\u0447 \u0435 \u0437\u0430 \u043D\u0435\u0433\u043E"];
+  }
+  if (s4.kind === "pounce") {
+    const d = dist(m3, foe) || 1, k = Math.min(1, 1.6 / d);
+    glide(sim2, m3, foe.x + (m3.x - foe.x) * k, foe.z + (m3.z - foe.z) * k, 0.35, 1.6, { b: foe.id, ab: "pounce" });
+    lay(sim2, m3, foe, s4, pw);
+  } else if (s4.kind === "spit") {
+    m3.yaw = Math.atan2(foe.x - m3.x, foe.z - m3.z);
+    sim2.near(m3, { t: "fx", k: "hit", a: m3.id, b: foe.id, school: s4.school }, 60);
+    lay(sim2, m3, foe, s4, pw);
+    if (s4.area) {
+      sim2.near(foe, { t: "fx", k: "aoe", a: m3.id, school: s4.school, x: foe.x, z: foe.z, r: s4.area }, 60);
+      for (const f of foes(sim2, foe, s4.area)) if (f !== foe && f.state === "chase") lay(sim2, m3, f, s4, pw);
+    }
+    if (s4.feed) for (const u of [p2, ...soulsOf(sim2, p2)]) heal(sim2, p2, u, s4.feed, 1);
+  } else if (s4.kind === "slam") {
+    const near3 = foes(sim2, m3, s4.range).filter((f) => f.state === "chase");
+    if (!near3.length) return ["No enemies near it", "\u041D\u044F\u043C\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E \u043D\u0435\u0433\u043E"];
+    sim2.near(m3, { t: "fx", k: "aoe", a: m3.id, ab: "ground_slam", school: "phys", x: m3.x, z: m3.z, r: s4.range }, 60);
+    for (const f of near3) {
+      lay(sim2, m3, f, s4, pw);
+      addThreat(sim2, f, m3, Math.max(0, ...f.threat.values()) + RULES.taunt);
+    }
+  } else {
+    sim2.near(m3, { t: "fx", k: s4.kind === "mend" ? "heal" : "buff", a: m3.id, b: m3.id, ab: "bear_roar", school: s4.kind === "mend" ? "nature" : "phys" }, 60);
+    if (s4.kind === "mend") for (const u of [p2, ...soulsOf(sim2, p2)]) heal(sim2, p2, u, s4.heal * (G2.power ?? 1), 1);
+    else {
+      for (const [u, taken2] of [[m3, s4.taken], ...s4.ward ? [[p2, s4.ward]] : []]) affect(sim2, m3, u, "shield", [s4.dur * (G2.power ?? 1), { taken: taken2 }], { id: "soul_roar", name: s4.name, icon: s4.icon });
+      for (const f of foes(sim2, m3, s4.range)) if (f.state === "chase") addThreat(sim2, f, m3, Math.max(0, ...f.threat.values()) + RULES.taunt);
+    }
+  }
+  if (G2.splash) {
+    sim2.near(m3, { t: "fx", k: "aoe", a: m3.id, ab: "soul_rupture", school: "shadow", x: (foe || m3).x, z: (foe || m3).z, r: 5 }, 60);
+    for (const f of foes(sim2, foe || m3, 5)) if (f !== foe && f.state === "chase") hurt(sim2, m3, f, full2 * (s4.mult ?? 1) * G2.splash, { school: s4.school ?? "phys" });
+  }
+  m3.cd = sim2.t + s4.cd * (G2.cool ?? 1);
+}
+var souls = {
+  name: "souls",
+  join(sim2, p2) {
+    const { c: c2 } = p2;
+    if (!is(p2)) return;
+    c2.essence ??= 0;
+    c2.souls = [.../* @__PURE__ */ new Set(["wolf", ...Array.isArray(c2.souls) ? c2.souls : []])].filter((k) => Object.hasOwn(CREATURES, k));
+    c2.pack = tidy(c2, c2.pack ?? ["wolf"]);
+    const kin = {};
+    for (const k of [...c2.souls, BONES]) {
+      const o = c2.kin?.[k];
+      if (o) kin[k] = { l: num2(o.l, 1, GROW2.max), x: num2(o.x, 0, 1e4), s: num2(o.s, 0, STAGES.length - 1), n: num2(o.n, 0, 99) };
+    }
+    c2.kin = kin;
+  },
+  /** Екранът научава кои същества има, какво правят и кога е готово умението им; само новото. */
+  tick(sim2) {
+    for (const p2 of sim2.players.values()) if (is(p2)) {
+      const s4 = JSON.stringify(soulsOf(sim2, p2).map((m3) => ({ id: m3.id, type: m3.type, ...m3.st && { st: m3.st }, ...m3.kin && { l: p2.c.kin[m3.kin]?.l }, o: m3.order ?? "defend", ...m3.cd > sim2.t && { cd: m3.cd }, ...m3.until && { until: m3.until } })));
+      if (s4 !== p2.soulSent) {
+        p2.soulSent = s4;
+        p2.send({ t: "souls", list: JSON.parse(s4) });
+      }
+    }
+  },
+  on: {
+    souls(sim2, p2, { k, id }) {
+      if (!is(p2) || p2.dead || k !== "off" && (typeof k !== "string" || !Object.hasOwn(ORDERS, k))) return;
+      const list3 = soulsOf(sim2, p2).filter((m3) => id === void 0 || m3.id === id);
+      if (!list3.length) return sim2.note(p2, ["You have no souls with you", "\u041D\u044F\u043C\u0430\u0448 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430 \u0434\u043E \u0441\u0435\u0431\u0435 \u0441\u0438"]);
+      if (k === "off") {
+        if (id === void 0) return;
+        sim2.mobs.delete(id);
+        if (p2.pet === id) p2.pet = soulsOf(sim2, p2)[0]?.id ?? null;
+        return;
+      }
+      if (k === "special") {
+        const no = list3.map((m3) => special(sim2, p2, m3));
+        if (no.every(Boolean)) sim2.note(p2, no[0]);
+        return;
+      }
+      if (k === "attack" && !prey(sim2, p2, p2.target)) return sim2.note(p2, ["Select an enemy first", "\u041F\u044A\u0440\u0432\u043E \u0438\u0437\u0431\u0435\u0440\u0438 \u0432\u0440\u0430\u0433"]);
+      for (const m3 of list3) {
+        m3.order = k;
+        m3.sic = k === "attack" ? p2.target : null;
+        m3.go = 1;
+      }
+    },
+    evolve(sim2, p2, { id }) {
+      const { c: c2 } = p2;
+      if (!is(p2) || p2.dead || typeof id !== "string" || id !== BONES && !c2.souls.includes(id)) return;
+      if (sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
+      const need = evolveNeeds(c2, id), o = c2.kin[id] ??= fresh(), next = STAGES[o.s + 1];
+      if (!need) return;
+      if (need.slice(0, 4).some(([, has3, of]) => has3 < of)) return sim2.note(p2, ["It is not ready to change yet", "\u041E\u0449\u0435 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u043F\u0440\u043E\u043C\u0435\u043D\u0438"]);
+      if (!sim2.pay(p2, next.mats)) return;
+      essence(sim2, p2, -next.essence);
+      o.s++;
+      o.n = 0;
+      const name = id === BONES ? ["Your risen", "\u0412\u0434\u0438\u0433\u043D\u0430\u0442\u0438\u0442\u0435"] : CREATURES[id].name;
+      if (c2.pet) callPack(sim2, p2);
+      for (const m3 of soulsOf(sim2, p2)) if (m3.kin === id) sim2.near(m3, { t: "fx", k: "heal", a: m3.id, b: m3.id, ab: "ancient_pack", school: "shadow", x: m3.x, z: m3.z }, 60);
+      sim2.note(p2, [`${name[0]} is now ${(id === BONES ? next.bone : next.name)[0]}`, `${name[1]}: \u0432\u0435\u0447\u0435 \u0435 ${(id === BONES ? next.bone : next.name)[1].toLowerCase()}`], 0);
+      sim2.me(p2);
+    },
+    pack(sim2, p2, { id }) {
+      const { c: c2 } = p2;
+      if (!is(p2) || p2.dead || typeof id !== "string" || !c2.souls.includes(id)) return;
+      if (sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
+      const next = c2.pack.includes(id) ? c2.pack.filter((k) => k !== id) : [...c2.pack, id];
+      if (packWeight(next) > soulCap(c2)) return sim2.note(p2, ["Not enough soul capacity", "\u041A\u0430\u043F\u0430\u0446\u0438\u0442\u0435\u0442\u044A\u0442 \u043D\u0435 \u0441\u0442\u0438\u0433\u0430"]);
+      c2.pack = next;
+      if (c2.pet) callPack(sim2, p2);
+      sim2.me(p2);
+    }
+  },
+  subclass(sim2, p2) {
+    if (is(p2)) {
+      p2.c.pack = tidy(p2.c, p2.c.pack);
+      if (p2.c.pet) callPack(sim2, p2);
+    }
+  },
+  // капацитетът може да е друг
+  killed(sim2, m3, players) {
+    const won = trophyOf(m3.type);
+    if (won) {
+      for (const p2 of players) if (is(p2) && !p2.c.souls.includes(won)) {
+        collect(p2, won);
+        const { name } = CREATURES[won];
+        sim2.near(p2, { t: "fx", k: "heal", a: p2.id, b: p2.id, ab: "ancient_pack", school: "shadow", x: p2.x, z: p2.z }, 60);
+        sim2.note(p2, [`A new soul comes with you: ${name[0]}`, `\u041D\u043E\u0432\u0430 \u0434\u0443\u0448\u0430 \u0442\u0440\u044A\u0433\u0432\u0430 \u0441 \u0442\u0435\u0431: ${name[1]}`], 0);
+        sim2.me(p2);
+      }
+    }
+    for (const p2 of players) if (is(p2) && XP_BELOW[Math.max(0, p2.c.lvl - m3.lvl)]) {
+      grow(sim2, p2, m3);
+      essence(sim2, p2, Math.round((m3.m.boss ? SOUL.boss : m3.elite ? SOUL.elite : SOUL.kill) * (SUBCLASSES[p2.c.sub]?.ess ?? 1)));
+    }
+  },
+  admin: { "evolve \u0440\u0430\u0441\u0442\u0438"(sim2, p2) {
+    if (is(p2)) {
+      for (const k of [...p2.c.souls, BONES]) {
+        const o = p2.c.kin[k] ??= fresh(), next = STAGES[o.s + 1];
+        if (next) {
+          o.l = Math.max(o.l, next.lvl);
+          o.n = next.deed[1];
+          sim2.give(p2, next.mats);
+        }
+      }
+      p2.c.essence = SOUL.max;
+      sim2.me(p2);
+    }
+  }, essence(sim2, p2) {
+    if (is(p2)) {
+      p2.c.essence = SOUL.max;
+      sim2.me(p2);
+    }
+  }, souls(sim2, p2) {
+    if (is(p2)) {
+      for (const k in CREATURES) collect(p2, k);
+      sim2.me(p2);
+    }
+  } }
+};
 
 // src/sim/ai.js
 var ai = {
@@ -14558,12 +15567,12 @@ function begin(sim2, m3, s4, foe) {
     put(foe.x + Math.sin(a2) * r, foe.z + Math.cos(a2) * r);
   }
 }
-function jump(sim2, m3, c) {
-  const d = dist(m3, c.to), left2 = c.until - sim2.t;
-  if (left2 > Math.min(0.75, Math.max(0.35, d / 24), c.s.cast * 0.7)) return;
-  c.air = 1;
-  const q = Math.max(0, 1 - (1.5 + fat(m3)) / (d || 1)), [x, z] = sim2.map.collide(m3.x + (c.to.x - m3.x) * q, m3.z + (c.to.z - m3.z) * q, m3.y, 0.5);
-  glide(sim2, m3, x, z, Math.max(0.1, left2), c.s.leap, { ab: c.s.id, school: c.s.school });
+function jump(sim2, m3, c2) {
+  const d = dist(m3, c2.to), left2 = c2.until - sim2.t;
+  if (left2 > Math.min(0.75, Math.max(0.35, d / 24), c2.s.cast * 0.7)) return;
+  c2.air = 1;
+  const q = Math.max(0, 1 - (1.5 + fat(m3)) / (d || 1)), [x, z] = sim2.map.collide(m3.x + (c2.to.x - m3.x) * q, m3.z + (c2.to.z - m3.z) * q, m3.y, 0.5);
+  glide(sim2, m3, x, z, Math.max(0.1, left2), c2.s.leap, { ab: c2.s.id, school: c2.s.school });
 }
 function glide(sim2, m3, x, z, dur, high, more) {
   if (Math.hypot(x - m3.x, z - m3.z) > 0.5) sim2.near(m3, { t: "fx", k: "charge", a: m3.id, x: m3.x, z: m3.z, tx: x, tz: z, dur, high, ...more }, 60);
@@ -14572,8 +15581,8 @@ function glide(sim2, m3, x, z, dur, high, more) {
   m3.y = sim2.map.floatAt(x, z, terrainY(x, z) + 1);
   m3.stuck = 0;
 }
-function land(sim2, m3, c) {
-  const { s: s4, dmg } = c, foe = unit(sim2, c.foe);
+function land(sim2, m3, c2) {
+  const { s: s4, dmg } = c2, foe = unit(sim2, c2.foe);
   stopCast(sim2, m3, true);
   if (s4.bolt && foe && !foe.dead && walled(sim2, m3, foe)) sim2.near(foe, { t: "miss", id: foe.id, by: m3.id, k: "hidden" });
   else if (s4.bolt && foe && !foe.dead) {
@@ -14600,7 +15609,14 @@ function summon(sim2, p2, type, o) {
   m3.hp = m3.maxHp = petHp(p2, m3);
   return m3;
 }
-var petHp = (p2, m3) => Math.round(p2.d.maxHp * m3.share * (1 + p2.d.petHp));
+var grown2 = (p2, m3, k) => 1 + GROW2[k] * ((p2.c.kin?.[m3.kin]?.l ?? 1) - 1);
+var petHp = (p2, m3) => Math.round(p2.d.maxHp * m3.share * (1 + p2.d.petHp) * grown2(p2, m3, "hp"));
+var petMult = (sim2, p2, m3) => m3.soul ? soulShare(m3.soul, weigh(soulsOf(sim2, p2)), soulCap(p2.c)) * (roleOf(m3.type)?.hits ?? 1) : m3.mult;
+var petHit = (sim2, p2, m3) => Math.max(p2.d.dmg, p2.d.spell) * petMult(sim2, p2, m3) * rankUp({}, p2.c.lvl) * (1 + p2.d.petDmg) * grown2(p2, m3, "dmg");
+var prey = (sim2, p2, id) => {
+  const o = sim2.mobs.get(id), q = sim2.players.get(id);
+  return o && !o.dead && !o.owner && o.state !== "return" && dist(o, p2) < PET.far ? o : q && rival(sim2, p2, q) && dist(q, p2) < PET.far ? q : null;
+};
 function tickPet(sim2, m3, dt) {
   const p2 = sim2.players.get(m3.owner), now = sim2.t;
   if (!p2 || m3.until <= now || m3.dead && now > m3.dead) return void sim2.mobs.delete(m3.id);
@@ -14620,7 +15636,14 @@ function tickPet(sim2, m3, dt) {
   const man = sim2.players.get(p2.target);
   if (man && p2.auto && rival(sim2, p2, man)) foe = man;
   else if (!ok(foe)) foe = foes(sim2, p2, 20).find((o) => o.threat.has(p2.id) || o.threat.has(m3.id));
+  if (m3.order === "attack") {
+    const o = prey(sim2, p2, m3.sic);
+    if (o) foe = o;
+    else m3.order = "defend";
+  }
+  if (m3.order === "follow") foe = null;
   m3.foe = foe?.id;
+  if (p2.cast?.a.kind === "capture") foe = null;
   if (gap > PET.far + 5) {
     m3.x = p2.x + 1.5;
     m3.z = p2.z;
@@ -14629,7 +15652,7 @@ function tickPet(sim2, m3, dt) {
   }
   if (foe) {
     m3.yaw = Math.atan2(foe.x - m3.x, foe.z - m3.z);
-    if (dist(m3, foe) > SWING.reach + 0.4 + fat(foe)) {
+    if (dist(m3, foe) > (m3.soul && kinOf(m3.type)?.reach || SWING.reach + 0.4) + fat(foe) || m3.soul && kinOf(m3.type)?.reach && walled(sim2, m3, foe)) {
       if (!m3.pin && !m3.decoy) step(sim2, m3, foe.x, foe.z, PET.speed * RULES.pace, dt);
       else m3.mv = 0;
       return;
@@ -14637,12 +15660,25 @@ function tickPet(sim2, m3, dt) {
     m3.mv = 0;
     if (now < m3.swing) return;
     m3.swing = now + PET.every;
-    sim2.near(m3, { t: "fx", k: "bite", a: m3.id, b: foe.id }, 50);
-    hurt(sim2, m3, foe, Math.max(p2.d.dmg, p2.d.spell) * m3.mult * rankUp({}, p2.c.lvl) * (1 + p2.d.petDmg));
+    nip(sim2, p2, m3, foe);
   } else {
-    m3.hp = Math.min(m3.maxHp, m3.hp + Math.ceil(m3.maxHp * PET.rest * dt));
+    if (m3.order !== "follow" || now - p2.combat > RULES.fight) m3.hp = Math.min(m3.maxHp, m3.hp + Math.ceil(m3.maxHp * PET.rest * dt));
+    if (m3.soul) return heel(sim2, p2, m3, gap, dt);
     if (gap > PET.near && !m3.decoy) step(sim2, m3, p2.x, p2.z, Math.min(10, gap * 1.6), dt);
     else m3.mv = 0;
+  }
+}
+function heel(sim2, p2, m3, gap, dt) {
+  if (gap > PET.near) m3.go = 1;
+  if (!m3.go) {
+    m3.mv = 0;
+    return;
+  }
+  const [at5, far] = kinOf(m3.type)?.side ?? [roleOf(m3.type)?.at ?? 2.4, 2.4], a2 = p2.yaw + at5 + 0.5 * soulsOf(sim2, p2).filter((o) => o.type === m3.type).indexOf(m3), x = p2.x + Math.sin(a2) * far, z = p2.z + Math.cos(a2) * far, d = Math.hypot(x - m3.x, z - m3.z), was = [m3.x, m3.z];
+  if (d > 0.4) step(sim2, m3, x, z, Math.min(10, Math.max(2.5, d * 1.6)), dt);
+  if (d <= 0.4 || gap < PET.near && Math.hypot(m3.x - was[0], m3.z - was[1]) < 0.02) {
+    m3.go = 0;
+    m3.mv = 0;
   }
 }
 var walled = (sim2, a2, b) => !sim2.map.sees(a2, b);
@@ -14674,11 +15710,11 @@ function step(sim2, m3, tx, tz, speed, dt, ghost) {
 var STATION = { bench: ["workbench", "\u0440\u0430\u0431\u043E\u0442\u043D\u0430 \u043C\u0430\u0441\u0430"], fire: ["campfire", "\u043E\u0433\u043D\u0438\u0449\u0435"], forge: ["forge", "\u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], water: ["water", "\u0432\u043E\u0434\u0430"] };
 var BY_ID = new Map(RECIPES.map((r) => [r.id, r]));
 var midFight = (sim2, p2, id) => isMeal(id) && sim2.t - p2.combat < RULES.fight && (sim2.note(p2, ["You cannot eat while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u044F\u0434\u0435\u0448 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]), true);
-var profOf = (c, id) => c.prof?.[id] ?? { l: 1, x: 0 };
+var profOf = (c2, id) => c2.prof?.[id] ?? { l: 1, x: 0 };
 var jobOf = (r) => r.at === "fire" ? "cook" : ["cooking", "woodcutting", "mining", "herbalism", void 0].includes(r.prof) ? "craft" : r.prof;
-var knows = (c, id) => !PROFESSIONS[id].main || !!c.prof?.[id];
-var capped = (c, id) => {
-  const s4 = c.prof?.[id];
+var knows = (c2, id) => !PROFESSIONS[id].main || !!c2.prof?.[id];
+var capped = (c2, id) => {
+  const s4 = c2.prof?.[id];
   return !!s4 && MASTER_STEPS.includes(s4.l) && (s4.m ?? 0) < s4.l;
 };
 var lifts = (n) => [...n.teach ?? [], ...n.also ?? []];
@@ -14703,20 +15739,20 @@ function nearWater(p2) {
   for (let a2 = 0; a2 < 16; a2++) for (const r of [2, 4, 6]) if (terrainY(p2.x + Math.cos(a2 * Math.PI / 8) * r, p2.z + Math.sin(a2 * Math.PI / 8) * r) < -0.6) return true;
   return false;
 }
-function produce(sim2, r, c) {
-  if (r.make) return [makeItem(sim2, r.make.b, r.make.l ?? BASES[r.make.b].lvl, r.make.q, c.cls)];
-  if (r.gear) return (r.gear === "weapon" ? ["main"] : oldSlots(r.tier)).map((s4) => oldItem(sim2, c.cls, s4, r.tier));
+function produce(sim2, r, c2) {
+  if (r.make) return [makeItem(sim2, r.make.b, r.make.l ?? BASES[r.make.b].lvl, r.make.q, c2.cls)];
+  if (r.gear) return (r.gear === "weapon" ? ["main"] : oldSlots(r.tier)).map((s4) => oldItem(sim2, c2.cls, s4, r.tier));
   return [];
 }
-function needTool(c, type) {
+function needTool(c2, type) {
   const id = Object.keys(TOOLS).find((k) => TOOLS[k].for.includes(type));
-  if (!id || c.tools?.[id]) return null;
+  if (!id || c2.tools?.[id]) return null;
   const [en, bg] = TOOLS[id].name;
   return [`You need a ${en}. Trader Brondo sells it.`, `\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 ${bg.toLowerCase()}. \u041F\u0440\u043E\u0434\u0430\u0432\u0430 \u044F \u0411\u0440\u043E\u043D\u0434\u043E.`];
 }
 var tintOf = (fx) => fx.poison || fx.mad ? "harm" : fx.heal || fx.regen || fx.cure || fx.stop || fx.res ? "heal" : "buff";
-var herbName = (c, id) => c?.tried?.[id] ? HERBS[id].name : UNKNOWN[HERBS[id].type];
-var matName = (c, k) => Object.hasOwn(HERBS, k) ? herbName(c, k) : MATS[k];
+var herbName = (c2, id) => c2?.tried?.[id] ? HERBS[id].name : UNKNOWN[HERBS[id].type];
+var matName = (c2, k) => Object.hasOwn(HERBS, k) ? herbName(c2, k) : MATS[k];
 function pickHerb(sim2, x, z, type) {
   const list3 = herbsAt(ZONES[biome(x, z)].herbs, isNight(sim2.t), sim2.season ?? seasonAt(sim2.t)).filter((id) => !type || HERBS[id].type === type);
   let r = sim2.rnd() * list3.reduce((a2, id) => a2 + HERBS[id].w, 0);
@@ -14785,9 +15821,9 @@ function effect(sim2, p2, id, thing) {
   if (fx.regen) p2.regen = { rate: fx.regen, until: sim2.t + fx.dur };
   if (fx.dur) sim2.buff(p2, { id: fx.group ?? `herb_${id}`, name: thing.name, icon: thing.icon, until: sim2.t + fx.dur, bad: false, s: fx.s ?? { regen: fx.regen } });
 }
-var short = (c, cost) => Object.entries(cost).find(([k, n]) => (c.inv[k] ?? 0) < n);
+var short = (c2, cost) => Object.entries(cost).find(([k, n]) => (c2.inv[k] ?? 0) < n);
 var teacherNear = (p2, id) => [...SHOPS, ...NPCS.filter((n) => n.teach?.includes(id))].some((s4) => Math.hypot(p2.x - s4.x, p2.z - s4.z) < s4.range + 0.5);
-var crafted = (c, r) => [...Object.values(c.eq), ...c.bag].some((x) => x && BASES[x.b].old && BASES[x.b].slot === (r.gear === "weapon" ? "main" : "chest") && BASES[x.b].look >= r.tier);
+var crafted = (c2, r) => [...Object.values(c2.eq), ...c2.bag].some((x) => x && BASES[x.b].old && BASES[x.b].slot === (r.gear === "weapon" ? "main" : "chest") && BASES[x.b].look >= r.tier);
 var craft = {
   name: "craft",
   join(sim2, p2) {
@@ -14812,25 +15848,25 @@ var craft = {
     },
     // учене и забравяне на основна професия (засега при търговеца)
     prof(sim2, p2, m3) {
-      const c = p2.c;
+      const c2 = p2.c;
       if (p2.dead || typeof m3.id !== "string" || !Object.hasOwn(PROFESSIONS, m3.id) || !PROFESSIONS[m3.id].main) return;
-      const [en, bg] = PROFESSIONS[m3.id].name, has3 = !!c.prof[m3.id];
+      const [en, bg] = PROFESSIONS[m3.id].name, has3 = !!c2.prof[m3.id];
       if (!!m3.on === has3) return;
       if (!teacherNear(p2, m3.id)) return sim2.note(p2, ["Find a trader or a craft master in a guild", "\u041D\u0430\u043C\u0435\u0440\u0438 \u0442\u044A\u0440\u0433\u043E\u0432\u0435\u0446 \u0438\u043B\u0438 \u043C\u0430\u0439\u0441\u0442\u043E\u0440 \u0432 \u0433\u0438\u043B\u0434\u0438\u044F"]);
       if (!m3.on) {
-        delete c.prof[m3.id];
+        delete c2.prof[m3.id];
         sim2.note(p2, [`You have forgotten ${en}`, `\u0417\u0430\u0431\u0440\u0430\u0432\u0438: ${bg}`], 0);
         return sim2.me(p2);
       }
-      const mine2 = Object.keys(c.prof).filter((k) => PROFESSIONS[k]?.main).length;
+      const mine2 = Object.keys(c2.prof).filter((k) => PROFESSIONS[k]?.main).length;
       if (mine2 >= MAIN_MAX) return sim2.note(p2, [`You already have ${MAIN_MAX} main professions`, `\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 ${MAIN_MAX} \u043E\u0441\u043D\u043E\u0432\u043D\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u0438`]);
       const price2 = LEARN_PRICE[mine2];
-      if (c.coin < price2) {
+      if (c2.coin < price2) {
         const [a2, b] = coinText(price2);
         return sim2.note(p2, [`Learning costs ${a2}`, `\u0423\u0447\u0435\u043D\u0435\u0442\u043E \u0441\u0442\u0440\u0443\u0432\u0430 ${b}`]);
       }
-      c.coin -= price2;
-      c.prof[m3.id] = { l: 1, x: 0 };
+      c2.coin -= price2;
+      c2.prof[m3.id] = { l: 1, x: 0 };
       sim2.note(p2, [`You have learned ${en}`, `\u041D\u0430\u0443\u0447\u0438: ${bg}`], 0);
       sim2.me(p2);
     },
@@ -14859,11 +15895,11 @@ var craft = {
     },
     // изяжда билка или гъба, или изпива отвара
     taste(sim2, p2, m3) {
-      const c = p2.c, herb = typeof m3.id === "string" && Object.hasOwn(HERBS, m3.id);
-      if (p2.dead || typeof m3.id !== "string" || !(herb || Object.hasOwn(POTIONS, m3.id)) || !(c.inv[m3.id] > 0) || sim2.t < (p2.eatT ?? 0)) return;
+      const c2 = p2.c, herb = typeof m3.id === "string" && Object.hasOwn(HERBS, m3.id);
+      if (p2.dead || typeof m3.id !== "string" || !(herb || Object.hasOwn(POTIONS, m3.id)) || !(c2.inv[m3.id] > 0) || sim2.t < (p2.eatT ?? 0)) return;
       if (midFight(sim2, p2, m3.id)) return;
       const thing = herb ? HERBS[m3.id] : POTIONS[m3.id];
-      const wait = thing.fx.mad ? (c.cd12?.[m3.id] ?? -Infinity) + MAD.cooldown - sim2.now() : 0;
+      const wait = thing.fx.mad ? (c2.cd12?.[m3.id] ?? -Infinity) + MAD.cooldown - sim2.now() : 0;
       if (wait > 0) {
         const n = Math.ceil(wait / 36e5);
         return sim2.note(p2, [`You cannot stomach another for ${n} h`, `\u041E\u0449\u0435 ${n} \u0447 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u044F \u044F\u0434\u0435\u0448`]);
@@ -14871,8 +15907,8 @@ var craft = {
       p2.eatT = sim2.t + EAT_WAIT;
       p2.send({ t: "cd", id: "eat", cd: EAT_WAIT });
       sim2.near(p2, { t: "work", a: p2.id, k: "eat" }, 50);
-      c.inv[m3.id]--;
-      if (herb) c.tried[m3.id] = 1;
+      c2.inv[m3.id]--;
+      if (herb) c2.tried[m3.id] = 1;
       effect(sim2, p2, m3.id, thing);
       sim2.note(p2, [`${thing.name[0]}: ${thing.desc[0]}`, `${thing.name[1]}: ${thing.desc[1]}`], thing.fx.poison ? 1 : 0, tintOf(thing.fx));
       sim2.emit("used", p2, "taste", m3.id, 1);
@@ -14880,23 +15916,23 @@ var craft = {
     },
     // на сляпо в котела: 2–3 познати билки и шишенце
     brew(sim2, p2, m3) {
-      const c = p2.c, a2 = m3.a;
+      const c2 = p2.c, a2 = m3.a;
       if (p2.dead || !Array.isArray(a2) || a2.length < 2 || a2.length > 3 || !a2.every((k) => typeof k === "string" && Object.hasOwn(HERBS, k))) return;
-      if (!knows(c, "alchemy")) return sim2.note(p2, ["You need Alchemy", "\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u0430\u043B\u0445\u0438\u043C\u0438\u044F"]);
-      if (!a2.every((k) => c.tried[k])) return sim2.note(p2, ["Taste an ingredient before you brew with it", "\u041E\u043F\u0438\u0442\u0430\u0439 \u0441\u044A\u0441\u0442\u0430\u0432\u043A\u0430\u0442\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0432\u0430\u0440\u0438\u0448 \u0441 \u043D\u0435\u044F"]);
+      if (!knows(c2, "alchemy")) return sim2.note(p2, ["You need Alchemy", "\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u0430\u043B\u0445\u0438\u043C\u0438\u044F"]);
+      if (!a2.every((k) => c2.tried[k])) return sim2.note(p2, ["Taste an ingredient before you brew with it", "\u041E\u043F\u0438\u0442\u0430\u0439 \u0441\u044A\u0441\u0442\u0430\u0432\u043A\u0430\u0442\u0430, \u043F\u0440\u0435\u0434\u0438 \u0434\u0430 \u0432\u0430\u0440\u0438\u0448 \u0441 \u043D\u0435\u044F"]);
       if (!sim2.station(p2, "fire")) return sim2.note(p2, ["Stand near: cauldron at a campfire", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E: \u043A\u043E\u0442\u0435\u043B \u043D\u0430 \u043E\u0433\u043D\u0438\u0449\u0435"]);
-      const cost = herbCost(a2), no = short(c, cost);
+      const cost = herbCost(a2), no = short(c2, cost);
       if (no) {
-        const [en, bg] = matName(c, no[0]);
+        const [en, bg] = matName(c2, no[0]);
         return sim2.note(p2, [`Not enough ${en}`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${bg}`]);
       }
-      for (const [k, n] of Object.entries(cost)) c.inv[k] -= n;
+      for (const [k, n] of Object.entries(cost)) c2.inv[k] -= n;
       sim2.near(p2, { t: "work", a: p2.id, k: "cook" }, 50);
-      const key = [...a2].sort().join(), hit = Object.entries(POTIONS).find(([, x]) => x.in && [...x.in].sort().join() === key && profOf(c, "alchemy").l >= x.skill);
+      const key = [...a2].sort().join(), hit = Object.entries(POTIONS).find(([, x]) => x.in && [...x.in].sort().join() === key && profOf(c2, "alchemy").l >= x.skill);
       if (hit) {
         const [id, x] = hit;
-        if (x.secret && !c.found.includes(`brew_${id}`)) {
-          c.found.push(`brew_${id}`);
+        if (x.secret && !c2.found.includes(`brew_${id}`)) {
+          c2.found.push(`brew_${id}`);
           sim2.note(p2, [`Secret discovered: ${x.name[0]}!`, `\u041E\u0442\u043A\u0440\u0438\u0442\u0430 \u0442\u0430\u0439\u043D\u0430: ${x.name[1]}!`], 0);
         }
         sim2.give(p2, { [id]: 1 });
@@ -14907,31 +15943,31 @@ var craft = {
     },
     /** Изработка: проверява се в началото и пак в края на лентата (done); съставките се вземат чак накрая. Свитъкът се научава веднага. */
     craft(sim2, p2, m3, done3) {
-      const r = BY_ID.get(m3.id), c = p2.c;
+      const r = BY_ID.get(m3.id), c2 = p2.c;
       if (p2.dead || !r || !done3 && p2.cast) return;
-      if (!r.open && !knows(c, r.prof)) return sim2.note(p2, [`You need ${PROFESSIONS[r.prof].name[0]}`, `\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F: ${PROFESSIONS[r.prof].name[1]}`]);
-      if (Object.keys(r.cost).some((k) => Object.hasOwn(HERBS, k) && !c.tried[k])) return sim2.note(p2, ["You do not know these herbs yet", "\u041E\u0449\u0435 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0448 \u0442\u0435\u0437\u0438 \u0431\u0438\u043B\u043A\u0438"]);
-      if (r.rare && !c.recipes.includes(r.id)) return sim2.note(p2, ["You have not learned this recipe", "\u041D\u0435 \u0441\u0438 \u043D\u0430\u0443\u0447\u0438\u043B \u0442\u0430\u0437\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]);
-      if (r.learn && c.recipes.includes(r.learn)) return sim2.note(p2, ["You already know this recipe", "\u0412\u0435\u0447\u0435 \u0437\u043D\u0430\u0435\u0448 \u0442\u0430\u0437\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]);
-      const skill = profOf(c, r.prof).l;
+      if (!r.open && !knows(c2, r.prof)) return sim2.note(p2, [`You need ${PROFESSIONS[r.prof].name[0]}`, `\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F: ${PROFESSIONS[r.prof].name[1]}`]);
+      if (Object.keys(r.cost).some((k) => Object.hasOwn(HERBS, k) && !c2.tried[k])) return sim2.note(p2, ["You do not know these herbs yet", "\u041E\u0449\u0435 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0448 \u0442\u0435\u0437\u0438 \u0431\u0438\u043B\u043A\u0438"]);
+      if (r.rare && !c2.recipes.includes(r.id)) return sim2.note(p2, ["You have not learned this recipe", "\u041D\u0435 \u0441\u0438 \u043D\u0430\u0443\u0447\u0438\u043B \u0442\u0430\u0437\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]);
+      if (r.learn && c2.recipes.includes(r.learn)) return sim2.note(p2, ["You already know this recipe", "\u0412\u0435\u0447\u0435 \u0437\u043D\u0430\u0435\u0448 \u0442\u0430\u0437\u0438 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]);
+      const skill = profOf(c2, r.prof).l;
       if (skill < r.lvl) return sim2.note(p2, [`Requires ${PROFESSIONS[r.prof].name[0]} ${r.lvl}`, `\u0418\u0441\u043A\u0430 ${PROFESSIONS[r.prof].name[1]} ${r.lvl}`]);
       if (r.at === "water" ? !nearWater(p2) : r.at && !sim2.station(p2, r.at))
         return sim2.note(p2, [`Stand near: ${STATION[r.at][0]}`, `\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E: ${STATION[r.at][1]}`]);
-      const miss = r.id === "fish" && needTool(c, "fish");
+      const miss = r.id === "fish" && needTool(c2, "fish");
       if (miss) return sim2.note(p2, miss);
       if (r.id === "fish") return sim2.emit("castLine", p2);
-      for (const [k, n] of Object.entries(r.cost)) if ((c.inv[k] ?? 0) < n) {
-        const have = c.inv[k] ?? 0;
-        const [en, bg] = matName(c, k);
+      for (const [k, n] of Object.entries(r.cost)) if ((c2.inv[k] ?? 0) < n) {
+        const have = c2.inv[k] ?? 0;
+        const [en, bg] = matName(c2, k);
         return sim2.note(p2, [`Not enough ${en} (${have}/${n})`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${bg} (${have}/${n})`]);
       }
-      const made2 = produce(sim2, r, c), better = (skill - r.lvl) / PROF_MAX * MASTERY.make;
+      const made2 = produce(sim2, r, c2), better = (skill - r.lvl) / PROF_MAX * MASTERY.make;
       if (r.make && r.make.q < 3 && !BASES[r.make.b].slots && !BASES[r.make.b].relic && sim2.rnd() < better) {
-        made2[0] = makeItem(sim2, r.make.b, made2[0].l, r.make.q + 1, c.cls);
+        made2[0] = makeItem(sim2, r.make.b, made2[0].l, r.make.q + 1, c2.cls);
         made2.fine = 1;
       }
-      if (r.gear && crafted(c, r)) return sim2.note(p2, ["You already have something as good or better", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0441\u044A\u0449\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E"]);
-      const free2 = c.bag.reduce((a2, x, i) => (x || a2.push(i), a2), []);
+      if (r.gear && crafted(c2, r)) return sim2.note(p2, ["You already have something as good or better", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0441\u044A\u0449\u043E\u0442\u043E \u0438\u043B\u0438 \u043F\u043E-\u0434\u043E\u0431\u0440\u043E"]);
+      const free2 = c2.bag.reduce((a2, x, i) => (x || a2.push(i), a2), []);
       if (made2.length > free2.length) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
       if (!r.learn && done3 !== CRAFT_TIME) {
         const until = sim2.t + CRAFT_TIME;
@@ -14939,13 +15975,13 @@ var craft = {
         sim2.near(p2, { t: "castbar", id: p2.id, ability: r.gear ? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"] : r.name ?? (r.make ? BASES[r.make.b].name : MATS[r.give]) ?? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"], dur: CRAFT_TIME, craft: 1 }, 60);
         return sim2.near(p2, { t: "work", a: p2.id, k: jobOf(r) }, 50);
       }
-      for (const [k, n] of Object.entries(r.cost)) c.inv[k] -= n;
+      for (const [k, n] of Object.entries(r.cost)) c2.inv[k] -= n;
       if (r.make) for (const it of made2) it.worth = worth(r.cost);
       made2.forEach((it, k) => {
-        c.bag[free2[k]] = it;
+        c2.bag[free2[k]] = it;
       });
       if (r.learn) {
-        c.recipes.push(r.learn);
+        c2.recipes.push(r.learn);
         sim2.note(p2, [`Learned: ${BY_ID.get(r.learn).name[0]}`, `\u041D\u0430\u0443\u0447\u0438: ${BY_ID.get(r.learn).name[1]}`], 0);
       } else if (r.give) {
         const more = ["cooking", "alchemy"].includes(r.prof) && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.portion;
@@ -15032,33 +16068,6 @@ var craft = {
 craft.admin.recipes = craft.admin["\u0440\u0435\u0446\u0435\u043F\u0442\u0438"];
 craft.admin.herbs = craft.admin["\u0431\u0438\u043B\u043A\u0438"];
 
-// src/data/duel.js
-var DUEL = { kneel: 3, range: 25, ask: 30, count: 3, field: 45 };
-Object.assign(DUEL, { soft: 0.33, heal: 0.5, cap: 0.2 });
-DUEL.deal = {
-  warrior: 0.61,
-  ranger: 1.65,
-  mage: 0.82,
-  rogue: 1.05,
-  shaman: 0.82,
-  druid: 0.94,
-  knight: 0.5,
-  bannerheart: 0.48,
-  thornhide: 0.38,
-  moonbloom: 0.82,
-  seedbearer: 1.12,
-  twinrune: 0.63,
-  blackmage: 1.09,
-  hourthief: 1.04,
-  shadow: 1.12,
-  werewolf: 0.88,
-  thunderherd: 0.9,
-  remembrancer: 0.93,
-  warden: 1.45,
-  snarewright: 1.65,
-  farglint: 1.33
-};
-
 // src/data/gestures.js
 var GESTURES = {
   wave: { name: ["Wave", "\u041F\u043E\u043C\u0430\u0445\u0430\u0439"], icon: "hand", cmd: ["wave", "\u043F\u043E\u043C\u0430\u0445\u0430\u0439"], say: ["waves.", "\u043C\u0430\u0445\u0430 \u0441 \u0440\u044A\u043A\u0430."], to: ["waves at", "\u043C\u0430\u0445\u0430 \u043D\u0430"], dur: 2.6, walk: 1 },
@@ -15129,21 +16138,21 @@ var mounts = {
   // във вода, под земята, при удар и като камък или дърво
   on: {
     ride(sim2, p2, m3) {
-      const { c } = p2, id = m3.id ?? c.mount ?? c.mounts.at(-1), now = riding(p2);
+      const { c: c2 } = p2, id = m3.id ?? c2.mount ?? c2.mounts.at(-1), now = riding(p2);
       if (p2.cast?.id === "whistle") return unwhistle(sim2, p2);
       if (now) {
         dismount(sim2, p2);
         if (id === now || !m3.id) return;
       }
       if (!id) return sim2.note(p2, ["You have no mount. Eldrun in the village sells them from level 10.", "\u041D\u044F\u043C\u0430\u0448 \u043C\u0430\u0443\u043D\u0442. \u0415\u043B\u0434\u0440\u0443\u043D \u0432 \u0441\u0435\u043B\u043E\u0442\u043E \u0433\u0438 \u043F\u0440\u043E\u0434\u0430\u0432\u0430 \u043E\u0442 \u043D\u0438\u0432\u043E 10."]);
-      if (!c.mounts.includes(id)) return;
+      if (!c2.mounts.includes(id)) return;
       if (sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
       if (wet(sim2, p2)) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
       if (under2(p2)) return sim2.note(p2, ["Not underground", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E\u0434 \u0437\u0435\u043C\u044F\u0442\u0430"]);
       if (p2.held || p2.pin || p2.cast || p2.d.form && !p2.form || p2.d.hex) return sim2.note(p2, ["You cannot mount now", "\u0421\u0435\u0433\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0441\u0435 \u043A\u0430\u0447\u0438\u0448"]);
       unshape(sim2, p2);
       const k = MOUNTS[id], until = sim2.t + CALL;
-      c.mount = id;
+      c2.mount = id;
       p2.auto = false;
       p2.next = null;
       p2.cast = { id: "whistle", a: {}, x: p2.x, z: p2.z, until, next: until, every: CALL, run: () => mountUp(sim2, p2, id) };
@@ -15156,14 +16165,14 @@ var mounts = {
     },
     buymount(sim2, p2, { id }) {
       if (!has(MOUNTS, id) || p2.c.mounts.includes(id)) return;
-      const { c } = p2, k = MOUNTS[id], who2 = NPCS.find((n) => n.id === STABLE), price2 = cut(c, STABLE, k.price), [en, bg] = coinText(price2);
+      const { c: c2 } = p2, k = MOUNTS[id], who2 = NPCS.find((n) => n.id === STABLE), price2 = cut(c2, STABLE, k.price), [en, bg] = coinText(price2);
       if (dist(p2, who2) > who2.range + 1) return sim2.note(p2, [`Talk to ${who2.name[0]} in the village`, `\u0413\u043E\u0432\u043E\u0440\u0438 \u0441 ${who2.name[1]} \u0432 \u0441\u0435\u043B\u043E\u0442\u043E`]);
-      if (c.lvl < k.lvl) return sim2.note(p2, [`Requires level ${k.lvl}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${k.lvl}`]);
-      if (c.coin < price2) return sim2.note(p2, [`You need ${en}`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${bg}`]);
-      c.coin -= price2;
-      c.mounts.push(id);
-      c.mount = id;
-      place(c, "ride");
+      if (c2.lvl < k.lvl) return sim2.note(p2, [`Requires level ${k.lvl}`, `\u0418\u0441\u043A\u0430 \u043D\u0438\u0432\u043E ${k.lvl}`]);
+      if (c2.coin < price2) return sim2.note(p2, [`You need ${en}`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${bg}`]);
+      c2.coin -= price2;
+      c2.mounts.push(id);
+      c2.mount = id;
+      place(c2, "ride");
       sim2.note(p2, [`New mount: ${k.name[0]}. Ride is on your bar, or in Abilities (K).`, `\u041D\u043E\u0432 \u043C\u0430\u0443\u043D\u0442: ${k.name[1]}. \u201E\u042F\u0437\u0434\u0438\u201C \u0435 \u043D\u0430 \u043B\u0435\u043D\u0442\u0430\u0442\u0430 \u0442\u0438 \u0438\u043B\u0438 \u0432 \u0423\u043C\u0435\u043D\u0438\u044F (K).`], 0);
       sim2.emit("used", p2, "stable", id, 1);
       sim2.me(p2);
@@ -15182,7 +16191,7 @@ var mounts = {
 // src/sim/gestures.js
 var WAIT = 0.8;
 var HEAR = 30;
-var BY_CMD = Object.fromEntries(GESTURE_IDS.flatMap((id) => GESTURES[id].cmd.map((c) => [c, id])));
+var BY_CMD = Object.fromEntries(GESTURE_IDS.flatMap((id) => GESTURES[id].cmd.map((c2) => [c2, id])));
 var stop = (p2) => {
   p2.gest = null;
 };
@@ -15383,26 +16392,26 @@ var unshape = (sim2, p2) => {
 };
 var shown = ({ eff, by, hit, hot, next, left: left2, look, ...b }) => b;
 function refresh(sim2, u) {
-  const mod = {}, is = { flag: 0, held: false, pin: false, mute: false, immune: false, defy: false, hidden: false, lost: false }, looks = /* @__PURE__ */ new Set();
+  const mod = {}, is2 = { flag: 0, held: false, pin: false, mute: false, immune: false, defy: false, hidden: false, lost: false }, looks = /* @__PURE__ */ new Set();
   for (const b of u.buffs.values()) {
     const e = EFFECTS[b.eff];
     if (e) {
-      is.flag |= e.flag ?? 0;
-      is.held ||= !!e.hold;
-      is.pin ||= !!e.pin;
-      is.mute ||= !!e.mute;
-      is.immune ||= !!e.immune;
-      is.defy ||= !!e.defy;
-      is.hidden ||= !!e.hide;
-      is.lost ||= !!e.lost;
+      is2.flag |= e.flag ?? 0;
+      is2.held ||= !!e.hold;
+      is2.pin ||= !!e.pin;
+      is2.mute ||= !!e.mute;
+      is2.immune ||= !!e.immune;
+      is2.defy ||= !!e.defy;
+      is2.hidden ||= !!e.hide;
+      is2.lost ||= !!e.lost;
     }
-    if (b.eff === "regen") is.flag |= 8192;
+    if (b.eff === "regen") is2.flag |= 8192;
     if (b.look) looks.add(b.look);
     for (const [k, v] of Object.entries(b.s ?? {})) mod[k] = typeof v !== "number" ? v : k === "thorns" ? Math.max(mod[k] ?? 0, v) : (mod[k] ?? 0) + v;
   }
-  for (const k of looks) is.flag += 2 ** (13 + k);
-  is.hidden ||= !!mod.invisible || !!mod.form || !!mod.cart;
-  Object.assign(u, is, { mod });
+  for (const k of looks) is2.flag += 2 ** (13 + k);
+  is2.hidden ||= !!mod.invisible || !!mod.form || !!mod.cart;
+  Object.assign(u, is2, { mod });
   if (u.held) stopCast(sim2, u);
   if (u.c) {
     sim2.stats(u);
@@ -15594,10 +16603,11 @@ function hurt(sim2, from, to, n, o = {}) {
   if (to.d?.thorns && from && !dot && !o.plain && dist(from, to) - fat(from) < 7) sim2.later(0.05, () => {
     if (!to.dead && !from.dead) hurt(sim2, to, from, power2(to) * to.d.thorns, { school: "nature", plain: 1 });
   });
-  if (foe && from) addThreat(sim2, to, from, dmg * (me?.threat ?? 1.3));
+  if (foe && from) addThreat(sim2, to, from, dmg * (me?.threat ?? roleOf(from.type)?.hold ?? 1.3));
   if (from?.owner) {
     const p2 = sim2.players.get(from.owner);
-    if (p2?.d.petLeech) heal(sim2, p2, p2, dmg * p2.d.petLeech / p2.d.maxHp, 1);
+    const back = (p2?.d.petLeech ?? 0) + (from.leech ?? 0);
+    if (p2 && back) heal(sim2, p2, p2, dmg * back / p2.d.maxHp, 1);
   }
   if (me) {
     const back = (o.leech ?? 0) + me.leech;
@@ -15611,6 +16621,7 @@ function hurt(sim2, from, to, n, o = {}) {
   }
   if (o.kick) kick(sim2, to);
   if (to.hp <= 0 && to.c && beaten(sim2, from, to)) return dmg;
+  if (to.hp <= 0 && to.soul && rises(sim2, to)) return dmg;
   if (to.hp <= 0) to.c ? killPlayer(sim2, to, from, o.why) : killMob(sim2, to);
   else if (to.c && to.hp < to.d.maxHp * 0.25) proc(sim2, to, "low", from);
   return dmg;
@@ -15631,10 +16642,10 @@ function heal(sim2, from, to, share2, quiet) {
   return n;
 }
 function stopCast(sim2, u, ok = false) {
-  const c = u.cast;
-  if (!c) return;
+  const c2 = u.cast;
+  if (!c2) return;
   u.cast = null;
-  if (!ok && u.m) sim2.zones = sim2.zones.filter((z) => z.cast !== c || void sim2.near(z, { t: "zoneend", n: z.n }));
+  if (!ok && u.m) sim2.zones = sim2.zones.filter((z) => z.cast !== c2 || void sim2.near(z, { t: "zoneend", n: z.n }));
   sim2.near(u, { t: "castend", id: u.id, ok }, 60);
 }
 function kick(sim2, u) {
@@ -15721,6 +16732,10 @@ var target = (sim2, p2) => {
 };
 var price = (p2, a2) => p2.free ? 0 : Math.round(a2.cost * (p2.d.surge ? 0.5 : 1));
 function poor(sim2, p2, a2) {
+  if (a2.souls && p2.c.essence < a2.souls && !p2.free) {
+    sim2.note(p2, [`Needs ${a2.souls} Soul Essence`, `\u0422\u0440\u044F\u0431\u0432\u0430 ${a2.souls} \u0415\u0441\u0435\u043D\u0446\u0438\u044F`]);
+    return true;
+  }
   if (p2.res >= price(p2, a2)) return false;
   const [en, bg] = CLASSES[p2.c.cls].res;
   sim2.note(p2, [`Not enough ${en.toLowerCase()}`, `\u041D\u044F\u043C\u0430 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E: ${bg.toLowerCase()}`]);
@@ -15735,7 +16750,7 @@ function use(sim2, p2, id, at5) {
   if (id === "ride") return;
   if (id === "hearthstone") return sim2.emit("homeward", p2);
   const a2 = tuned(p2, id), wait = Math.max(p2.gcd, p2.cds[id] ?? 0, p2.cast && !p2.cast.run ? p2.cast.until : 0) - now;
-  if ((FOE_KINDS.includes(a2.kind) || a2.behind) && a2.kind !== "tame" && target(sim2, p2)) p2.auto = true;
+  if ((FOE_KINDS.includes(a2.kind) || a2.behind) && a2.kind !== "tame" && a2.kind !== "capture" && target(sim2, p2)) p2.auto = true;
   if (wait > 0) {
     if (wait < 0.4) p2.next = { id, at: at5 };
     return;
@@ -15747,7 +16762,8 @@ function use(sim2, p2, id, at5) {
   if (FOE_KINDS.includes(a2.kind) || a2.behind) {
     const reach3 = a2.range ?? d.range;
     if (!foe) return sim2.note(p2, NO_TARGET);
-    if (a2.kind !== "tame") p2.auto = true;
+    if (a2.kind === "capture") p2.auto = false;
+    else if (a2.kind !== "tame") p2.auto = true;
     const q = dist(p2, foe) - fat(foe);
     if (q > reach3) return sim2.note(p2, ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"]);
     if (a2.min && q < a2.min) return sim2.note(p2, ["Target is too close", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0442\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E"]);
@@ -15779,6 +16795,9 @@ var pet = (sim2, p2) => {
   return m3 && !m3.dead ? m3 : null;
 };
 var NO = {
+  bind: (sim2, p2, m3, a2) => a2.dead && !corpse(sim2, p2) ? ["No fallen enemy nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433"] : a2.soul?.dur && weigh(soulsOf(sim2, p2).filter((m4) => m4.tame)) + a2.soul.w > soulCap(p2.c) ? ["No room for another soul", "\u041D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0434\u0443\u0448\u0430"] : null,
+  packstrike: (sim2, p2) => soulsOf(sim2, p2).length ? null : ["Call your souls first", "\u041F\u044A\u0440\u0432\u043E \u043F\u0440\u0438\u0437\u043E\u0432\u0438 \u0434\u0443\u0448\u0438\u0442\u0435 \u0441\u0438"],
+  fusion: (sim2, p2) => soulsOf(sim2, p2).length > 1 ? null : ["You need two souls beside you", "\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 \u0434\u0432\u0435 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430 \u0434\u043E \u0442\u0435\u0431"],
   order: (sim2, p2) => pet(sim2, p2) ? null : ["Your beast is not here", "\u0417\u0432\u044F\u0440\u044A\u0442 \u0442\u0438 \u043D\u0435 \u0435 \u0442\u0443\u043A"],
   bloom: (sim2, p2, m3, a2) => seeds(sim2, p2, a2.range).length ? null : ["You have no seeds nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430\u0448 \u0441\u0435\u043C\u0435\u043D\u0430"],
   burst: (sim2, p2) => traps(sim2, p2, ABILITIES.chain_burst.range).length ? null : ["You have no traps nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430\u0448 \u043A\u0430\u043F\u0430\u043D\u0438"],
@@ -15789,11 +16808,15 @@ var NO = {
     const a2 = tuned(p2, p2.echo.id), foe = wants(a2) && target(sim2, p2);
     return !wants(a2) ? null : !foe ? NO_TARGET : dist(p2, foe) - fat(foe) > a2.range ? ["Target is out of range", "\u0426\u0435\u043B\u0442\u0430 \u0435 \u0434\u0430\u043B\u0435\u0447"] : sim2.map.sees(p2, foe) ? null : HIDDEN;
   },
+  capture: (sim2, p2, m3) => {
+    const k = soulIn(m3.type);
+    return !k || m3.owner || m3.m?.boss ? ["Its soul cannot be bound", "\u0414\u0443\u0448\u0430\u0442\u0430 \u043C\u0443 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u0432\u044A\u0440\u0436\u0435"] : p2.c.souls.includes(k) ? ["You already have this soul", "\u0422\u0430\u0437\u0438 \u0434\u0443\u0448\u0430 \u0432\u0435\u0447\u0435 \u044F \u0438\u043C\u0430\u0448"] : m3.lvl > p2.c.lvl ? ["It is too strong for you", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0441\u0438\u043B\u0435\u043D \u0435 \u0437\u0430 \u0442\u0435\u0431"] : m3.hp > m3.maxHp * BIND_AT ? ["Weaken it below 35% health first", "\u041F\u044A\u0440\u0432\u043E \u0433\u043E \u0441\u0432\u0430\u043B\u0438 \u043F\u043E\u0434 35% \u0436\u0438\u0432\u043E\u0442"] : null;
+  },
   tame: (sim2, p2, m3) => !m3.m?.tame || m3.elite ? ["This one cannot be tamed", "\u0422\u043E\u0437\u0438 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u043E\u043F\u0438\u0442\u043E\u043C\u0438"] : m3.lvl > p2.c.lvl ? ["It is too strong for you", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0441\u0438\u043B\u0435\u043D \u0435 \u0437\u0430 \u0442\u0435\u0431"] : m3.hp > m3.maxHp / 2 ? ["Weaken it below half health first", "\u041F\u044A\u0440\u0432\u043E \u0433\u043E \u0441\u0432\u0430\u043B\u0438 \u043F\u043E\u0434 \u043F\u043E\u043B\u043E\u0432\u0438\u043D \u0436\u0438\u0432\u043E\u0442"] : null
 };
 var traps = (sim2, p2, r, o = p2) => sim2.areas.filter((q) => q.by === p2.id && q.a.kind === "trap" && dist(q, o) < r);
 var seeds = (sim2, p2, r) => sim2.areas.filter((q) => q.by === p2.id && q.a.area.seed && dist(q, p2) < r);
-function lay(sim2, p2, a2, x, z, pw, more) {
+function lay2(sim2, p2, a2, x, z, pw, more) {
   const o = a2.area, now = sim2.t;
   if (!more) {
     const mine2 = sim2.areas.filter((q2) => q2.by === p2.id && q2.a.id === a2.id), old = mine2.slice(0, Math.max(0, mine2.length + 1 - (o.keep ?? 1)));
@@ -15828,12 +16851,16 @@ function fuse(sim2, p2, m3, school, now) {
 }
 function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
   if (a2.opposite) a2 = { ...a2, school: OPPOSITE[p2.buffs.get("rune")?.school] ?? "fire" };
-  const now = sim2.t, { c, d } = p2, foe = unit(sim2, want), foes2 = (sim3, o, r) => around(sim3, o, r, p2).filter((m3) => sim3.map.sees(o, m3)), ghost = p2.hidden;
+  const now = sim2.t, { c: c2, d } = p2, foe = unit(sim2, want), foes2 = (sim3, o, r) => around(sim3, o, r, p2).filter((m3) => sim3.map.sees(o, m3)), ghost = p2.hidden;
   if (want && (!foe || foe.dead || dist(p2, foe) - fat(foe) > (a2.range ?? d.range) + 6)) return;
   if (want && !sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
   if (!again) {
     if (poor(sim2, p2, a2)) return;
     p2.res = Math.min(p2.d.maxRes, p2.res - price(p2, a2) + (a2.gain ?? 0));
+    if (a2.souls && !p2.free) {
+      essence(sim2, p2, -a2.souls);
+      sim2.me(p2);
+    }
     if (a2.pay) {
       const n = Math.min(p2.hp - 1, Math.round(d.maxHp * a2.pay));
       p2.hp -= n;
@@ -15854,7 +16881,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
     drop2(sim2, p2, "combo");
     proc(sim2, p2, "finish");
   }
-  const say2 = (k, more) => sim2.near(p2, { t: "fx", k, cls: c.cls, a: p2.id, ab: id, school: a2.school, x: p2.x, z: p2.z, ...more });
+  const say2 = (k, more) => sim2.near(p2, { t: "fx", k, cls: c2.cls, a: p2.id, ab: id, school: a2.school, x: p2.x, z: p2.z, ...more });
   const curse2 = (m3) => {
     for (const k in a2.fx) {
       const [dur, v, ch] = a2.fx[k];
@@ -15896,6 +16923,10 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
       sim2.near(p2, { t: "fx", k: "yank", a: m3.id, tx: m3.x, tz: m3.z, dur: 0.32 });
     }
     if (!n) return;
+    if (a2.sip && c2.cls === "soulbinder") {
+      essence(sim2, p2, a2.sip);
+      sim2.me(p2);
+    }
     landed ||= m3;
     curse2(m3);
   };
@@ -16002,9 +17033,14 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
         k *= a2.party ? 1 : a2.fall ?? 1;
         bless(u, a2.self);
       }
+      if (a2.mend) for (const m3 of soulsOf(sim2, p2)) {
+        const n = Math.min(m3.maxHp - m3.hp, Math.round(m3.maxHp * a2.mend));
+        m3.hp += n;
+        if (n) sim2.near(m3, { t: "num", id: m3.id, n, k: "heal" });
+      }
     },
     buff() {
-      say2(CLASSES[c.cls].regen < 0 || a2.self?.haste ? "buff" : "heal", { b: p2.id });
+      say2(CLASSES[c2.cls].regen < 0 || a2.self?.haste ? "buff" : "heal", { b: p2.id });
       if (a2.drop) for (const m3 of sim2.mobs.values()) m3.threat.delete(p2.id);
       if (a2.free) {
         for (const b of p2.buffs.values()) {
@@ -16019,12 +17055,12 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
       let [x, z] = place2();
       if (a2.area.totem) [x, z] = sim2.map.collide(x + Math.cos(p2.yaw) * 1.5, z - Math.sin(p2.yaw) * 1.5, p2.y, 0.4);
       say2(a2.own ? "aoe" : "rain", { x, z, r: a2.area.r });
-      lay(sim2, p2, a2, x, z, pw, again);
+      lay2(sim2, p2, a2, x, z, pw, again);
     },
     trap() {
       const [x, z] = place2();
       say2("leap", { px: x, pz: z });
-      lay(sim2, p2, a2, x, z, pw);
+      lay2(sim2, p2, a2, x, z, pw);
     },
     burst() {
       say2("buff", { b: p2.id });
@@ -16051,7 +17087,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
       say2("rain", { x, z, r: 4 });
       for (let i = 0; i < a2.n; i++) {
         const q = i / a2.n * 6.28;
-        lay(sim2, p2, s4, ...sim2.map.collide(x + Math.sin(q) * 3, z + Math.cos(q) * 3, p2.y, 0.3), pw, 1);
+        lay2(sim2, p2, s4, ...sim2.map.collide(x + Math.sin(q) * 3, z + Math.cos(q) * 3, p2.y, 0.3), pw, 1);
       }
     },
     echo() {
@@ -16070,13 +17106,65 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
       sim2.teleport(q, q.x, q.z);
       sim2.emit("respawn", q);
       sim2.me(q);
-      sim2.note(q, [`${c.name} called you back`, `${c.name} \u0442\u0435 \u0432\u044A\u0440\u043D\u0430`], 0);
+      sim2.note(q, [`${c2.name} called you back`, `${c2.name} \u0442\u0435 \u0432\u044A\u0440\u043D\u0430`], 0);
       sim2.note(p2, [`${q.c.name} is back`, `${q.c.name} \u0441\u0435 \u0432\u044A\u0440\u043D\u0430`], 0);
+    },
+    capture() {
+      const k = soulIn(foe.type), { name } = CREATURES[k];
+      foe.risen = 1;
+      say2("heal", { b: p2.id });
+      collect(p2, k);
+      hurt(sim2, p2, foe, foe.maxHp * 20, { school: "shadow", dot: 1 });
+      sim2.note(p2, [`Soul bound: ${name[0]}. Choose it in the Souls window`, `\u0412\u044A\u0440\u0437\u0430\u043D\u0430 \u0434\u0443\u0448\u0430: ${name[1]}. \u0418\u0437\u0431\u0435\u0440\u0438 \u044F \u0432 \u043F\u0440\u043E\u0437\u043E\u0440\u0435\u0446\u0430 \u201E\u0414\u0443\u0448\u0438\u201C`], 0);
+      sim2.me(p2);
+    },
+    bind() {
+      if (a2.pack) {
+        const m4 = callPack(sim2, p2);
+        if (m4) say2("heal", { b: m4.id });
+        return;
+      }
+      const s4 = a2.soul, body = a2.dead && corpse(sim2, p2);
+      if (a2.dead && !body) return;
+      const m3 = bind(sim2, p2, body ? { ...s4, type: risenFrom(body.type, a2.any) } : s4, body?.x, body?.z);
+      if (body) body.risen = 1;
+      say2("heal", { b: m3.id });
+      if (s4.guard) {
+        for (const f of foes2(sim2, p2, s4.guard)) if (f.threat?.has(p2.id)) addThreat(sim2, f, m3, f.threat.get(p2.id) + RULES.taunt);
+      }
+    },
+    fusion() {
+      const l = soulsOf(sim2, p2).sort((x, y) => y.soul - x.soul || (y.tame ?? 0) - (x.tame ?? 0)), m3 = l[0], o = l.at(-1);
+      const size = (k) => {
+        m3.soul += o.soul * k;
+        m3.share += o.share * k;
+        m3.maxHp = petHp(p2, m3);
+        m3.hp = Math.min(m3.hp, m3.maxHp);
+        m3.v++;
+      };
+      size(1);
+      m3.hp = m3.maxHp;
+      if (o.id === p2.pet) p2.pet = m3.id;
+      if (m3.until) m3.until = Math.max(m3.until, now + a2.dur);
+      sim2.mobs.delete(o.id);
+      say2("heal", { b: m3.id });
+      sim2.later(a2.dur, () => {
+        if (!m3.dead && sim2.mobs.has(m3.id)) size(-1);
+      });
     },
     summon() {
       const { n, dur, type, mult: mult2 } = a2.summon;
       say2("heal", { b: p2.id });
-      for (let i = 0; i < n; i++) summon(sim2, p2, type, { until: now + dur, mult: mult2, share: 0.35 });
+      for (let i = 0; i < n; i++) summon(sim2, p2, Array.isArray(type) ? type[i % type.length] : type, { until: now + dur, mult: mult2, share: 0.35 });
+    },
+    packstrike() {
+      say2("heal", { b: p2.id });
+      soulsOf(sim2, p2).forEach((m3, i) => sim2.later(0.05 + i * 0.14, () => {
+        if (m3.dead || foe.dead || !sim2.mobs.has(m3.id)) return;
+        const k = Math.min(1, 1.6 / (dist(m3, foe) || 1));
+        glide(sim2, m3, foe.x + (m3.x - foe.x) * k, foe.z + (m3.z - foe.z) * k, 0.3, 1.4, { b: foe.id, ab: "pounce" });
+        hurt(sim2, m3, foe, petHit(sim2, p2, m3) * mult * a2.power, { heavy: 1, school: a2.school });
+      }));
     },
     decoy() {
       const u = summon(sim2, p2, "wolf", { until: now + a2.summon.dur, mult: a2.summon.mult, share: a2.summon.hp, decoy: 1, x: p2.x, z: p2.z });
@@ -16098,7 +17186,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
       sim2.later(45, () => {
         if (!foe.room || sim2.rooms.has(foe.room)) sim2.spawn(type, foe.hx, foe.hz).room = foe.room;
       });
-      c.pet = { type };
+      c2.pet = { type };
       p2.auto = false;
       p2.target = null;
       callPet(sim2, p2, x, z);
@@ -16141,29 +17229,29 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again }) {
     for (const m3 of foes2(sim2, p2, a2.taunt)) if (m3.state === "chase") addThreat(sim2, m3, p2, Math.max(0, ...m3.threat.values()) + RULES.taunt);
   }
   if (landed && a2.weapon) train(sim2, p2, landed);
-  if (CLASSES[c.cls].combo && !ends && landed && (a2.points || a2.kind === "hit" || a2.kind === "charge")) points(sim2, p2, a2.points ?? 1);
+  if (CLASSES[c2.cls].combo && !ends && landed && (a2.points || a2.kind === "hit" || a2.kind === "charge")) points(sim2, p2, a2.points ?? 1);
   if (landed || !wants(a2)) fuse(sim2, p2, landed, a2.schools?.at(-1) ?? a2.school, a2.opposite);
-  if (c.sub === "hourthief" && !again && a2.kind !== "echo" && a2.cd <= 40 && !a2.channel) p2.echo = { id, at: at5 };
+  if (c2.sub === "hourthief" && !again && a2.kind !== "echo" && a2.cd <= 40 && !a2.channel) p2.echo = { id, at: at5 };
 }
 function points(sim2, p2, n) {
   n = Math.min(COMBO.max, (find2(p2, "combo")?.n ?? 0) + n);
   sim2.buff(p2, { id: COMBO.id, eff: "combo", name: COMBO.name(n), icon: COMBO.icon, until: sim2.t + COMBO.dur, bad: false, s: {}, n });
 }
 var callPet = (sim2, p2, x, z) => {
-  p2.pet = summon(sim2, p2, p2.c.pet.type, { tame: 1, mult: 0.4, share: 0.8, x, z }).id;
+  p2.pet = p2.c.cls === "soulbinder" ? callPack(sim2, p2)?.id ?? null : summon(sim2, p2, p2.c.pet.type, { tame: 1, mult: 0.4, share: 0.8, x, z }).id;
 };
 function tickCast(sim2, p2) {
-  const c = p2.cast, now = sim2.t;
-  if (!c.a.walk && dist(p2, c) > 0.7) return stopCast(sim2, p2);
-  if (c.run) {
-    if (now >= c.next) {
-      c.next += c.every;
-      c.run();
+  const c2 = p2.cast, now = sim2.t;
+  if (!c2.a.walk && dist(p2, c2) > 0.7) return stopCast(sim2, p2);
+  if (c2.run) {
+    if (now >= c2.next) {
+      c2.next += c2.every;
+      c2.run();
     }
-    if (now >= c.until) stopCast(sim2, p2, true);
-  } else if (now >= c.until) {
+    if (now >= c2.until) stopCast(sim2, p2, true);
+  } else if (now >= c2.until) {
     stopCast(sim2, p2, true);
-    fire(sim2, p2, c);
+    fire(sim2, p2, c2);
   }
 }
 function tickAreas(sim2) {
@@ -16227,14 +17315,14 @@ var combat = {
   },
   cloud(sim2, p2, id) {
     const a2 = CLOUDS[id], m3 = target(sim2, p2), d = m3 ? Math.min(a2.range, dist(m3, p2)) : 6, yaw = m3 ? Math.atan2(m3.x - p2.x, m3.z - p2.z) : p2.yaw;
-    lay(sim2, p2, a2, p2.x + Math.sin(yaw) * d, p2.z + Math.cos(yaw) * d, 0);
+    lay2(sim2, p2, a2, p2.x + Math.sin(yaw) * d, p2.z + Math.cos(yaw) * d, 0);
   },
   trap(sim2, p2, a2, far) {
     if (far) {
       const m3 = target(sim2, p2), d = m3 ? Math.min(far, dist(m3, p2)) : 7, yaw = m3 ? Math.atan2(m3.x - p2.x, m3.z - p2.z) : p2.yaw;
-      return lay(sim2, p2, a2, p2.x + Math.sin(yaw) * d, p2.z + Math.cos(yaw) * d, power2(p2));
+      return lay2(sim2, p2, a2, p2.x + Math.sin(yaw) * d, p2.z + Math.cos(yaw) * d, power2(p2));
     }
-    lay(sim2, p2, a2, p2.x + Math.sin(p2.yaw) * 1.2, p2.z + Math.cos(p2.yaw) * 1.2, power2(p2));
+    lay2(sim2, p2, a2, p2.x + Math.sin(p2.yaw) * 1.2, p2.z + Math.cos(p2.yaw) * 1.2, power2(p2));
   },
   // капан от инженер
   respawn(sim2, p2) {
@@ -16246,7 +17334,7 @@ var combat = {
     unshape(sim2, p2);
     const m3 = pet(sim2, p2);
     if (m3) sim2.mobs.delete(m3.id);
-    if (p2.c.sub !== "warden") delete p2.c.pet;
+    if (p2.c.sub !== "warden" && p2.c.cls !== "soulbinder") delete p2.c.pet;
   },
   on: {
     tgt(sim2, p2, m3) {
@@ -16387,7 +17475,7 @@ var count2 = (n) => Number.isInteger(n) && n > 0;
 var NO_ROOM2 = ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"];
 var keeper2 = (p2) => KEEPERS.find((k) => dist(p2, k) < k.range + 1);
 var atKeeper = (p2) => !!keeper2(p2);
-var morePrice = (c, at5, more) => BANK_MORE[more] && cut(c, keeper2(at5)?.id, BANK_MORE[more]);
+var morePrice = (c2, at5, more) => BANK_MORE[more] && cut(c2, keeper2(at5)?.id, BANK_MORE[more]);
 var keeperNear = (sim2, p2) => atKeeper(p2) || (sim2.note(p2, ["Come closer to the bank", "\u041F\u0440\u0438\u0431\u043B\u0438\u0436\u0438 \u0441\u0435 \u0434\u043E \u0431\u0430\u043D\u043A\u0430\u0442\u0430"]), false);
 var bankSize = (b) => BANK_SIZE + b.more * BANK_STEP;
 var show = (p2) => p2.send({ t: "bank", items: p2.c.bank.items, inv: p2.c.bank.inv, more: p2.c.bank.more });
@@ -16439,11 +17527,11 @@ var bank = {
       done(sim2, p2);
     },
     bankmore(sim2, p2) {
-      const { c } = p2, price2 = morePrice(c, p2, c.bank.more);
+      const { c: c2 } = p2, price2 = morePrice(c2, p2, c2.bank.more);
       if (!price2 || !keeperNear(sim2, p2)) return;
-      if (c.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
-      c.coin -= price2;
-      c.bank.more++;
+      if (c2.coin < price2) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
+      c2.coin -= price2;
+      c2.bank.more++;
       done(sim2, p2);
     }
   }
@@ -16457,8 +17545,8 @@ var boxEmpty = (sim2, id) => {
 };
 function bedside(map, b) {
   const free2 = (dx2, dz2) => [0.5, 1].every((k) => {
-    const x = b.x + dx2 * k, z = b.z + dz2 * k, [a2, c] = map.collide(x, z, b.y, 0.4);
-    return Math.hypot(a2 - x, c - z) < 0.02;
+    const x = b.x + dx2 * k, z = b.z + dz2 * k, [a2, c2] = map.collide(x, z, b.y, 0.4);
+    return Math.hypot(a2 - x, c2 - z) < 0.02;
   });
   const [dx, dz] = [[0.9, 0], [-0.9, 0], [0, 1.3], [0, -1.3]].find((o) => free2(...o)) ?? [0, 0];
   return { x: b.x + dx, z: b.z + dz };
@@ -16727,8 +17815,8 @@ function pathDone(sim2, p2, q) {
   sim2.xp(p2, q.xp);
   p2.stale = 1;
 }
-var start2 = (c, id) => {
-  c.path = { id, i: 0, n: 0, on: 1 };
+var start2 = (c2, id) => {
+  c2.path = { id, i: 0, n: 0, on: 1 };
 };
 var full = (p2, q) => {
   p2.c.path.n = q.n;
@@ -16782,14 +17870,14 @@ var paths = {
       if (o && !p2.dead && dist(p2, o) < o.range + 1) sim2.emit("used", p2, "talk", id, 1);
     },
     path(sim2, p2, { go, id: want }) {
-      const { c } = p2, id = want ?? c.path?.id;
-      if (p2.dead || !subsOf(c.cls).includes(id) || c.subs.includes(id) || c.lvl < SUB_LVL || sim2.t - p2.combat < RULES.fight || !atTrainer(sim2, p2)) return;
-      if (c.path?.id !== id) {
-        start2(c, id);
-        p2.send({ t: "taken", title: pathOf(c).title });
-      } else if (pathOf(c) === "end" && typeof go === "boolean") {
-        delete c.path;
-        c.subs.push(id);
+      const { c: c2 } = p2, id = want ?? c2.path?.id;
+      if (p2.dead || !subsOf(c2.cls).includes(id) || c2.subs.includes(id) || c2.lvl < SUB_LVL || sim2.t - p2.combat < RULES.fight || !atTrainer(sim2, p2)) return;
+      if (c2.path?.id !== id) {
+        start2(c2, id);
+        p2.send({ t: "taken", title: pathOf(c2).title });
+      } else if (pathOf(c2) === "end" && typeof go === "boolean") {
+        delete c2.path;
+        c2.subs.push(id);
         if (go) subclass(sim2, p2, id);
         else sim2.note(p2, [`The path of the ${SUBCLASSES[id].name[0]} stays open to you`, `\u041F\u044A\u0442\u044F\u0442 \u043E\u0441\u0442\u0430\u0432\u0430 \u043E\u0442\u0432\u043E\u0440\u0435\u043D \u0437\u0430 \u0442\u0435\u0431: ${SUBCLASSES[id].name[1]}`], 0);
       }
@@ -16814,34 +17902,34 @@ var paths = {
 var giver = (by) => PEOPLE2.get(by) ?? NPC;
 var ready = (q, on, n) => !!on && q.ev !== "talk" && n >= q.n;
 function finish3(sim2, p2, q) {
-  const { c } = p2;
-  c.quest++;
-  c.qn = c.qon = 0;
+  const { c: c2 } = p2;
+  c2.quest++;
+  c2.qn = c2.qon = 0;
   p2.send({ t: "quest", title: q.title, by: q.by, done: q.done });
   if (q.give) sim2.give(p2, q.give);
   sim2.xp(p2, q.xp);
   sim2.emit("used", p2, "helped", q.by, 1);
 }
 function townDone(sim2, p2, town2, q) {
-  const { c } = p2, s4 = c.towns[town2];
+  const { c: c2 } = p2, s4 = c2.towns[town2];
   s4.i++;
   s4.n = s4.on = 0;
   delete s4.got;
   p2.send({ t: "quest", title: q.title, by: q.by, done: q.done });
-  c.coin += q.coin;
-  if (q.item) dropLoot(sim2, p2, p2.x, p2.z, { item: roll(sim2, { cls: c.cls, lvl: c.lvl, q: 2 }) });
+  c2.coin += q.coin;
+  if (q.item) dropLoot(sim2, p2, p2.x, p2.z, { item: roll(sim2, { cls: c2.cls, lvl: c2.lvl, q: 2 }) });
   sim2.xp(p2, q.xp);
   sim2.emit("used", p2, "helped", q.by, 1);
 }
 function townUsed(p2, ev, id, n) {
-  const { c } = p2, kill = ev === "kill" && TOWN_PREY.has(id);
-  if (kill) (c.prey ??= {})[id] = (c.prey[id] ?? 0) + n;
+  const { c: c2 } = p2, kill = ev === "kill" && TOWN_PREY.has(id);
+  if (kill) (c2.prey ??= {})[id] = (c2.prey[id] ?? 0) + n;
   for (const town2 in TOWN_QUESTS) {
-    const { q, on, n: now } = townQuest(c, town2) ?? {};
+    const { q, on, n: now } = townQuest(c2, town2) ?? {};
     if (!q || q.ev !== ev || !q.id.includes(id)) continue;
-    const was = kill ? c.prey[id] - n : now;
+    const was = kill ? c2.prey[id] - n : now;
     if (!kill) {
-      const s4 = (c.towns ??= {})[town2] ??= { i: 0, n: 0, on: 0 };
+      const s4 = (c2.towns ??= {})[town2] ??= { i: 0, n: 0, on: 0 };
       s4.n = Math.min(q.n, s4.n + n);
     }
     if (on && was < q.n && was + n >= q.n) {
@@ -16852,29 +17940,29 @@ function townUsed(p2, ev, id, n) {
 }
 var quests = {
   name: "quests",
-  join(sim2, { c }) {
-    c.qon ??= c.qn > 0 ? 1 : 0;
-    if (c.path) c.path.on ??= 1;
+  join(sim2, { c: c2 }) {
+    c2.qon ??= c2.qn > 0 ? 1 : 0;
+    if (c2.path) c2.path.on ??= 1;
   },
   used(sim2, p2, ev, id, n) {
     townUsed(p2, ev, id, n);
-    const { c } = p2, q = questAt(c.quest);
+    const { c: c2 } = p2, q = questAt(c2.quest);
     if (q.ev !== ev || !q.id.includes(id)) return;
-    c.qn += n;
-    if (c.qon && c.qn >= q.n && c.qn - n < q.n) {
+    c2.qn += n;
+    if (c2.qon && c2.qn >= q.n && c2.qn - n < q.n) {
       p2.send({ t: "ready", title: q.title, by: q.by });
       p2.stale = 1;
     }
   },
   on: {
     quit(sim2, p2, { key }) {
-      const { c } = p2, s4 = key === "path" ? pathOf(c) !== "end" && c.path : key === "story" ? null : typeof key === "string" && has(TOWN_QUESTS, key) && c.towns?.[key];
-      if (key === "story" ? !c.qon : !s4?.on) return;
-      const q = key === "story" ? questAt(c.quest) : key === "path" ? pathOf(c) : townQuest(c, key)?.q;
+      const { c: c2 } = p2, s4 = key === "path" ? pathOf(c2) !== "end" && c2.path : key === "story" ? null : typeof key === "string" && has(TOWN_QUESTS, key) && c2.towns?.[key];
+      if (key === "story" ? !c2.qon : !s4?.on) return;
+      const q = key === "story" ? questAt(c2.quest) : key === "path" ? pathOf(c2) : townQuest(c2, key)?.q;
       if (!q) return;
       if (s4) s4.on = 0;
-      else c.qon = 0;
-      c.off = [.../* @__PURE__ */ new Set([...c.off ?? [], key])];
+      else c2.qon = 0;
+      c2.off = [.../* @__PURE__ */ new Set([...c2.off ?? [], key])];
       sim2.note(p2, [`Abandoned: ${q.title[0]}`, `\u041E\u0442\u043A\u0430\u0437\u0430\u043D\u0430 \u043C\u0438\u0441\u0438\u044F: ${q.title[1]}`], 0);
       sim2.me(p2);
     },
@@ -16895,26 +17983,26 @@ var quests = {
         if (o.n >= o.q.n) townDone(sim2, p2, town2, o.q);
         return sim2.me(p2);
       }
-      const { c } = p2, q = path3 ? pathOf(c) : questAt(c.quest);
-      if (p2.dead || !q || q === "end" || (path3 ? c.path.on : c.qon) && !ready(q, 1, path3 ? c.path.n : c.qn)) return;
+      const { c: c2 } = p2, q = path3 ? pathOf(c2) : questAt(c2.quest);
+      if (p2.dead || !q || q === "end" || (path3 ? c2.path.on : c2.qon) && !ready(q, 1, path3 ? c2.path.n : c2.qn)) return;
       if (dist(p2, giver(q.by)) > giver(q.by).range + 1) return sim2.note(p2, ["Come closer", "\u041F\u0440\u0438\u0431\u043B\u0438\u0436\u0438 \u0441\u0435"]);
-      if (!(path3 ? c.path.on : c.qon)) {
+      if (!(path3 ? c2.path.on : c2.qon)) {
         back();
-        if (path3) c.path.on = 1;
-        else c.qon = 1;
+        if (path3) c2.path.on = 1;
+        else c2.qon = 1;
         p2.send({ t: "taken", title: q.title });
       }
-      if (path3 ? ready(q, 1, c.path.n) : c.qn >= q.n) (path3 ? pathDone : finish3)(sim2, p2, q);
+      if (path3 ? ready(q, 1, c2.path.n) : c2.qn >= q.n) (path3 ? pathDone : finish3)(sim2, p2, q);
       sim2.me(p2);
     }
   }
 };
-var tagOf = (c, key) => key === "story" ? c.qon ? `s${c.quest}` : null : key === "path" ? c.path?.on ? `p${c.path.id}${c.path.i}` : null : c.towns?.[key]?.on ? `${key}${c.towns[key].i}` : null;
-var tagsOf = (c) => ["story", "path", ...Object.keys(c.towns ?? {})].map((k) => tagOf(c, k)).filter(Boolean);
+var tagOf = (c2, key) => key === "story" ? c2.qon ? `s${c2.quest}` : null : key === "path" ? c2.path?.on ? `p${c2.path.id}${c2.path.i}` : null : c2.towns?.[key]?.on ? `${key}${c2.towns[key].i}` : null;
+var tagsOf = (c2) => ["story", "path", ...Object.keys(c2.towns ?? {})].map((k) => tagOf(c2, k)).filter(Boolean);
 
 // src/sim/trade.js
 var EMPTY = () => ({ items: [], mats: {}, coin: 0 });
-var free = (c) => c.bag.filter((x) => !x).length;
+var free = (c2) => c2.bag.filter((x) => !x).length;
 function show3(sim2, d) {
   d.rev = sim2.nextId++;
   tell(d);
@@ -16932,17 +18020,17 @@ function end2(d, done3, text2) {
 var CANCELLED = ["The trade was cancelled", "\u0420\u0430\u0437\u043C\u044F\u043D\u0430\u0442\u0430 \u0435 \u043E\u0442\u043A\u0430\u0437\u0430\u043D\u0430"];
 function trim(d) {
   let cut2 = false;
-  d.who.forEach(({ c }, i) => {
-    const o = d.offer[i], items2 = o.items.filter((x) => c.bag.includes(x));
+  d.who.forEach(({ c: c2 }, i) => {
+    const o = d.offer[i], items2 = o.items.filter((x) => c2.bag.includes(x));
     if (items2.length < o.items.length) {
       o.items = items2;
       cut2 = true;
     }
-    for (const k in o.mats) if ((c.inv[k] ?? 0) < o.mats[k]) {
+    for (const k in o.mats) if ((c2.inv[k] ?? 0) < o.mats[k]) {
       delete o.mats[k];
       cut2 = true;
     }
-    if (o.coin > c.coin) {
+    if (o.coin > c2.coin) {
       o.coin = 0;
       cut2 = true;
     }
@@ -16957,11 +18045,11 @@ function finish4(sim2, d) {
     d.who.forEach((p2, k) => sim2.note(p2, k === i ? ["You have no room in your bag", "\u041D\u044F\u043C\u0430\u0448 \u043C\u044F\u0441\u0442\u043E \u0432 \u0440\u0430\u043D\u0438\u0446\u0430\u0442\u0430"] : [`${d.who[i].c.name} has no room in the bag`, `${d.who[i].c.name} \u043D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0432 \u0440\u0430\u043D\u0438\u0446\u0430\u0442\u0430`]));
     return show3(sim2, d);
   }
-  d.who.forEach(({ c }, i) => {
+  d.who.forEach(({ c: c2 }, i) => {
     const o = d.offer[i];
-    for (const x of o.items) c.bag[c.bag.indexOf(x)] = null;
-    for (const k in o.mats) c.inv[k] -= o.mats[k];
-    c.coin -= o.coin;
+    for (const x of o.items) c2.bag[c2.bag.indexOf(x)] = null;
+    for (const k in o.mats) c2.inv[k] -= o.mats[k];
+    c2.coin -= o.coin;
   });
   d.who.forEach((p2, i) => {
     const o = d.offer[1 - i];
@@ -16972,11 +18060,11 @@ function finish4(sim2, d) {
   end2(d, true, ["Trade complete", "\u0420\u0430\u0437\u043C\u044F\u043D\u0430\u0442\u0430 \u0435 \u0433\u043E\u0442\u043E\u0432\u0430"]);
   for (const p2 of d.who) sim2.me(p2);
 }
-function read(c, m3) {
+function read(c2, m3) {
   if (!Array.isArray(m3.items) || m3.items.length > TRADE_SLOTS || new Set(m3.items).size !== m3.items.length) return null;
-  const items2 = m3.items.map((u) => c.bag.find((x) => x && x.u === u)), mats = Object.entries(m3.mats ?? {});
-  if (items2.includes(void 0) || items2.some((x) => x.fav) || mats.length > TRADE_SLOTS || !mats.every(([k, n]) => has(c.inv, k) && Number.isInteger(n) && n > 0 && n <= c.inv[k])) return null;
-  if (!Number.isInteger(m3.coin) || m3.coin < 0 || m3.coin > c.coin) return null;
+  const items2 = m3.items.map((u) => c2.bag.find((x) => x && x.u === u)), mats = Object.entries(m3.mats ?? {});
+  if (items2.includes(void 0) || items2.some((x) => x.fav) || mats.length > TRADE_SLOTS || !mats.every(([k, n]) => has(c2.inv, k) && Number.isInteger(n) && n > 0 && n <= c2.inv[k])) return null;
+  if (!Number.isInteger(m3.coin) || m3.coin < 0 || m3.coin > c2.coin) return null;
   return { items: items2, mats: Object.fromEntries(mats), coin: m3.coin };
 }
 var trade = {
@@ -17037,36 +18125,36 @@ var trade = {
 
 // src/sim/feats.js
 function check(sim2, p2) {
-  const { c } = p2, list3 = FEATS.filter((f) => !c.feats.includes(f.id) && featAt(c, f) >= f.n);
+  const { c: c2 } = p2, list3 = FEATS.filter((f) => !c2.feats.includes(f.id) && featAt(c2, f) >= f.n);
   if (!list3.length) return;
   for (const f of list3) {
-    c.feats.push(f.id);
-    delete c.ach[f.id];
-    c.coin += f.coin ?? 0;
+    c2.feats.push(f.id);
+    delete c2.ach[f.id];
+    c2.coin += f.coin ?? 0;
   }
-  if (c.purse !== void 0) c.purse += list3.reduce((s4, f) => s4 + (f.coin ?? 0), 0);
+  if (c2.purse !== void 0) c2.purse += list3.reduce((s4, f) => s4 + (f.coin ?? 0), 0);
   p2.send({ t: "feat", list: list3.map((f) => f.id) });
   sim2.me(p2);
 }
 var feats = {
   name: "feats",
   join(sim2, p2) {
-    const { c } = p2;
-    c.ach ??= {};
-    c.feats = (c.feats ?? []).filter(featOf);
-    if (!c.feats.includes(c.title)) c.title = null;
+    const { c: c2 } = p2;
+    c2.ach ??= {};
+    c2.feats = (c2.feats ?? []).filter(featOf);
+    if (!c2.feats.includes(c2.title)) c2.title = null;
     p2.featT = sim2.t + 2;
     p2.road = null;
   },
   used(sim2, p2, ev, id, n) {
-    const { c } = p2;
-    if (!c.feats) return;
+    const { c: c2 } = p2;
+    if (!c2.feats) return;
     for (const f of FEATS) {
-      if (f.ev !== ev || c.feats.includes(f.id) || f.of && !f.of.includes(id)) continue;
+      if (f.ev !== ev || c2.feats.includes(f.id) || f.of && !f.of.includes(id)) continue;
       if (f.kinds) {
-        const l = c.ach[f.id] ??= [];
+        const l = c2.ach[f.id] ??= [];
         if (!l.includes(id)) l.push(id);
-      } else c.ach[f.id] = (c.ach[f.id] ?? 0) + (f.each ? 1 : n);
+      } else c2.ach[f.id] = (c2.ach[f.id] ?? 0) + (f.each ? 1 : n);
     }
   },
   killed(sim2, m3, players) {
@@ -17095,15 +18183,15 @@ var feats = {
   },
   on: {
     title(sim2, p2, { id }) {
-      const { c } = p2;
-      if (id !== null && !(c.feats.includes(id) && featOf(id).title)) return;
-      c.title = id;
+      const { c: c2 } = p2;
+      if (id !== null && !(c2.feats.includes(id) && featOf(id).title)) return;
+      c2.title = id;
       p2.v++;
       sim2.me(p2);
     }
   }
 };
-var titleOf = (c) => featOf(c.title)?.title;
+var titleOf = (c2) => featOf(c2.title)?.title;
 
 // src/sim/party.js
 var here = (g2) => g2.who.map((w) => w.p).filter(Boolean);
@@ -17111,7 +18199,7 @@ var tell2 = (sim2, g2, text2) => {
   for (const p2 of here(g2)) sim2.note(p2, text2, 0);
 };
 function show4(g2) {
-  const msg = { t: "party", lead: g2.lead, who: g2.who.map(({ name, p: p2, c }) => ({ id: p2?.id ?? null, name, cls: c.cls, lvl: c.lvl, q: tagsOf(c), hp: p2 ? Math.ceil(p2.hp) : 0, max: p2?.d.maxHp ?? 1, res: Math.round(p2?.res ?? 0), maxRes: p2?.d.maxRes ?? 100, buffs: p2 && !p2.dead ? [...p2.buffs.values()].map(shown).sort((a2, b) => !!b.bad - !!a2.bad).slice(0, PARTY.buffs) : [], x: Math.round(p2?.x ?? 0), z: Math.round(p2?.z ?? 0), dead: !!p2?.dead })) };
+  const msg = { t: "party", lead: g2.lead, who: g2.who.map(({ name, p: p2, c: c2 }) => ({ id: p2?.id ?? null, name, cls: c2.cls, lvl: c2.lvl, q: tagsOf(c2), hp: p2 ? Math.ceil(p2.hp) : 0, max: p2?.d.maxHp ?? 1, res: Math.round(p2?.res ?? 0), maxRes: p2?.d.maxRes ?? 100, buffs: p2 && !p2.dead ? [...p2.buffs.values()].map(shown).sort((a2, b) => !!b.bad - !!a2.bad).slice(0, PARTY.buffs) : [], x: Math.round(p2?.x ?? 0), z: Math.round(p2?.z ?? 0), dead: !!p2?.dead })) };
   const s4 = JSON.stringify(msg);
   for (const w of g2.who) if (w.p && w.sent !== s4) {
     w.sent = s4;
@@ -17222,8 +18310,8 @@ var party = {
       sim2.note(p2, [`You asked ${w.name} to join the group`, `\u041F\u043E\u043C\u043E\u043B\u0438 ${w.name} \u0434\u0430 \u0432\u043B\u0435\u0437\u0435\u0448 \u0432 \u0433\u0440\u0443\u043F\u0430\u0442\u0430`], 0);
     },
     // свои бележки по картата (c.marks, само за него): mapnote { x, z, text, c } слага, { i, text, c } променя, { i } маха; c: кой цвят, с него текстът може и да липсва
-    mapnote(sim2, p2, { i, x, z, text: text2, c }) {
-      const l = p2.c.marks ??= [], s4 = (typeof text2 === "string" ? text2 : "").replace(/\s+/g, " ").trim().slice(0, PARTY.noteLen), hue = Number.isInteger(c) && c >= 0 && c < NOTE_COLORS.length ? { c } : null;
+    mapnote(sim2, p2, { i, x, z, text: text2, c: c2 }) {
+      const l = p2.c.marks ??= [], s4 = (typeof text2 === "string" ? text2 : "").replace(/\s+/g, " ").trim().slice(0, PARTY.noteLen), hue = Number.isInteger(c2) && c2 >= 0 && c2 < NOTE_COLORS.length ? { c: c2 } : null;
       if (i !== void 0) {
         if (!Number.isInteger(i) || !l[i]) return;
         if (s4 || hue) Object.assign(l[i], { text: s4 }, hue);
@@ -17353,29 +18441,29 @@ var inspect = {
 var LOCKED = { key: "raskovnik", loot: "chestGold", range: 3.5, rest: 45 * 6e4, name: ["Locked Chest", "\u0417\u0430\u043A\u043B\u044E\u0447\u0435\u043D \u0441\u0430\u043D\u0434\u044A\u043A"] };
 
 // src/sim/chests.js
-function spot3(c) {
+function spot3(c2) {
   for (let i = 0; i < 40; i++) {
-    const a2 = i * 2.4, r = 3.5 + i * 0.12, x = c.x + Math.cos(a2) * r, z = c.z + Math.sin(a2) * r;
-    if (terrainY(x, z) > 1 && !NODE_LIST.some((n) => Math.abs(n.x - x) < 3 && dist(n, { x, z }) < n.r + 1.4)) return { x, z, yaw: Math.atan2(x - c.x, z - c.z) };
+    const a2 = i * 2.4, r = 3.5 + i * 0.12, x = c2.x + Math.cos(a2) * r, z = c2.z + Math.sin(a2) * r;
+    if (terrainY(x, z) > 1 && !NODE_LIST.some((n) => Math.abs(n.x - x) < 3 && dist(n, { x, z }) < n.r + 1.4)) return { x, z, yaw: Math.atan2(x - c2.x, z - c2.z) };
   }
 }
-var CHESTS = CAMPS.filter((c, k) => c.elite === void 0 && k % ELITE.every === ELITE.every - 1).flatMap((c) => {
-  const s4 = spot3(c);
-  return s4 ? [{ ...s4, lvl: MOBS[c.type].lvl[1] }] : [];
+var CHESTS = CAMPS.filter((c2, k) => c2.elite === void 0 && k % ELITE.every === ELITE.every - 1).flatMap((c2) => {
+  const s4 = spot3(c2);
+  return s4 ? [{ ...s4, lvl: MOBS[c2.type].lvl[1] }] : [];
 });
-var opened = (c, i, now) => c?.chests?.[i] > now;
+var opened = (c2, i, now) => c2?.chests?.[i] > now;
 var chests = {
   name: "chests",
   on: {
     chest(sim2, p2, { i }) {
-      const c = p2.c, o = Number.isInteger(i) && CHESTS[i], now = sim2.now();
-      if (p2.dead || !o || dist(p2, o) > LOCKED.range || opened(c, i, now)) return;
-      const key = herbName(c, LOCKED.key);
-      if (!(c.inv[LOCKED.key] > 0)) return sim2.note(p2, c.tried?.[LOCKED.key] ? [`It is locked. ${key[0]} opens it.`, `\u0417\u0430\u043A\u043B\u044E\u0447\u0435\u043D \u0435. \u041E\u0442\u0432\u0430\u0440\u044F \u0433\u043E ${key[1].toLowerCase()}.`] : ["It is locked. They say a rare herb opens any lock.", "\u0417\u0430\u043A\u043B\u044E\u0447\u0435\u043D \u0435. \u041A\u0430\u0437\u0432\u0430\u0442, \u0447\u0435 \u0435\u0434\u043D\u0430 \u0440\u044F\u0434\u043A\u0430 \u0431\u0438\u043B\u043A\u0430 \u043E\u0442\u0432\u0430\u0440\u044F \u0432\u0441\u044F\u043A\u0430 \u043A\u043B\u044E\u0447\u0430\u043B\u043A\u0430."]);
-      c.inv[LOCKED.key]--;
-      c.tried[LOCKED.key] = 1;
-      c.chests = Object.fromEntries(Object.entries(c.chests ?? {}).filter((e) => e[1] > now));
-      c.chests[i] = now + LOCKED.rest;
+      const c2 = p2.c, o = Number.isInteger(i) && CHESTS[i], now = sim2.now();
+      if (p2.dead || !o || dist(p2, o) > LOCKED.range || opened(c2, i, now)) return;
+      const key = herbName(c2, LOCKED.key);
+      if (!(c2.inv[LOCKED.key] > 0)) return sim2.note(p2, c2.tried?.[LOCKED.key] ? [`It is locked. ${key[0]} opens it.`, `\u0417\u0430\u043A\u043B\u044E\u0447\u0435\u043D \u0435. \u041E\u0442\u0432\u0430\u0440\u044F \u0433\u043E ${key[1].toLowerCase()}.`] : ["It is locked. They say a rare herb opens any lock.", "\u0417\u0430\u043A\u043B\u044E\u0447\u0435\u043D \u0435. \u041A\u0430\u0437\u0432\u0430\u0442, \u0447\u0435 \u0435\u0434\u043D\u0430 \u0440\u044F\u0434\u043A\u0430 \u0431\u0438\u043B\u043A\u0430 \u043E\u0442\u0432\u0430\u0440\u044F \u0432\u0441\u044F\u043A\u0430 \u043A\u043B\u044E\u0447\u0430\u043B\u043A\u0430."]);
+      c2.inv[LOCKED.key]--;
+      c2.tried[LOCKED.key] = 1;
+      c2.chests = Object.fromEntries(Object.entries(c2.chests ?? {}).filter((e) => e[1] > now));
+      c2.chests[i] = now + LOCKED.rest;
       sim2.note(p2, both2((k) => HERBS[LOCKED.key].name[k] + [" opens the lock!", " \u043E\u0442\u0432\u043E\u0440\u0438 \u043A\u043B\u044E\u0447\u0430\u043B\u043A\u0430\u0442\u0430!"][k]), 0);
       sim2.emit("used", p2, "chest", LOCKED.loot, o.lvl);
       sim2.me(p2);
@@ -17397,8 +18485,8 @@ var people = (sim2) => [...sim2.players.values()];
 var seasonOf2 = (sim2) => sim2.season ?? seasonAt(sim2.t);
 var nearest = (list3, o) => list3.reduce((b, q) => !b || dist(q, o) < dist(b, o) ? q : b, null);
 var lvlAt = (sim2, o) => {
-  const c = nearest(CAMPS, o);
-  return c ? sim2.ri(...MOBS[c.type].lvl) : 1;
+  const c2 = nearest(CAMPS, o);
+  return c2 ? sim2.ri(...MOBS[c2.type].lvl) : 1;
 };
 var pub = (ev) => {
   if (!ev) return null;
@@ -17699,10 +18787,10 @@ function season(sim2) {
   for (const a2 of sim2.away) sim2.spawn(...a2);
   sim2.away = [];
   const { camps, say: say2 } = SEASON_LIFE[s4];
-  for (const c of CAMPS) if (!indoors2(c.x, c.z)) {
-    if (camps[c.type] > 0) sim2.spawn(c.type, c.x + sim2.rnd() * 10 - 5, c.z + sim2.rnd() * 10 - 5).extra = 1;
-    if (camps[c.type] < 0) {
-      const m3 = [...sim2.mobs.values()].find((m4) => m4.type === c.type && m4.state === "idle" && !m4.dead && !m4.elite && !m4.owner && !m4.temp && Math.hypot(m4.hx - c.x, m4.hz - c.z) < 8);
+  for (const c2 of CAMPS) if (!indoors2(c2.x, c2.z)) {
+    if (camps[c2.type] > 0) sim2.spawn(c2.type, c2.x + sim2.rnd() * 10 - 5, c2.z + sim2.rnd() * 10 - 5).extra = 1;
+    if (camps[c2.type] < 0) {
+      const m3 = [...sim2.mobs.values()].find((m4) => m4.type === c2.type && m4.state === "idle" && !m4.dead && !m4.elite && !m4.owner && !m4.temp && Math.hypot(m4.hx - c2.x, m4.hz - c2.z) < 8);
       if (m3) {
         sim2.away.push([m3.type, m3.hx, m3.hz]);
         sim2.mobs.delete(m3.id);
@@ -17716,8 +18804,8 @@ var deeps;
 function sunkAt(map) {
   if (deeps) return deeps;
   const list3 = [];
-  for (const c of CAMPS) for (let i = 0; i < 24; i++) for (const r of [40, 80, 130, 190]) {
-    const x = Math.round(c.x + Math.sin(i * 0.262) * r), z = Math.round(c.z + Math.cos(i * 0.262) * r), y = terrainY(x, z);
+  for (const c2 of CAMPS) for (let i = 0; i < 24; i++) for (const r of [40, 80, 130, 190]) {
+    const x = Math.round(c2.x + Math.sin(i * 0.262) * r), z = Math.round(c2.z + Math.cos(i * 0.262) * r), y = terrainY(x, z);
     const [cx, cz] = map.collide(x, z, y, 1);
     if (y < SUNK.depth && Math.hypot(cx - x, cz - z) < 1 && !indoors2({ x, z })) list3.push({ x, z, y });
   }
@@ -17805,8 +18893,8 @@ var events = {
     rescue(sim2, p2) {
       const ev = sim2.ev;
       if (ev?.kind !== "flood" || !ev.spots.some((s4) => dist(s4, p2) < 4)) return;
-      const c = townNear(p2);
-      sim2.teleport(p2, c.x, c.z + 6);
+      const c2 = townNear(p2);
+      sim2.teleport(p2, c2.x, c2.z + 6);
       sim2.note(p2, ["The runestone brought you to safety", "\u0420\u0443\u043D\u0430\u0442\u0430 \u0442\u0435 \u043F\u0440\u0438\u0431\u0440\u0430 \u043D\u0430 \u0441\u0438\u0433\u0443\u0440\u043D\u043E"], 0);
     },
     sunk(sim2, p2, { i }) {
@@ -17905,8 +18993,8 @@ function copyOf(sim2, p2, q) {
   const key = `${q.id} ${g2 ? "g" + g2.id : "n" + p2.c.name}`;
   if (!sim2.rooms.has(key)) {
     sim2.rooms.set(key, { q, last: sim2.t });
-    CAMPS.forEach((c, k) => {
-      if (indoors(c.x, c.z) === q) sim2.camp(c, k, key);
+    CAMPS.forEach((c2, k) => {
+      if (indoors(c2.x, c2.z) === q) sim2.camp(c2, k, key);
     });
   }
   return key;
@@ -18048,12 +19136,12 @@ var gadgets = {
   },
   on: {
     rune(sim2, p2, { id, u }) {
-      const { c } = p2;
-      if (!has(RUNES, id) || !(c.inv[id] > 0) || !Number.isInteger(u)) return;
-      for (const box of [c.eq, c.bag]) for (const k in box) if (box[k]?.u === u) {
+      const { c: c2 } = p2;
+      if (!has(RUNES, id) || !(c2.inv[id] > 0) || !Number.isInteger(u)) return;
+      for (const box of [c2.eq, c2.bag]) for (const k in box) if (box[k]?.u === u) {
         const bad = runeFits(id, box[k]);
         if (bad) return sim2.note(p2, bad);
-        c.inv[id]--;
+        c2.inv[id]--;
         box[k] = withRune(id, box[k]);
         sim2.note(p2, [`${RUNES[id].name[0]} burns into the item`, `${RUNES[id].name[1]} \u0441\u0435 \u0432\u0440\u044F\u0437\u0430 \u0432 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u0430`], 0);
         sim2.near(p2, { t: "work", a: p2.id, k: "engineering" }, 50);
@@ -18093,7 +19181,7 @@ function spot4(zone, road, camp2, keep2) {
     if (biome(x, z) !== zone || y < 1.8 || townAt(x, z, 25) || roadDist(x, z) < road || taken.some((t) => Math.hypot(t[0] - x, t[1] - z) < t[2])) continue;
     if ([[5, 0], [-5, 0], [0, 5], [0, -5]].some(([dx, dz]) => Math.abs(terrainY(x + dx, z + dz) - y) > 1.8) || NODE_LIST.some((n) => Math.abs(n.x - x) < 3 && Math.abs(n.z - z) < 3)) continue;
     last2 = { x, z };
-    if (CAMPS.every((c) => Math.hypot(c.x - x, c.z - z) > camp2)) break;
+    if (CAMPS.every((c2) => Math.hypot(c2.x - x, c2.z - z) > camp2)) break;
   }
   taken.push([last2.x, last2.z, keep2]);
   return last2;
@@ -18224,8 +19312,8 @@ function hunt(sim2) {
     return;
   }
   if (m3) {
-    const prey = [...sim2.players.values()].filter((p2) => !p2.dead && !p2.hidden && !m3.fed?.includes(p2.c.name) && !calmAt(p2.x, p2.z) && dist(p2, m3) < m3.m.sight).sort((a2, b) => dist(a2, m3) - dist(b, m3))[0];
-    if (prey && m3.state === "idle") addThreat(sim2, m3, prey, 1);
+    const prey2 = [...sim2.players.values()].filter((p2) => !p2.dead && !p2.hidden && !m3.fed?.includes(p2.c.name) && !calmAt(p2.x, p2.z) && dist(p2, m3) < m3.m.sight).sort((a2, b) => dist(a2, m3) - dist(b, m3))[0];
+    if (prey2 && m3.state === "idle") addThreat(sim2, m3, prey2, 1);
     if (m3.state === "chase") {
       m3.hx = m3.x;
       m3.hz = m3.z;
@@ -18263,14 +19351,14 @@ var markBuff = (sim2, p2) => {
   if (p2.c.mark) sim2.buff(p2, { id: "mark", name: both2((i) => `${MARK.name[i]}: ${SLOT_NAMES[p2.c.mark][i]}`), icon: MARK.icon, until: null, bad: true, s: {}, say: MARK.end });
 };
 function brand(sim2, p2) {
-  const { c } = p2;
-  if (c.mark) return;
-  c.markV = 1;
-  const slot2 = c.mark = MARK.slots[Math.floor(sim2.rnd() * MARK.slots.length)], it = c.eq[slot2];
+  const { c: c2 } = p2;
+  if (c2.mark) return;
+  c2.markV = 1;
+  const slot2 = c2.mark = MARK.slots[Math.floor(sim2.rnd() * MARK.slots.length)], it = c2.eq[slot2];
   if (it) {
-    const i = c.bag.indexOf(null);
-    c.eq[slot2] = null;
-    if (i >= 0) c.bag[i] = it;
+    const i = c2.bag.indexOf(null);
+    c2.eq[slot2] = null;
+    if (i >= 0) c2.bag[i] = it;
     else dropLoot(sim2, p2, p2.x, p2.z, { item: it });
   }
   p2.v++;
@@ -18320,11 +19408,11 @@ function relic2(sim2, p2, id, lvl) {
   else dropLoot(sim2, p2, p2.x, p2.z, { item: it });
   sim2.note(p2, both2((k) => `${["You receive", "\u041F\u043E\u043B\u0443\u0447\u0430\u0432\u0430\u0448"][k]}: ${LEGEND_RELICS[id].name[k]}`), 0);
 }
-function recall({ c }) {
-  if (!c.slain.length || c.scen.bargain) return;
-  const all2 = c.slain.length >= LEGENDS.length;
-  c.scen.bargain = all2 ? { s: 1, n: 0 } : { s: 0, n: c.slain.length };
-  if (all2) c.scen.burrow ??= { s: 0, n: 0 };
+function recall({ c: c2 }) {
+  if (!c2.slain.length || c2.scen.bargain) return;
+  const all2 = c2.slain.length >= LEGENDS.length;
+  c2.scen.bargain = all2 ? { s: 1, n: 0 } : { s: 0, n: c2.slain.length };
+  if (all2) c2.scen.burrow ??= { s: 0, n: 0 };
 }
 var busy = (sim2, p2) => sim2.t - p2.combat < 5 && (sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]), true);
 var legends = {
@@ -18369,9 +19457,9 @@ var legends = {
     for (const p2 of players) {
       if (!L && solo && m3.lvl - p2.c.lvl >= CITY.above && !p2.c.scen.burrow) begin3(sim2, p2, "burrow");
       if (L) {
-        const fresh2 = !p2.c.slain.includes(m3.type), first = fresh2 || m3.type === "leg_hunter" && p2.c.hunter !== 2;
+        const fresh3 = !p2.c.slain.includes(m3.type), first = fresh3 || m3.type === "leg_hunter" && p2.c.hunter !== 2;
         if (m3.type === "leg_hunter") p2.c.hunter = 2;
-        if (fresh2) {
+        if (fresh3) {
           p2.c.slain.push(m3.type);
           p2.c.coin += LEGEND.coin * m3.lvl;
           p2.send({ t: "legend", k: "truth", id: m3.type });
@@ -18532,25 +19620,25 @@ var skyroot = {
       sim2.me(p2);
     },
     root(sim2, p2, { i }) {
-      const { c } = p2, id = Number.isInteger(i) && LEGENDS[i]?.id, q = id && KNOT[id];
-      if (p2.dead || !q || !c.slain.includes(id) || dist(p2, STRANDS[i]) > 19) return;
-      const n = (c.knot ??= {})[id];
+      const { c: c2 } = p2, id = Number.isInteger(i) && LEGENDS[i]?.id, q = id && KNOT[id];
+      if (p2.dead || !q || !c2.slain.includes(id) || dist(p2, STRANDS[i]) > 19) return;
+      const n = (c2.knot ??= {})[id];
       if (n === void 0) {
-        c.knot[id] = 0;
+        c2.knot[id] = 0;
         p2.send({ t: "knot", k: "new", id });
         return sim2.me(p2);
       }
       if (n < q.n) return;
-      c.knot[id] = -1;
-      c.coin += COIN2 * c.lvl;
+      c2.knot[id] = -1;
+      c2.coin += COIN2 * c2.lvl;
       p2.send({ t: "knot", k: "done", id });
-      sim2.xp(p2, Math.round(xpNeed(c.lvl) * XP2));
+      sim2.xp(p2, Math.round(xpNeed(c2.lvl) * XP2));
       sim2.me(p2);
     },
     knot(sim2, p2, { end: end4 }) {
-      const { c } = p2;
-      if (p2.dead || typeof end4 !== "string" || !has(ENDS, end4) || !c.knot || c.knot.end || knotLeft(c) || dist(p2, GATE) > 6) return;
-      c.knot.end = end4;
+      const { c: c2 } = p2;
+      if (p2.dead || typeof end4 !== "string" || !has(ENDS, end4) || !c2.knot || c2.knot.end || knotLeft(c2) || dist(p2, GATE) > 6) return;
+      c2.knot.end = end4;
       p2.v++;
       sim2.stats(p2);
       p2.send({ t: "knot", k: "end", id: end4 });
@@ -18569,13 +19657,13 @@ var skyroot = {
 };
 
 // src/sim/rares.js
-var homes2 = RARES.map((r) => CAMPS.filter((c) => c.x < INSIDE_X && c.elite === void 0 && Math.hypot(c.x, c.z) > RARE.far && biome(c.x, c.z) === r.zone));
+var homes2 = RARES.map((r) => CAMPS.filter((c2) => c2.x < INSIDE_X && c2.elite === void 0 && Math.hypot(c2.x, c2.z) > RARE.far && biome(c2.x, c2.z) === r.zone));
 var span = (sim2, [a2, b]) => sim2.t + a2 + sim2.rnd() * (b - a2);
 var tell4 = (sim2, zone, text2) => {
   for (const p2 of sim2.players.values()) if (p2.x < INSIDE_X && biome(p2.x, p2.z) === zone) sim2.say(p2, text2);
 };
 function wake(sim2, i, at5) {
-  const r = RARES[i], c = at5 ?? homes2[i][sim2.rnd() * homes2[i].length | 0], m3 = sim2.spawn(r.mob, c.x, c.z, true, void 0, r.lvl);
+  const r = RARES[i], c2 = at5 ?? homes2[i][sim2.rnd() * homes2[i].length | 0], m3 = sim2.spawn(r.mob, c2.x, c2.z, true, void 0, r.lvl);
   m3.rare = i;
   m3.temp = 1;
   m3.hp = m3.maxHp = Math.round(m3.maxHp * RARE.hp);
@@ -18658,42 +19746,42 @@ var market = {
       if (atKeeper(p2)) show6(sim2, p2);
     },
     msell(sim2, p2, m3) {
-      const { c } = p2, { list: list3 } = sim2.market;
+      const { c: c2 } = p2, { list: list3 } = sim2.market;
       if (!Number.isInteger(m3.price) || m3.price < 1 || m3.price > MARKET_TOP || !keeperNear(sim2, p2)) return;
-      if (list3.filter((l2) => l2.by === c.name).length >= MARKET_MAX) return sim2.note(p2, [`You can list ${MARKET_MAX} things at a time`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0438\u043C\u0430\u0448 \u0434\u043E ${MARKET_MAX} \u043E\u0431\u044F\u0432\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436`]);
-      const l = { id: sim2.nextId++, by: c.name, price: m3.price, until: sim2.now() + MARKET_DAYS * 864e5 };
+      if (list3.filter((l2) => l2.by === c2.name).length >= MARKET_MAX) return sim2.note(p2, [`You can list ${MARKET_MAX} things at a time`, `\u041C\u043E\u0436\u0435\u0448 \u0434\u0430 \u0438\u043C\u0430\u0448 \u0434\u043E ${MARKET_MAX} \u043E\u0431\u044F\u0432\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436`]);
+      const l = { id: sim2.nextId++, by: c2.name, price: m3.price, until: sim2.now() + MARKET_DAYS * 864e5 };
       if (m3.mat !== void 0) {
-        if (!has(MATS, m3.mat) || !has(c.inv, m3.mat) || !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c.inv[m3.mat]) return;
-        c.inv[m3.mat] -= m3.n;
+        if (!has(MATS, m3.mat) || !has(c2.inv, m3.mat) || !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c2.inv[m3.mat]) return;
+        c2.inv[m3.mat] -= m3.n;
         Object.assign(l, { mat: m3.mat, n: m3.n });
       } else {
-        const i = c.bag.findIndex((x) => x && x.u === m3.u);
+        const i = c2.bag.findIndex((x) => x && x.u === m3.u);
         if (i < 0) return;
-        if (c.bag[i].fav) return sim2.note(p2, FAV);
-        l.item = c.bag[i];
-        c.bag[i] = null;
+        if (c2.bag[i].fav) return sim2.note(p2, FAV);
+        l.item = c2.bag[i];
+        c2.bag[i] = null;
       }
       list3.push(l);
       sim2.me(p2);
       showAll(sim2);
     },
     mbuy(sim2, p2, m3) {
-      const { c } = p2, i = find4(sim2, m3.id), l = sim2.market.list[i];
+      const { c: c2 } = p2, i = find4(sim2, m3.id), l = sim2.market.list[i];
       if (!keeperNear(sim2, p2)) return;
       if (!l) {
         sim2.note(p2, ["Someone was faster", "\u041D\u044F\u043A\u043E\u0439 \u0442\u0435 \u0438\u0437\u043F\u0440\u0435\u0432\u0430\u0440\u0438"]);
         return show6(sim2, p2);
       }
-      if (l.by === c.name) return;
-      if (c.coin < l.price) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
-      if (l.item && !c.bag.includes(null)) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
+      if (l.by === c2.name) return;
+      if (c2.coin < l.price) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
+      if (l.item && !c2.bag.includes(null)) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
       sim2.market.list.splice(i, 1);
-      c.coin -= l.price;
-      if (l.item) c.bag[c.bag.indexOf(null)] = l.item;
+      c2.coin -= l.price;
+      if (l.item) c2.bag[c2.bag.indexOf(null)] = l.item;
       else sim2.give(p2, { [l.mat]: l.n });
       const got = l.price - Math.floor(l.price * MARKET_FEE), [en, bg] = coinText(got), q = named2(sim2, l.by);
       postOf(sim2, l.by).coin += got;
-      if (q) sim2.say(q, [`${c.name} bought something from you. ${en} are waiting at the market.`, `${c.name} \u043A\u0443\u043F\u0438 \u043D\u0435\u0449\u043E \u043E\u0442 \u0442\u0435\u0431. \u041D\u0430 \u043F\u0430\u0437\u0430\u0440\u0430 \u0442\u0435 \u0447\u0430\u043A\u0430\u0442 ${bg}.`]);
+      if (q) sim2.say(q, [`${c2.name} bought something from you. ${en} are waiting at the market.`, `${c2.name} \u043A\u0443\u043F\u0438 \u043D\u0435\u0449\u043E \u043E\u0442 \u0442\u0435\u0431. \u041D\u0430 \u043F\u0430\u0437\u0430\u0440\u0430 \u0442\u0435 \u0447\u0430\u043A\u0430\u0442 ${bg}.`]);
       sim2.me(p2);
       showAll(sim2);
     },
@@ -18705,19 +19793,19 @@ var market = {
       showAll(sim2);
     },
     mtake(sim2, p2) {
-      const { c } = p2, b = sim2.market.post.get(c.name);
+      const { c: c2 } = p2, b = sim2.market.post.get(c2.name);
       if (!b || !keeperNear(sim2, p2)) return;
       if (b.coin) {
         const [en, bg] = coinText(b.coin);
-        c.coin += b.coin;
+        c2.coin += b.coin;
         b.coin = 0;
         p2.send({ t: "gain", text: [`+${en}`, `+${bg}`] });
       }
       sim2.give(p2, b.mats);
       b.mats = {};
-      while (b.items.length && c.bag.includes(null)) c.bag[c.bag.indexOf(null)] = b.items.shift();
+      while (b.items.length && c2.bag.includes(null)) c2.bag[c2.bag.indexOf(null)] = b.items.shift();
       if (b.items.length) sim2.note(p2, ["Your bag is full, the rest will wait", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430, \u043E\u0441\u0442\u0430\u043D\u0430\u043B\u043E\u0442\u043E \u0449\u0435 \u0442\u0435 \u0447\u0430\u043A\u0430"]);
-      else sim2.market.post.delete(c.name);
+      else sim2.market.post.delete(c2.name);
       sim2.me(p2);
       show6(sim2, p2);
     }
@@ -18730,49 +19818,49 @@ var today2 = (sim2) => {
   const now = sim2.now();
   return Math.floor((now - new Date(now).getTimezoneOffset() * 6e4) / 864e5);
 };
-var WILD2 = [...new Map(CAMPS.filter((c) => c.x < INSIDE_X && !MOBS[c.type].boss).map((c) => [c.type + biome(c.x, c.z), { id: c.type, zone: biome(c.x, c.z) }])).values()];
+var WILD2 = [...new Map(CAMPS.filter((c2) => c2.x < INSIDE_X && !MOBS[c2.type].boss).map((c2) => [c2.type + biome(c2.x, c2.z), { id: c2.type, zone: biome(c2.x, c2.z) }])).values()];
 var HOME2 = 3;
-function hunts(c) {
-  const fit = WILD2.filter((w) => MOBS[w.id].lvl[0] <= c.lvl + 1 && MOBS[w.id].lvl[1] >= c.lvl - 3), known = fit.filter((w) => w.zone < HOME2 || c.seen?.includes(ZONES[w.zone].id));
+function hunts(c2) {
+  const fit = WILD2.filter((w) => MOBS[w.id].lvl[0] <= c2.lvl + 1 && MOBS[w.id].lvl[1] >= c2.lvl - 3), known = fit.filter((w) => w.zone < HOME2 || c2.seen?.includes(ZONES[w.zone].id));
   return known.length ? known : fit;
 }
-function newOrders(c, rnd) {
-  const l = c.lvl, xp2 = mobXp({}, l), mats = ORDER_MATS.filter((m3) => m3[1] <= l && l <= m3[2]).map((m3) => m3[0]), out2 = [];
+function newOrders(c2, rnd) {
+  const l = c2.lvl, xp2 = mobXp({}, l), mats = ORDER_MATS.filter((m3) => m3[1] <= l && l <= m3[2]).map((m3) => m3[0]), out2 = [];
   for (let i = 0; i < ORDER.bring; i++) {
     const id = mats.splice(Math.floor(rnd() * mats.length), 1)[0], price2 = priceOf(id), n = Math.min(ORDER.max, Math.max(ORDER.min, Math.round(ORDER.worth(l) / price2)));
     out2.push({ k: "bring", id, n, coin: Math.ceil(n * price2 * ORDER.pay) + ORDER.bonus(l), xp: xp2 * ORDER.xp.bring });
   }
-  const w = pick3(rnd, hunts(c));
+  const w = pick3(rnd, hunts(c2));
   out2.push({ k: "hunt", ...w, n: ORDER.hunt(l), have: 0, coin: ORDER.huntPay(l), xp: xp2 * ORDER.xp.hunt });
   return out2;
 }
 function renew(sim2, p2) {
-  const { c } = p2, day = today2(sim2);
-  if (c.daily?.day === day) return false;
-  c.daily = { day, lvl: c.lvl, on: 0, got: [], orders: newOrders(c, seeded(`${day} ${c.name}`)) };
+  const { c: c2 } = p2, day = today2(sim2);
+  if (c2.daily?.day === day) return false;
+  c2.daily = { day, lvl: c2.lvl, on: 0, got: [], orders: newOrders(c2, seeded(`${day} ${c2.name}`)) };
   return true;
 }
-function rareStock(c, shop2) {
-  const s4 = SHOPS.find((x) => x.id === shop2), d = c.daily;
+function rareStock(c2, shop2) {
+  const s4 = SHOPS.find((x) => x.id === shop2), d = c2.daily;
   if (!s4 || !d) return [];
-  const rnd = seeded(`${d.day} ${shop2} ${c.cls}`), out2 = [], goods2 = [...RARE_GOODS[s4.sells] ?? []];
+  const rnd = seeded(`${d.day} ${shop2} ${c2.cls}`), out2 = [], goods2 = [...RARE_GOODS[s4.sells] ?? []];
   const grade = gradeLvl(gradeOf(d.lvl)), gear2 = Object.keys(BASES).filter((k) => {
     const b = BASES[k];
-    return b.lvl === grade && !b.set && !b.old && !b.crafted && !["bag", "torch"].includes(b.kind) && s4.kinds.includes(b.kind) && b.cls.includes(c.cls);
+    return b.lvl === grade && !b.set && !b.old && !b.crafted && !["bag", "torch"].includes(b.kind) && s4.kinds.includes(b.kind) && b.cls.includes(c2.cls);
   });
   for (let i = 0; i < RARE_OFFERS; i++) {
     const got = d.got.includes(`${shop2}:${i}`);
     if (goods2.length) {
       const [mat, n] = rnd() < RARE_SCROLL ? [SCROLL(pick3(rnd, RECIPES.filter((r) => r.rare)).id), 1] : goods2.splice(Math.floor(rnd() * goods2.length), 1)[0];
-      out2.push({ mat, n, got, price: cut(c, shop2, priceOf(mat) * n * RARE_MAT_PRICE) });
+      out2.push({ mat, n, got, price: cut(c2, shop2, priceOf(mat) * n * RARE_MAT_PRICE) });
     } else if (gear2.length) {
-      const b = gear2.splice(Math.floor(rnd() * gear2.length), 1)[0], item = makeItem({ rnd, nextId: 0 }, b, Math.min(MAX_ILVL, d.lvl), rarity(rnd, RARE_Q), c.cls);
-      out2.push({ item, got, price: cut(c, shop2, priceOf(item) * RARE_PRICE[item.q]) });
+      const b = gear2.splice(Math.floor(rnd() * gear2.length), 1)[0], item = makeItem({ rnd, nextId: 0 }, b, Math.min(MAX_ILVL, d.lvl), rarity(rnd, RARE_Q), c2.cls);
+      out2.push({ item, got, price: cut(c2, shop2, priceOf(item) * RARE_PRICE[item.q]) });
     }
   }
   return out2;
 }
-var ready2 = (c, o) => !o.done && (o.k === "hunt" ? o.have : c.inv[o.id] ?? 0) >= o.n;
+var ready2 = (c2, o) => !o.done && (o.k === "hunt" ? o.have : c2.inv[o.id] ?? 0) >= o.n;
 var daily = {
   name: "daily",
   join(sim2, p2) {
@@ -18798,40 +19886,40 @@ var daily = {
       sim2.me(p2);
     },
     order(sim2, p2, { i }) {
-      const { c } = p2, d = c.daily, o = Number.isInteger(i) && d.orders[i];
-      if (!o || !d.on || !ready2(c, o)) return;
+      const { c: c2 } = p2, d = c2.daily, o = Number.isInteger(i) && d.orders[i];
+      if (!o || !d.on || !ready2(c2, o)) return;
       if (!BOARDS.some((b) => dist(b, p2) < b.range + 1)) return sim2.note(p2, ["Go to a notice board", "\u0418\u0434\u0438 \u043F\u0440\u0438 \u0434\u044A\u0441\u043A\u0430\u0442\u0430 \u0441 \u043F\u043E\u0440\u044A\u0447\u043A\u0438"]);
-      if (o.k === "bring") c.inv[o.id] -= o.n;
+      if (o.k === "bring") c2.inv[o.id] -= o.n;
       o.done = 1;
-      c.coin += o.coin;
+      c2.coin += o.coin;
       const [en, bg] = coinText(o.coin);
       p2.send({ t: "gain", text: [`+${en}`, `+${bg}`] });
       sim2.xp(p2, o.xp);
       sim2.emit("used", p2, "order", o.k, 1);
       if (d.orders.every((o2) => o2.done)) {
         sim2.note(p2, ["All orders done! Your reward is on the ground.", "\u0412\u0441\u0438\u0447\u043A\u0438 \u043F\u043E\u0440\u044A\u0447\u043A\u0438 \u0441\u0430 \u0433\u043E\u0442\u043E\u0432\u0438! \u041D\u0430\u0433\u0440\u0430\u0434\u0430\u0442\u0430 \u0435 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430."], 0);
-        sim2.emit("used", p2, "chest", ORDER.chest, c.lvl);
+        sim2.emit("used", p2, "chest", ORDER.chest, c2.lvl);
       }
       sim2.me(p2);
     },
     rare(sim2, p2, { shop: shop2, i }) {
-      const { c } = p2;
+      const { c: c2 } = p2;
       if (typeof shop2 !== "string" || !shopNear(sim2, p2, shop2)) return;
-      const o = Number.isInteger(i) && rareStock(c, shop2)[i];
+      const o = Number.isInteger(i) && rareStock(c2, shop2)[i];
       if (!o || o.got) return;
-      if (c.coin < o.price) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
-      if (o.item && !c.bag.includes(null)) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
-      c.coin -= o.price;
-      c.daily.got.push(`${shop2}:${i}`);
-      if (o.item) c.bag[c.bag.indexOf(null)] = { ...o.item, u: sim2.nextId++ };
+      if (c2.coin < o.price) return sim2.note(p2, ["Not enough money", "\u041D\u044F\u043C\u0430\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E \u043F\u0430\u0440\u0438"]);
+      if (o.item && !c2.bag.includes(null)) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
+      c2.coin -= o.price;
+      c2.daily.got.push(`${shop2}:${i}`);
+      if (o.item) c2.bag[c2.bag.indexOf(null)] = { ...o.item, u: sim2.nextId++ };
       else sim2.give(p2, { [o.mat]: o.n });
       sim2.me(p2);
     }
   },
   admin: {
     "neworders \u043F\u043E\u0440\u044A\u0447\u043A\u0438"(sim2, p2) {
-      const { c } = p2;
-      c.daily = { ...c.daily, lvl: c.lvl, got: [], orders: newOrders(c, () => sim2.rnd()) };
+      const { c: c2 } = p2;
+      c2.daily = { ...c2.daily, lvl: c2.lvl, got: [], orders: newOrders(c2, () => sim2.rnd()) };
       sim2.say(p2, ["The board has new orders.", "\u041D\u0430 \u0434\u044A\u0441\u043A\u0430\u0442\u0430 \u0438\u043C\u0430 \u043D\u043E\u0432\u0438 \u043F\u043E\u0440\u044A\u0447\u043A\u0438."]);
     }
   }
@@ -18863,9 +19951,9 @@ for (const [n, q] of [...INSIDE, ...SECRET].entries()) {
     for (const t of k === "darts" ? [0.5] : [0.42, 0.62]) p2.x2 === void 0 ? trap2(k, p2.x + (long ? 0 : (t - 0.5) * 2 * p2.w), p2.z + (long ? (t - 0.5) * 2 * p2.d : 0)) : trap2(k, p2.x + (p2.x2 - p2.x) * t, p2.z + (p2.z2 - p2.z) * t);
   });
 }
-CHESTS.forEach((c, i) => {
+CHESTS.forEach((c2, i) => {
   for (const s4 of [-1, 1]) {
-    const a2 = c.yaw + s4 * (0.5 + i % 3 * 0.25), x = c.x + Math.sin(a2) * 2.6, z = c.z + Math.cos(a2) * 2.6;
+    const a2 = c2.yaw + s4 * (0.5 + i % 3 * 0.25), x = c2.x + Math.sin(a2) * 2.6, z = c2.z + Math.cos(a2) * 2.6;
     if (terrainY(x, z) > 0.8 && clear(x, z, 0.6)) trap2("snap", x, z);
   }
 });
@@ -18876,19 +19964,19 @@ function trapUp(o, t) {
   return p2 > T2.up ? 0 : Math.min(1, p2 / 0.12, (T2.up - p2) / 0.25);
 }
 function field(zone) {
-  let c;
+  let c2;
   for (let i = 0; i < 60; i++) {
-    c = spot4(zone, 30, 24, i < 59 ? 6 : 70);
-    if (clear(c.x, c.z, 6)) break;
+    c2 = spot4(zone, 30, 24, i < 59 ? 6 : 70);
+    if (clear(c2.x, c2.z, 6)) break;
   }
-  return c;
+  return c2;
 }
 var RING = { runes: 4.2, torches: 4.2, statues: 4.6, head: 0 };
 var PUZZLE_AT = PUZZLES.map((p2, i) => {
-  const q = p2.in ? INSIDE.find((o) => o.id === p2.in) : null, c = q ? q.side : field(p2.zone), n = { runes: 4, torches: 5, statues: 4, head: 1 }[p2.kind], r = RING[p2.kind], k = q ? 0.85 : 1;
+  const q = p2.in ? INSIDE.find((o) => o.id === p2.in) : null, c2 = q ? q.side : field(p2.zone), n = { runes: 4, torches: 5, statues: 4, head: 1 }[p2.kind], r = RING[p2.kind], k = q ? 0.85 : 1;
   const turn2 = p2.kind === "statues" ? Math.PI / 4 : p2.kind === "runes" ? 0 : Math.PI / 5;
-  const parts = Array.from({ length: n }, (_, j) => ({ x: c.x + Math.sin(j / n * 6.2832 + turn2) * r * k, z: c.z + Math.cos(j / n * 6.2832 + turn2) * r * k }));
-  return { i, ...p2, q, x: c.x, z: c.z, parts, v: i % 3, sign: { x: c.x, z: c.z + (p2.kind === "head" ? 3 : r + 1.6) * k }, chest: p2.kind === "head" ? { x: c.x + 2.4, z: c.z, yaw: 0 } : { x: c.x, z: c.z, yaw: 0 } };
+  const parts = Array.from({ length: n }, (_, j) => ({ x: c2.x + Math.sin(j / n * 6.2832 + turn2) * r * k, z: c2.z + Math.cos(j / n * 6.2832 + turn2) * r * k }));
+  return { i, ...p2, q, x: c2.x, z: c2.z, parts, v: i % 3, sign: { x: c2.x, z: c2.z + (p2.kind === "head" ? 3 : r + 1.6) * k }, chest: p2.kind === "head" ? { x: c2.x + 2.4, z: c2.z, yaw: 0 } : { x: c2.x, z: c2.z, yaw: 0 } };
 });
 var SPOT_AT = Object.fromEntries(Object.entries(SPOTS).map(([id, s4]) => [id, spot4(s4.zone, 20, 24, 40)]));
 
@@ -18897,8 +19985,8 @@ var slot = (i) => Number.isInteger(i) && i >= 0 && i < 4;
 var people2 = (sim2) => [...sim2.players.values()];
 var pick4 = (sim2, list3) => list3[Math.floor(sim2.rnd() * list3.length)];
 var within = (sim2, [a2, b]) => a2 + sim2.rnd() * (b - a2);
-var campLvl = (c) => (MOBS[c.type].lvl[0] + MOBS[c.type].lvl[1]) / 2;
-var outer = CAMPS.filter((c) => !indoors(c.x, c.z));
+var campLvl = (c2) => (MOBS[c2.type].lvl[0] + MOBS[c2.type].lvl[1]) / 2;
+var outer = CAMPS.filter((c2) => !indoors(c2.x, c2.z));
 var nearCamp = (o) => outer.reduce((a2, b) => dist(b, o) < dist(a2, o) ? b : a2);
 var loot = (sim2, p2, kind3, lvl) => {
   sim2.emit("used", p2, "chest", kind3, Math.max(1, lvl));
@@ -18906,10 +19994,10 @@ var loot = (sim2, p2, kind3, lvl) => {
 var extra = (sim2, p2, table) => {
   for (const [k, ch] of Object.entries(EXTRA[table] ?? {})) if (sim2.rnd() < ch) sim2.give(p2, { [k]: 1 });
 };
-var empty = (sim2, c, key) => {
+var empty = (sim2, c2, key) => {
   const now = sim2.now();
-  c.chests = Object.fromEntries(Object.entries(c.chests ?? {}).filter((e) => e[1] > now));
-  c.chests[key] = now + CACHE.rest;
+  c2.chests = Object.fromEntries(Object.entries(c2.chests ?? {}).filter((e) => e[1] > now));
+  c2.chests[key] = now + CACHE.rest;
 };
 var ARTICLE = /^(the|a|an|my|your|it is|its|i am|това е|ти си) /;
 var TAIL = ["", "\u044A\u0442", "\u044F\u0442", "\u0430", "\u044F", "\u0442\u0430", "\u0442\u043E", "\u0442\u0435"];
@@ -18926,9 +20014,9 @@ function callHoard(sim2, who2) {
   const p2 = who2 ?? pick4(sim2, people2(sim2).filter((p3) => !p3.dead && !indoors(p3.x, p3.z))), s4 = p2 && spotNear(sim2, p2, ...HOARD.near);
   if (!s4) return false;
   dropHoard(sim2);
-  const c = nearCamp(s4), lvl = Math.max(1, Math.round(campLvl(c))), h2 = sim2.hoard = { ...s4, id: sim2.nextId++, lvl, until: sim2.t + HOARD.live, open: 0, took: /* @__PURE__ */ new Set(), mobs: [] };
+  const c2 = nearCamp(s4), lvl = Math.max(1, Math.round(campLvl(c2))), h2 = sim2.hoard = { ...s4, id: sim2.nextId++, lvl, until: sim2.t + HOARD.live, open: 0, took: /* @__PURE__ */ new Set(), mobs: [] };
   for (let i = 0; i < HOARD.n; i++) {
-    const a2 = i / HOARD.n * 6.28, m3 = sim2.spawn(c.type, s4.x + Math.sin(a2) * 4, s4.z + Math.cos(a2) * 4, !i, void 0, lvl);
+    const a2 = i / HOARD.n * 6.28, m3 = sim2.spawn(c2.type, s4.x + Math.sin(a2) * 4, s4.z + Math.cos(a2) * 4, !i, void 0, lvl);
     m3.temp = h2.id;
     h2.mobs.push(m3.id);
   }
@@ -18969,7 +20057,7 @@ function tickHoard(sim2) {
   if (sim2.t > (h2.open || h2.until) && !(!h2.open && h2.mobs.some((id) => sim2.mobs.get(id)?.state === "chase"))) dropHoard(sim2);
 }
 function newHunt(sim2, p2) {
-  const c = p2.c, near3 = [...outer].sort((a2, b) => Math.abs(campLvl(a2) - c.lvl) - Math.abs(campLvl(b) - c.lvl)).slice(0, 30);
+  const c2 = p2.c, near3 = [...outer].sort((a2, b) => Math.abs(campLvl(a2) - c2.lvl) - Math.abs(campLvl(b) - c2.lvl)).slice(0, 30);
   let s4 = null, camp2;
   for (let i = 0; i < 30 && !s4; i++) s4 = spotNear(sim2, camp2 = pick4(sim2, near3), ...HUNT.far);
   if (!s4) return null;
@@ -18995,12 +20083,12 @@ function puzzle(sim2, p2, o) {
   let z = sim2.puzzles.get(key);
   if (!z) {
     z = { o, room: o.q ? p2.room : null, turn: 0, open: 0, v: 1 };
-    fresh(z);
+    fresh2(z);
     sim2.puzzles.set(key, z);
   }
   return z;
 }
-function fresh(z) {
+function fresh2(z) {
   z.s = { runes: [], torches: TORCHES.starts[(z.o.i + z.turn) % TORCHES.starts.length], statues: [2, 5, 7, 4], head: (z.o.i + z.turn) % RIDDLES.length }[z.o.kind];
   if (Array.isArray(z.s)) z.s = [...z.s];
   z.open = 0;
@@ -19049,7 +20137,7 @@ function tickPuzzles(sim2) {
   for (const [key, z] of sim2.puzzles) {
     if (z.open && sim2.t > z.open + PUZZLE.reset - PUZZLE.open) {
       z.turn++;
-      fresh(z);
+      fresh2(z);
       tellPuzzle(sim2, z);
     }
     if (z.room && !sim2.rooms.has(z.room)) sim2.puzzles.delete(key);
@@ -19265,18 +20353,18 @@ var secrets = {
   },
   on: {
     cache(sim2, p2, { i }) {
-      const o = Number.isInteger(i) && CACHES[i], c = p2.c;
+      const o = Number.isInteger(i) && CACHES[i], c2 = p2.c;
       if (!o || dist(p2, o) > CACHE.range) return;
       const room = sim2.rooms.get(p2.room), key = "c" + i, realm = !!o.q.realm;
-      if (realm ? !room || room.took.has(c.name) : opened(c, key, sim2.now())) return;
+      if (realm ? !room || room.took.has(c2.name) : opened(c2, key, sim2.now())) return;
       if (o.kind === "boss" && [...sim2.mobs.values()].some((m3) => m3.room === p2.room && m3.type === o.q.boss && !m3.dead)) return sim2.note(p2, both2((k) => `${["Sealed while its lord lives", "\u0417\u0430\u043F\u0435\u0447\u0430\u0442\u0430\u043D \u0435, \u0434\u043E\u043A\u0430\u0442\u043E \u0433\u043E\u0441\u043F\u043E\u0434\u0430\u0440\u044F\u0442 \u043C\u0443 \u0435 \u0436\u0438\u0432"][k]}: ${MOBS[o.q.boss].name[k]}`));
-      realm ? room.took.add(c.name) : empty(sim2, c, key);
+      realm ? room.took.add(c2.name) : empty(sim2, c2, key);
       loot(sim2, p2, CACHE[o.kind].loot, realm ? room.lvl : o.lvl);
       if (realm) {
         sim2.give(p2, { riftshard: 2 + Math.floor(sim2.rnd() * 2) });
-        const left2 = RECIPES.filter((r) => r.rift && !c.recipes?.includes(r.id) && !c.inv[SCROLL(r.id)]);
+        const left2 = RECIPES.filter((r) => r.rift && !c2.recipes?.includes(r.id) && !c2.inv[SCROLL(r.id)]);
         if (left2.length && sim2.rnd() < PORTAL.rift) sim2.give(p2, { [SCROLL(pick4(sim2, left2).id)]: 1 });
-        c.took = 1;
+        c2.took = 1;
       }
       sim2.me(p2);
     },
@@ -19291,12 +20379,12 @@ var secrets = {
     },
     // картата на съкровище: hunt сглобява парчетата, turn върти, swap разменя, unearth отваря сандъка, tear я къса
     hunt(sim2, p2) {
-      const c = p2.c;
-      if (c.hunt) return;
-      if ((c.inv.mappiece ?? 0) < HUNT.pieces) return sim2.note(p2, [`You need ${HUNT.pieces} map pieces`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${HUNT.pieces} \u043F\u0430\u0440\u0447\u0435\u0442\u0430 \u043E\u0442 \u043A\u0430\u0440\u0442\u0430`]);
+      const c2 = p2.c;
+      if (c2.hunt) return;
+      if ((c2.inv.mappiece ?? 0) < HUNT.pieces) return sim2.note(p2, [`You need ${HUNT.pieces} map pieces`, `\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 ${HUNT.pieces} \u043F\u0430\u0440\u0447\u0435\u0442\u0430 \u043E\u0442 \u043A\u0430\u0440\u0442\u0430`]);
       const h2 = newHunt(sim2, p2);
       if (!h2 || !sim2.pay(p2, { mappiece: HUNT.pieces })) return;
-      c.hunt = h2;
+      c2.hunt = h2;
       sim2.me(p2);
     },
     turn(sim2, p2, { i }) {
@@ -19344,14 +20432,14 @@ var secrets = {
       guess(z.s, text2) ? solve(sim2, z) : wrong(sim2, p2);
     },
     prize(sim2, p2, { i }) {
-      const o = Number.isInteger(i) && PUZZLE_AT[i], key = "p" + i, c = p2.c;
-      if (!o || dist(p2, o.chest) > CACHE.range || opened(c, key, sim2.now())) return;
+      const o = Number.isInteger(i) && PUZZLE_AT[i], key = "p" + i, c2 = p2.c;
+      if (!o || dist(p2, o.chest) > CACHE.range || opened(c2, key, sim2.now())) return;
       if (!puzzle(sim2, p2, o).open) return sim2.note(p2, ["It has no keyhole. The inscription must mean something.", "\u041D\u044F\u043C\u0430 \u043A\u043B\u044E\u0447\u0430\u043B\u043A\u0430. \u041D\u0430\u0434\u043F\u0438\u0441\u044A\u0442 \u0441\u0438\u0433\u0443\u0440\u043D\u043E \u0437\u043D\u0430\u0447\u0438 \u043D\u0435\u0449\u043E."]);
-      empty(sim2, c, key);
+      empty(sim2, c2, key);
       loot(sim2, p2, CACHE.puzzle.loot, o.q ? o.q.lvl[1] : Math.round(campLvl(nearCamp(o))));
       extra(sim2, p2, "puzzle");
-      if (o.charm && !c.charm) {
-        c.charm = 1;
+      if (o.charm && !c2.charm) {
+        c2.charm = 1;
         sim2.note(p2, both2((k) => `${CHARM.name[k]}: ${CHARM.desc[k]}`), 0);
       }
       sim2.emit("used", p2, "puzzle", o.kind, 1);
@@ -19456,7 +20544,7 @@ function placed(sim2, p2, h2) {
 
 // src/sim/inns.js
 var STONE = ABILITIES.hearthstone;
-var innOf = (c) => INNS.find((o) => o.id === c.inn) ?? INNS[0];
+var innOf = (c2) => INNS.find((o) => o.id === c2.inn) ?? INNS[0];
 var left = (sim2, p2) => Math.max(0, ((p2.c.stoneAt ?? 0) - sim2.now()) / 1e3);
 function arrive(sim2, p2) {
   const o = innOf(p2.c), d = Math.hypot(o.cx - o.x, o.cz - o.z), k = 1.8 / d;
@@ -19597,9 +20685,9 @@ function net() {
     return n;
   };
   const link = (a2, b, k = 1) => {
-    const c = len(a2.at, b.at) * k;
-    a2.to.push([b, c]);
-    b.to.push([a2, c]);
+    const c2 = len(a2.at, b.at) * k;
+    a2.to.push([b, c2]);
+    b.to.push([a2, c2]);
   };
   for (const r of ROADS) r.slice(1).forEach((p2, i) => link(node(...r[i]), node(...p2)));
   for (const t of TOWNS) {
@@ -19636,8 +20724,8 @@ function route(a2, b) {
     for (const o of open) if (!n2 || cost.get(o) < cost.get(n2)) n2 = o;
     open.delete(n2);
     if (n2 === B2) break;
-    for (const [m3, c] of n2.to) if (cost.get(n2) + c < (cost.get(m3) ?? Infinity)) {
-      cost.set(m3, cost.get(n2) + c);
+    for (const [m3, c2] of n2.to) if (cost.get(n2) + c2 < (cost.get(m3) ?? Infinity)) {
+      cost.set(m3, cost.get(n2) + c2);
       from.set(m3, n2);
       open.add(m3);
     }
@@ -19751,13 +20839,13 @@ var caravan = {
 // src/sim/sim.js
 var VIEW = 95;
 var FAR = 300;
-var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex", "glide", "cart", "seed"];
-var shownIn = (c, list3) => {
+var SHOW = ["size", "form", "dizzy", "sway", "dark", "ghosts", "nightSight", "invisible", "mad", "mount", "hex", "glide", "cart", "seed", "avatar"];
+var shownIn = (c2, list3) => {
   if (!Array.isArray(list3) || !list3.length || list3.length > 3) return null;
-  const all2 = [...c.bag, ...Object.values(c.eq), ...c.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c.inv, x) && c.inv[x] > 0 ? { mat: x } : null : structuredClone(all2.find((i) => i && i.u === x) ?? null));
+  const all2 = [...c2.bag, ...Object.values(c2.eq), ...c2.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c2.inv, x) && c2.inv[x] > 0 ? { mat: x } : null : structuredClone(all2.find((i) => i && i.u === x) ?? null));
   return out2.includes(null) ? null : out2;
 };
-var PARTS2 = [hero, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
+var PARTS2 = [hero, souls, combat, ai, basics, house, items, craft, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -19792,8 +20880,8 @@ var Sim = class {
     this.queue = [];
     this.snapIn = 0;
     this.emit("load", save2 ?? {});
-    CAMPS.forEach((c, k) => {
-      if (indoors(c.x, c.z)?.kind !== "dungeon") this.camp(c, k);
+    CAMPS.forEach((c2, k) => {
+      if (indoors(c2.x, c2.z)?.kind !== "dungeon") this.camp(c2, k);
     });
     for (const b of BOSSES) this.spawn(b.type, b.x, b.z);
   }
@@ -19810,12 +20898,12 @@ var Sim = class {
     return a2 + Math.floor(this.rnd() * (b - a2 + 1));
   }
   /** Враговете на един стан; k е номерът му в CAMPS, room е копието на дънджъна. */
-  camp(c, k, room) {
-    const r = c.r ?? 5, { rnd } = this;
-    for (let i = 0; i < c.n; i++) {
-      let x = c.x + (rnd() * 2 - 1) * r, z = c.z + (rnd() * 2 - 1) * r;
-      if (c.r) [x, z] = this.map.collide(x, z, 40, 0.8);
-      this.spawn(c.type, x, z, c.elite === 2 || !i && (c.elite ?? k % ELITE.every === ELITE.every - 1), c.rest).room = room;
+  camp(c2, k, room) {
+    const r = c2.r ?? 5, { rnd } = this;
+    for (let i = 0; i < c2.n; i++) {
+      let x = c2.x + (rnd() * 2 - 1) * r, z = c2.z + (rnd() * 2 - 1) * r;
+      if (c2.r) [x, z] = this.map.collide(x, z, 40, 0.8);
+      this.spawn(c2.type, x, z, c2.elite === 2 || !i && (c2.elite ?? k % ELITE.every === ELITE.every - 1), c2.rest).room = room;
     }
   }
   /** rest: след колко секунди се връща убит; без него е обикновеното време; at: точно това ниво. */
@@ -19826,19 +20914,19 @@ var Sim = class {
     return o;
   }
   // ---------- играчи ----------
-  join(c, send, admin2 = false) {
-    const p2 = { admin: admin2, id: "p" + this.nextId++, c, send, x: c.x, z: c.z, y: terrainY(c.x, c.z), yaw: 0, an: 0, res: 0, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
+  join(c2, send, admin2 = false) {
+    const p2 = { admin: admin2, id: "p" + this.nextId++, c: c2, send, x: c2.x, z: c2.z, y: terrainY(c2.x, c2.z), yaw: 0, an: 0, res: 0, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
     p2.y = this.map.floatAt(p2.x, p2.z, p2.y + 4);
     this.players.set(p2.id, p2);
     send({ t: "hi", id: p2.id, adm: admin2, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()], gone: [...this.map.gone] });
     if (clock.fix !== null) send({ t: "sky", h: clock.fix });
     this.emit("join", p2);
     this.stats(p2);
-    p2.res = CLASSES[c.cls].regen < 0 ? 0 : p2.d.maxRes;
-    p2.hp = c.hp > 0 ? Math.min(c.hp, p2.d.maxHp) : p2.d.maxHp;
+    p2.res = CLASSES[c2.cls].regen < 0 ? 0 : p2.d.maxRes;
+    p2.hp = c2.hp > 0 ? Math.min(c2.hp, p2.d.maxHp) : p2.d.maxHp;
     this.me(p2);
     this.sendGraves(p2);
-    this.sys([`${c.name} has entered the world.`, `${c.name} \u0432\u043B\u0435\u0437\u0435 \u0432 \u0441\u0432\u0435\u0442\u0430.`]);
+    this.sys([`${c2.name} has entered the world.`, `${c2.name} \u0432\u043B\u0435\u0437\u0435 \u0432 \u0441\u0432\u0435\u0442\u0430.`]);
     return p2;
   }
   leave(p2) {
@@ -19899,12 +20987,12 @@ var Sim = class {
   }
   me(p2) {
     if (p2.c.purse !== void 0) p2.c.coin = RICH;
-    const { x, z, hp, bank: bank2, ...c } = p2.c;
+    const { x, z, hp, bank: bank2, ...c2 } = p2.c;
     this.stats(p2);
     p2.stale = 0;
     if (p2.c.piles) tidyPiles(p2.c);
     const known = knownOf(p2), bar = barOf(p2, known);
-    p2.send({ t: "me", c: { ...c, ...lookOf(p2.c, p2.close), known, bar }, d: p2.d, buffs: [...p2.buffs.values()].map(shown) });
+    p2.send({ t: "me", c: { ...c2, ...lookOf(p2.c, p2.close), known, bar }, d: p2.d, buffs: [...p2.buffs.values()].map(shown) });
   }
   sendGraves(p2) {
     p2.send({ t: "graves", list: this.graves.filter((g2) => g2.owner === p2.c.name).map(({ id, x, z }) => ({ id, x, z })) });
@@ -20041,11 +21129,11 @@ var Sim = class {
   }
   snapshot(p2) {
     if (p2.stale) this.me(p2);
-    const e = [], fresh2 = [], r2 = (n) => Math.round(n * 100) / 100;
+    const e = [], fresh3 = [], r2 = (n) => Math.round(n * 100) / 100;
     const see = (o, desc) => {
       if (p2.seen.get(o.id) !== o.v) {
         p2.seen.set(o.id, o.v);
-        fresh2.push(desc());
+        fresh3.push(desc());
       }
     };
     const now = this.t, live2 = /* @__PURE__ */ new Set();
@@ -20055,12 +21143,12 @@ var Sim = class {
       e.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.yaw), Math.ceil(q.hp), q.d.maxHp, q.dead ? 9 : q.an, q.flag + (((q.c.held ? 1024 : 0) | (q.party ? 2048 : 0)) & ~q.flag), ...q.gest ? [q.gest.code] : []]);
     }
     for (const m3 of this.mobs.values()) if (dist(m3, p2) < VIEW && !(m3.dead && now > m3.gone)) {
-      see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.m.name, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
+      see(m3, () => m3.decoy ? { ...lookOf(this.players.get(m3.owner).c, this.players.get(m3.owner).close), cls: this.players.get(m3.owner).c.cls, id: m3.id, name: m3.m.name[0], lvl: m3.lvl, owner: m3.owner } : { id: m3.id, mob: m3.type, name: m3.rare !== void 0 ? RARES[m3.rare].name : m3.elite ? ELITE.name[m3.type] : m3.alias ?? m3.m.name, ...m3.st && { st: m3.st }, lvl: m3.lvl, ...m3.skin && { skin: 1 }, ...m3.elite && { elite: 1 }, ...m3.rare !== void 0 && { rare: m3.rare + 1 }, ...m3.shade && { shade: 1 }, ...m3.owner && { owner: m3.owner } });
       live2.add(m3.id);
       e.push([m3.id, r2(m3.x), r2(m3.y), r2(m3.z), r2(m3.yaw), m3.hp, m3.maxHp, m3.dead ? 9 : m3.mv ?? 0, m3.flag, ...m3.aim && !m3.dead ? [m3.aim] : []]);
     }
     for (const id of p2.seen.keys()) if (!live2.has(id)) p2.seen.delete(id);
-    if (fresh2.length) p2.send({ t: "desc", list: fresh2 });
+    if (fresh3.length) p2.send({ t: "desc", list: fresh3 });
     const foe = this.mobs.get(p2.target) ?? this.players.get(p2.target);
     p2.send({ t: "s", time: r2(now), res: Math.round(p2.res), sta: Math.round(p2.sta), target: p2.target, auto: p2.auto, e, ...p2.air < p2.airMax && { air: [r2(p2.air), p2.airMax] }, ...foe?.buffs.size && { tbuffs: [...foe.buffs.values()].map(shown) } });
   }
@@ -20139,8 +21227,8 @@ var BUGS = path2.join(DATA, "bugove");
 var bugs = /* @__PURE__ */ new Map();
 setInterval(() => bugs.clear(), 36e5);
 function bug(q, r) {
-  const ip = q.headers["cf-connecting-ip"] ?? q.socket.remoteAddress, end4 = (c) => {
-    r.writeHead(c);
+  const ip = q.headers["cf-connecting-ip"] ?? q.socket.remoteAddress, end4 = (c2) => {
+    r.writeHead(c2);
     r.end();
   };
   let s4 = "", big = false;
@@ -20238,8 +21326,8 @@ async function login(m3, ip, far) {
     if (!Object.hasOwn(CLASSES, m3.cls)) throw NOBODY;
     u.char = newChar(name, m3.cls, m3.body);
   } else if (old && m3.cls) {
-    const { name: n, cls, lvl } = u.char, c = CLASSES[cls].name;
-    throw [`You already have a hero named ${n}: ${c[0]}, level ${lvl}. Pick another name, or log in and later delete it from your list.`, `\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0433\u0435\u0440\u043E\u0439 ${n}: ${c[1]}, \u043D\u0438\u0432\u043E ${lvl}. \u0418\u0437\u0431\u0435\u0440\u0438 \u0434\u0440\u0443\u0433\u043E \u0438\u043C\u0435 \u0438\u043B\u0438 \u0432\u043B\u0435\u0437 \u0441 \u043D\u0435\u0433\u043E \u0438 \u043F\u043E\u0441\u043B\u0435 \u0433\u043E \u0438\u0437\u0442\u0440\u0438\u0439 \u043E\u0442 \u0441\u043F\u0438\u0441\u044A\u043A\u0430.`];
+    const { name: n, cls, lvl } = u.char, c2 = CLASSES[cls].name;
+    throw [`You already have a hero named ${n}: ${c2[0]}, level ${lvl}. Pick another name, or log in and later delete it from your list.`, `\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0448 \u0433\u0435\u0440\u043E\u0439 ${n}: ${c2[1]}, \u043D\u0438\u0432\u043E ${lvl}. \u0418\u0437\u0431\u0435\u0440\u0438 \u0434\u0440\u0443\u0433\u043E \u0438\u043C\u0435 \u0438\u043B\u0438 \u0432\u043B\u0435\u0437 \u0441 \u043D\u0435\u0433\u043E \u0438 \u043F\u043E\u0441\u043B\u0435 \u0433\u043E \u0438\u0437\u0442\u0440\u0438\u0439 \u043E\u0442 \u0441\u043F\u0438\u0441\u044A\u043A\u0430.`];
   }
   online2.get(key)?.quit();
   const pin = randomBytes(24).toString("base64url");
@@ -20277,7 +21365,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "3ffd53c70d") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "6ebfe3c97b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
