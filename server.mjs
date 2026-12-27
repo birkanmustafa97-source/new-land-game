@@ -4374,6 +4374,24 @@ var SIZE = {
   house_ice: [2.9, 3.8, 4.4],
   house_hall: [4.8, 5.5, 9],
   wall_ice: [3, 0.5, 3.6],
+  house3: [2.9, 2.5, 7.2],
+  house4: [2.75, 0, 6],
+  house_coast2: [2.3, 2.7, 7],
+  house_coast3: [2.3, 2.7, 6.4],
+  house_reed2: [2.1, 1.9, 6],
+  house_stone2: [2.7, 2.5, 7.8],
+  house_stone3: [2.9, 2.6, 6.5],
+  house_red2: [2.3, 2.3, 8],
+  house_red3: [2.5, 2.6, 6.4],
+  house_ice2: [2.3, 3, 8],
+  house_ice3: [2.7, 0, 5],
+  house_ash2: [2.7, 2.7, 6.2],
+  castle_keep: [5.7, 5.7, 20],
+  castle_hall: [3.5, 6.2, 11],
+  castle_tower: [2.75, 0, 15],
+  castle_square: [2.2, 2.2, 11],
+  castle_ruin: [2.75, 0, 6.5],
+  castle_side: [3, 0.95, 6],
   house_ash: [2.9, 2.9, 5],
   house_kiln: [2.9, 0, 5.5],
   house_furnace: [4.8, 4.8, 9],
@@ -4397,7 +4415,48 @@ var square = (half) => {
   return [...out2, ...[-1, 1].flatMap((a2) => [-1, 1].map((b) => ["tower_stone", a2 * half, b * half, 0]))];
 };
 var DOORS = { house1: [0, 0.35, 2.38], house2: [0, 0.35, 2.38], house_coast: [-0.9, 0.35, 2.84], house_stone: [0, 0.35, 2.63], house_red: [0, 0.35, 2.99], house_ice: [0, 0.35, 3.79], house_keep: [0, 0.3, 4.5, 1.75], house_lodge: [0, 0.3, 4.98, 1.5], house_hall: [0, 0.15, 5.54, 1.75], house_ash: [0, 0.2, 3.1, 1.15], house_furnace: [0, 0.25, 5, 1.9], house_reed: [0, 1.4, 2.34], house_reedhall: [0, 1.95, 3.36, 1.25] };
-var ROOF = { house1: [2.95, 3.1, 2.85, 2, 1], house2: [3, 2.95, 2.86, 2.05, 0], house_barn: [3.35, 3.85, 3.05, 2.5, 0], house_coast: [2.6, 3.1, 4.82, 3, 0], house_stone: [3.55, 3.25, 4.57, 2.65, 0], house_lodge: [3.9, 5.5, 2.77, 4.1, 0], house_ice: [3.35, 4.3, 1.65, 3.95, 0], house_ash: [2.55, 2.55, 4.1, 0, 0] };
+var ROOF = {
+  house1: [2.95, 3.1, 2.85, 2, 1],
+  house2: [3, 2.95, 2.86, 2.05, 0],
+  house_barn: [3.35, 3.85, 3.05, 2.5, 0],
+  house_coast: [2.6, 3.1, 4.82, 3, 0],
+  house_stone: [3.55, 3.25, 4.57, 2.65, 0],
+  house_lodge: [3.9, 5.5, 2.77, 4.1, 0],
+  house_ice: [3.35, 4.3, 1.65, 3.95, 0],
+  house_ash: [2.55, 2.55, 4.1, 0, 0],
+  house3: [3.4, 3, 4, 2.9, 0],
+  house_coast3: [2.5, 2.9, 5.75, 0, 0],
+  house_stone2: [2.8, 2.6, 7.3, 0, 0],
+  house_red3: [3.05, 3.2, 3.7, 2.75, 0],
+  house4: [3.3, 3.3, 2.4, 3.6, 3],
+  house_coast2: [2.95, 2.95, 3.85, 3.1, 2],
+  house_reed2: [2.75, 2.45, 2.7, 3.75, 0],
+  house_stone3: [2.75, 2.7, 3.25, 2.7, 0],
+  house_ice3: [3, 3, 2.6, 2.4, 4],
+  house_red2: [3.15, 3.15, 3, 2.6, 2, [2.25, 2.25, 5.6, 2.9, 2]],
+  house_ice2: [3.05, 3.5, 2.05, 2.7, 0, [1.95, 2.4, 5.05, 2.4, 0]],
+  house_ash2: [2.6, 2.6, 2.9, 0, 0, [2, 2, 4.8, 0, 0, [1.4, 1.4, 6.2, 0, 0]]]
+};
+var ALT = { house1: ["house1", "house3"], house2: ["house4", "house2"], house_coast: ["house_coast2", "house_coast", "house_coast3"], house_reed: ["house_reed2", "house_reed"], house_stone: ["house_stone2", "house_stone", "house_stone3"], house_red: ["house_red2", "house_red", "house_red3"], house_ice: ["house_ice2", "house_ice", "house_ice3"], house_ash: ["house_ash2", "house_ash"] };
+var vary = (id, houses) => {
+  const n = {};
+  return houses.map((h2, i) => {
+    const a2 = ALT[h2[0]];
+    if (!a2 || OPEN[id].includes(i)) return h2;
+    n[h2[0]] = (n[h2[0]] ?? -1) + 1;
+    return [a2[n[h2[0]] % a2.length], ...h2.slice(1)];
+  });
+};
+var CASTLES = { home: [65, 154, "rtst", 1], gullhaven: [101, 51, "tttt", 1], reedhollow: [59, 87, "rrtr", 0, [1, 6, 9]], crimsonrest: [-22, -86, "ssts", 1], rimegate: [-124, -27, "tsst", 1], cinderfall: [109, 8, "ssss", 0] };
+function castle([cx, cz, corners, hall, holes = []]) {
+  const rot = atan2(-cx, -cz), c2 = cos(rot), s4 = sin(rot), put = (m3, x, z, r = 0) => [m3, cx + x * c2 + z * s4, cz - x * s4 + z * c2, rot + r], side = [];
+  for (const t of [-9, -3, 3, 9]) side.push(put("castle_side", t, -15), put("castle_side", -15, t, E), put("castle_side", 15, t, E));
+  for (const k of [-1, 1]) side.push(put("castle_side", k * 10, 15));
+  return {
+    houses: [...[...corners].map((t, i) => put({ t: "castle_tower", s: "castle_square", r: "castle_ruin" }[t], i % 2 ? 15 : -15, i < 2 ? 15 : -15)), put("castle_square", -4.9, 15), put("castle_square", 4.9, 15), put("castle_keep", hall ? -3 : 0, -6), ...hall ? [put("castle_hall", 8.6, -2)] : [], ...side.filter((_, i) => !holes.includes(i))],
+    stuff: [put("castle_gate", 0, 15), put("lantern", -4, 5), put("lantern", 4, 11, N), put("well", -9, 8), put("crate", 11, 10.5, 0.4), put("barrel", 12, 9), put("logs", -12, 2, E)]
+  };
+}
 var LADDERS = 3;
 var OPEN = { home: [0, 2], gullhaven: [0, 1], reedhollow: [0, 1], stonewatch: [0, 52], crimsonrest: [1, 2], rimegate: [0, 5], cinderfall: [0, 1] };
 var GROW = {
@@ -11473,7 +11532,8 @@ var blocks = (p2) => {
 // src/data/nodes.js
 var REGROW = [1800, 2400];
 var NODES = {
-  tree: { name: ["Tree", "\u0414\u044A\u0440\u0432\u043E"], item: "wood", r: 0.55, hits: 4, n: [2, 3] },
+  tree: { name: ["Oak", "\u0414\u044A\u0431"], item: "wood", r: 0.55, hits: 4, n: [2, 3] },
+  birch: { name: ["Birch", "\u0411\u0440\u0435\u0437\u0430"], item: "wood", r: 0.4, hits: 4, n: [2, 3] },
   pine: { name: ["Pine", "\u0411\u043E\u0440"], item: "wood", r: 0.5, hits: 4, n: [2, 4] },
   snowpine: { name: ["Snowy Pine", "\u0417\u0430\u0441\u043D\u0435\u0436\u0435\u043D \u0431\u043E\u0440"], item: "wood", r: 0.5, hits: 4, n: [3, 4] },
   rock: { name: ["Rock", "\u0421\u043A\u0430\u043B\u0430"], item: "stone", r: 1.1, hits: 4, n: [2, 3] },
@@ -11485,9 +11545,9 @@ var NODES = {
   deadtree: { name: ["Dead Tree", "\u041C\u044A\u0440\u0442\u0432\u043E \u0434\u044A\u0440\u0432\u043E"], item: "wood", r: 0.45, hits: 3, n: [2, 3] },
   bush: { name: ["Bilberry Bush", "\u0411\u043E\u0440\u043E\u0432\u0438\u043D\u043A\u043E\u0432 \u0445\u0440\u0430\u0441\u0442"], item: "berry", r: 0, hits: 1, n: [2, 4] },
   greatoak: { name: ["Great Oak", "\u0413\u043E\u043B\u044F\u043C \u0434\u044A\u0431"], item: "hardwood", as: "wood", need: 15, xp: 6, r: 0.55, hits: 5, n: [1, 2] },
-  greatpine: { name: ["Great Pine", "\u0413\u043E\u043B\u044F\u043C \u0431\u043E\u0440"], item: "hardwood", as: "wood", need: 30, xp: 8, look: "pine", r: 0.5, hits: 5, n: [1, 2] },
-  frostpine: { name: ["Frostbark Pine", "\u041B\u0435\u0434\u043E\u043A\u043E\u0440 \u0431\u043E\u0440"], item: "hardwood", as: "wood", need: 45, xp: 10, look: "snowpine", r: 0.5, hits: 5, n: [2, 3] },
-  elderred: { name: ["Elder Red Oak", "\u0414\u0440\u0435\u0432\u0435\u043D \u0447\u0435\u0440\u0432\u0435\u043D \u0434\u044A\u0431"], item: "ironwood", as: "wood", need: 60, xp: 14, look: "redtree", r: 0.55, hits: 6, n: [1, 2] },
+  greatpine: { name: ["Great Pine", "\u0413\u043E\u043B\u044F\u043C \u0431\u043E\u0440"], item: "hardwood", as: "wood", need: 30, xp: 8, r: 0.5, hits: 5, n: [1, 2] },
+  frostpine: { name: ["Frostbark Pine", "\u041B\u0435\u0434\u043E\u043A\u043E\u0440 \u0431\u043E\u0440"], item: "hardwood", as: "wood", need: 45, xp: 10, r: 0.5, hits: 5, n: [2, 3] },
+  elderred: { name: ["Elder Red Oak", "\u0414\u0440\u0435\u0432\u0435\u043D \u0447\u0435\u0440\u0432\u0435\u043D \u0434\u044A\u0431"], item: "ironwood", as: "wood", need: 60, xp: 14, r: 0.55, hits: 6, n: [1, 2] },
   cinderwood: { name: ["Cinderwood", "\u0416\u0430\u0440\u043E\u0432\u043E \u0434\u044A\u0440\u0432\u043E"], item: "ironwood", as: "wood", need: 75, xp: 18, r: 0.45, hits: 6, n: [1, 3] },
   gold: { name: ["Gold Vein", "\u0417\u043B\u0430\u0442\u043D\u0430 \u0436\u0438\u043B\u0430"], item: "gold", as: "stone", need: 25, xp: 12, r: 1.1, hits: 4, n: [1, 2] },
   mithril: { name: ["Mithril Vein", "\u041C\u0438\u0444\u0440\u0438\u043B\u043E\u0432\u0430 \u0436\u0438\u043B\u0430"], item: "mithril", as: "stone", need: 50, xp: 20, r: 1.1, hits: 4, n: [1, 2] },
@@ -13240,11 +13300,11 @@ var grown = (v, k) => {
   const back = (v.d ?? v.r) * (k - 1);
   return { ...v, x: v.x - Math.sin(v.rot) * back, z: v.z - Math.cos(v.rot) * back, s: v.s * k, h: v.h * k, r: v.r * k, ...v.d && { w: v.w * k, d: v.d * k } };
 };
-var town = (t) => ({ ...t, safe: t.r + 3, fences: fences(t), houses: t.houses.map(([model, dx, dz, rot = Math.atan2(-dx, -dz), tint = 0, s4 = 1], i) => {
+var town = (t) => ({ ...t, safe: t.r + 3, fences: fences(t), keep: t.castle && { x: t.x + t.castle[0], z: t.z + t.castle[1], r: 23 }, stuff: [...t.stuff, ...t.castle ? castle(t.castle).stuff : []], houses: [...vary(t.id, t.houses), ...t.castle ? castle(t.castle).houses : []].map(([model, dx, dz, rot = Math.atan2(-dx, -dz), tint = 0, s4 = 1], i) => {
   const [w, d, h2] = SIZE[model];
   return grown({ model, x: t.x + dx, z: t.z + dz, rot, tint, s: s4, h: h2 * s4, ...d ? { w: w * s4, d: d * s4, r: Math.hypot(w, d) * s4 } : { r: w * s4 } }, GROW[t.id]?.[i] ?? 1);
 }) });
-var TOWNS = [{ id: "home", name: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440"], x: 0, z: 0, ...LAYOUT.home }, ...NEW_TOWNS].map(town);
+var TOWNS = [{ id: "home", name: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440"], x: 0, z: 0, ...LAYOUT.home }, ...NEW_TOWNS].map((t) => town({ ...t, castle: CASTLES[t.id] }));
 var VILLAGE = TOWNS.flatMap((t) => t.houses);
 var doorOf = (v) => {
   const d = (v.d ?? v.r) + 1.1, a2 = (DOORS[v.model]?.[0] ?? 0) * v.s;
@@ -13260,6 +13320,7 @@ for (const q of HOMES) {
 }
 var DOCKS = TOWNS.flatMap((t) => (t.docks ?? []).map(([dx, dz]) => ({ x: t.x + dx, z: t.z + dz, y: 1.1 })));
 var calmAt = (x, z, more = 0) => !!townAt(x, z, more) || Math.hypot(x - TREE2.x, z - TREE2.z) < TREE2.calm + more;
+var castleAt = (x, z, more = 0) => TOWNS.find((t) => t.keep && Math.hypot(x - t.keep.x, z - t.keep.z) < t.keep.r + more)?.keep;
 var townAt = (x, z, more = 0) => TOWNS.find((t) => Math.hypot(x - t.x, z - t.z) < t.safe + more) ?? null;
 var BOSS_AT = [["boss1", 118, 0.9], ["boss2", 232, 3.6], ["boss3", 350, 5.2]];
 function dry(r, a2) {
@@ -13431,14 +13492,24 @@ var CAMPS = [];
 }
 {
   const own = rng(5113), nearDoor = (x, z, d) => INSIDE.some((q) => Math.hypot(q.x - x, q.z - z) < d);
+  const slim = (n) => {
+    if (n.type === "tree" && n.i * 7919 % 100 < 28) {
+      n.type = "birch";
+      n.r = NODES.birch.r * n.s;
+    }
+  };
   for (const n of NODE_LIST) {
-    if (n.x > INSIDE_X) continue;
+    if (n.x > INSIDE_X) {
+      slim(n);
+      continue;
+    }
     const k = own(), to = RICH_NODES[biome(n.x, n.z)].swap.find((s4) => s4[0] === n.type);
     if (to && k < to[2]) {
       n.type = to[1];
       if (NODES[to[1]].as === "wood") n.s *= GREAT;
       n.r = NODES[n.type].r * n.s;
     }
+    slim(n);
   }
   const old = NODE_LIST.filter((n) => n.x < INSIDE_X), left2 = RICH_NODES.map(() => HERB_SPOTS);
   for (let t = 0; t < 4e4 && left2.some((n) => n > 0); t++) {
@@ -13482,7 +13553,8 @@ var Grid = class {
 };
 var ROOFED = new Grid();
 for (const t of TOWNS) for (const v of t.houses) if (ROOF[v.model]) {
-  v.top = ROOF[v.model].map((n, i) => i < 4 ? n * v.s : n);
+  const big = (l) => l.map((n, i) => i < 4 ? n * v.s : i > 4 ? big(n) : n);
+  v.top = big(ROOF[v.model]);
   ROOFED.add(v);
 }
 var CLIMBS = TOWNS.flatMap((t) => {
@@ -13493,9 +13565,9 @@ var CLIMBS = TOWNS.flatMap((t) => {
   };
   for (const v of [...t.houses].sort((a2, b) => Math.hypot(a2.x - t.x, a2.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z))) {
     if (!v.top || out2.length >= LADDERS) continue;
-    const [w, d, y, up, side] = v.top, c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), off = Math.max(w, side ? v.d : v.w) + 0.12;
+    const [w, d, y, up, kind3] = v.top, side = kind3 === 1, c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), off = Math.max(w, (side ? v.d : v.w) || 0) + 0.12;
     for (const [k, l] of [[1, 0], [-1, 0], [1, 0.5], [-1, 0.5], [1, -0.5], [-1, -0.5]]) {
-      if (side && k > 0) continue;
+      if (side && k > 0 || kind3 > 2 && l) continue;
       const a2 = side ? l * d : k * off, b = side ? k * off : l * d, at5 = (m3) => {
         const q = side ? [a2, b + k * m3] : [a2 + k * m3, b];
         return [v.x + q[0] * c2 + q[1] * s4, v.z - q[0] * s4 + q[1] * c2];
@@ -13510,8 +13582,11 @@ var CLIMBS = TOWNS.flatMap((t) => {
 });
 var roofAt = (v, x, z) => {
   if (!v.top) return -Infinity;
-  const [w, d, y, up, side] = v.top, c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), p2 = x - v.x, q = z - v.z, a2 = Math.abs(side ? p2 * s4 + q * c2 : p2 * c2 - q * s4), b = Math.abs(side ? p2 * c2 - q * s4 : p2 * s4 + q * c2);
-  return a2 > w || b > d ? -Infinity : terrainY(v.x, v.z) + y + up * (1 - a2 / w);
+  const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), p2 = x - v.x, q = z - v.z, i = Math.abs(p2 * c2 - q * s4), j = Math.abs(p2 * s4 + q * c2), at5 = ([w, d, y, up, kind3, over2]) => {
+    const a2 = kind3 === 1 ? j : i, b = kind3 === 1 ? i : j, k = kind3 > 2 ? Math.hypot(a2, b) / w : kind3 === 2 ? Math.max(a2 / w, b / d) : a2 / w;
+    return k > 1 || b > d ? -Infinity : Math.max(y + up * (1 - (kind3 === 4 ? k * k : k)), over2 ? at5(over2) : 0);
+  };
+  return terrainY(v.x, v.z) + at5(v.top);
 };
 var kind2 = (type) => PIECES[type]?.k;
 var EYE = 1.5;
@@ -13521,7 +13596,7 @@ var MapState = class {
     this.pieces = new Grid();
     this.byId = /* @__PURE__ */ new Map();
     this.rocks = [];
-    this.gone = new Set(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 52).map((n) => n.i));
+    this.gone = new Set(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 52 || castleAt(n.x, n.z)).map((n) => n.i));
     this.sea = 0;
     for (const n of NODE_LIST) this.nodes.add(n);
   }
@@ -13587,6 +13662,7 @@ var MapState = class {
     const K = kind2(p2.type);
     if (townAt(p2.x, p2.z, 8)) return ["Too close to a town", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u043D\u0430\u0441\u0435\u043B\u0435\u043D\u043E \u043C\u044F\u0441\u0442\u043E"];
     if (indoors(p2.x, p2.z) || p2.x < X0 + 20 || p2.x > X1 - 20 || p2.z < Z0 + 20 || p2.z > Z1 - 20 || p2.type !== "bridge" && terrainY(p2.x, p2.z) < 0.2) return ["You cannot build here", "\u0422\u0443\u043A \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u0441\u0442\u0440\u043E\u0438"];
+    if (castleAt(p2.x, p2.z, 4)) return ["Too close to a castle", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0437\u0430\u043C\u044A\u043A"];
     if (BOSSES.some((b) => Math.hypot(b.x - p2.x, b.z - p2.z) < 30)) return ["Too close to a boss lair", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0431\u044A\u0440\u043B\u043E\u0433\u0430 \u043D\u0430 \u0431\u043E\u0441"];
     if (Math.hypot(TREE2.x - p2.x, TREE2.z - p2.z) < 66) return ["Too close to the Skyroot", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D"];
     if (INSIDE.some((q) => Math.hypot(q.x - p2.x, q.z - p2.z) < 14)) return ["Too close to an entrance", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0432\u0445\u043E\u0434"];
@@ -13681,7 +13757,7 @@ var MapState = class {
       return true;
     }
     for (let i = 1; i < n; i++) if (terrainY(a2.x + dx * i / n, a2.z + dz * i / n) > ay + (by - ay) * i / n + 0.2) return false;
-    for (const t of TOWNS) if (ball(t.x, t.z, t.safe + 8, 1e9)) for (const v of t.houses) {
+    for (const t of TOWNS) if (ball(t.x, t.z, t.safe + 8, 1e9) || t.keep && ball(t.keep.x, t.keep.z, t.keep.r + 2, 1e9)) for (const v of t.houses) {
       if (v.top && [a2, b].some((o2) => (o2.y ?? 0) > roofAt(v, o2.x, o2.z) - 0.8 && roofAt(v, o2.x, o2.z) > 0)) continue;
       const top2 = terrainY(v.x, v.z) + v.h;
       if (!ball(v.x, v.z, v.r, top2)) continue;
@@ -13737,7 +13813,13 @@ var MapState = class {
       keepIn(q, out2, r);
       return out2;
     }
-    const t = townAt(x, z, 8);
+    const t = townAt(x, z, 8) ?? TOWNS.find((t2) => t2.keep && Math.hypot(x - t2.keep.x, z - t2.keep.z) < t2.keep.r + 2);
+    if (t && from) {
+      for (const v of t.houses) if (v.top?.[5]) {
+        const top2 = roofAt(v, from[0], from[1]);
+        if (y > top2 - 0.8 && top2 > 0 && roofAt(v, x, z) > y + 0.8) return [...from];
+      }
+    }
     if (t) {
       for (const v of t.houses) if (v.top && y > roofAt(v, x, z) - 0.8 && y > terrainY(v.x, v.z) + v.top[2] - 0.8) continue;
       else if (!v.w) circle2(v.x, v.z, v.r);
@@ -19004,6 +19086,7 @@ var enter = (sim2, p2, q) => {
   sim2.teleport(p2, q.start.x, q.start.z);
   if (!q.home) found(sim2, p2, q.kind, q.id, q.name, q.lvl);
 };
+var aside = (p2, q) => Math.max(-0.6, Math.min(0.6, (p2.x - q.x) * Math.cos(q.yaw) - (p2.z - q.z) * Math.sin(q.yaw)));
 var list = (sim2, p2, all2, arg, to) => {
   const q = all2[(arg | 0) - 1];
   if (q) return to(q);
@@ -19055,13 +19138,15 @@ var places = {
   on: {
     enter(sim2, p2, { id }) {
       const q = id === "vale" ? VALE : INSIDE.find((q2) => q2.id === id) ?? HOMES.find((q2) => q2.id === id);
-      if (q && !p2.held && dist(p2, q.out) < DOOR) enter(sim2, p2, q);
+      if (!q || p2.held || dist(p2, q.out) >= DOOR) return;
+      if (q.home) sim2.teleport(p2, q.exit.x + aside(p2, q), q.exit.z - 0.1);
+      else enter(sim2, p2, q);
     },
     leave(sim2, p2) {
       const q = indoors(p2.x, p2.z);
       if (q && !p2.held && dist(p2, q.exit) < DOOR + 1) {
-        const o = outside(p2);
-        sim2.teleport(p2, o.x, o.z);
+        const o = outside(p2), k = q.home ? Math.max(-0.6, Math.min(0.6, p2.x - q.exit.x)) : 0;
+        sim2.teleport(p2, o.x + Math.cos(q.yaw) * k, o.z - Math.sin(q.yaw) * k);
       }
     }
   },
@@ -21365,7 +21450,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "6ebfe3c97b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "866a813762") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
