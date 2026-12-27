@@ -12106,15 +12106,27 @@ var STRANDS = Array.from({ length: 7 }, (_, i) => {
   const a2 = i * Math.PI / 3.5 + Math.sin(i * 2.3) * 0.07, R2 = TREE2.ring(0);
   return { a: a2, x: TREE2.x + Math.cos(a2) * R2, z: TREE2.z + Math.sin(a2) * R2, r: 6.6 };
 });
-var ROOTS = STRANDS.flatMap((s4, i) => [-1, 1].map((k, j) => {
-  const L = 50 + (i * 7 + j * 5) % 13, w = (i * 1.7 + j * 2.9) % 6;
+var ROOTS = STRANDS.map((s4, i) => {
+  const L = 52 + i * 7 % 11, w = i * 1.7 % 6;
   return (t) => {
-    const a2 = s4.a + k * 0.2 * (1 - Math.exp(-t * 9)) + Math.sin(t * 5 + i) * 0.1 * t, R2 = 24 + (L - 24) * t, r = 2.7 * (1 - t) + 0.5;
+    const a2 = s4.a + 0.3 * (1 - Math.exp(-t * 9)) + Math.sin(t * 5 + i) * 0.1 * t, R2 = 24 + (L - 24) * t, r = 2.7 * (1 - t) + 0.5;
     return { x: TREE2.x + Math.cos(a2) * R2, z: TREE2.z + Math.sin(a2) * R2, r, h: 5 * (1 - t) ** 3 + 5.6 * Math.max(0, Math.sin(t * 8 + w)) * (1 - t * 0.55) - (t > 0.9 ? (t - 0.9) * 25 : 0.2) };
   };
+});
+var FEET = [
+  [[6, 0, 5.5], [9, -5, 2.2], [11.5, -1.8, 2.2], [11.5, 1.8, 2.2], [9, 5, 2.2]],
+  [[6, 0, 6], [9.5, -4.6, 3], [11, 0, 3], [9.5, 4.6, 3]],
+  [[1, -6.6, 1.8], [1, 6.6, 1.8], [8, 2.5, 2], [13, 1.8, 1.9]],
+  [[7, 0, 5.5], [9.5, -4.6, 3], [11.5, 0, 3], [9.5, 4.6, 3]],
+  [[7, 0, 5], [11, 0, 3.4]],
+  [[6, 0, 3], [10.5, 0, 1.2], [15, 0, 0.8], [13, -5.6, 0.8], [13, 5.4, 0.8], [6, -8.6, 0.8], [6.8, 9, 0.8]],
+  [[5, 0, 5], [10.5, 0, 2.6], [8.6, 6, 2.4], [8.6, -6, 2.4], [13, 0, 1.6]]
+].flatMap((l, i) => l.map(([o, s4, r]) => {
+  const S2 = STRANDS[i], c = Math.cos(S2.a), k = Math.sin(S2.a);
+  return { x: S2.x + c * o - k * s4, z: S2.z + k * o + c * s4, r, h: 2.4 };
 }));
 var GATE = { x: TREE2.x, z: TREE2.z, yaw: Math.PI / 7, w: 3.6, h: 8.6 };
-var WOOD = [...STRANDS, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 })), ...ROOTS.flatMap((f) => Array.from({ length: 17 }, (_, i) => f(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
+var WOOD = [...STRANDS, ...FEET, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 })), ...ROOTS.flatMap((f) => Array.from({ length: 17 }, (_, i) => f(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
 var hash = (x, z) => {
   let h2 = Math.imul(x, 374761393) + Math.imul(z, 668265263) + 1274126177 | 0;
   h2 = Math.imul(h2 ^ h2 >>> 13, 1274126177);
@@ -12511,7 +12523,7 @@ var MapState = class {
     this.pieces = new Grid();
     this.byId = /* @__PURE__ */ new Map();
     this.rocks = [];
-    this.gone = new Set(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 37).map((n) => n.i));
+    this.gone = new Set(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 52).map((n) => n.i));
     this.sea = 0;
     for (const n of NODE_LIST) this.nodes.add(n);
   }
@@ -19901,7 +19913,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "7013edc275") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "5eac147eb8") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
