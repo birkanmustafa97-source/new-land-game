@@ -12101,11 +12101,20 @@ var X1 = X0 + (NX - 1) * CELL;
 var Z1 = Z0 + (NZ - 1) * CELL;
 var SAFE = 34;
 var LEVEL_H = 3;
-var TREE2 = { id: "skyroot", x: 590, z: 280, r: 16.5, name: ["The Skyroot", "\u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F\u0442 \u043A\u043E\u0440\u0435\u043D"] };
-var ROOTS = Array.from({ length: 8 }, (_, i) => {
-  const a2 = i * 0.785 + Math.sin(i * 2.3) * 0.16, R2 = 31 + i * 5 % 9;
-  return { x: TREE2.x + Math.cos(a2) * R2, z: TREE2.z + Math.sin(a2) * R2, r: 1.7, h: 8 + i * 3 % 5, k: i & 1 ? 1 : -1 };
+var TREE2 = { id: "skyroot", x: 590, z: 280, hall: 18, name: ["The Skyroot", "\u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F\u0442 \u043A\u043E\u0440\u0435\u043D"], ring: (h2) => 8 + 19 * Math.exp(-((Math.max(0, h2) / 26) ** 1.6)) };
+var STRANDS = Array.from({ length: 7 }, (_, i) => {
+  const a2 = i * Math.PI / 3.5 + Math.sin(i * 2.3) * 0.07, R2 = TREE2.ring(0);
+  return { a: a2, x: TREE2.x + Math.cos(a2) * R2, z: TREE2.z + Math.sin(a2) * R2, r: 6.6 };
 });
+var ROOTS = STRANDS.flatMap((s4, i) => [-1, 1].map((k, j) => {
+  const L = 50 + (i * 7 + j * 5) % 13, w = (i * 1.7 + j * 2.9) % 6;
+  return (t) => {
+    const a2 = s4.a + k * 0.2 * (1 - Math.exp(-t * 9)) + Math.sin(t * 5 + i) * 0.1 * t, R2 = 24 + (L - 24) * t, r = 2.7 * (1 - t) + 0.5;
+    return { x: TREE2.x + Math.cos(a2) * R2, z: TREE2.z + Math.sin(a2) * R2, r, h: 5 * (1 - t) ** 3 + 5.6 * Math.max(0, Math.sin(t * 8 + w)) * (1 - t * 0.55) - (t > 0.9 ? (t - 0.9) * 25 : 0.2) };
+  };
+}));
+var GATE = { x: TREE2.x, z: TREE2.z, yaw: Math.PI / 7, w: 3.6, h: 8.6 };
+var WOOD = [...STRANDS, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 })), ...ROOTS.flatMap((f) => Array.from({ length: 17 }, (_, i) => f(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
 var hash = (x, z) => {
   let h2 = Math.imul(x, 374761393) + Math.imul(z, 668265263) + 1274126177 | 0;
   h2 = Math.imul(h2 ^ h2 >>> 13, 1274126177);
@@ -12502,7 +12511,7 @@ var MapState = class {
     this.pieces = new Grid();
     this.byId = /* @__PURE__ */ new Map();
     this.rocks = [];
-    this.gone = /* @__PURE__ */ new Set();
+    this.gone = new Set(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 37).map((n) => n.i));
     this.sea = 0;
     for (const n of NODE_LIST) this.nodes.add(n);
   }
@@ -12569,7 +12578,7 @@ var MapState = class {
     if (townAt(p2.x, p2.z, 8)) return ["Too close to a town", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u043D\u0430\u0441\u0435\u043B\u0435\u043D\u043E \u043C\u044F\u0441\u0442\u043E"];
     if (indoors(p2.x, p2.z) || p2.x < X0 + 20 || p2.x > X1 - 20 || p2.z < Z0 + 20 || p2.z > Z1 - 20 || p2.type !== "bridge" && terrainY(p2.x, p2.z) < 0.2) return ["You cannot build here", "\u0422\u0443\u043A \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u0441\u0442\u0440\u043E\u0438"];
     if (BOSSES.some((b) => Math.hypot(b.x - p2.x, b.z - p2.z) < 30)) return ["Too close to a boss lair", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0431\u044A\u0440\u043B\u043E\u0433\u0430 \u043D\u0430 \u0431\u043E\u0441"];
-    if (Math.hypot(TREE2.x - p2.x, TREE2.z - p2.z) < 48) return ["Too close to the Skyroot", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D"];
+    if (Math.hypot(TREE2.x - p2.x, TREE2.z - p2.z) < 66) return ["Too close to the Skyroot", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u041D\u0435\u0431\u0435\u0441\u043D\u0438\u044F \u043A\u043E\u0440\u0435\u043D"];
     if (INSIDE.some((q) => Math.hypot(q.x - p2.x, q.z - p2.z) < 14)) return ["Too close to an entrance", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0432\u0445\u043E\u0434"];
     if (K && p2.type !== "bridge" && roadDist(p2.x, p2.z, 9) < BUILD.road) return ["Leave the road clear", "\u041E\u0441\u0442\u0430\u0432\u0438 \u043F\u044A\u0442\u044F \u0441\u0432\u043E\u0431\u043E\u0434\u0435\u043D"];
     if (who2) {
@@ -12679,7 +12688,9 @@ var MapState = class {
       if (t0 < t1 && ay + (by - ay) * (t0 + t1) / 2 < top2) return false;
     }
     for (const { mound: m3 } of INSIDE) if (ball(m3.x, m3.z, m3.r, terrainY(m3.x, m3.z) + m3.r)) return false;
-    if (ball(TREE2.x, TREE2.z, TREE2.r, 999)) return false;
+    if (ball(TREE2.x, TREE2.z, 66, 999)) {
+      for (const o of WOOD) if (ball(o.x, o.z, o.r, o.h ? terrainY(o.x, o.z) + o.h + o.r : 999)) return false;
+    }
     for (const o of this.rocks) if (ball(o.x, o.z, o.r, terrainY(o.x, o.z) + o.r * 1.5)) return false;
     let hid = false;
     this.pieces.near((a2.x + b.x) / 2, (a2.z + b.z) / 2, len2 / 2 + 2, (p2) => {
@@ -12738,10 +12749,7 @@ var MapState = class {
         }
       }
     }
-    if (Math.abs(x - TREE2.x) < 50 && Math.abs(z - TREE2.z) < 50) {
-      circle2(TREE2.x, TREE2.z, TREE2.r);
-      for (const o of ROOTS) circle2(o.x, o.z, o.r);
-    }
+    if (Math.abs(x - TREE2.x) < 66 && Math.abs(z - TREE2.z) < 66) for (const o of WOOD) circle2(o.x, o.z, o.r);
     for (const a2 of ALTARS) circle2(a2.x, a2.z, 0.9);
     for (const q2 of INSIDE) circle2(q2.mound.x, q2.mound.z, q2.mound.r);
     for (const o of this.rocks) circle2(o.x, o.z, o.r);
@@ -19893,7 +19901,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "8822f8f201") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "7013edc275") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
