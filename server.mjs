@@ -12675,18 +12675,18 @@ var CAMPS = [];
     NODE_LIST.push({ i: NODE_LIST.length, type, x, z, y: terrainY(x, z), s: size, rot, r: NODES[type].r * size, gone: false });
   }
   const camp2 = (type, o, dx, dz, n, more) => CAMPS.push({ type, x: o.x + dx, z: o.z + dz, n, r: 4, elite: 0, ...more });
-  camp2("briarboar", meadow, -14, 8, 3);
-  camp2("briarboar", meadow, 13, 10, 3);
-  camp2("briarboar", meadow, 2, -12, 3);
+  camp2("briarboar", meadow, -14, 8, 4);
+  camp2("briarboar", meadow, 13, 10, 4);
+  camp2("briarboar", meadow, 2, -12, 4);
   camp2("bloomwolf", grove, 6, 12, 3);
   camp2("bloomwolf", grove, -12, 2, 3);
   camp2("bloomwolf", grove, 2, -13, 3, { elite: 1 });
   camp2("honeybear", lake, -8, 12, 2);
   camp2("honeybear", lake, 12, 0, 2);
   camp2("honeybear", lake, -4, -13, 2);
-  camp2("summerling", ridge, -14, 4, 3);
-  camp2("summerling", ridge, 14, 2, 3);
-  camp2("summerling", ridge, 0, -14, 3);
+  camp2("summerling", ridge, -14, 4, 5);
+  camp2("summerling", ridge, 14, 2, 5);
+  camp2("summerling", ridge, 0, -14, 5);
   camp2("vale_king", throne, 0, -6, 1, { r: 0 });
   for (const [x, z] of [[595, 218], [639, 321], [530, 296]]) CAMPS.push({ type: "rootgnaw", x, z, n: 3, r: 5, elite: 0 });
   for (let i = 0; ; i++) {
@@ -20277,7 +20277,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "d4fd5a224e") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "3ffd53c70d") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
