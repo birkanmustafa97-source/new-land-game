@@ -4729,7 +4729,7 @@ var PUZZLES = [
   { kind: "statues", in: "deepforge" },
   { kind: "head", in: "cinderhall" }
 ];
-var CHARM = { breath: 40, name: ["Fisherman's Amulet", "\u0410\u043C\u0443\u043B\u0435\u0442\u044A\u0442 \u043D\u0430 \u0440\u0438\u0431\u0430\u0440\u044F"], desc: ["60 seconds of breath underwater, forever.", "60 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430\u0442\u0430, \u0437\u0430\u0432\u0438\u043D\u0430\u0433\u0438."] };
+var CHARM = { breath: 30, name: ["Fisherman's Amulet", "\u0410\u043C\u0443\u043B\u0435\u0442\u044A\u0442 \u043D\u0430 \u0440\u0438\u0431\u0430\u0440\u044F"], desc: ["60 seconds of breath underwater, forever.", "60 \u0441\u0435\u043A\u0443\u043D\u0434\u0438 \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430\u0442\u0430, \u0437\u0430\u0432\u0438\u043D\u0430\u0433\u0438."] };
 var PORTAL = { first: 420, gap: [900, 1500], live: 600, near: [40, 80], heard: 120, rings: [120, 60, 25], range: 4.5, hits: 12, burn: 0.12, hot: 9, groups: 2, rift: 0.4, name: ["Hidden Portal", "\u0421\u043A\u0440\u0438\u0442 \u043F\u043E\u0440\u0442\u0430\u043B"] };
 var PORTAL_ROCKS = {
   cliff: [[0, 0.6, 0, 3.1, 0.8], [0.3, 3, -0.2, 2.7, 0.85], [-0.2, 5.3, 0.1, 2.4, 0.9], [2.7, 0.4, 1.2, 1.2, 0.9], [-2.6, 0.3, 1.6, 1, 0.9], [-1.2, 0.4, -2.9, 1.3, 0.8]],
@@ -7115,6 +7115,7 @@ var PRICE = {
   bloodpetal: 26,
   icethistle: 38,
   emberbloom: 38,
+  tidebloom: 14,
   blossom: 8,
   sunherb: 8,
   mushroom: 8,
@@ -10526,6 +10527,7 @@ var BREWS = {
   elixir_might: brew("Elixir of Might", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043C\u043E\u0449\u0442\u0430", 10, { goldenroot: 2 }, "elixir_might", 0, { str: 5 }, "+5 Strength", "+5 \u0441\u0438\u043B\u0430"),
   elixir_swift: brew("Elixir of the Fox", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043B\u0438\u0441\u0438\u0446\u0430\u0442\u0430", 12, { goldenroot: 1, herb: 2 }, "elixir_swift", 0, { agi: 5 }, "+5 Agility", "+5 \u043B\u043E\u0432\u043A\u043E\u0441\u0442"),
   elixir_mind: brew("Elixir of Insight", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043F\u0440\u043E\u0437\u0440\u0435\u043D\u0438\u0435\u0442\u043E", 14, { goldenroot: 1, thyme: 1 }, "elixir_mind", 0, { int: 5 }, "+5 Intellect", "+5 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
+  elixir_tide: brew("Elixir of the Tides", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043F\u0440\u0438\u043B\u0438\u0432\u0438\u0442\u0435", 15, { tidebloom: 2 }, "elixir_tide", 0, { breath: 90, vit: 3 }, "+90 sec of breath underwater, +3 Stamina", "+90 \u0441\u0435\u043A \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430, +3 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
   elixir_iron: brew("Ironhide Elixir", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0436\u0435\u043B\u044F\u0437\u043D\u0430\u0442\u0430 \u043A\u043E\u0436\u0430", 25, { mandrake: 2 }, "elixir_iron", 0, { vit: 8 }, "+8 Stamina", "+8 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
   elixir_edge: brew("Elixir of the Keen Eye", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043E\u0441\u0442\u0440\u043E\u0442\u043E \u043E\u043A\u043E", 40, { frostlily: 2, mandrake: 1 }, "elixir_edge", 0, { crit: 0.04 }, "+4% Critical Strike", "+4% \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"),
   elixir_spring: brew("Elixir of the Clear Spring", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0431\u0438\u0441\u0442\u0440\u0438\u044F \u0438\u0437\u0432\u043E\u0440", 30, { frostlily: 1, thyme: 2 }, "elixir_spring", 0, { resRegen: 0.25 }, "25% faster mana, rage and energy recovery", "25% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
@@ -10718,6 +10720,7 @@ var MATS = {
   bloodpetal: ["Bloodpetal", "\u041A\u044A\u0440\u0432\u0430\u0432 \u043B\u0438\u0441\u0442"],
   icethistle: ["Ice Thistle", "\u041B\u0435\u0434\u0435\u043D \u0431\u043E\u0434\u0438\u043B"],
   emberbloom: ["Emberbloom", "\u0416\u0430\u0440\u0435\u043D \u0446\u0432\u044F\u0442"],
+  tidebloom: ["Tidebloom", "\u041F\u0440\u0438\u043B\u0438\u0432\u0435\u043D \u0446\u0432\u044F\u0442"],
   mappiece: ["Treasure Map Piece", "\u041F\u0430\u0440\u0447\u0435 \u043E\u0442 \u043A\u0430\u0440\u0442\u0430 \u043D\u0430 \u0441\u044A\u043A\u0440\u043E\u0432\u0438\u0449\u0435"],
   ...RARE_MATS,
   ...DUST,
@@ -10778,7 +10781,7 @@ var GATHER = {
   gold: { prof: "mining", extra: [["gem", 0.15]] },
   mithril: { prof: "mining", extra: [["gem", 0.2], ["silver", 0.15]] },
   starore: { prof: "mining", extra: [["gem", 0.3], ["essence", 0.1]] },
-  ...Object.fromEntries(["goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom"].map((k) => [k, { prof: "herbalism", extra: [["herb", 0.6], ["moonflower", 0.1]] }]))
+  ...Object.fromEntries(["goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom"].map((k) => [k, { prof: "herbalism", extra: [["herb", 0.6], ["moonflower", 0.1]] }]))
 };
 var HIDES = [{ mat: "primehide", lvl: 25, need: 50 }, { mat: "thickhide", lvl: 11, need: 20 }];
 var MOB_MATS = {
@@ -10805,7 +10808,7 @@ var TOOLS = {
   axe: tool("Woodcutter's Axe", "\u0411\u0440\u0430\u0434\u0432\u0430", "wood-axe", 12, "wood", "hardwood", "ironwood"),
   pick: tool("Pickaxe", "\u041A\u0438\u0440\u043A\u0430", "war-pick", 12, "stone", "copper", "iron", "silver", "coal", "gold", "mithril", "starore"),
   knife: tool("Skinning Knife", "\u041D\u043E\u0436 \u0437\u0430 \u0434\u0440\u0430\u043D\u0435", "curvy-knife", 12, "skin"),
-  sickle: tool("Sickle", "\u0421\u044A\u0440\u043F", "sickle", 10, "herb", "goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom"),
+  sickle: tool("Sickle", "\u0421\u044A\u0440\u043F", "sickle", 10, "herb", "goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom"),
   rod: tool("Fishing Rod", "\u0412\u044A\u0434\u0438\u0446\u0430", "fishing-pole", 10, "fish")
 };
 var START_COIN = 25;
@@ -11001,6 +11004,8 @@ var NODES = {
   stonebloom: { name: ["Stonebloom", "\u041A\u0430\u043C\u0435\u043D\u043E\u0446\u0432\u0435\u0442"], item: "stonebloom", as: "berry", need: 50, xp: 16, r: 0, hits: 1, n: [1, 2] },
   bloodpetal: { name: ["Bloodpetal", "\u041A\u044A\u0440\u0432\u0430\u0432 \u043B\u0438\u0441\u0442"], item: "bloodpetal", as: "berry", need: 55, xp: 16, r: 0, hits: 1, n: [1, 2] },
   icethistle: { name: ["Ice Thistle", "\u041B\u0435\u0434\u0435\u043D \u0431\u043E\u0434\u0438\u043B"], item: "icethistle", as: "berry", need: 75, xp: 22, r: 0, hits: 1, n: [1, 2] },
+  tidebloom: { name: ["Tidebloom", "\u041F\u0440\u0438\u043B\u0438\u0432\u0435\u043D \u0446\u0432\u044F\u0442"], item: "tidebloom", as: "berry", need: 1, xp: 8, r: 0, hits: 1, n: [1, 2], wet: 1 },
+  // под водата: стига се само с гмуркане
   emberbloom: { name: ["Emberbloom", "\u0416\u0430\u0440\u0435\u043D \u0446\u0432\u044F\u0442"], item: "emberbloom", as: "berry", need: 75, xp: 22, r: 0, hits: 1, n: [1, 2] }
 };
 var RICH_NODES = [
@@ -11016,6 +11021,7 @@ var RICH_NODES = [
 ];
 var GREAT = 1.55;
 var HERB_SPOTS = 70;
+var TIDE_SPOTS = 160;
 var workOf = (type) => NODES[type].as ?? NODES[type].item;
 
 // src/data/quests.js
@@ -12299,7 +12305,7 @@ var SEASON_LIFE = {
 };
 var COLD = { id: "cold", name: ["Freezing", "\u0418\u0437\u043C\u0440\u044A\u0437\u0432\u0430\u043D\u0435"], icon: "snowing", s: { speed: -0.12, noRegen: 1 } };
 var NIGHT = { types: [["wraith", "karak"], ["karak", "wraith", "werewolf"], ["wraith", "werewolf"]], every: 15, near: [26, 42], most: 3, first: 1, easy: 5, light: { torch: 12, lantern: 7, piece: 9 }, slow: { speed: -0.4, haste: -0.3 }, moonflower: 0.12 };
-var AIR = { max: 20, back: 8, deep: 4.5, press: 2, hurt: 0.08, pearl: 60 };
+var AIR = { max: 30, back: 8, deep: 4.5, press: 2, hurt: 0.08, pearl: 60 };
 var SUNK = { n: 6, depth: -5.2, apart: 80, open: 9, again: 900, name: ["Sunken Chest", "\u041F\u043E\u0442\u044A\u043D\u0430\u043B \u0441\u0430\u043D\u0434\u044A\u043A"] };
 var SIZE2 = { small: { dodge: 0.2, dealt: -0.3 }, big: { hp: 0.4, dealt: 0.25, speed: -0.2 } };
 
@@ -12447,6 +12453,7 @@ function wildHeight(x, z) {
   if (v < VOLCANO.r) h2 += VOLCANO.h * (1 - smooth(48, VOLCANO.r, v)) - 26 * (1 - smooth(20, 44, v));
   return -9 + (h2 + 9) * (1 - smooth(0.88, 1.06, e));
 }
+var DEEP = 9;
 var FLAT = [];
 var flat = (x, z, r, soft, y) => FLAT.push({ x, z, r, soft, y: y ?? Math.max(2.6, wildHeight(x, z)) });
 for (const t of NEW_TOWNS) flat(t.x, t.z, t.r + 3, 40, t.y);
@@ -12477,6 +12484,16 @@ for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
   const x = i * CELL + X0, z = j * CELL + Z0;
   H[j * NX + i] = rawHeight(x, z);
   ZONE[j * NX + i] = zoneOf(x, z, H[j * NX + i] < -7);
+}
+{
+  const was = H.slice(), deepAt = (h2) => h2 - DEEP * smooth(-1.3, -6, h2);
+  for (let j = 1; j < NZ - 1; j++) for (let i = 1; i < NX - 1; i++) {
+    const k = j * NX + i;
+    if (was[k] >= -1.3 || Math.hypot(i * CELL + X0, j * CELL + Z0) < 392) continue;
+    let ok = 1;
+    for (let b = -1; b < 2; b++) for (let a2 = -1; a2 < 2; a2++) if (was[k + b * NX + a2] >= -1.3) ok = 0;
+    if (ok) H[k] = deepAt(was[k]);
+  }
 }
 function biome(x, z) {
   const q = indoors(x, z);
@@ -12699,6 +12716,15 @@ var CAMPS = [];
     if (left2[b] < 1 || Math.hypot(x, z) < SAFE + 6 || terrainY(x, z) < 0.9 || townAt(x, z, 4) || roadDist(x, z, 9) < 4 || nearDoor(x, z, 9) || old.some((n) => Math.abs(n.x - x) < 3 && Math.hypot(n.x - x, n.z - z) < n.r + 0.9)) continue;
     left2[b]--;
     NODE_LIST.push({ i: NODE_LIST.length, type: RICH_NODES[b].herb, x, z, y: terrainY(x, z), s: 1.5 + own() * 0.5, rot: own() * 6.28, r: 0, gone: false });
+  }
+}
+{
+  const own = rng(9241);
+  for (let t = 0, n = 0; t < 6e4 && n < TIDE_SPOTS; t++) {
+    const x = X0 + own() * (X1 - X0), z = Z0 + own() * (Z1 - Z0), y = terrainY(x, z), size = 1.6 + own() * 0.6, rot = own() * 6.28;
+    if (y > -4.5 || y < -13 || ![[14, 0], [-14, 0], [0, 14], [0, -14], [30, 0], [-30, 0], [0, 30], [0, -30]].some(([a2, b]) => terrainY(x + a2, z + b) > -1) || roadDist(x, z, 9) < 6) continue;
+    n++;
+    NODE_LIST.push({ i: NODE_LIST.length, type: "tidebloom", x, z, y, s: size, rot, r: 0, gone: false });
   }
 }
 var CLIMBS = TOWNS.flatMap((t) => {
@@ -16590,6 +16616,7 @@ var basics = {
       if (!n || sim2.map.gone.has(i) || sim2.t < p2.gatherT) return;
       if (dist(p2, n) > n.r + 2.6) return;
       const def = NODES[n.type];
+      if (def.wet && p2.y > n.y + 2.8) return;
       const miss = needTool(p2.c, def.item);
       if (miss) {
         p2.gatherT = sim2.t + 3;
@@ -16882,6 +16909,8 @@ var quests = {
     }
   }
 };
+var tagOf = (c, key) => key === "story" ? c.qon ? `s${c.quest}` : null : key === "path" ? c.path?.on ? `p${c.path.id}${c.path.i}` : null : c.towns?.[key]?.on ? `${key}${c.towns[key].i}` : null;
+var tagsOf = (c) => ["story", "path", ...Object.keys(c.towns ?? {})].map((k) => tagOf(c, k)).filter(Boolean);
 
 // src/sim/trade.js
 var EMPTY = () => ({ items: [], mats: {}, coin: 0 });
@@ -17082,7 +17111,7 @@ var tell2 = (sim2, g2, text2) => {
   for (const p2 of here(g2)) sim2.note(p2, text2, 0);
 };
 function show4(g2) {
-  const msg = { t: "party", lead: g2.lead, who: g2.who.map(({ name, p: p2, c }) => ({ id: p2?.id ?? null, name, cls: c.cls, lvl: c.lvl, hp: p2 ? Math.ceil(p2.hp) : 0, max: p2?.d.maxHp ?? 1, res: Math.round(p2?.res ?? 0), maxRes: p2?.d.maxRes ?? 100, buffs: p2 && !p2.dead ? [...p2.buffs.values()].map(shown).sort((a2, b) => !!b.bad - !!a2.bad).slice(0, PARTY.buffs) : [], x: Math.round(p2?.x ?? 0), z: Math.round(p2?.z ?? 0), dead: !!p2?.dead })) };
+  const msg = { t: "party", lead: g2.lead, who: g2.who.map(({ name, p: p2, c }) => ({ id: p2?.id ?? null, name, cls: c.cls, lvl: c.lvl, q: tagsOf(c), hp: p2 ? Math.ceil(p2.hp) : 0, max: p2?.d.maxHp ?? 1, res: Math.round(p2?.res ?? 0), maxRes: p2?.d.maxRes ?? 100, buffs: p2 && !p2.dead ? [...p2.buffs.values()].map(shown).sort((a2, b) => !!b.bad - !!a2.bad).slice(0, PARTY.buffs) : [], x: Math.round(p2?.x ?? 0), z: Math.round(p2?.z ?? 0), dead: !!p2?.dead })) };
   const s4 = JSON.stringify(msg);
   for (const w of g2.who) if (w.p && w.sent !== s4) {
     w.sent = s4;
@@ -20248,7 +20277,7 @@ wss.on("connection", (ws, req) => {
       send({ t: "key", world: world2, key: pin });
       p2 = sim.join(char, send, key === admin);
       online2.set(key, p2);
-      if (m3.build !== "d68b2b21ac") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "d4fd5a224e") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
