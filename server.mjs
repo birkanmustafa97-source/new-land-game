@@ -11649,6 +11649,7 @@ var CRAFT_TIME = 1.8;
 var CRAFT_MANY = 99;
 var SKIN_TIME = 30;
 var SKIN_RANGE = 4;
+var SKIN_FOR = 1.6;
 var RECIPES = [];
 var rec = (id, prof2, lvl, at5, cost, out2) => RECIPES.push({ id, prof: prof2, lvl, at: at5, cost, ...out2 });
 var give = (give2, n = 1) => ({ give: give2, n, name: MATS[give2] });
@@ -16584,11 +16585,21 @@ var craft = {
       else delete p2.c.quick[m3.i];
       sim2.me(p2);
     },
-    skin(sim2, p2, m3) {
+    skin(sim2, p2, m3, done3) {
       const mob = typeof m3.id === "string" && sim2.mobs.get(m3.id);
+      if (!done3 && (p2.cast || p2.held)) return;
       if (p2.dead || !mob || !mob.dead || !mob.skin || !mob.claim.has(p2.c.name) || Math.hypot(mob.x - p2.x, mob.z - p2.z) > SKIN_RANGE) return;
       const miss = needTool(p2.c, "skin");
       if (miss) return sim2.note(p2, miss);
+      if (!done3) {
+        const dur = SKIN_FOR * (stage(p2.c, "skinning") ? 1 - GAIN.fast : 1), until = sim2.t + dur;
+        mob.gone = Math.max(mob.gone ?? 0, until + 1);
+        const cast = p2.cast = { id: "skin", a: {}, work: 1, x: p2.x, z: p2.z, until, next: until, every: dur, run: () => {
+          if (craft.on.skin(sim2, p2, m3, true) !== true && p2.cast === cast) stopCast(sim2, p2);
+        } };
+        sim2.near(p2, { t: "castbar", id: p2.id, ability: ["Skinning", "\u0414\u0440\u0430\u043D\u0435"], dur, craft: 1 }, 60);
+        return sim2.near(p2, { t: "work", a: p2.id, k: "skin", dur, x: mob.x, z: mob.z }, 50);
+      }
       const n = sim2.ri(...mob.m.skin) + Math.floor(mob.lvl / 8);
       mob.skin = false;
       mob.v++;
@@ -16596,9 +16607,9 @@ var craft = {
       const skill = profOf(p2.c, "skinning").l, fine2 = HIDES.find((h2) => mob.lvl >= h2.lvl && skill >= h2.need), own = specOf(p2.c, "skinning"), often = GAIN.again * Math.min(3, stage(p2.c, "skinning")) + (own.more ?? 0), part2 = fine2 ? Math.ceil(n * (0.5 + (own.fine ?? 0))) : 0, k = p2.d.flay ? 2 : 1;
       sim2.give(p2, { hide: (n - part2 + (sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.gather + often ? 1 : 0)) * k, ...part2 && { [fine2.mat]: part2 * k } });
       train2(sim2, p2, "skinning");
-      sim2.near(p2, { t: "work", a: p2.id, k: "skin", x: mob.x, z: mob.z }, 50);
       sim2.emit("used", p2, "skin", mob.type, n);
       sim2.me(p2);
+      return true;
     },
     // изяжда билка или гъба, или изпива отвара
     taste(sim2, p2, m3) {
@@ -18612,7 +18623,7 @@ var basics = {
         return sim2.note(p2, [`Requires ${en} ${need}`, `\u0418\u0441\u043A\u0430 ${bg} ${need}`]);
       }
       const step2 = 0.8 / Math.max(0.2, 1 + p2.d.gather + (prof2 && stage(p2.c, prof2) ? GAIN.fast : 0));
-      const kind3 = workOf(n.type), swing = () => sim2.near(p2, { t: "chop", a: p2.id, i, reap: kind3 === "berry" && !needTool(p2.c, "herb") ? 1 : void 0 }, 50);
+      const kind3 = workOf(n.type), swing = () => sim2.near(p2, { t: "chop", a: p2.id, i, every: step2, left: p2.c.prof?.[prof2]?.next === "vein" ? 1 : def.hits - (sim2.hits.get(i) ?? 0), reap: kind3 === "berry" && !needTool(p2.c, "herb") ? 1 : void 0 }, 50);
       const dur = step2 * (p2.c.prof?.[prof2]?.next === "vein" ? 1 : def.hits - (sim2.hits.get(i) ?? 0));
       const cast = p2.cast = { id: "gather", a: {}, work: 1, x: p2.x, z: p2.z, until: Infinity, next: sim2.t + step2, every: step2, run: () => {
         if (sim2.map.gone.has(i) || !strike(sim2, p2, i)) {
@@ -22515,7 +22526,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "22f6f3e63a") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "7fc3991def") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
