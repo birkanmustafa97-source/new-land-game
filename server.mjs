@@ -3907,7 +3907,7 @@ var CLASSES = {
     block: 0.08,
     desc: ["Charges in, swings an axe and takes the hits so others don't have to.", "\u0429\u0443\u0440\u043C\u0443\u0432\u0430 \u0432\u0440\u0430\u0433\u0430, \u0432\u044A\u0440\u0442\u0438 \u0431\u0440\u0430\u0434\u0432\u0430\u0442\u0430 \u0438 \u043F\u043E\u0435\u043C\u0430 \u0443\u0434\u0430\u0440\u0438\u0442\u0435 \u0432\u043C\u0435\u0441\u0442\u043E \u0434\u0440\u0443\u0433\u0438\u0442\u0435."],
     weapons: ["axe", "sword", "mace"],
-    spells: ["charge", "stone_skin", "battle_cry", "second_wind", "ground_slam", "berserker_rage", "last_stand"],
+    spells: ["charge", "stone_skin", "battle_cry", "second_wind", "ground_slam", "berserker_rage", "last_stand", "challenge"],
     bar: ["heavy_strike", "charge", "whirlwind", "stone_skin"]
   },
   ranger: {
@@ -4054,14 +4054,14 @@ var CLASSES = {
   }
 };
 var SUBCLASSES = {
-  knight: { cls: "warrior", role: ["tank"], name: ["Oathbound", "\u041A\u043B\u0435\u0442\u0432\u0435\u043D\u0438\u043A"], swap: { 8: "holy_strike", 13: "oath", 19: "consecration", 26: "divine_aegis" }, desc: ["Shield, light and an oath to protect others.", "\u0429\u0438\u0442, \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0438 \u043A\u043B\u0435\u0442\u0432\u0430 \u0434\u0430 \u043F\u0430\u0437\u0438 \u0434\u0440\u0443\u0433\u0438\u0442\u0435."] },
+  knight: { cls: "warrior", role: ["tank"], s: { threat: 0.6 }, name: ["Oathbound", "\u041A\u043B\u0435\u0442\u0432\u0435\u043D\u0438\u043A"], swap: { 8: "holy_strike", 13: "oath", 19: "consecration", 26: "divine_aegis" }, desc: ["Shield, light and an oath to protect others.", "\u0429\u0438\u0442, \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0438 \u043A\u043B\u0435\u0442\u0432\u0430 \u0434\u0430 \u043F\u0430\u0437\u0438 \u0434\u0440\u0443\u0433\u0438\u0442\u0435."] },
   warden: { cls: "ranger", role: ["dps"], name: ["Packcaller", "\u0413\u043B\u0443\u0442\u043D\u0438\u0447\u0430\u0440"], swap: { 8: "tame_beast", 13: "savage_command", 19: "call_beast", 26: "pack_howl" }, desc: ["Tames wild beasts and calls them to fight at his side.", "\u041E\u043F\u0438\u0442\u043E\u043C\u044F\u0432\u0430 \u0434\u0438\u0432\u0438 \u0437\u0432\u0435\u0440\u043E\u0432\u0435 \u0438 \u0433\u0438 \u0432\u0438\u043A\u0430 \u0434\u0430 \u0441\u0435 \u0431\u0438\u044F\u0442 \u0434\u043E \u043D\u0435\u0433\u043E."] },
   blackmage: { cls: "mage", role: ["dps"], name: ["Gloomdrinker", "\u0421\u0435\u043D\u043A\u043E\u043F\u0438\u0435\u0446"], swap: { 1: "drain_life", 13: "withering_curse", 19: "shadow_bolt", 26: "void_rift" }, desc: ["Trades healing for shadows and curses.", "\u0421\u043C\u0435\u043D\u044F \u043B\u0435\u0447\u0435\u043D\u0438\u0435\u0442\u043E \u0437\u0430 \u0441\u0435\u043D\u043A\u0438 \u0438 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u044F."] },
   shadow: { cls: "rogue", role: ["dps"], name: ["Duskling", "\u0417\u0434\u0440\u0430\u0447\u043D\u0438\u043A"], swap: { 8: "shadowstep", 13: "vanish", 19: "living_shadow", 26: "death_from_dark" }, desc: ["Vanishes, strikes from behind and leaves a double.", "\u0418\u0437\u0447\u0435\u0437\u0432\u0430, \u0443\u0434\u0440\u044F \u0432 \u0433\u0440\u044A\u0431 \u0438 \u043E\u0441\u0442\u0430\u0432\u044F \u0434\u0432\u043E\u0439\u043D\u0438\u043A."] },
   werewolf: { cls: "shaman", role: ["dps"], name: ["Twinpelt", "\u0414\u0432\u0443\u043A\u043E\u0436"], swap: { 8: "wolf_form", 13: "savage_bite", 19: "bear_form", 26: "blood_howl" }, desc: ["Turns into a wolf or a bear.", "\u041F\u0440\u0435\u0432\u0440\u044A\u0449\u0430 \u0441\u0435 \u0432\u044A\u0432 \u0432\u044A\u043B\u043A \u0438\u043B\u0438 \u043C\u0435\u0447\u043A\u0430."] },
   emberblood: { cls: "warrior", role: ["dps"], name: ["Emberblood", "\u0416\u0430\u0440\u043E\u043A\u0440\u044A\u0432"], swap: { 8: "twin_rend", 13: "blood_price", 19: "crimson_whirl", 26: "not_yet" }, low: 0.3, desc: ["Pays with his own blood. The less health is left, the harder the blows, up to 30% more.", "\u041F\u043B\u0430\u0449\u0430 \u0441\u044A\u0441 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u0430\u0442\u0430 \u0441\u0438 \u043A\u0440\u044A\u0432. \u041A\u043E\u043B\u043A\u043E\u0442\u043E \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0436\u0438\u0432\u043E\u0442 \u043E\u0441\u0442\u0430\u0432\u0430, \u0442\u043E\u043B\u043A\u043E\u0432\u0430 \u043F\u043E-\u0441\u0438\u043B\u043D\u0438 \u0441\u0430 \u0443\u0434\u0430\u0440\u0438\u0442\u0435, \u0434\u043E 30% \u043F\u043E\u0432\u0435\u0447\u0435."] },
   farglint: { cls: "ranger", role: ["dps"], name: ["Farglint", "\u0414\u0430\u043B\u0435\u043A\u043E\u043E\u043A"], swap: { 8: "take_aim", 13: "piercing_shot", 19: "in_cover", 26: "one_breath" }, still: { max: 5, s: { dealt: 0.03 }, name: ["Steady Hand", "\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u0430 \u0440\u044A\u043A\u0430"], icon: "eye-target" }, desc: ["The longest shot of all. Every second without moving adds 3% damage, up to 15%.", "\u041D\u0430\u0439-\u0434\u0430\u043B\u0435\u0447\u043D\u0438\u044F\u0442 \u0438\u0437\u0441\u0442\u0440\u0435\u043B. \u0412\u0441\u044F\u043A\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u043D\u0430 \u0435\u0434\u043D\u043E \u043C\u044F\u0441\u0442\u043E \u0434\u0430\u0432\u0430 \u043E\u0449\u0435 3% \u0449\u0435\u0442\u0438, \u0434\u043E 15%."] },
-  hourthief: { cls: "mage", role: ["heal", "dps"], name: ["Hourthief", "\u0427\u0430\u0441\u043E\u043A\u0440\u0430\u0434"], swap: { 8: "stolen_moment", 13: "moment_ago", 19: "time_echo", 26: "still_hour" }, s: { dealt: -0.12, heal: 0.1 }, desc: ["Steals time from enemies and gives it to friends. Hits a little weaker, heals better.", "\u041A\u0440\u0430\u0434\u0435 \u0432\u0440\u0435\u043C\u0435 \u043E\u0442 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0438 \u0433\u043E \u0434\u0430\u0432\u0430 \u043D\u0430 \u0441\u0432\u043E\u0438\u0442\u0435. \u0423\u0434\u0440\u044F \u043C\u0430\u043B\u043A\u043E \u043F\u043E-\u0441\u043B\u0430\u0431\u043E, \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u043E-\u0434\u043E\u0431\u0440\u0435."] },
+  hourthief: { cls: "mage", role: ["heal", "dps"], own: { healing_rune: { heal: 0.2, cast: 1.6, cost: 25, cd: 0 } }, name: ["Hourthief", "\u0427\u0430\u0441\u043E\u043A\u0440\u0430\u0434"], swap: { 8: "stolen_moment", 13: "moment_ago", 19: "time_echo", 26: "still_hour" }, s: { dealt: -0.12, heal: 0.1 }, desc: ["Steals time from enemies and gives it to friends. Hits a little weaker, heals better.", "\u041A\u0440\u0430\u0434\u0435 \u0432\u0440\u0435\u043C\u0435 \u043E\u0442 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0438 \u0433\u043E \u0434\u0430\u0432\u0430 \u043D\u0430 \u0441\u0432\u043E\u0438\u0442\u0435. \u0423\u0434\u0440\u044F \u043C\u0430\u043B\u043A\u043E \u043F\u043E-\u0441\u043B\u0430\u0431\u043E, \u043B\u0435\u043A\u0443\u0432\u0430 \u043F\u043E-\u0434\u043E\u0431\u0440\u0435."] },
   sparkedge: { cls: "rogue", role: ["dps"], name: ["Sparkedge", "\u0418\u0441\u043A\u0440\u043E\u043E\u0441\u0442"], swap: { 8: "deflect", 13: "struck_spark", 19: "come_here", 26: "edge_dance" }, s: { parry: 0.05 }, desc: ["Turns a blow aside at the right moment and gives it back.", "\u041E\u0442\u0431\u0438\u0432\u0430 \u0443\u0434\u0430\u0440\u0430 \u0432 \u0442\u043E\u0447\u043D\u0438\u044F \u043C\u0438\u0433 \u0438 \u0433\u043E \u0432\u0440\u044A\u0449\u0430."] },
   bannerheart: { cls: "warrior", role: ["tank", "dps"], name: ["Bannerheart", "\u0421\u0442\u044F\u0433\u0430\u0440"], swap: { 8: "war_banner", 13: "stone_banner", 19: "muster", 26: "last_formation" }, crew: { max: 4, r: 14, s: { dealt: 0.04, taken: -0.03 }, name: ["Shoulder to Shoulder", "\u0420\u0430\u043C\u043E \u0434\u043E \u0440\u0430\u043C\u043E"], icon: "meeple-army" }, desc: ["Plants banners that make everyone nearby stronger. Each friend beside him gives 4% damage and 3% less damage taken. Slow when alone.", "\u0417\u0430\u0431\u0438\u0432\u0430 \u0441\u0442\u044F\u0433\u043E\u0432\u0435, \u0434\u043E \u043A\u043E\u0438\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u0438 \u0441\u0430 \u043F\u043E-\u0441\u0438\u043B\u043D\u0438. \u0412\u0441\u0435\u043A\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u0434\u0430\u0432\u0430 4% \u0449\u0435\u0442\u0438 \u0438 3% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u043F\u043E\u0435\u0442\u0438 \u0449\u0435\u0442\u0438. \u0411\u0430\u0432\u0435\u043D, \u043A\u043E\u0433\u0430\u0442\u043E \u043D\u044F\u043C\u0430 \u043D\u0438\u043A\u043E\u0433\u043E \u0434\u043E \u043D\u0435\u0433\u043E."] },
   snarewright: { cls: "ranger", role: ["dps"], name: ["Snarewright", "\u041F\u0440\u0438\u043C\u043A\u043E\u043F\u043B\u0435\u0442"], swap: { 8: "thrown_net", 13: "barbs", 19: "lure", 26: "chain_burst" }, link: 16, desc: ["All his traps are tied together: when one springs, those within 16 m snap shut on the same spot.", "\u041A\u0430\u043F\u0430\u043D\u0438\u0442\u0435 \u0441\u0430 \u0432\u044A\u0440\u0437\u0430\u043D\u0438 \u0435\u0434\u0438\u043D \u0437\u0430 \u0434\u0440\u0443\u0433: \u0449\u0440\u0430\u043A\u043D\u0435 \u043B\u0438 \u0435\u0434\u0438\u043D, \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0434\u043E 16 \u043C \u0449\u0440\u0430\u043A\u0432\u0430\u0442 \u043D\u0430 \u0441\u044A\u0449\u043E\u0442\u043E \u043C\u044F\u0441\u0442\u043E."] },
@@ -4069,10 +4069,10 @@ var SUBCLASSES = {
   bitterhand: { cls: "rogue", role: ["dps"], name: ["Bitterhand", "\u0413\u043E\u0440\u0447\u0438\u0432\u043D\u0438\u043A"], swap: { 8: "rot_dart", 13: "plague_cloud", 19: "bitter_sip", 26: "poison_burst" }, desc: ["Gathers three poisons in the enemy, rot, numbness and venom, and sets them off all at once.", "\u0421\u044A\u0431\u0438\u0440\u0430 \u0443 \u0432\u0440\u0430\u0433\u0430 \u0442\u0440\u0438 \u043E\u0442\u0440\u043E\u0432\u0438, \u0433\u043D\u0438\u043B\u043E\u0447, \u0432\u0446\u0435\u043F\u0435\u043D\u044F\u0432\u0430\u043D\u0435 \u0438 \u0437\u043C\u0438\u0439\u0441\u043A\u0430, \u0438 \u0433\u0438 \u0432\u0437\u0440\u0438\u0432\u044F\u0432\u0430 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436."] },
   thunderherd: { cls: "shaman", role: ["dps"], name: ["Thunderherd", "\u0413\u0440\u044A\u043C\u043E\u0433\u043E\u043D"], swap: { 8: "static_charge", 13: "leaping_bolt", 19: "storm_eye", 26: "thunder_herd" }, s: { dealt: 0.08, heal: -0.2 }, desc: ["Charges enemies with lightning and lets it leap between them. Heals weakly.", "\u0417\u0430\u0440\u0435\u0436\u0434\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0441 \u043C\u044A\u043B\u043D\u0438\u0438 \u0438 \u0433\u0438 \u043F\u0443\u0441\u043A\u0430 \u0434\u0430 \u0441\u043A\u0430\u0447\u0430\u0442 \u043C\u0435\u0436\u0434\u0443 \u0442\u044F\u0445. \u041B\u0435\u043A\u0443\u0432\u0430 \u0441\u043B\u0430\u0431\u043E."] },
   seedbearer: { cls: "druid", role: ["heal"], name: ["Seedbearer", "\u0421\u0435\u043C\u0435\u043D\u043E\u0441\u0435\u0446"], swap: { 8: "golden_acorn", 13: "seed_rain", 19: "green_breath", 26: "from_the_root" }, garden: 1, s: { heal: 0.04, dealt: -0.2 }, desc: ["Heals the whole group. His seeds bloom sooner and never grow wild, and the fallen come back out of a tree. Deals little damage.", "\u041B\u0435\u043A\u0443\u0432\u0430 \u0446\u044F\u043B\u0430\u0442\u0430 \u0433\u0440\u0443\u043F\u0430. \u0421\u0435\u043C\u0435\u043D\u0430\u0442\u0430 \u043C\u0443 \u0446\u044A\u0444\u0442\u044F\u0442 \u043F\u043E-\u0440\u0430\u043D\u043E \u0438 \u043D\u0435 \u0438\u0437\u0431\u0443\u044F\u0432\u0430\u0442, \u0430 \u043F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430\u0442 \u043E\u0442 \u0434\u044A\u0440\u0432\u043E. \u041D\u0430\u043D\u0430\u0441\u044F \u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438."] },
-  thornhide: { cls: "druid", role: ["tank"], name: ["Thornhide", "\u0422\u0440\u044A\u043D\u0435\u043D\u0438\u043A"], swap: { 8: "bristle", 13: "bramble_lash", 19: "living_hedge", 26: "heartwood" }, s: { armorPct: 0.45, taken: -0.1, dealt: -0.08, thorns: 0.22, threat: 2.2 }, desc: ["Protects the group. Whoever strikes his bark pricks himself.", "\u041F\u0430\u0437\u0438 \u0433\u0440\u0443\u043F\u0430\u0442\u0430. \u041A\u043E\u0439\u0442\u043E \u0443\u0434\u0430\u0440\u0438 \u043A\u043E\u0440\u0430\u0442\u0430 \u043C\u0443, \u0441\u0435 \u0443\u0431\u043E\u0436\u0434\u0430."] },
+  thornhide: { cls: "druid", role: ["tank"], name: ["Thornhide", "\u0422\u0440\u044A\u043D\u0435\u043D\u0438\u043A"], swap: { 8: "bristle", 13: "bramble_lash", 19: "living_hedge", 26: "heartwood" }, s: { armorPct: 0.45, taken: -0.1, dealt: -0.08, thorns: 0.22, threat: 1.2 }, desc: ["Protects the group. Whoever strikes his bark pricks himself.", "\u041F\u0430\u0437\u0438 \u0433\u0440\u0443\u043F\u0430\u0442\u0430. \u041A\u043E\u0439\u0442\u043E \u0443\u0434\u0430\u0440\u0438 \u043A\u043E\u0440\u0430\u0442\u0430 \u043C\u0443, \u0441\u0435 \u0443\u0431\u043E\u0436\u0434\u0430."] },
   moonbloom: { cls: "druid", role: ["dps"], name: ["Moonbloom", "\u041B\u0443\u043D\u043E\u0446\u0432\u0435\u0442"], swap: { 8: "moon_petals", 13: "night_pollen", 19: "moonfall", 26: "midnight_bloom" }, moon: 0.15, s: { heal: -0.35 }, desc: ["Damage from moonlight: 15% more at night. Heals weakly.", "\u0429\u0435\u0442\u0438 \u043E\u0442 \u043B\u0443\u043D\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430: \u043D\u043E\u0449\u0435\u043C \u0441 15% \u043F\u043E\u0432\u0435\u0447\u0435. \u041B\u0435\u043A\u0443\u0432\u0430 \u0441\u043B\u0430\u0431\u043E."] },
   spiritkeeper: { cls: "soulbinder", role: ["dps"], name: ["Spirit Keeper", "\u0414\u0443\u0445\u043E\u0432\u043E\u0434\u0435\u0446"], swap: { 8: "guiding_howl", 13: "pack_strike", 19: "shared_spirit", 26: "ancient_pack" }, cap: 1, s: { petHp: 0.1 }, desc: ["Leads living spirits as one pack. Has room for one more soul.", "\u0412\u043E\u0434\u0438 \u0436\u0438\u0432\u0438\u0442\u0435 \u0434\u0443\u0445\u043E\u0432\u0435 \u043A\u0430\u0442\u043E \u0435\u0434\u043D\u0430 \u0433\u043B\u0443\u0442\u043D\u0438\u0446\u0430. \u0418\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0434\u0443\u0448\u0430."] },
-  gravewarden: { cls: "soulbinder", role: ["dps", "tank"], name: ["Grave Warden", "\u0413\u0440\u043E\u0431\u043E\u043F\u0430\u0437\u0438\u0442\u0435\u043B"], swap: { 8: "raise_fallen", 13: "bone_armor", 19: "plague_ground", 26: "forgotten_army" }, s: { armorPct: 0.3, taken: -0.08, petHp: 0.1, dealt: -0.05 }, desc: ["Raises every fallen enemy to fight for him, and wears bone for armor.", "\u0412\u0434\u0438\u0433\u0430 \u0432\u0441\u0435\u043A\u0438 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433 \u0434\u0430 \u0441\u0435 \u0431\u0438\u0435 \u0437\u0430 \u043D\u0435\u0433\u043E \u0438 \u043D\u043E\u0441\u0438 \u043A\u043E\u0441\u0442\u0438 \u0432\u043C\u0435\u0441\u0442\u043E \u0431\u0440\u043E\u043D\u044F."] },
+  gravewarden: { cls: "soulbinder", role: ["dps", "tank"], name: ["Grave Warden", "\u0413\u0440\u043E\u0431\u043E\u043F\u0430\u0437\u0438\u0442\u0435\u043B"], swap: { 8: "raise_fallen", 13: "bone_armor", 19: "plague_ground", 26: "forgotten_army" }, s: { armorPct: 0.3, taken: -0.08, petHp: 0.1, dealt: -0.05, threat: 1.3 }, desc: ["Raises every fallen enemy to fight for him, and wears bone for armor.", "\u0412\u0434\u0438\u0433\u0430 \u0432\u0441\u0435\u043A\u0438 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433 \u0434\u0430 \u0441\u0435 \u0431\u0438\u0435 \u0437\u0430 \u043D\u0435\u0433\u043E \u0438 \u043D\u043E\u0441\u0438 \u043A\u043E\u0441\u0442\u0438 \u0432\u043C\u0435\u0441\u0442\u043E \u0431\u0440\u043E\u043D\u044F."] },
   soulreaper: { cls: "soulbinder", role: ["dps"], name: ["Soul Reaper", "\u0416\u044A\u0442\u0432\u0430\u0440 \u043D\u0430 \u0434\u0443\u0448\u0438"], swap: { 8: "soul_rend", 13: "soul_rupture", 19: "soul_tithe", 26: "avatar_of_souls" }, ess: 1.5, s: { dealt: 0.06, petDmg: -0.15 }, desc: ["Tears souls with his own hands and gathers half as much Essence again. His creatures only help.", "\u041A\u044A\u0441\u0430 \u0434\u0443\u0448\u0438\u0442\u0435 \u0441\u044A\u0441 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u0438\u0442\u0435 \u0441\u0438 \u0440\u044A\u0446\u0435 \u0438 \u0441\u044A\u0431\u0438\u0440\u0430 \u0441 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430\u0442\u0430 \u043F\u043E\u0432\u0435\u0447\u0435 \u0415\u0441\u0435\u043D\u0446\u0438\u044F. \u0421\u044A\u0449\u0435\u0441\u0442\u0432\u0430\u0442\u0430 \u0441\u0430\u043C\u043E \u043C\u0443 \u043F\u043E\u043C\u0430\u0433\u0430\u0442."] },
   remembrancer: { cls: "shaman", role: ["heal"], name: ["Remembrancer", "\u041F\u0430\u043C\u0435\u0442\u0430\u0440"], swap: { 8: "memory_keeper", 13: "the_river", 19: "their_cry", 26: "come_back" }, s: { heal: 0.15, dealt: -0.2 }, desc: ["The strongest healer. Remembers the fallen, and they guard the living. Deals little damage.", "\u041D\u0430\u0439-\u0441\u0438\u043B\u043D\u0438\u044F\u0442 \u043B\u0435\u0447\u0438\u0442\u0435\u043B. \u041F\u043E\u043C\u043D\u0438 \u043F\u0430\u0434\u043D\u0430\u043B\u0438\u0442\u0435 \u0438 \u0442\u0435 \u043F\u0430\u0437\u044F\u0442 \u0436\u0438\u0432\u0438\u0442\u0435. \u041D\u0430\u043D\u0430\u0441\u044F \u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438."] }
 };
@@ -4124,6 +4124,10 @@ var RULES = {
   // всяко ниво отгоре прави обикновения враг толкова пъти по-опасен (живот по удар), еднакво на всяко ниво; над max нивата тежат както преди
   meek: { gap: 3, near: 3 },
   // враг с толкова нива под теб напада сам чак когато си на толкова метра от него
+  pve: { stormstaff: [0.93, 0.76], soulreaper: [0.85, 0.72], ranger: [1.05, 1.15], rogue: [1.05, 1.15], snarewright: [1.05, 1.12] },
+  // щетите срещу врагове по оръжие, клас и подклас (умножават се): [до ниво 20, на ниво 40]. В дуел не важи. Мери се с tools/shteti.mjs
+  crowd: { hp: 1, dmg: 0.1, max: 5, room: 0.6 },
+  // бос срещу група: всеки следващ играч добавя hp по това кой поред е (втори 1, трети 2...) и dmg към ударите, до max играчи; room: по колко живот на обикновените врагове в дънджън. Легендите не се пипат
   back: { mob: 300, elite: 600, boss: 900 },
   // след колко секунди се връща убит враг
   gcd: 0.8,
@@ -8733,9 +8737,9 @@ A(
   "Pinning Shot",
   "\u041F\u0440\u0438\u043A\u043E\u0432\u0430\u0432\u0430\u0449\u0430 \u0441\u0442\u0440\u0435\u043B\u0430",
   "arrow-dunk",
-  { kind: "hit", range: 27, mult: 1, cost: 20, cd: 14, fx: { root: [3] } },
-  "Deals {mult%} damage and pins the target in place for {root} sec.",
-  "\u041D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438 \u0438 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u0432\u0430 \u0446\u0435\u043B\u0442\u0430 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 {root} \u0441\u0435\u043A."
+  { kind: "hit", range: 27, mult: 1, cost: 20, cd: 14, kick: 1, fx: { root: [3] } },
+  "Deals {mult%} damage, pins the target in place for {root} sec and interrupts casting.",
+  "\u041D\u0430\u043D\u0430\u0441\u044F {mult%} \u0449\u0435\u0442\u0438, \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u0432\u0430 \u0446\u0435\u043B\u0442\u0430 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 {root} \u0441\u0435\u043A \u0438 \u043F\u0440\u0435\u043A\u044A\u0441\u0432\u0430 \u043A\u0430\u0441\u0442\u0432\u0430\u043D\u0435\u0442\u043E."
 );
 A(
   "arrow_storm",
@@ -9089,6 +9093,15 @@ A(
   "\u0417\u0430 {shield} \u0441\u0435\u043A \u043F\u043E\u0435\u043C\u0430\u0448 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u0442\u0435\u0431."
 );
 A(
+  "challenge",
+  "Challenge",
+  "\u041F\u0440\u0435\u0434\u0438\u0437\u0432\u0438\u043A\u0430\u0442\u0435\u043B\u0441\u0442\u0432\u043E",
+  "angry-eyes",
+  { kind: "curse", range: 25, cd: 8, goad: 3 },
+  "Call one enemy out: it turns to you at once and attacks no one else for {goad} sec. Never misses. Does not work on players.",
+  "\u0412\u0438\u043A\u0430\u0448 \u0435\u0434\u0438\u043D \u0432\u0440\u0430\u0433: \u0432\u0435\u0434\u043D\u0430\u0433\u0430 \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430 \u043A\u044A\u043C \u0442\u0435\u0431 \u0438 {goad} \u0441\u0435\u043A \u043D\u0435 \u043D\u0430\u043F\u0430\u0434\u0430 \u0434\u0440\u0443\u0433. \u0412\u0438\u043D\u0430\u0433\u0438 \u0443\u0441\u043F\u044F\u0432\u0430. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0430 \u043D\u0430 \u0438\u0433\u0440\u0430\u0447\u0438."
+);
+A(
   "battle_cry",
   "Battle Cry",
   "\u0411\u043E\u0435\u043D \u0432\u0438\u043A",
@@ -9210,9 +9223,9 @@ A(
   "Frost Ring",
   "\u041B\u0435\u0434\u0435\u043D \u043F\u0440\u044A\u0441\u0442\u0435\u043D",
   "frozen-ring",
-  { kind: "aoe", radius: 7.5, mult: 0.9, school: "frost", cost: 30, cd: 11, fx: { root: [3] } },
-  "Freezes the feet of all enemies within {radius} m for {root} sec.",
-  "\u0421\u043A\u043E\u0432\u0430\u0432\u0430 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E {radius} \u043C \u0437\u0430 {root} \u0441\u0435\u043A."
+  { kind: "aoe", radius: 7.5, mult: 0.9, school: "frost", cost: 30, cd: 11, kick: 1, fx: { root: [3] } },
+  "Freezes the feet of all enemies within {radius} m for {root} sec and interrupts casting.",
+  "\u0421\u043A\u043E\u0432\u0430\u0432\u0430 \u043D\u0430 \u043C\u044F\u0441\u0442\u043E \u0432\u0441\u0438\u0447\u043A\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E {radius} \u043C \u0437\u0430 {root} \u0441\u0435\u043A \u0438 \u043F\u0440\u0435\u043A\u044A\u0441\u0432\u0430 \u043A\u0430\u0441\u0442\u0432\u0430\u043D\u0435\u0442\u043E."
 );
 A(
   "rune_storm",
@@ -9228,7 +9241,7 @@ A(
   "Renewal",
   "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435",
   "heart-plus",
-  { kind: "heal", range: 25, school: "nature", cost: 20, cd: 10, self: { regen: [10, 0.35] } },
+  { kind: "heal", range: 25, school: "nature", cost: 20, cd: 10, clean: 1, self: { regen: [10, 0.35] } },
   "The selected player, or you, regains {regen%} of your healing power over {regen} sec.",
   "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 {regen%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
@@ -9327,7 +9340,7 @@ A(
   "Healing Waters",
   "\u041B\u0435\u043A\u043E\u0432\u0438\u0442\u0438 \u0432\u043E\u0434\u0438",
   "healing",
-  { kind: "heal", range: 25, heal: 0.32, school: "nature", cast: 1.4, cost: 26, cd: 4 },
+  { kind: "heal", range: 25, heal: 0.24, school: "nature", cast: 1.6, cost: 20 },
   "Heals the selected player, or yourself, for {heal%} of your healing power.",
   "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430."
 );
@@ -9363,7 +9376,7 @@ A(
   "Chain Heal",
   "\u0412\u0435\u0440\u0438\u0436\u043D\u043E \u043B\u0435\u0447\u0435\u043D\u0438\u0435",
   "linked-rings",
-  { kind: "heal", range: 25, heal: 0.34, chain: 2, jump: 12, fall: 0.7, school: "nature", cast: 1.5, cost: 34, cd: 7 },
+  { kind: "heal", range: 25, heal: 0.34, chain: 2, jump: 12, fall: 0.7, school: "nature", cast: 1.5, cost: 34, cd: 7, clean: 1 },
   "Heals for {heal%} of your healing power and jumps to {chain} more allies.",
   "\u041B\u0435\u043A\u0443\u0432\u0430 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043F\u0440\u0435\u0441\u043A\u0430\u0447\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438."
 );
@@ -9400,8 +9413,8 @@ A(
   "\u041A\u043B\u0435\u0442\u0432\u0430 \u0437\u0430 \u0437\u0430\u043A\u0440\u0438\u043B\u0430",
   "templar-shield",
   { kind: "buff", school: "holy", cd: 38, party: 15, taunt: 12, self: { shield: [12, { taken: -0.25 }] } },
-  "You and nearby allies take {shield.taken} less damage for {shield} sec.",
-  "\u0422\u0438 \u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u043F\u043E\u0435\u043C\u0430\u0442\u0435 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0437\u0430 {shield} \u0441\u0435\u043A."
+  "You and nearby allies take {shield.taken} less damage for {shield} sec. Enemies within {taunt} m turn to you.",
+  "\u0422\u0438 \u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435 \u043D\u0430\u0431\u043B\u0438\u0437\u043E \u043F\u043E\u0435\u043C\u0430\u0442\u0435 \u0441 {shield.taken} \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u0437\u0430 {shield} \u0441\u0435\u043A. \u0412\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0434\u043E {taunt} \u043C \u0441\u0435 \u043E\u0431\u0440\u044A\u0449\u0430\u0442 \u043A\u044A\u043C \u0442\u0435\u0431."
 );
 A(
   "consecration",
@@ -9651,7 +9664,7 @@ A(
   "A Moment Ago",
   "\u041F\u0440\u0435\u0434\u0438 \u043C\u0430\u043B\u043A\u043E",
   "backward-time",
-  { kind: "heal", range: 25, heal: 0.15, rewind: 0.5, school: "holy", cost: 26, cd: 14 },
+  { kind: "heal", range: 25, heal: 0.15, rewind: 0.5, school: "holy", cost: 26, cd: 14, clean: 1 },
   "The selected player, or you, gets back the health from 5 sec ago: at least {heal%} of your healing power, at most {rewind%}.",
   "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0441\u0438 \u0432\u0440\u044A\u0449\u0430 \u0436\u0438\u0432\u043E\u0442\u0430 \u043E\u0442\u043F\u0440\u0435\u0434\u0438 5 \u0441\u0435\u043A: \u043F\u043E\u043D\u0435 {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430, \u043D\u0430\u0439-\u043C\u043D\u043E\u0433\u043E {rewind%}."
 );
@@ -9714,7 +9727,7 @@ A(
   "Keeper of Memory",
   "\u0421\u043F\u043E\u043C\u0435\u043D \u043F\u0430\u0437\u0438\u0442\u0435\u043B",
   "ghost-ally",
-  { kind: "heal", range: 25, school: "holy", cost: 24, cd: 11, self: { ward: [20, 0.2], regen: [8, 0.16] } },
+  { kind: "heal", range: 25, school: "holy", cost: 24, cd: 11, clean: 1, self: { ward: [20, 0.2], regen: [8, 0.16] } },
   "A fallen friend stands by the selected player, or you: absorbs {ward%} of your healing power in damage and heals {regen%} over {regen} sec.",
   "\u041F\u0430\u0434\u043D\u0430\u043B \u043F\u0440\u0438\u044F\u0442\u0435\u043B \u0437\u0430\u0441\u0442\u0430\u0432\u0430 \u0434\u043E \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0434\u043E \u0442\u0435\u0431: \u043F\u043E\u0435\u043C\u0430 \u0449\u0435\u0442\u0438 \u043A\u043E\u043B\u043A\u043E\u0442\u043E {ward%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043B\u0435\u043A\u0443\u0432\u0430 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
@@ -9939,9 +9952,9 @@ A(
   "Restless Roots",
   "\u041D\u0435\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u0438 \u043A\u043E\u0440\u0435\u043D\u0438",
   "tree-roots",
-  { kind: "rain", range: 25, radius: 4.5, mult: 1.15, school: "nature", cost: 26, cd: 10, fx: { root: [2.5] }, after: { thorn_shot: 1.15 } },
-  "Roots grab everyone within {radius} m of the target: {mult%} damage and held for {root} sec.",
-  "\u041A\u043E\u0440\u0435\u043D\u0438 \u0445\u0432\u0430\u0449\u0430\u0442 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E {radius} \u043C \u043E\u0442 \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438 \u0438 \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0438 \u0437\u0430 {root} \u0441\u0435\u043A."
+  { kind: "rain", range: 25, radius: 4.5, mult: 1.15, school: "nature", cost: 26, cd: 10, kick: 1, fx: { root: [2.5] }, after: { thorn_shot: 1.15 } },
+  "Roots grab everyone within {radius} m of the target: {mult%} damage, held for {root} sec and interrupted.",
+  "\u041A\u043E\u0440\u0435\u043D\u0438 \u0445\u0432\u0430\u0449\u0430\u0442 \u0432\u0441\u0438\u0447\u043A\u0438 \u0434\u043E {radius} \u043C \u043E\u0442 \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438, \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0438 \u0437\u0430 {root} \u0441\u0435\u043A \u0438 \u0441 \u043F\u0440\u0435\u043A\u044A\u0441\u043D\u0430\u0442\u043E \u043A\u0430\u0441\u0442\u0432\u0430\u043D\u0435."
 );
 A(
   "full_bloom",
@@ -9984,7 +9997,7 @@ A(
   "Healing Sap",
   "\u0426\u0435\u043B\u0435\u0431\u0435\u043D \u0441\u043E\u043A",
   "droplets",
-  { kind: "heal", range: 25, heal: 0.26, school: "nature", cast: 1.4, cost: 24, cd: 4, self: { regen: [6, 0.06] } },
+  { kind: "heal", range: 25, heal: 0.2, school: "nature", cast: 1.6, cost: 20, self: { regen: [6, 0.06] } },
   "Heals the selected player, or yourself, for {heal%} of your healing power and {regen%} more over {regen} sec.",
   "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u0438\u0433\u0440\u0430\u0447, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0438 \u043E\u0449\u0435 {regen%} \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
@@ -10002,7 +10015,7 @@ A(
   "Moss Bed",
   "\u041C\u044A\u0445\u043E\u0432\u0430 \u043F\u043E\u0441\u0442\u0435\u043B\u044F",
   "curled-leaf",
-  { kind: "heal", range: 25, school: "nature", cost: 20, cd: 9, self: { regen: [12, 0.28] } },
+  { kind: "heal", range: 25, school: "nature", cost: 20, cd: 9, clean: 1, self: { regen: [12, 0.28] } },
   "The selected player, or you, regains {regen%} of your healing power over {regen} sec.",
   "\u0418\u0437\u0431\u0440\u0430\u043D\u0438\u044F\u0442 \u0438\u0433\u0440\u0430\u0447 \u0438\u043B\u0438 \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 {regen%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430 \u0437\u0430 {regen} \u0441\u0435\u043A."
 );
@@ -10047,7 +10060,7 @@ A(
   "Golden Acorn",
   "\u0417\u043B\u0430\u0442\u0435\u043D \u0436\u044A\u043B\u044A\u0434",
   "acorn",
-  { kind: "heal", range: 28, heal: 0.34, chain: 2, jump: 12, fall: 0.7, school: "nature", cast: 1.5, cost: 34, cd: 7 },
+  { kind: "heal", range: 28, heal: 0.34, chain: 2, jump: 12, fall: 0.7, school: "nature", cast: 1.5, cost: 34, cd: 7, clean: 1 },
   "Heals the selected ally, or yourself, for {heal%} of your healing power, then jumps to {chain} more wounded allies nearby.",
   "\u041B\u0435\u043A\u0443\u0432\u0430 \u0438\u0437\u0431\u0440\u0430\u043D\u0438\u044F \u043F\u0440\u0438\u044F\u0442\u0435\u043B, \u0430 \u0430\u043A\u043E \u043D\u044F\u043C\u0430 \u0442\u0430\u043A\u044A\u0432, \u0442\u0435\u0431: {heal%} \u043E\u0442 \u043B\u0435\u0447\u0435\u0431\u043D\u0430\u0442\u0430 \u0442\u0438 \u0441\u0438\u043B\u0430. \u041F\u043E\u0441\u043B\u0435 \u0441\u043A\u0430\u0447\u0430 \u043A\u044A\u043C \u043E\u0449\u0435 {chain} \u0440\u0430\u043D\u0435\u043D\u0438 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u043D\u0430\u0431\u043B\u0438\u0437\u043E."
 );
@@ -10191,9 +10204,9 @@ A(
   "Soul Cage",
   "\u041A\u043B\u0435\u0442\u043A\u0430 \u0437\u0430 \u0434\u0443\u0448\u0430",
   "cage",
-  { kind: "hit", range: 24, mult: 1.1, school: "shadow", cost: 24, cd: 16, fx: { root: [3.5], weak: [6] } },
-  "Bars of cold light close around the target: {mult%} damage, held for {root} sec and weakened for {weak} sec.",
-  "\u0420\u0435\u0448\u0435\u0442\u043A\u0438 \u043E\u0442 \u0441\u0442\u0443\u0434\u0435\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0441\u0435 \u0437\u0430\u0442\u0432\u0430\u0440\u044F\u0442 \u043E\u043A\u043E\u043B\u043E \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438, \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0430 \u0437\u0430 {root} \u0441\u0435\u043A \u0438 \u043E\u0442\u0441\u043B\u0430\u0431\u0435\u043D\u0430 \u0437\u0430 {weak} \u0441\u0435\u043A."
+  { kind: "hit", range: 24, mult: 1.1, school: "shadow", cost: 24, cd: 16, kick: 1, fx: { root: [3.5], weak: [6] } },
+  "Bars of cold light close around the target: {mult%} damage, held for {root} sec, weakened for {weak} sec and interrupted.",
+  "\u0420\u0435\u0448\u0435\u0442\u043A\u0438 \u043E\u0442 \u0441\u0442\u0443\u0434\u0435\u043D\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0441\u0435 \u0437\u0430\u0442\u0432\u0430\u0440\u044F\u0442 \u043E\u043A\u043E\u043B\u043E \u0446\u0435\u043B\u0442\u0430: {mult%} \u0449\u0435\u0442\u0438, \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u0430 \u0437\u0430 {root} \u0441\u0435\u043A, \u043E\u0442\u0441\u043B\u0430\u0431\u0435\u043D\u0430 \u0437\u0430 {weak} \u0441\u0435\u043A \u0438 \u0441 \u043F\u0440\u0435\u043A\u044A\u0441\u043D\u0430\u0442\u043E \u043A\u0430\u0441\u0442\u0432\u0430\u043D\u0435."
 );
 A(
   "soul_harvest",
@@ -10475,8 +10488,8 @@ var WEAPON_ABILITIES = {
   bear: ["maul", "paw_swipe", "bear_roar"]
   // облиците: всичко наведнъж
 };
-var SPELL_AT = [1, 4, 8, 13, 19, 26, 34];
-var SPELL_PRICE = [0, 60, 250, 900, 2500, 7e3, 18e3];
+var SPELL_AT = [1, 4, 8, 13, 19, 26, 34, 6];
+var SPELL_PRICE = [0, 60, 250, 900, 2500, 7e3, 18e3, 120];
 var LOOKS = {
   rune_ward: ["ward", 1],
   ice_barrier: ["ward", 2],
@@ -10524,13 +10537,14 @@ for (const [weapon, list3] of Object.entries(WEAPON_ABILITIES)) list3.forEach((i
 for (const [cls, k] of Object.entries(CLASSES)) for (const sub of [null, ...subsOf(cls)]) spellsOf(cls, sub).forEach((id, i) => Object.assign(ABILITIES[id], { cls, lvl: SPELL_AT[i], price: SPELL_PRICE[i] }));
 var HITS = ["mult", "amult", "spend", "ripe"];
 var CHAIN = [(n, p2) => ` Within 4 sec after ${n}: +${p2}% damage.`, (n, p2) => ` \u0414\u043E 4 \u0441\u0435\u043A \u0441\u043B\u0435\u0434 \u201E${n}\u201C: +${p2}% \u0449\u0435\u0442\u0438.`];
+var CLEAN = [" Removes one harmful effect from the target.", " \u041C\u0430\u0445\u0430 \u0435\u0434\u0438\u043D \u043B\u043E\u0448 \u0435\u0444\u0435\u043A\u0442 \u043E\u0442 \u0446\u0435\u043B\u0442\u0430."];
 var nice = (n, i) => i ? String(+n.toFixed(2)).replace(".", ",") : String(+n.toFixed(2));
 function describe(a2) {
   const up = a2.power ?? 1, all3 = { ...a2.area, amult: a2.area?.mult, aheal: a2.area?.heal, ...a2 }, fx = { ...a2.area?.fx, ...a2.area?.ally, ...a2.fx, ...a2.self };
   return a2.say.map((t, i) => t.replace(/\{(\w+)(%|\.\w+)?\}/g, (_, k, more) => {
     const e = fx[k], v = more === "%" ? (e ? e[1] : all3[k]) * (HITS.includes(k) || EFFECTS[k]?.dot ? up : 1) : more ? e[1][more.slice(1)] : e ? e[0] : all3[k];
     return more ? nice(Math.abs(v) * 100, i) + "%" : nice(v, i);
-  }) + Object.entries(a2.after ?? {}).map(([id, m3]) => CHAIN[i](ABILITIES[id].name[i], Math.round(m3 * 100 - 100))).join(""));
+  }) + (a2.clean ? CLEAN[i] : "") + Object.entries(a2.after ?? {}).map(([id, m3]) => CHAIN[i](ABILITIES[id].name[i], Math.round(m3 * 100 - 100))).join(""));
 }
 for (const a2 of Object.values(ABILITIES)) {
   a2.say = a2.desc;
@@ -10652,7 +10666,7 @@ var TREE = {
     [["Life", "\u0416\u0438\u0432\u043E\u0442"], [
       ["m_hands", "Gentle Hands", "\u041D\u0435\u0436\u043D\u0438 \u0440\u044A\u0446\u0435", "healing", { s: { heal: 0.03 } }],
       ["m_mind", "Meditation", "\u041C\u0435\u0434\u0438\u0442\u0430\u0446\u0438\u044F", "meditation", { s: { resRegen: 0.04 } }],
-      ["m_rune", "Healing Runes", "\u041B\u0435\u043A\u043E\u0432\u0438\u0442\u0438 \u0440\u0443\u043D\u0438", "rune-stone", { ab: { id: "healing_rune", cd: -0.7 } }],
+      ["m_rune", "Healing Runes", "\u041B\u0435\u043A\u043E\u0432\u0438\u0442\u0438 \u0440\u0443\u043D\u0438", "rune-stone", { ab: { id: "healing_rune", cd: -0.7, cost: -1.5 } }],
       ["m_renew", "Lasting Renewal", "\u0422\u0440\u0430\u0439\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435", "oak-leaf", { ab: { id: ["renewal", "circle_of_life"], dur: 0.12 } }],
       ["m_force", "Life Force", "\u0416\u0438\u0437\u043D\u0435\u043D\u0430 \u0441\u0438\u043B\u0430", "hearts", { s: { hp: 0.025 } }],
       ["m_bless", "Blessing", "\u0411\u043B\u0430\u0433\u043E\u0441\u043B\u043E\u0432", "sparkles", { proc: { on: "heal", self: { regen: [6, 0.06] } } }]
@@ -15284,6 +15298,7 @@ function base(p2) {
     speed: 1,
     ...attrs(c2),
     spell: 0,
+    threat: k.threat,
     dealt: 0,
     taken: 0,
     hp: 0,
@@ -15316,6 +15331,10 @@ function finish2(p2, d) {
     d.pool = P.pw * Math.max(d.dmg, d.spell) + P.base + P.lvl * Math.min(p2.c.lvl, P.to);
     d.heal += clamp(TOTEM.int * (d.int - own.int), 0, TOTEM.max - 1);
   }
+  d.pve = [kindOf(p2), p2.c.cls, p2.c.sub].reduce((a2, k) => {
+    const v = RULES.pve[k];
+    return v ? a2 * (v[0] + (v[1] - v[0]) * clamp((p2.c.lvl - 20) / 20, 0, 1)) : a2;
+  }, 1);
   d.lift = clamp(1 + TOTEM.int * (d.int - own.int), 1, TOTEM.max);
   d.armor *= 1 + d.armorPct;
   d.haste = Math.max(-0.5, d.haste);
@@ -15344,7 +15363,7 @@ function tuned(p2, id) {
   p2.tuned ??= /* @__PURE__ */ new Map();
   let a2 = p2.tuned.get(id);
   if (a2) return a2;
-  a2 = { ...ABILITIES[id] };
+  a2 = { ...ABILITIES[id], ...SUBCLASSES[p2.c.sub]?.own?.[id] };
   const up = a2.power = rankUp(a2, p2.c.lvl);
   if (a2.heal && a2.kind !== "recall") a2.heal *= up;
   if (a2.area?.heal) a2.area = { ...a2.area, heal: a2.area.heal * up };
@@ -15563,31 +15582,34 @@ var DUEL = { kneel: 3, range: 25, ask: 30, count: 3, field: 45 };
 Object.assign(DUEL, { soft: 0.33, heal: 0.5, cap: 0.2, big: 0.4, far: 0.7, near: 1.2 });
 DUEL.vs = { soulbinder: { warrior: 1.3 } };
 DUEL.deal = {
-  warrior: 0.61,
-  ranger: 1.65,
-  mage: 0.82,
-  rogue: 1.05,
-  shaman: 0.82,
-  druid: 0.94,
-  soulbinder: 1.3,
-  spiritkeeper: 1.3,
-  gravewarden: 1.1,
-  soulreaper: 1.2,
-  knight: 0.5,
-  bannerheart: 0.48,
-  thornhide: 0.38,
-  moonbloom: 0.82,
-  seedbearer: 1.12,
-  twinrune: 0.72,
-  blackmage: 1.5,
-  hourthief: 1.04,
-  shadow: 1.12,
-  werewolf: 0.88,
-  thunderherd: 0.9,
-  remembrancer: 0.93,
-  warden: 1.45,
-  snarewright: 1.65,
-  farglint: 1.33
+  warrior: 0.66,
+  ranger: 1.33,
+  mage: 0.81,
+  rogue: 1.02,
+  shaman: 0.63,
+  druid: 1.24,
+  soulbinder: 1.19,
+  knight: 0.49,
+  warden: 1.12,
+  blackmage: 1.32,
+  shadow: 1.1,
+  werewolf: 0.85,
+  emberblood: 0.59,
+  farglint: 1.03,
+  hourthief: 2.21,
+  sparkedge: 0.96,
+  bannerheart: 0.6,
+  snarewright: 1.35,
+  twinrune: 0.7,
+  bitterhand: 1.03,
+  thunderherd: 0.74,
+  seedbearer: 1.25,
+  thornhide: 0.46,
+  moonbloom: 1.27,
+  spiritkeeper: 1.43,
+  gravewarden: 1.13,
+  soulreaper: 1.01,
+  remembrancer: 0.69
 };
 
 // src/sim/souls.js
@@ -15924,6 +15946,10 @@ function tickMob(sim2, m3, dt) {
     }
     return;
   }
+  if (m3.crowd) for (const id of [...m3.crowd]) {
+    const u = unit(sim2, id);
+    if (!u || dist(u, m3) > (m3.m.sight ?? 45)) crowd(m3, id);
+  }
   let foe = null, top2 = -1;
   for (const [id, n] of m3.threat) {
     const u = unit(sim2, id);
@@ -15936,10 +15962,15 @@ function tickMob(sim2, m3, dt) {
       foe = u;
     }
   }
+  if (m3.goad?.until > now && m3.threat.has(m3.goad.by)) {
+    const u = unit(sim2, m3.goad.by);
+    if (!u.hidden) foe = u;
+  }
   if (!foe || home > 48 || m3.stuck > 7 || (m3.type === "leg_hunter" ? calmAt : townAt)(foe.x, foe.z, -4)) {
     stopCast(sim2, m3);
     m3.state = "return";
     m3.maxHp = fullHp(m3);
+    m3.crowd = null;
     m3.threat.clear();
     m3.buffs.clear();
     refresh(sim2, m3);
@@ -16967,6 +16998,13 @@ function affect(sim2, from, to, key, [dur, v, chance], a2, pw = 0) {
   if (e.ward) b.left = v * maxOf(to);
   sim2.buff(to, b);
 }
+function cleanse(sim2, u, n) {
+  const rank = ({ eff }) => {
+    const e = EFFECTS[eff];
+    return e.hold ? 3 : e.pin || e.mute ? 2 : e.dot ? 1 : 0;
+  };
+  for (const b of [...u.buffs.values()].filter((b2) => b2.bad && b2.until !== null && EFFECTS[b2.eff] && b2.eff !== "humbled").sort((x, y) => rank(y) - rank(x)).slice(0, n)) sim2.unbuff(u, b.id);
+}
 function tickBuffs(sim2, u) {
   const now = sim2.t;
   let gone = false;
@@ -17089,9 +17127,11 @@ function hurt(sim2, from, to, n, o = {}) {
   if (to.c && school === "phys") x *= 1 - (raceOf(to.c).phys ?? 0);
   if (me && from.hp < me.maxHp / 2) x *= 1 + (raceOf(from.c).low ?? 0);
   if (to.d?.[WARDS[school]]) x *= 1 - WARD.hurt;
+  if (me && foe) x *= me.pve;
   if (me) x *= 1 + (SUBCLASSES[from.c.sub]?.low ?? 0) * (1 - clamp2(from.hp / me.maxHp, 0, 1));
   if (me && (from.d.midnight || isNight(now))) x *= 1 + (SUBCLASSES[from.c.sub]?.moon ?? 0);
   if (from?.m && !from.owner && isNight(now)) x *= RULES.night;
+  if (from?.m?.boss && !from.m.legend && from.crowd) x *= 1 + RULES.crowd.dmg * (clamp2(from.crowd.size, 1, RULES.crowd.max) - 1);
   if (to.c && pvp) x *= DUEL.soft * (DUEL.deal[man.c.sub] ?? DUEL.deal[man.c.cls] ?? 1) * (DUEL.vs[man.c.cls]?.[to.c.cls] ?? 1);
   const wide = o.spread ?? RULES.spread;
   x *= 1 - wide + sim2.rnd() * wide * 2;
@@ -17173,13 +17213,18 @@ function kick(sim2, u) {
   stopCast(sim2, u);
   affect(sim2, null, u, "mute", [RULES.kick], PARRY);
 }
+function crowd(m3, id, on) {
+  const C = RULES.crowd, all3 = m3.crowd ??= /* @__PURE__ */ new Set(), grow2 = (n) => 1 + (m3.m.boss && !m3.m.legend ? C.hp * (Math.min(n, C.max) * Math.min(n - 1, C.max) / 2 + Math.max(0, n - C.max) * (C.max - 1)) : C.room * (n - 1)), was = grow2(Math.max(1, all3.size));
+  if (on) all3.add(id);
+  else all3.delete(id);
+  const k = grow2(Math.max(1, all3.size)) / was;
+  m3.maxHp = Math.round(m3.maxHp * k);
+  if (m3.hp > 0) m3.hp = Math.max(1, Math.round(m3.hp * k));
+  m3.v++;
+}
 function addThreat(sim2, m3, u, n) {
   if (!m3.m || m3.state === "return" || m3.dead || m3.owner) return;
-  if ((m3.m.boss || m3.room) && u.c && m3.threat.size && !m3.threat.has(u.id)) {
-    const more = Math.round(mobHp(m3.m, m3.lvl) * (m3.elite ? ELITE.hp : 1) * 0.6);
-    m3.hp += more;
-    m3.maxHp += more;
-  }
+  if ((m3.m.boss || m3.room) && u.c && !m3.crowd?.has(u.id)) crowd(m3, u.id, 1);
   m3.threat.set(u.id, (m3.threat.get(u.id) ?? 0) + n);
   if (m3.state !== "chase") {
     m3.state = "chase";
@@ -17316,6 +17361,7 @@ var pet = (sim2, p2) => {
   return m3 && !m3.dead ? m3 : null;
 };
 var NO = {
+  curse: (sim2, p2, m3, a2) => a2.goad && !m3.m ? ["It does not work on players", "\u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0430 \u043D\u0430 \u0438\u0433\u0440\u0430\u0447\u0438"] : null,
   bind: (sim2, p2, m3, a2) => a2.pack && sim2.t - p2.combat < RULES.fight ? ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"] : a2.dead && !corpse(sim2, p2) ? ["No fallen enemy nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0432\u0440\u0430\u0433"] : a2.soul?.dur && weigh(soulsOf(sim2, p2).filter((m4) => m4.tame)) + a2.soul.w > soulCap(p2.c) ? ["No room for another soul", "\u041D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0434\u0443\u0448\u0430"] : null,
   packstrike: (sim2, p2) => soulsOf(sim2, p2).length ? null : ["Call your souls first", "\u041F\u044A\u0440\u0432\u043E \u043F\u0440\u0438\u0437\u043E\u0432\u0438 \u0434\u0443\u0448\u0438\u0442\u0435 \u0441\u0438"],
   fusion: (sim2, p2) => soulsOf(sim2, p2).length > 1 ? null : ["You need two souls beside you", "\u0422\u0440\u044F\u0431\u0432\u0430\u0442 \u0442\u0438 \u0434\u0432\u0435 \u0441\u044A\u0449\u0435\u0441\u0442\u0432\u0430 \u0434\u043E \u0442\u0435\u0431"],
@@ -17527,6 +17573,12 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
     },
     curse() {
       say2("auto", { b: foe.id });
+      if (a2.goad) {
+        landed = foe;
+        addThreat(sim2, foe, p2, Math.max(0, ...foe.threat.values()) - (foe.threat.get(p2.id) ?? 0) + RULES.taunt);
+        foe.goad = { by: p2.id, until: now + a2.goad };
+        return;
+      }
       if (lands(sim2, p2, foe, a2)) {
         landed = foe;
         curse2(foe);
@@ -17560,6 +17612,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
       const f = unit(sim2, p2.target), all3 = [!a2.own && f && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range ? f : p2];
       let k = a2.heal;
       say2("heal", { b: all3[0].id });
+      if (a2.clean) cleanse(sim2, all3[0], a2.clean);
       for (let i = 0; i < (a2.chain ?? 0); i++) {
         const u = friends(sim2, all3.at(-1), a2.jump).filter((u2) => !all3.includes(u2)).sort((x, y) => x.hp / maxOf(x) - y.hp / maxOf(y))[0];
         if (u) all3.push(u);
@@ -19929,7 +19982,7 @@ var opened2 = (sim2, m3, name, icon, taken2) => {
   sim2.unbuff(m3, "guard");
   mood(sim2, m3, "open", name, icon, { taken: taken2 });
 };
-var crowd = (sim2, o) => [...sim2.players.values()].filter((p2) => !p2.dead && dist(p2, o) < 40);
+var crowd2 = (sim2, o) => [...sim2.players.values()].filter((p2) => !p2.dead && dist(p2, o) < 40);
 var LAWS = {
   fire(sim2, m3, dt) {
     const { r, ...s4 } = LEGEND.fire;
@@ -20206,7 +20259,7 @@ var legends = {
   /** Предупреден удар по земята е паднал; hits: колко души е улучил. Празният удар отваря Таласъма, а Халата се задавя, ако всички са в окото. */
   landed(sim2, z, hits) {
     const law = z.m?.m.legend && !hits && z.s === z.m.m.skills[0] && legendOf(z.m.type).law;
-    if (law === "stone" || law === "hunger" && !crowd(sim2, z).some((p2) => dist(p2, z) >= z.inner) && crowd(sim2, z).length) z.m.open = sim2.t + LEGEND[law].open;
+    if (law === "stone" || law === "hunger" && !crowd2(sim2, z).some((p2) => dist(p2, z) >= z.inner) && crowd2(sim2, z).length) z.m.open = sim2.t + LEGEND[law].open;
   },
   tick(sim2, dt) {
     if (sim2.t < sim2.legendT) return;
@@ -22168,7 +22221,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "b010b211bb") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "9fc30bfa06") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
