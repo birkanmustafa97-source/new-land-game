@@ -4413,12 +4413,22 @@ var ring = (model, len2, R2, gates, ok = () => true) => {
   }
   return out2;
 };
+var walls = (model, len2, R2, gates, post) => {
+  const at5 = [...gates].map((g2) => atan2(...DIR[g2])).sort((a2, b) => a2 - b), gap = Math.asin(post / R2);
+  return at5.flatMap((a2, i) => {
+    const from = a2 + gap, arc = (at5[i + 1] ?? at5[0] + 2 * PI) - gap - from, n = Math.ceil(arc * R2 / len2);
+    return Array.from({ length: n }, (_, k) => {
+      const b = from + (k + 0.5) / n * arc;
+      return [model, sin(b) * R2, cos(b) * R2, b];
+    });
+  });
+};
 var along = (model, gates, at5, off) => [...gates].flatMap((g2) => at5.flatMap((d) => [-1, 1].map((s4) => [model, DIR[g2][0] * d + DIR[g2][1] * s4 * off, DIR[g2][1] * d + DIR[g2][0] * s4 * off, s4 * PI / 2 * (DIR[g2][0] ? 1 : -1)])));
 var roads = (gates, R2, w = 0) => [...gates].map((g2) => [0, 0, DIR[g2][0] * R2, DIR[g2][1] * R2, w]);
 var square = (half) => {
-  const out2 = [];
-  for (const [g2, [dx, dz]] of Object.entries(DIR)) for (let t = -half + 5; t <= half - 5 + 0.01; t += 6) if (g2 === "s" || abs(t) > 7.5) out2.push(["wall_stone", dx * half + dz * t, dz * half + dx * t, atan2(dx, dz)]);
-  return [...out2, ...[-1, 1].flatMap((a2) => [-1, 1].map((b) => ["tower_stone", a2 * half, b * half, 0]))];
+  const wall = (g2, t) => ["wall_stone", DIR[g2][0] * half + DIR[g2][1] * t, DIR[g2][1] * half + DIR[g2][0] * t, atan2(...DIR[g2])], open = ["n", "e", "w"].flatMap((g2) => [-1, 1].flatMap((s4) => Array.from({ length: 7 }, (_, i) => wall(g2, s4 * (7.6 + i * 6)))));
+  const out2 = Array.from({ length: 14 }, (_, i) => wall("s", -half + 5 + i * 6));
+  return [...out2, ...open, ...[-1, 1].flatMap((a2) => [-1, 1].map((b) => ["tower_stone", a2 * half, b * half, 0]))];
 };
 var PORCH = { house_reed: [3.05, 4.05], house_reedhall: [4.75, 6.6] };
 var DOORS = { house1: [0, 0.35, 2.38], house2: [0, 0.35, 2.38], house_coast: [-0.9, 0.35, 2.84], house_stone: [0, 0.35, 2.63], house_red: [0, 0.35, 2.99], house_ice: [0, 0.35, 3.79], house_keep: [0, 0.3, 4.5, 1.75], house_lodge: [0, 0.3, 4.98, 1.5], house_hall: [0, 0.15, 5.54, 1.75], house_ash: [0, 0.2, 3.1, 1.15], house_furnace: [0, 0.25, 5, 1.9], house_reed: [0, 1.4, 2.34], house_reedhall: [0, 1.95, 3.36, 1.25] };
@@ -4543,7 +4553,8 @@ var LAYOUT = {
     gate: "gate_stone",
     spot: { trainer: [0, 13], tool: [-20, -6], weapon: [-12, -6], armor: [12, -6], cloth: [20, -6], potion: [-13, 7], inn: [-4, -6], bank: [6, 10], board: [20, 6] },
     street: [...roads("wne", 46, 0.8), [0, 0, 0, 20, 2], [-38, -24, 38, -24], [-38, 25, -9, 25], [9, 25, 38, 25], [-20, -24, -20, 25], [20, -24, 20, 25]],
-    houses: [["house_keep", 0, 28, N], ...square(46), ...both([["house_stone", 14, -15, S], ["house_stone", 27, -15, S, 1], ["house_stone", 36, -15, S, 2], ["house_stone", 27, 15, N], ["house_stone", 36, 15, N, 1], ["house_stone", 13, -34, S, 1], ["house_stone", 23, -34, S, 2], ["house_stone", 34, -34, S], ["house_stone", 25, 35, N, 2], ["house_stone", 35, 35, N], ["statue", 7, 17.5, N], ["statue", 7, -38, S]])],
+    houses: [["house_keep", 0, 28, N], ...square(46).slice(0, 51), ...both([["house_stone", 14, -15, S], ["house_stone", 27, -15, S, 1], ["house_stone", 36, -15, S, 2], ["house_stone", 27, 15, N], ["house_stone", 36, 15, N, 1], ["house_stone", 13, -34, S, 1], ["house_stone", 23, -34, S, 2], ["house_stone", 34, -34, S], ["house_stone", 25, 35, N, 2], ["house_stone", 35, 35, N], ["statue", 7, 17.5, N], ["statue", 7, -38, S]]), ...square(46).slice(51)],
+    // номерата на къщите се ползват в OPEN и GROW: новите стени са накрая
     stuff: [...along("lantern", "wne", [17, 28, 40], 3.8), ["lantern", 13, 25, 0], ["lantern", -13, 25, N], ["well", 13, 14, 0.4], ["stall", -15, 22, S], ["crate", 9, 35, 0.4], ["crate", 9.8, 35.6, 1], ["barrel", -9, 35, 0], ["logs", -14, 38, 0.2], ["hay", 15, 38, 0.5], ["barrel", 31.4, -17, 0], ["crate", -31.4, 16, 0.3], ["sack", 18, -33, 0]]
   },
   // горски заслон: островърхи къщи около дърво-великан, червена порта и жив плет
@@ -4565,7 +4576,7 @@ var LAYOUT = {
     gate: "gate",
     spot: { trainer: [0, -25], tool: [-8, -7], weapon: [8, 17], armor: [-8, 17], cloth: [8, -19], potion: [-9, 8], inn: [4, -6], bank: [6, 10], board: [12, -8] },
     street: [...roads("se", 57, 1.2), [0, 0, 0, -32, 2], [-26, -28, 26, -28], [-26, -20, -26, 40], [26, -20, 26, 40]],
-    houses: [["house_hall", 0, -39, S], ...both([["house_ice", 17, -14, W], ["house_ice", 17, -22, W, 1], ["house_ice", 17, 12, W, 2], ["house_ice", 17, 21, W], ["house_ice", 17, 30, W, 1], ["house_ice", 36, -20, W, 2], ["house_ice", 36, -11, W], ["house_ice", 36, 15, W, 1], ["house_ice", 36, 25, W, 2], ["house_ice", 16, -39, S], ["statue", 6, -30.5, S], ["house_ice", 17, 41, W, 2]]), ...ring("wall_ice", 6, 57, "se")],
+    houses: [["house_hall", 0, -39, S], ...both([["house_ice", 17, -14, W], ["house_ice", 17, -22, W, 1], ["house_ice", 17, 12, W, 2], ["house_ice", 17, 21, W], ["house_ice", 17, 30, W, 1], ["house_ice", 36, -20, W, 2], ["house_ice", 36, -11, W], ["house_ice", 36, 15, W, 1], ["house_ice", 36, 25, W, 2], ["house_ice", 16, -39, S], ["statue", 6, -30.5, S], ["house_ice", 17, 41, W, 2]]), ...walls("wall_ice", 6, 57, "se", 3.85)],
     stuff: [...along("lantern", "s", [14, 26, 37, 53], 5.2), ...along("lantern", "e", [16, 30, 42, 53], 3.8), ...along("brazier", "n", [16, 31], 3.6), ["icespikes", -28, -34, 0, 1.3], ["icespikes", 28, -35, 2, 1.2], ["icespikes", -45, 3, 1, 1.4], ["icespikes", 44, -31, 3, 1.1], ["icespikes", -30, 45, 4, 1.2], ["icespikes", 31, 43, 5], ["icespikes", 6, 63, 1, 1.3], ["icespikes", -7, 64, 2, 1.2], ["logs", -25, 3, 0.3], ["logs", -26.5, 4.6, 1], ["well", -14, 2, 0.4], ["barrel", 22, 26, 0], ["crate", -22, 16, 0.4], ["stall", -30, 0, E], ["hay", 30, 34, 0.4]]
   },
   // град на ковачи: скосени базалтови къщи и обли пещи, между тях тлеят пукнатини; голямата пещ е на изток
@@ -4576,7 +4587,7 @@ var LAYOUT = {
     gate: "gate_ash",
     spot: { trainer: [-4, -12], tool: [-13, -6], weapon: [17, 5], armor: [17, -5], cloth: [-13, 6], potion: [-7, 14], inn: [6, -4], bank: [6, 11], board: [9, -11] },
     street: [...roads("nsw", 55), [0, 0, 25, 0, 2], [-32, -24, 32, -24], [-32, 25, 32, 25], [26, -24, 26, 25]],
-    houses: [["house_furnace", 34, 0, W], ["house_ash", 15, -17, S], ["house_kiln", -14, -17], ["house_ash", -15, 18, N, 1], ["house_kiln", 15, 18], ["house_ash", -28, -13, E, 1], ["house_kiln", -28, 13], ["house_kiln", 33, -16, void 0, 1], ["house_ash", 34, 17, N], ["house_ash", -14, -35, S], ["house_kiln", 14, -34, S], ["house_kiln", -14, 36, N, 1], ["house_ash", 15, 36, N, 1], ["house_ash", -32, -32, 0.8], ["house_kiln", -41, -14, 1.2], ["house_kiln", -32, 34, 2.4], ["house_ash", -41, 14, 2], ["house_ash", 32, -33, -0.8, 1], ["house_kiln", 31, 35, -2.4], ...ring("wall_ash", 6, 55, "nsw")],
+    houses: [["house_furnace", 34, 0, W], ["house_ash", 15, -17, S], ["house_kiln", -14, -17], ["house_ash", -15, 18, N, 1], ["house_kiln", 15, 18], ["house_ash", -28, -13, E, 1], ["house_kiln", -28, 13], ["house_kiln", 33, -16, void 0, 1], ["house_ash", 34, 17, N], ["house_ash", -14, -35, S], ["house_kiln", 14, -34, S], ["house_kiln", -14, 36, N, 1], ["house_ash", 15, 36, N, 1], ["house_ash", -32, -32, 0.8], ["house_kiln", -41, -14, 1.2], ["house_kiln", -32, 34, 2.4], ["house_ash", -41, 14, 2], ["house_ash", 32, -33, -0.8, 1], ["house_kiln", 31, 35, -2.4], ...walls("wall_ash", 6, 55, "nsw", 4.6)],
     stuff: [...along("brazier", "nsw", [16, 30, 45], 4), ["brazier", 26, 6.5, 0, 1.3], ["brazier", 26, -6.5, 0, 1.3], ["lava", 23, -11, 0.5, 1.5], ["lava", 24, 11.5, -0.4, 1.5], ["lava", 42, 9, 0.3, 1.8], ["lava", 42, -9, -0.5, 1.8], ["lava", -21, -9, 0.9, 1.3], ["lava", -20, 26 - 15, -0.8, 1.3], ["lava", 23, -40, 0.7, 1.8], ["lava", -23, -40, -0.5, 1.6], ["lava", 23, 42, -0.9, 1.7], ["lava", -23, 43, 0.4, 1.8], ["lava", -46, 0 + 5, 0.1, 1.2], ["p_forge", 25, 9.5, W], ["p_forge", 25, -9.5, W], ["crate", 20, -9, 0.4], ["crate", 11, 21, 0.5], ["barrel", -10.4, 17, 0], ["barrel", 28, 21, 0], ["logs", -20, 22, 0.4], ["well", 8, 4 + 12, 0.4], ["statue", 8, -6, 0.8, 0.8]]
   }
 };
@@ -13491,7 +13502,7 @@ var local = (v, x, z) => {
 };
 var inside = (R2, a2, b, m3 = 0) => R2.r ? Math.hypot(a2, b) < R2.r + m3 : Math.abs(a2) < R2.w + m3 && b > R2.zb - m3 && b < R2.zf + m3;
 var within2 = (v, a2, b, m3 = 0) => inside(v.room, a2, b, m3) || Math.abs(a2 - v.door.a) < v.door.w / 2 + m3 && b >= v.room.zf - 0.3 && b < v.door.f;
-function walls(v, out2, y, r) {
+function walls2(v, out2, y, r) {
   const D = v.door, R2 = v.room;
   if (y < D.y - 0.9) return false;
   let [a2, b] = local(v, out2[0], out2[1]);
@@ -14384,7 +14395,7 @@ var MapState = class {
     }
     if (t) {
       for (const v of t.houses) if (v.top && y > roofAt(v, x, z) - 0.8 && y > terrainY(v.x, v.z) + v.top[2] - 0.8) continue;
-      else if (v.room && walls(v, out2, y, r)) continue;
+      else if (v.room && walls2(v, out2, y, r)) continue;
       else if (!v.w) circle2(v.x, v.z, v.r);
       else if (Math.abs(v.x - out2[0]) < v.r + r && Math.abs(v.z - out2[1]) < v.r + r) {
         const c2 = Math.cos(v.rot), s4 = Math.sin(v.rot), dx = out2[0] - v.x, dz = out2[1] - v.z;
@@ -22530,7 +22541,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "209c190d8a") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "a5f0d3eb13") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
