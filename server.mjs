@@ -8512,7 +8512,7 @@ var MIXES = [
 ];
 var ELEMENTS = ["fire", "water", "storm", "frost", "air"];
 var OPPOSITE = { fire: "water", water: "storm", storm: "frost", frost: "fire", air: "fire" };
-var FUSED = { r: 4, mult: 0.5, last: 10 };
+var FUSED = { r: 4, mult: 0.5, last: 10, swap: 6 };
 var FUSIONS = {
   fire_water: { name: ["Steam!", "\u041F\u0430\u0440\u0430!"], school: "water", fx: { blind: [3] } },
   fire_storm: { name: ["Sunspark!", "\u0421\u043B\u044A\u043D\u0447\u0435\u0432\u0430 \u0438\u0441\u043A\u0440\u0430!"], school: "fire", fx: { burn: [5, 0.6] } },
@@ -9742,8 +9742,8 @@ A(
   "\u0412\u044A\u0440\u043D\u0438 \u0441\u0435",
   "angel-outfit",
   { kind: "raise", range: 30, raise: 0.4, cast: 3, school: "holy", cost: 50, cd: 150 },
-  "Calls a fallen player back to life where they fell, with {raise%} health.",
-  "\u0412\u0440\u044A\u0449\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447 \u043A\u044A\u043C \u0436\u0438\u0432\u043E\u0442\u0430 \u0442\u0430\u043C, \u043A\u044A\u0434\u0435\u0442\u043E \u0435 \u043F\u0430\u0434\u043D\u0430\u043B, \u0441 {raise%} \u0436\u0438\u0432\u043E\u0442."
+  "Calls a fallen player back to life at your side, with {raise%} health.",
+  "\u0412\u0440\u044A\u0449\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447 \u043A\u044A\u043C \u0436\u0438\u0432\u043E\u0442\u0430 \u0434\u043E \u0442\u0435\u0431, \u0441 {raise%} \u0436\u0438\u0432\u043E\u0442."
 );
 A(
   "war_banner",
@@ -10075,8 +10075,8 @@ A(
   "\u041E\u0442 \u043A\u043E\u0440\u0435\u043D\u0430",
   "tree-growth",
   { kind: "raise", range: 30, raise: 0.5, cast: 2.6, school: "nature", cost: 50, cd: 130 },
-  "A tree grows over a fallen player, and they step out of it alive, with {raise%} health.",
-  "\u041D\u0430\u0434 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0440\u0432\u043E \u0438 \u0442\u043E\u0439 \u0438\u0437\u043B\u0438\u0437\u0430 \u043E\u0442 \u043D\u0435\u0433\u043E \u0436\u0438\u0432, \u0441 {raise%} \u0436\u0438\u0432\u043E\u0442."
+  "A tree grows at your side and a fallen player steps out of it alive, with {raise%} health.",
+  "\u0414\u043E \u0442\u0435\u0431 \u0438\u0437\u0440\u0430\u0441\u0442\u0432\u0430 \u0434\u044A\u0440\u0432\u043E \u0438 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447 \u0438\u0437\u043B\u0438\u0437\u0430 \u043E\u0442 \u043D\u0435\u0433\u043E \u0436\u0438\u0432, \u0441 {raise%} \u0436\u0438\u0432\u043E\u0442."
 );
 A(
   "bristle",
@@ -10852,12 +10852,12 @@ var SUB = {
     ["sw_all", "Everything at Once", "\u0412\u0441\u0438\u0447\u043A\u043E \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436", "mine-explosion", { ab: { id: "chain_burst", cd: -8, mult: 0.15 } }]
   ]],
   twinrune: [["Between Elements", "\u041C\u0435\u0436\u0434\u0443 \u0441\u0442\u0438\u0445\u0438\u0438\u0442\u0435"], [
-    ["tw_ink", "Two Inks", "\u0414\u0432\u0435 \u043C\u0430\u0441\u0442\u0438\u043B\u0430", "rune-sword", { s: { dealt: 0.01 } }],
-    ["tw_mind", "Split Mind", "\u0414\u0432\u0435 \u043C\u0438\u0441\u043B\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436", "triple-yin", { s: { haste: 0.01 } }],
-    ["tw_merge", "Clean Merge", "\u0427\u0438\u0441\u0442\u043E \u0441\u043B\u0438\u0432\u0430\u043D\u0435", "magic-swirl", { ab: { id: "merge_runes", cd: -0.5, mult: 0.03 } }],
-    ["tw_steam", "Thick Steam", "\u0413\u044A\u0441\u0442\u0430 \u043F\u0430\u0440\u0430", "steam", { ab: { id: "steam_veil", cd: -2 } }],
-    ["tw_hail", "Heavy Hail", "\u0415\u0434\u0440\u0430 \u0433\u0440\u0430\u0434\u0443\u0448\u043A\u0430", "ice-cubes", { ab: { id: "hailfall", mult: 0.05 } }],
-    ["tw_five", "The Sixth Line", "\u0428\u0435\u0441\u0442\u0430\u0442\u0430 \u0447\u0435\u0440\u0442\u0430", "pentarrows-tornado", { ab: { id: "five_runes", cd: -8, mult: 0.15 } }]
+    ["tw_ink", "Two Inks", "\u0414\u0432\u0435 \u043C\u0430\u0441\u0442\u0438\u043B\u0430", "rune-sword", { rune: { deal: 0.01 } }],
+    ["tw_mind", "Split Mind", "\u0414\u0432\u0435 \u043C\u0438\u0441\u043B\u0438 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436", "triple-yin", { rune: { save: 0.03 } }],
+    ["tw_merge", "Clean Merge", "\u0427\u0438\u0441\u0442\u043E \u0441\u043B\u0438\u0432\u0430\u043D\u0435", "magic-swirl", { ab: { id: "merge_runes", cd: -0.5, wide: 0.5 } }],
+    ["tw_steam", "Thick Steam", "\u0413\u044A\u0441\u0442\u0430 \u043F\u0430\u0440\u0430", "steam", { ab: { id: "steam_veil", soak: 1, dur: 0.125 } }],
+    ["tw_hail", "Heavy Hail", "\u0415\u0434\u0440\u0430 \u0433\u0440\u0430\u0434\u0443\u0448\u043A\u0430", "ice-cubes", { rune: { hail: 1 } }],
+    ["tw_five", "The Sixth Line", "\u0428\u0435\u0441\u0442\u0430\u0442\u0430 \u0447\u0435\u0440\u0442\u0430", "pentarrows-tornado", { rune: { sixth: 1 } }]
   ]],
   bitterhand: [["Bitter Craft", "\u0413\u043E\u0440\u0447\u0438\u0432 \u0437\u0430\u043D\u0430\u044F\u0442"], [
     ["bt_taste", "Used to the Taste", "\u0421\u0432\u0438\u043A\u043D\u0430\u043B\u043E \u043D\u0435\u0431\u0446\u0435", "round-potion", { s: { hp: 0.02 } }],
@@ -10942,6 +10942,8 @@ var STAT = { thorns: ["thorns", "\u0431\u043E\u0434\u0435\u043D\u0435"], parry: 
 var low = (t) => t[0].toLowerCase() + t.slice(1);
 var stats = (s4, i) => Object.entries(s4).map(([k, v]) => k === "chain" ? [`${sign(v)} sec to chain abilities`, `${sign(v, 1)} \u0441\u0435\u043A \u0437\u0430 \u0432\u0435\u0440\u0438\u0433\u0430 \u043E\u0442 \u0443\u043C\u0435\u043D\u0438\u044F`][i] : `${pct(v, i)} ${low((STAT[k] ?? BUFF_STATS[k])[i])}`).join(", ");
 var CHANGE = {
+  soak: (v, i) => ["soaks enemies", "\u043C\u043E\u043A\u0440\u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435"][i],
+  wide: (v, i) => sign(v, i) + [" m wider fusion", " \u043C \u043F\u043E-\u0448\u0438\u0440\u043E\u043A\u043E \u0441\u043B\u0438\u0432\u0430\u043D\u0435"][i],
   mult: (v, i) => pct(v, i) + [" damage", " \u0449\u0435\u0442\u0438"][i],
   heal: (v, i) => pct(v, i) + [" power", " \u0441\u0438\u043B\u0430"][i],
   crit: (v, i) => `${pct(v, i)} ${STAT.crit[i]}`,
@@ -10952,6 +10954,12 @@ var CHANGE = {
   radius: (v, i) => sign(v, i) + [" m radius", " \u043C \u043E\u0431\u0445\u0432\u0430\u0442"][i],
   leech: (v, i) => pct(v, i) + [" of its damage returned as health", " \u043E\u0442 \u0449\u0435\u0442\u0438\u0442\u0435 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430\u0442 \u043A\u0430\u0442\u043E \u0436\u0438\u0432\u043E\u0442"][i]
 };
+var RUNE = {
+  deal: (v, i, e) => [`When you change the element: ${pct(v)} damage dealt for ${FUSED.swap} sec${e}.`, `\u0421\u043C\u0435\u043D\u0438\u0448 \u043B\u0438 \u0441\u0442\u0438\u0445\u0438\u044F\u0442\u0430: ${pct(v, 1)} \u043D\u0430\u043D\u0435\u0441\u0435\u043D\u0438 \u0449\u0435\u0442\u0438 \u0437\u0430 ${FUSED.swap} \u0441\u0435\u043A${e}.`][i],
+  save: (v, i, e) => [`When you change the element: the next spell costs ${nice2(v * 100)}% less${e}.`, `\u0421\u043C\u0435\u043D\u0438\u0448 \u043B\u0438 \u0441\u0442\u0438\u0445\u0438\u044F\u0442\u0430: \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0430\u0442\u0430 \u043C\u0430\u0433\u0438\u044F \u0441\u0442\u0440\u0443\u0432\u0430 \u0441 ${nice2(v * 100, 1)}% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E${e}.`][i],
+  hail: (v, i, e) => [`Each fusion while Hailfall is falling: Hailfall is ready ${nice2(v)} sec sooner${e}.`, `\u0412\u0441\u044F\u043A\u043E \u0441\u043B\u0438\u0432\u0430\u043D\u0435, \u0434\u043E\u043A\u0430\u0442\u043E \u043F\u0430\u0434\u0430 \u201E\u0413\u0440\u0430\u0434\u0443\u0448\u043A\u0430\u201C: \u0442\u044F \u0435 \u0433\u043E\u0442\u043E\u0432\u0430 \u0441 ${nice2(v, 1)} \u0441\u0435\u043A \u043F\u043E-\u0440\u0430\u043D\u043E${e}.`][i],
+  sixth: (v, i) => ["After The Five Runes, Merge is ready at once and the next one strikes twice.", "\u0421\u043B\u0435\u0434 \u201E\u041F\u0435\u0442\u0442\u0435 \u0440\u0443\u043D\u0438\u201C \u201E\u0421\u043B\u0438\u0432\u0430\u043D\u0435\u201C \u0435 \u0432\u0435\u0434\u043D\u0430\u0433\u0430 \u0433\u043E\u0442\u043E\u0432\u043E \u0438 \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u043E\u0442\u043E \u0443\u0434\u0440\u044F \u0434\u0432\u0430 \u043F\u044A\u0442\u0438."][i]
+};
 var WHEN = { crit: ["On a critical hit", "\u041F\u0440\u0438 \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"], kill: ["When you kill an enemy", "\u041A\u043E\u0433\u0430\u0442\u043E \u0443\u0431\u0438\u0435\u0448 \u0432\u0440\u0430\u0433"], dodge: ["When you dodge", "\u041F\u0440\u0438 \u0434\u043E\u0434\u0436"], block: ["When you block or parry", "\u041F\u0440\u0438 \u0431\u043B\u043E\u043A \u0438\u043B\u0438 \u043F\u0430\u0440\u0440\u0438"], low: ["When you drop below 25% health", "\u0429\u043E\u043C \u043F\u0430\u0434\u043D\u0435\u0448 \u043F\u043E\u0434 25% \u0436\u0438\u0432\u043E\u0442"], heal: ["When you heal", "\u041A\u043E\u0433\u0430\u0442\u043E \u043B\u0435\u043A\u0443\u0432\u0430\u0448"], finish: ["After a finisher", "\u0421\u043B\u0435\u0434 \u0434\u043E\u0432\u044A\u0440\u0448\u0432\u0430\u0449 \u0443\u0434\u0430\u0440"] };
 var GIVES = {
   immune: ([d], i) => [`nothing can harm you for ${nice2(d)} sec`, `\u043D\u0438\u0449\u043E \u043D\u0435 \u0442\u0435 \u043D\u0430\u0440\u0430\u043D\u044F\u0432\u0430 ${nice2(d, 1)} \u0441\u0435\u043A`][i],
@@ -10960,10 +10968,11 @@ var GIVES = {
   fury: ([d, s4], i) => stats(s4, i) + [` for ${nice2(d)} sec`, ` \u0437\u0430 ${nice2(d, 1)} \u0441\u0435\u043A`][i],
   bleed: ([d, v], i) => [`the target bleeds for ${nice2(v * 100)}% damage over ${nice2(d)} sec`, `\u0446\u0435\u043B\u0442\u0430 \u043A\u044A\u0440\u0432\u0438: ${nice2(v * 100, 1)}% \u0449\u0435\u0442\u0438 \u0437\u0430 ${nice2(d, 1)} \u0441\u0435\u043A`][i]
 };
-function text({ s: s4, ab, proc: proc2, melee }, max, i) {
+function text({ s: s4, ab, proc: proc2, melee, rune: rune2 }, max, i) {
   if (melee) return ["Each rank unlocks one more ability with your melee weapon, if your weapon skill allows it.", "\u0412\u0441\u044F\u043A\u0430 \u0441\u0442\u0435\u043F\u0435\u043D \u043E\u0442\u043A\u043B\u044E\u0447\u0432\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u043E \u0443\u043C\u0435\u043D\u0438\u0435 \u0441 \u043E\u0440\u044A\u0436\u0438\u0435\u0442\u043E \u0437\u0430 \u0431\u043B\u0438\u0437\u044A\u043A \u0431\u043E\u0439, \u0430\u043A\u043E \u0433\u043E \u0432\u043B\u0430\u0434\u0435\u0435\u0448 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E."][i];
   const each2 = max > 1 ? [" per rank", " \u043D\u0430 \u0441\u0442\u0435\u043F\u0435\u043D"][i] : "";
   if (s4) return stats(s4, i) + each2 + ".";
+  if (rune2) return Object.entries(rune2).map(([k, v]) => RUNE[k](v, i, each2)).join(" ");
   if (ab) return `${ab.who?.[i] ?? [].concat(ab.id).map((id) => ABILITIES[id].name[i]).join(", ")}: ${Object.keys(CHANGE).filter((k) => ab[k]).map((k) => CHANGE[k](ab[k], i)).join(", ")}${each2}.`;
   const got = [proc2.heal && [`+${nice2(proc2.heal * 100)}% health`, `+${nice2(proc2.heal * 100, 1)}% \u0436\u0438\u0432\u043E\u0442`][i], proc2.res && [`+${proc2.res} resource`, `+${proc2.res} \u0440\u0435\u0441\u0443\u0440\u0441`][i], ...Object.entries({ ...proc2.self, ...proc2.fx }).map(([k, v]) => GIVES[k](v, i))].filter(Boolean);
   return `${WHEN[[].concat(proc2.on)[0]][i]}: ${got.join(", ")}${each2}.${proc2.cd ? [` Once every ${proc2.cd} sec.`, ` \u0412\u0435\u0434\u043D\u044A\u0436 \u043D\u0430 ${proc2.cd} \u0441\u0435\u043A.`][i] : ""}`;
@@ -10977,7 +10986,7 @@ var TALENTS = Object.fromEntries(Object.entries(TREE).map(([cls, t]) => [cls, t.
 var SUB_TALENTS = Object.fromEntries(Object.entries(SUB).map(([sub, t]) => [sub, branch(t)]));
 function moves(a2, m3) {
   const dot = Object.keys({ ...a2.fx, ...a2.area?.fx }).some((k) => EFFECTS[k]?.dot), hits = a2.mult || a2.spend || a2.area?.mult || a2.burst || a2.blast || a2.kind === "sow" || dot, timed = Object.values({ ...a2.fx, ...a2.self }).some((e) => e[0]);
-  const on = { mult: hits || a2.self?.coat, crit: hits, leech: hits, heal: a2.heal && a2.kind !== "recall" || a2.area?.heal || a2.self?.ward || a2.self?.regen, dur: timed || a2.area?.dur, radius: a2.radius || a2.area, cd: a2.cd, cast: a2.cast, cost: a2.cost };
+  const on = { mult: hits || a2.self?.coat, crit: hits, leech: hits, heal: a2.heal && a2.kind !== "recall" || a2.area?.heal || a2.self?.ward || a2.self?.regen, dur: timed || a2.area?.dur, radius: a2.radius || a2.area, cd: a2.cd, cast: a2.cast, cost: a2.cost, soak: a2.area, wide: a2.opposite };
   return Object.keys(on).filter((k) => m3[k] && on[k]);
 }
 function moved(t, cls, sub) {
@@ -15181,6 +15190,13 @@ function migrate2(c2) {
   if (c2.stats) c2.tp += (c2.pts ?? 0) + sum(c2.stats);
   delete c2.stats;
   delete c2.pts;
+  if (!c2.tw2) {
+    c2.tw2 = 1;
+    for (const id in c2.tal) if (id.startsWith("tw_")) {
+      c2.tp += c2.tal[id];
+      delete c2.tal[id];
+    }
+  }
   if (c2.body) c2.body = cleanBody(c2.body, c2.cls);
   c2.known ??= k.spells.filter((id, i) => SPELL_AT[i] <= c2.lvl || had.includes(id));
   c2.skill ??= { [k.weapons[0]]: { l: clamp(Math.max(c2.lvl, ...had.map((id) => ABILITIES[id].skill ?? 1)), 1, SKILL_MAX), x: 0 } };
@@ -15303,6 +15319,8 @@ function tuned(p2, id) {
     if (a2.cast) a2.cast *= 1 + (m3.cast ?? 0) * r;
     if (a2.heal) a2.heal *= 1 + heal2 * r;
     if (a2.radius) a2.radius += radius * r;
+    if (m3.wide) a2.wide = (a2.wide ?? 0) + m3.wide * r;
+    if (m3.soak) a2.area = { ...a2.area, fx: { ...a2.area.fx, wet: [3] } };
     if (a2.area) a2.area = { ...a2.area, r: a2.area.r + radius * r, dur: a2.area.dur * (1 + dur * r), heal: a2.area.heal && a2.area.heal * (1 + heal2 * r) };
     a2.fx = each(a2.fx, (k, d, v) => [d && d * (1 + dur * r), WHOLE.includes(k) ? v * (1 + dur * r) : v]);
     a2.self = each(a2.self, (k, d, v) => [d && d * (1 + dur * r), (WHOLE.includes(k) ? v * (1 + dur * r) : v) * (SHIELD.includes(k) ? 1 + heal2 * r : 1) || v]);
@@ -15522,8 +15540,8 @@ DUEL.deal = {
   thornhide: 0.38,
   moonbloom: 0.82,
   seedbearer: 1.12,
-  twinrune: 0.63,
-  blackmage: 1.09,
+  twinrune: 0.72,
+  blackmage: 1.5,
   hourthief: 1.04,
   shadow: 1.12,
   werewolf: 0.88,
@@ -17174,7 +17192,8 @@ var target = (sim2, p2) => {
   const m3 = unit(sim2, p2.target);
   return m3 && !m3.dead && (m3.c || m3.owner ? rival(sim2, p2, m3) : true) ? m3 : null;
 };
-var price = (p2, a2) => p2.free ? 0 : Math.round(a2.cost * (p2.d.surge ? 0.5 : 1));
+var price = (p2, a2) => p2.free ? 0 : Math.round(a2.cost * (p2.d.surge ? 0.5 : 1) * (1 - (p2.buffs.get("swap")?.save ?? 0)));
+var runeOf = (p2, k) => talents(p2).reduce((a2, { t, r }) => a2 + (t.rune?.[k] ?? 0) * r, 0);
 function poor(sim2, p2, a2) {
   if (a2.souls && p2.c.essence < a2.souls && !p2.free) {
     sim2.note(p2, [`Needs ${a2.souls} Soul Essence`, `\u0422\u0440\u044F\u0431\u0432\u0430 ${a2.souls} \u0415\u0441\u0435\u043D\u0446\u0438\u044F`]);
@@ -17282,25 +17301,42 @@ function spring(sim2, p2, q, at5 = q) {
     for (const k in o.fx) affect(sim2, p2, m3, k, o.fx[k], a2, q.pw);
   }
 }
-function fuse(sim2, p2, m3, school, now) {
+function fuse(sim2, p2, m3, school, now, wide = 0) {
   const S2 = SUBCLASSES[p2.c.sub]?.fuse;
   if (!S2 || !ELEMENTS.includes(school)) return;
   const old2 = p2.buffs.get("rune")?.school, f = old2 !== school && m3 && !m3.dead && (now || !(p2.fuseT > sim2.t)) && FUSIONS[[old2, school].sort((x, y) => ELEMENTS.indexOf(x) - ELEMENTS.indexOf(y)).join("_")];
   sim2.buff(p2, { id: "rune", eff: "aim", school, name: [`Last rune: ${SCHOOLS[school][0].toLowerCase()}`, `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0440\u0443\u043D\u0430: ${SCHOOLS[school][1].toLowerCase()}`], icon: "rune-stone", until: sim2.t + FUSED.last, bad: false, s: {} });
+  if (old2 && old2 !== school) {
+    const deal = runeOf(p2, "deal"), save2 = runeOf(p2, "save"), b = { eff: "aim", icon: "rune-stone", until: sim2.t + FUSED.swap, bad: false, s: {} };
+    if (deal) sim2.buff(p2, { ...b, id: "inks", name: ["Two Inks", "\u0414\u0432\u0435 \u043C\u0430\u0441\u0442\u0438\u043B\u0430"], icon: "rune-sword", s: { dealt: deal } });
+    if (save2) sim2.buff(p2, { ...b, id: "swap", name: ["Split Mind: cheaper spell", "\u0414\u0432\u0435 \u043C\u0438\u0441\u043B\u0438: \u043F\u043E-\u0435\u0432\u0442\u0438\u043D\u0430 \u043C\u0430\u0433\u0438\u044F"], icon: "triple-yin", save: save2 });
+  }
   if (!f) return;
+  const hail = runeOf(p2, "hail"), left2 = (p2.cds.hailfall ?? 0) - sim2.t;
+  if (hail && left2 > 0 && sim2.areas.some((q) => q.by === p2.id && q.a.id === "hailfall")) {
+    const cd = Math.max(0, left2 - hail);
+    p2.cds.hailfall = sim2.t + cd;
+    p2.send({ t: "cd", id: "hailfall", cd });
+  }
+  const r = FUSED.r + wide;
   p2.fuseT = sim2.t + S2;
   p2.send({ t: "gain", text: f.name });
-  sim2.near(m3, { t: "fx", k: "pulse", ab: "merge_runes", school: f.school, x: m3.x, z: m3.z, r: FUSED.r });
-  for (const u of foes(sim2, m3, FUSED.r, p2)) if (hurt(sim2, p2, u, power2(p2) * FUSED.mult, { school: f.school, plain: 1 })) for (const k in f.fx) affect(sim2, p2, u, k, f.fx[k], { id: "fuse", name: f.name, icon: "rune-stone", school: f.school }, power2(p2));
+  sim2.near(m3, { t: "fx", k: "pulse", ab: "merge_runes", school: f.school, x: m3.x, z: m3.z, r });
+  for (const u of foes(sim2, m3, r, p2)) if (hurt(sim2, p2, u, power2(p2) * FUSED.mult, { school: f.school, plain: 1 })) for (const k in f.fx) affect(sim2, p2, u, k, f.fx[k], { id: "fuse", name: f.name, icon: "rune-stone", school: f.school }, power2(p2));
 }
 function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
   if (a2.opposite) a2 = { ...a2, school: OPPOSITE[p2.buffs.get("rune")?.school] ?? "fire" };
+  if (a2.opposite && p2.buffs.has("sixth")) {
+    a2 = { ...a2, hits: 2 };
+  }
   const now = sim2.t, { c: c2, d } = p2, foe = unit(sim2, want), foes2 = (sim3, o, r) => around(sim3, o, r, p2).filter((m3) => sim3.map.sees(o, m3)), ghost = p2.hidden;
   if (want && (!foe || foe.dead || dist(p2, foe) - fat(foe) > (a2.range ?? d.range) + 6)) return;
   if (want && !sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
   if (!again2) {
     if (poor(sim2, p2, a2)) return;
     p2.res = Math.min(p2.d.maxRes, p2.res - price(p2, a2) + (a2.gain ?? 0));
+    if (a2.cost && p2.buffs.has("swap")) sim2.unbuff(p2, "swap");
+    if (a2.opposite && a2.hits) sim2.unbuff(p2, "sixth");
     if (a2.souls && !p2.free) {
       essence(sim2, p2, -a2.souls);
       sim2.me(p2);
@@ -17542,14 +17578,20 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
     raise() {
       const q = fallen(sim2, p2, a2.range);
       if (!q) return;
-      say2("heal", { b: q.id });
+      const l = dist(p2, q) || 1;
+      let [x, z] = sim2.map.collide(p2.x + (p2.x - q.x) / l * 1.4, p2.z + (p2.z - q.z) / l * 1.4, p2.y, 0.4, [p2.x, p2.z]);
+      if (Math.abs(sim2.map.groundAt(x, z, p2.y + 0.5) - p2.y) > 1.2) [x, z] = [p2.x, p2.z];
+      q.room = p2.room;
       q.dead = false;
       q.hp = Math.round(sim2.stats(q).maxHp * a2.raise);
       q.res = q.d.maxRes / 2;
       q.combat = now;
-      sim2.teleport(q, q.x, q.z);
+      sim2.teleport(q, x, z);
+      q.y = sim2.map.groundAt(x, z, p2.y + 0.5);
+      q.send({ t: "tp", n: q.tp, x, y: q.y, z });
       sim2.emit("respawn", q);
       sim2.me(q);
+      sim2.later(0.15, () => say2("heal", { b: q.id }));
       sim2.note(q, [`${c2.name} called you back`, `${c2.name} \u0442\u0435 \u0432\u044A\u0440\u043D\u0430`], 0);
       sim2.note(p2, [`${q.c.name} is back`, `${q.c.name} \u0441\u0435 \u0432\u044A\u0440\u043D\u0430`], 0);
     },
@@ -17674,7 +17716,12 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
   }
   if (landed && a2.weapon) train(sim2, p2, landed);
   if (CLASSES[c2.cls].combo && !ends && landed && (a2.points || a2.kind === "hit" || a2.kind === "charge")) points(sim2, p2, a2.points ?? 1);
-  if (landed || !wants(a2)) fuse(sim2, p2, landed, a2.schools?.at(-1) ?? a2.school, a2.opposite);
+  if (landed || !wants(a2)) fuse(sim2, p2, landed, a2.schools?.at(-1) ?? a2.school, a2.opposite, a2.wide);
+  if (id === "five_runes" && runeOf(p2, "sixth")) {
+    p2.cds.merge_runes = 0;
+    p2.send({ t: "cd", id: "merge_runes", cd: 0 });
+    sim2.buff(p2, { id: "sixth", eff: "aim", name: ["The Sixth Line", "\u0428\u0435\u0441\u0442\u0430\u0442\u0430 \u0447\u0435\u0440\u0442\u0430"], icon: "pentarrows-tornado", until: now + FUSED.last, bad: false, s: {} });
+  }
   if (c2.sub === "hourthief" && !again2 && a2.kind !== "echo" && a2.cd <= 40 && !a2.channel) p2.echo = { id, at: at5 };
 }
 function points(sim2, p2, n) {
@@ -17774,7 +17821,7 @@ var combat = {
   },
   subclass(sim2, p2) {
     p2.echo = null;
-    for (const id of ["still", "crew", "rune"]) sim2.unbuff(p2, id);
+    for (const id of ["still", "crew", "rune", "inks", "swap", "sixth"]) sim2.unbuff(p2, id);
     unshape(sim2, p2);
     const m3 = pet(sim2, p2);
     if (m3) sim2.mobs.delete(m3.id);
@@ -22056,7 +22103,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "9d3e5c5eb8") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "db574e4c97") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
