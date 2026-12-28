@@ -11912,7 +11912,7 @@ var QUESTS = [
     id: ["wood"],
     n: 20,
     xp: 40,
-    text: ["Buy a Woodcutter's Axe from Trader Brondo in the village, then stand next to a tree and hold E.", "\u041A\u0443\u043F\u0438 \u0431\u0440\u0430\u0434\u0432\u0430 \u043E\u0442 \u0442\u044A\u0440\u0433\u043E\u0432\u0435\u0446\u0430 \u0411\u0440\u043E\u043D\u0434\u043E \u0432 \u0441\u0435\u043B\u043E\u0442\u043E, \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0434\u044A\u0440\u0432\u043E \u0438 \u0434\u0440\u044A\u0436 E."],
+    text: ["Buy a Woodcutter's Axe from Trader Brondo in the village, then stand next to a tree and press E.", "\u041A\u0443\u043F\u0438 \u0431\u0440\u0430\u0434\u0432\u0430 \u043E\u0442 \u0442\u044A\u0440\u0433\u043E\u0432\u0435\u0446\u0430 \u0411\u0440\u043E\u043D\u0434\u043E \u0432 \u0441\u0435\u043B\u043E\u0442\u043E, \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u0434\u044A\u0440\u0432\u043E \u0438 \u043D\u0430\u0442\u0438\u0441\u043D\u0438 E."],
     say: ["Welcome to Lastember. It is the thirtieth year of the Long Winter. Our hearth has burned through all of them, and last night its flame turned blue. That happened once before, and we lost everything. Cut wood first. Questions are easier in the warm.", "\u0414\u043E\u0431\u0440\u0435 \u0434\u043E\u0448\u043B\u0438 \u0432 \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440. \u0422\u0440\u0438\u0434\u0435\u0441\u0435\u0442\u0430 \u0433\u043E\u0434\u0438\u043D\u0430 \u0435 \u043E\u0442 \u0414\u044A\u043B\u0433\u0430\u0442\u0430 \u0437\u0438\u043C\u0430. \u041E\u0433\u043D\u0438\u0449\u0435\u0442\u043E \u043D\u0438 \u0433\u043E\u0440\u0438 \u043F\u0440\u0435\u0437 \u0432\u0441\u0438\u0447\u043A\u0438\u0442\u0435, \u0430 \u0441\u043D\u043E\u0449\u0438 \u043F\u043B\u0430\u043C\u044A\u043A\u044A\u0442 \u043C\u0443 \u043F\u043E\u0441\u0438\u043D\u044F. \u0421\u043B\u0443\u0447\u0432\u0430\u043B\u043E \u0441\u0435 \u0435 \u0432\u0435\u0434\u043D\u044A\u0436 \u0438 \u0442\u043E\u0433\u0430\u0432\u0430 \u0438\u0437\u0433\u0443\u0431\u0438\u0445\u043C\u0435 \u0432\u0441\u0438\u0447\u043A\u043E. \u041F\u044A\u0440\u0432\u043E \u043D\u0430\u0441\u0435\u0447\u0438 \u0434\u044A\u0440\u0432\u0430. \u041D\u0430 \u0442\u043E\u043F\u043B\u043E \u0441\u0435 \u043F\u0438\u0442\u0430 \u043F\u043E-\u043B\u0435\u0441\u043D\u043E."],
     done: ["The flame is gold again. For tonight. Go to Brondo, he knows what the cold does to roads.", "\u041F\u043B\u0430\u043C\u044A\u043A\u044A\u0442 \u043F\u0430\u043A \u0435 \u0437\u043B\u0430\u0442\u0435\u043D. \u0417\u0430 \u0442\u0430\u0437\u0438 \u043D\u043E\u0449. \u0418\u0434\u0438 \u043F\u0440\u0438 \u0411\u0440\u043E\u043D\u0434\u043E, \u0442\u043E\u0439 \u0437\u043D\u0430\u0435 \u043A\u0430\u043A\u0432\u043E \u043F\u0440\u0430\u0432\u0438 \u0441\u0442\u0443\u0434\u044A\u0442 \u0441 \u043F\u044A\u0442\u0438\u0449\u0430\u0442\u0430."]
   },
@@ -18329,7 +18329,7 @@ function tickPlayer(sim2, p2, dt) {
     }
     return;
   }
-  if (p2.auto && (!m3.owner || rival(sim2, p2, m3)) && !p2.cast && !p2.held && now >= p2.swing && dist(p2, m3) < d.range + fat(m3) && sim2.map.sees(p2, m3)) {
+  if (p2.auto && (!m3.owner || rival(sim2, p2, m3)) && (!p2.cast || p2.cast.work) && !p2.held && now >= p2.swing && dist(p2, m3) < d.range + fat(m3) && sim2.map.sees(p2, m3)) {
     const w = WEAPONS[kindOf(p2)];
     p2.swing = now + d.swing / (1 + d.haste);
     sim2.near(p2, { t: "fx", k: "auto", cls: p2.c.cls, a: p2.id, b: m3.id, school: w.school });
@@ -18531,6 +18531,25 @@ var fed = (sim2, p2) => {
   const f2 = p2.c.food;
   if (f2?.until > sim2.t) sim2.buff(p2, { id: "food", name: ["Well Fed", "\u0421\u0438\u0442"], icon: "meal", until: f2.until, bad: false, s: { hp: f2.hp } });
 };
+function strike(sim2, p2, i) {
+  const n = NODE_LIST[i], def = NODES[n.type], prof2 = GATHER[def.item]?.prof;
+  const own = p2.c.prof?.[prof2], whole = own?.next === "vein", h2 = whole ? def.hits : (sim2.hits.get(i) ?? 0) + 1;
+  if (whole) delete own.next;
+  let got = 0;
+  for (let k = whole ? def.hits - (sim2.hits.get(i) ?? 0) : 1; k-- > 0; ) got += sim2.ri(...yieldOf(n));
+  sim2.give(p2, { [def.item]: got }, 1);
+  sim2.xp(p2, def.xp ?? (def.item === "silver" ? 16 : def.item === "iron" || def.item === "coal" ? 9 : def.item === "copper" ? 6 : 2));
+  sim2.emit("used", p2, "gather", def.item, got);
+  sim2.me(p2);
+  if (h2 < def.hits) {
+    sim2.hits.set(i, h2);
+    return true;
+  }
+  sim2.hits.delete(i);
+  sim2.map.gone.add(i);
+  sim2.regrow.push({ i, at: sim2.t + REGROW[0] + sim2.rnd() * (REGROW[1] - REGROW[0]) });
+  sim2.all({ t: "node", i, gone: 1 });
+}
 function station(sim2, p2, type) {
   let ok = type === "fire" && TOWNS.some((t) => dist(p2, t) < 5);
   ok ||= WORKS.some((o) => o.type === type && dist(p2, o) < 5);
@@ -18576,7 +18595,7 @@ var basics = {
   on: {
     gather(sim2, p2, { i }) {
       const n = NODE_LIST[i];
-      if (!n || sim2.map.gone.has(i) || sim2.t < p2.gatherT) return;
+      if (!n || sim2.map.gone.has(i) || sim2.t < p2.gatherT || p2.cast || p2.held || p2.dead) return;
       if (dist(p2, n) > n.r + 2.6) return;
       const def = NODES[n.type];
       if (def.wet && p2.y > n.y + 2.8) return;
@@ -18592,24 +18611,16 @@ var basics = {
         const [en, bg] = PROFESSIONS[prof2].name;
         return sim2.note(p2, [`Requires ${en} ${need}`, `\u0418\u0441\u043A\u0430 ${bg} ${need}`]);
       }
-      p2.gatherT = sim2.t + 0.8 / Math.max(0.2, 1 + p2.d.gather + (prof2 && stage(p2.c, prof2) ? GAIN.fast : 0));
-      sim2.near(p2, { t: "chop", a: p2.id, i, reap: workOf(n.type) === "berry" && !needTool(p2.c, "herb") ? 1 : void 0 }, 50);
-      const own = p2.c.prof?.[prof2], whole = own?.next === "vein", h2 = whole ? def.hits : (sim2.hits.get(i) ?? 0) + 1;
-      if (whole) delete own.next;
-      let got = 0;
-      for (let k = whole ? def.hits - (sim2.hits.get(i) ?? 0) : 1; k-- > 0; ) got += sim2.ri(...yieldOf(n));
-      sim2.give(p2, { [def.item]: got }, 1);
-      sim2.xp(p2, def.xp ?? (def.item === "silver" ? 16 : def.item === "iron" || def.item === "coal" ? 9 : def.item === "copper" ? 6 : 2));
-      sim2.emit("used", p2, "gather", def.item, got);
-      sim2.me(p2);
-      if (h2 < def.hits) {
-        sim2.hits.set(i, h2);
-        return;
-      }
-      sim2.hits.delete(i);
-      sim2.map.gone.add(i);
-      sim2.regrow.push({ i, at: sim2.t + REGROW[0] + sim2.rnd() * (REGROW[1] - REGROW[0]) });
-      sim2.all({ t: "node", i, gone: 1 });
+      const step2 = 0.8 / Math.max(0.2, 1 + p2.d.gather + (prof2 && stage(p2.c, prof2) ? GAIN.fast : 0));
+      const kind3 = workOf(n.type), swing = () => sim2.near(p2, { t: "chop", a: p2.id, i, reap: kind3 === "berry" && !needTool(p2.c, "herb") ? 1 : void 0 }, 50);
+      const dur = step2 * (p2.c.prof?.[prof2]?.next === "vein" ? 1 : def.hits - (sim2.hits.get(i) ?? 0));
+      const cast = p2.cast = { id: "gather", a: {}, work: 1, x: p2.x, z: p2.z, until: Infinity, next: sim2.t + step2, every: step2, run: () => {
+        if (sim2.map.gone.has(i) || !strike(sim2, p2, i)) {
+          if (p2.cast === cast) stopCast(sim2, p2, true);
+        } else if (p2.cast === cast) swing();
+      } };
+      sim2.near(p2, { t: "castbar", id: p2.id, ability: "gather", node: i, dur, craft: 1 }, 60);
+      swing();
     },
     grave(sim2, p2, { id }) {
       const k = sim2.graves.findIndex((g3) => g3.id === id && g3.owner === p2.c.name && dist(g3, p2) < 4);
@@ -22504,7 +22515,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "8f32bed709") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "739f84c017") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
