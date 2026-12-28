@@ -13757,6 +13757,7 @@ var town = (t) => ({ ...t, safe: t.r + 3, fences: fences(t), keep: t.castle && {
 }) });
 var TOWNS = [{ id: "home", name: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440"], x: 0, z: 0, ...LAYOUT.home }, ...NEW_TOWNS].map((t) => town({ ...t, castle: CASTLES[t.id] }));
 var VILLAGE = TOWNS.flatMap((t) => t.houses);
+var WORKS = TOWNS.flatMap((t) => [["forge", 5.4, 2.7], ["bench", 2.9, 5.2]].map(([type, x, z]) => ({ type, town: t.id, x: t.x + x, z: t.z + z, rot: Math.atan2(-x, -z) })));
 function fireAt(map, p2, r) {
   let best = null, d = r;
   const see = (o) => {
@@ -14413,6 +14414,7 @@ var MapState = class {
     if (Math.abs(x - TREE2.x) < 66 && Math.abs(z - TREE2.z) < 66) for (const o of LEGS) circle2(o.x, o.z, o.r);
     circle2(STUMP.x, STUMP.z, STUMP.r);
     for (const a2 of ALTARS) circle2(a2.x, a2.z, 0.9);
+    for (const o of WORKS) circle2(o.x, o.z, 0.8);
     for (const q2 of INSIDE) circle2(q2.mound.x, q2.mound.z, q2.mound.r);
     for (const o of this.rocks) circle2(o.x, o.z, o.r);
     this.pieces.near(x, z, 3.5, (p2) => {
@@ -18531,6 +18533,7 @@ var fed = (sim2, p2) => {
 };
 function station(sim2, p2, type) {
   let ok = type === "fire" && TOWNS.some((t) => dist(p2, t) < 5);
+  ok ||= WORKS.some((o) => o.type === type && dist(p2, o) < 5);
   ok ||= !!homeAt(p2.x, p2.z)?.stations?.some((o) => o.type === type && dist(p2, o) < 5);
   sim2.map.pieces.near(p2.x, p2.z, 5, (q) => {
     if (q.type === type && dist(q, p2) < 5) ok = true;
@@ -22501,7 +22504,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "0f53b5579b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "8f32bed709") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
