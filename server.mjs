@@ -11180,7 +11180,7 @@ var HERBS = {
   marigold: p("Marigold", "\u041D\u0435\u0432\u0435\u043D", [0], 8, { dur: 60, regen: 6e-3 }, "Heals slowly for 1 min.", "\u041B\u0435\u043A\u0443\u0432\u0430 \u0431\u0430\u0432\u043D\u043E 1 \u043C\u0438\u043D."),
   yarrow: p("Yarrow", "\u0411\u044F\u043B \u0440\u0430\u0432\u043D\u0435\u0446", [0, 1], 8, { heal: 0.05, stop: "bleed" }, "Stops bleeding.", "\u0421\u043F\u0438\u0440\u0430 \u043A\u044A\u0440\u0432\u0435\u043D\u0435."),
   chamomile: p("Chamomile", "\u041B\u0430\u0439\u043A\u0430", [0], 12, { cure: "weak" }, "Removes a mild poison.", "\u041C\u0430\u0445\u0430 \u043B\u0435\u043A\u0430 \u043E\u0442\u0440\u043E\u0432\u0430."),
-  thyme: p("Wild Thyme", "\u041C\u0430\u0449\u0435\u0440\u043A\u0430", [0, 1, 2], 8, { dur: 600, s: { resRegen: 0.3 } }, "Your resource recovers faster for 10 min.", "\u0420\u0435\u0441\u0443\u0440\u0441\u044A\u0442 \u0441\u0435 \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E 10 \u043C\u0438\u043D."),
+  thyme: p("Wild Thyme", "\u041C\u0430\u0449\u0435\u0440\u043A\u0430", [0, 1, 2], 20, { dur: 600, s: { resRegen: 0.3 } }, "Your resource recovers faster for 10 min.", "\u0420\u0435\u0441\u0443\u0440\u0441\u044A\u0442 \u0441\u0435 \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E 10 \u043C\u0438\u043D."),
   belladonna: p("Belladonna", "\u0411\u0435\u043B\u0430\u0434\u043E\u043D\u0430", [1], 4, { poison: "strong", s: { dark: 1 } }, "Strong poison: your sight goes dark. Used for night vision and invisibility.", "\u0421\u0438\u043B\u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430: \u0442\u044A\u043C\u043D\u0435\u0435 \u0442\u0438 \u043F\u0440\u0435\u0434 \u043E\u0447\u0438\u0442\u0435. \u0421\u044A\u0441\u0442\u0430\u0432\u043A\u0430 \u0437\u0430 \u043D\u043E\u0449\u043D\u043E \u0437\u0440\u0435\u043D\u0438\u0435 \u0438 \u043D\u0435\u0432\u0438\u0434\u0438\u043C\u043E\u0441\u0442."),
   datura: p("Thornapple", "\u0422\u0430\u0442\u0443\u043B", [1], 4, { poison: "strong", s: { ghosts: 1 } }, "Strong poison: you see enemies that are not there.", "\u0421\u0438\u043B\u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430: \u0432\u0438\u0436\u0434\u0430\u0448 \u0432\u0440\u0430\u0433\u043E\u0432\u0435, \u043A\u043E\u0438\u0442\u043E \u0433\u0438 \u043D\u044F\u043C\u0430."),
   monkshood: p("Monkshood", "\u0421\u0430\u043C\u0430\u043A\u0438\u0442\u043A\u0430", [1, 2], 4, { poison: "strong" }, "Strong poison: slow movement. Used for weapon poison, strong against werewolves.", "\u0421\u0438\u043B\u043D\u0430 \u043E\u0442\u0440\u043E\u0432\u0430: \u0431\u0430\u0432\u043D\u043E \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435. \u0421\u044A\u0441\u0442\u0430\u0432\u043A\u0430 \u0437\u0430 \u043E\u0442\u0440\u043E\u0432\u0430 \u0437\u0430 \u043E\u0440\u044A\u0436\u0438\u0435, \u043E\u0441\u043E\u0431\u0435\u043D\u043E \u0441\u0440\u0435\u0449\u0443 \u0432\u044A\u0440\u043A\u043E\u043B\u0430\u0446\u0438."),
@@ -11725,6 +11725,8 @@ var RICH_NODES = [
   { swap: [["snowpine", "frostpine", 0.15], ["iron", "mithril", 0.25], ["rock", "starore", 0.4]], herb: "icethistle" },
   { swap: [["deadtree", "cinderwood", 0.14], ["silver", "mithril", 0.25], ["rock", "starore", 0.28]], herb: "emberbloom" }
 ];
+var TREE_SIZE = { young: [0.2, 0.5, 0.78], grown: [0.62, 0.8, 1.25], old: [0.18, 1.35, 1.75], great: [1.95, 2.5], wide: 1.22 };
+var MORE_BUSHES = 100;
 var GREAT = 1.55;
 var HERB_SPOTS = 70;
 var TIDE_SPOTS = 160;
@@ -13841,6 +13843,23 @@ var CAMPS = [];
     if (y < 1.2 || Math.hypot(x, z) < 110 || townAt(x, z, 12) || castleAt(x, z) || roadDist(x, z, 9) < 7 || Math.hypot(x - TREE2.x, z - TREE2.z) < 60 || [[2, 0], [-2, 0], [0, 2], [0, -2]].some(([a2, b]) => Math.abs(terrainY(x + a2, z + b) - y) > 0.45) || BOSSES.some((b) => Math.hypot(b.x - x, b.z - z) < 25) || INSIDE.some((q) => Math.hypot(q.x - x, q.z - z) < 14) || old2.some((o) => Math.abs(o.x - x) < 5 && Math.hypot(o.x - x, o.z - z) < 3.5)) continue;
     n++;
     NODE_LIST.push({ i: NODE_LIST.length, type: "digsite", x, z, y, s: 1, rot, r: 0, gone: false });
+  }
+}
+{
+  const own = rng(8317), old2 = NODE_LIST.filter((n) => n.x < INSIDE_X);
+  for (let t = 0, n = 0; t < 4e4 && n < MORE_BUSHES; t++) {
+    const a2 = own() * 6.28, d = Math.sqrt(own()) * 405, x = Math.cos(a2) * d, z = Math.sin(a2) * d, size = 0.8 + own() * 0.55, rot = own() * 6.28;
+    if (biome(x, z) !== 1 || terrainY(x, z) < 0.9 || townAt(x, z, 4) || roadDist(x, z, 9) < 4 || INSIDE.some((q) => Math.hypot(q.x - x, q.z - z) < 9) || BOSSES.some((b) => Math.hypot(b.x - x, b.z - z) < 13) || old2.some((o2) => Math.abs(o2.x - x) < 5 && Math.hypot(o2.x - x, o2.z - z) < o2.r + 2)) continue;
+    n++;
+    const o = { i: NODE_LIST.length, type: "bush", x, z, y: terrainY(x, z), s: size, rot, r: 0, gone: false };
+    NODE_LIST.push(o);
+    old2.push(o);
+  }
+  for (const n of NODE_LIST) if (n.x < INSIDE_X && NODES[n.type].r && (NODES[n.type].as ?? NODES[n.type].item) === "wood") {
+    const T2 = TREE_SIZE, h2 = Math.abs(Math.sin(n.i * 127.1 + 3.7) * 43758.5) % 1, u = Math.abs(Math.sin(n.i * 311.7) * 24634.6) % 1, [lo, hi] = NODES[n.type].need ? T2.great : (h2 < T2.young[0] ? T2.young : h2 < T2.young[0] + T2.grown[0] ? T2.grown : T2.old).slice(1);
+    n.s = lo + (hi - lo) * u;
+    n.w = NODES[n.type].need ? T2.wide : 1;
+    n.r = NODES[n.type].r * n.s * n.w;
   }
 }
 var Grid = class {
@@ -22140,7 +22159,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "66276d05b0") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "b0569ba51b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
