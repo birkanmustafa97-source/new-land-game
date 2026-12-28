@@ -10544,6 +10544,7 @@ for (const m3 of Object.values(MOBS)) for (const s4 of m3.skills ?? []) ABILITIE
 
 // src/data/talents.js
 var BUFF_STATS = {
+  all: ["Strength, Agility, Intellect and Stamina", "\u0421\u0438\u043B\u0430, \u041B\u043E\u0432\u043A\u043E\u0441\u0442, \u0418\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 \u0418\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"],
   hex: ["You are an animal: no abilities", "\u0416\u0438\u0432\u043E\u0442\u043D\u043E \u0441\u0438: \u0431\u0435\u0437 \u0443\u043C\u0435\u043D\u0438\u044F"],
   dealt: ["Damage dealt", "\u041D\u0430\u043D\u0435\u0441\u0435\u043D\u0438 \u0449\u0435\u0442\u0438"],
   taken: ["Damage taken", "\u041F\u043E\u0435\u0442\u0438 \u0449\u0435\u0442\u0438"],
@@ -11510,6 +11511,7 @@ var TOOLS = {
 var START_COIN = 25;
 var START_POTS = 3;
 var CRAFT_TIME = 1.8;
+var CRAFT_MANY = 99;
 var SKIN_TIME = 30;
 var SKIN_RANGE = 4;
 var RECIPES = [];
@@ -11663,7 +11665,7 @@ var PIECES = {
   shelf: { cat: "home", hit: 0.45, name: ["Cupboard", "\u0428\u043A\u0430\u0444"], cost: { wood: 8 }, desc: ["Jars, bowls and a few good books.", "\u0413\u044A\u0440\u043D\u0435\u0442\u0430, \u043A\u0443\u043F\u0438 \u0438 \u043D\u044F\u043A\u043E\u043B\u043A\u043E \u0445\u0443\u0431\u0430\u0432\u0438 \u043A\u043D\u0438\u0433\u0438."] },
   rug: { cat: "home", flat: 1, name: ["Hide Rug", "\u041A\u0438\u043B\u0438\u043C \u043E\u0442 \u043A\u043E\u0436\u0430"], cost: { hide: 4 }, desc: ["Warm underfoot. Other furniture can stand on it.", "\u0422\u043E\u043F\u043B\u043E \u043F\u043E\u0434 \u043A\u0440\u0430\u043A\u0430\u0442\u0430. \u0412\u044A\u0440\u0445\u0443 \u043D\u0435\u0433\u043E \u043C\u043E\u0436\u0435 \u0434\u0430 \u0438\u043C\u0430 \u043C\u0435\u0431\u0435\u043B\u0438."] },
   lamp: { cat: "home", r: 0.25, light: [1.32, 0.22], name: ["Candle Stand", "\u0421\u0432\u0435\u0449\u043D\u0438\u043A"], cost: { copper: 2, resin: 1 }, desc: ["Soft light for the evenings.", "\u041C\u0435\u043A\u0430 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u0437\u0430 \u0432\u0435\u0447\u0435\u0440\u0438\u0442\u0435."] },
-  fire: { cat: "work", light: [0.1, 1], name: ["Campfire", "\u041E\u0433\u043D\u0438\u0449\u0435"], cost: { wood: 5, stone: 4 }, desc: ["For cooking. You heal faster next to it.", "\u0413\u043E\u0442\u0432\u0435\u043D\u0435. \u041A\u0440\u0430\u0439 \u043D\u0435\u0433\u043E \u0436\u0438\u0432\u043E\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E."] },
+  fire: { cat: "work", light: [0.1, 1], name: ["Campfire", "\u041E\u0433\u043D\u0438\u0449\u0435"], cost: { wood: 5, stone: 4 }, desc: ["For cooking. You heal faster next to it. Hold a Fire Ritual around it (R) for Morale.", "\u0413\u043E\u0442\u0432\u0435\u043D\u0435. \u041A\u0440\u0430\u0439 \u043D\u0435\u0433\u043E \u0436\u0438\u0432\u043E\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043F\u043E-\u0431\u044A\u0440\u0437\u043E. \u0420\u0438\u0442\u0443\u0430\u043B\u044A\u0442 \u043E\u043A\u043E\u043B\u043E \u043D\u0435\u0433\u043E (R) \u0434\u0430\u0432\u0430 \u041C\u043E\u0440\u0430\u043B."] },
   bench: { cat: "work", hit: 0.7, name: ["Workbench", "\u0420\u0430\u0431\u043E\u0442\u043D\u0430 \u043C\u0430\u0441\u0430"], cost: { wood: 10 }, desc: ["Craft your first gear here.", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0430 \u043F\u044A\u0440\u0432\u0430\u0442\u0430 \u0435\u043A\u0438\u043F\u0438\u0440\u043E\u0432\u043A\u0430."] },
   forge: { cat: "work", hit: 0.7, light: [0.84, 0.6], name: ["Forge", "\u041A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], cost: { stone: 15, wood: 10, copper: 4 }, desc: ["Craft with copper, iron and ice.", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043E\u0442 \u043C\u0435\u0434, \u0436\u0435\u043B\u044F\u0437\u043E \u0438 \u043B\u0435\u0434."] },
   torch: { cat: "yard", light: [1.7, 0.42], name: ["Standing Torch", "\u0424\u0430\u043A\u043B\u0430"], cost: { wood: 2 }, desc: ["Light through the night.", "\u0421\u0432\u0435\u0442\u043B\u0438\u043D\u0430 \u043F\u0440\u0435\u0437 \u043D\u043E\u0449\u0442\u0430."] },
@@ -13582,6 +13584,21 @@ var town = (t) => ({ ...t, safe: t.r + 3, fences: fences(t), keep: t.castle && {
 }) });
 var TOWNS = [{ id: "home", name: ["Lastember", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0436\u0430\u0440"], x: 0, z: 0, ...LAYOUT.home }, ...NEW_TOWNS].map((t) => town({ ...t, castle: CASTLES[t.id] }));
 var VILLAGE = TOWNS.flatMap((t) => t.houses);
+function fireAt(map, p2, r) {
+  let best = null, d = r;
+  const see = (o) => {
+    const n = Math.hypot(o.x - p2.x, o.z - p2.z);
+    if (n < d) {
+      d = n;
+      best = o;
+    }
+  };
+  TOWNS.forEach(see);
+  map.pieces.near(p2.x, p2.z, r, (q) => {
+    if (q.type === "fire" && Math.abs(q.y - p2.y) < 1.5) see(q);
+  });
+  return best;
+}
 var doorOf = (v) => {
   const d = (v.d ?? v.r) + 1.1, a2 = (DOORS[v.model]?.[0] ?? 0) * v.s;
   return { x: v.x + Math.sin(v.rot) * d + Math.cos(v.rot) * a2, z: v.z + Math.cos(v.rot) * d - Math.sin(v.rot) * a2 };
@@ -15267,6 +15284,7 @@ function base(p2) {
 }
 function finish2(p2, d) {
   const s4 = { dmg: 0, spell: 0, hp: 0, crit: 0, dodge: 0 }, cap2 = RULES.cap, raw = d.dmg, own = attrs(p2.c);
+  if (d.all) for (const a2 in ATTR) d[a2] = Math.round(d[a2] * (1 + d.all));
   for (const a2 in ATTR) for (const k in ATTR[a2]) s4[k] += ATTR[a2][k] * (k === "crit" || k === "dodge" ? d[a2] : d[a2] - own[a2]);
   d.dmg = Math.max(1, raw * (1 + s4.dmg));
   d.spell = Math.max(1, (raw + d.spell) * (1 + s4.spell));
@@ -16384,9 +16402,9 @@ var craft = {
       } else sim2.note(p2, ["The brew boils away", "\u041E\u0442\u0432\u0430\u0440\u0430\u0442\u0430 \u0438\u0437\u043A\u0438\u043F\u044F\u0432\u0430 \u0438 \u043D\u0435 \u0441\u0442\u0430\u0432\u0430 \u043D\u0438\u0449\u043E"]);
       sim2.me(p2);
     },
-    /** Изработка: проверява се в началото и пак в края на лентата (done); съставките се вземат чак накрая. Свитъкът се научава веднага. */
+    /** Изработка: проверява се в началото и пак в края на лентата (done); съставките се вземат чак накрая. Свитъкът се научава веднага. m.n: колко бройки една след друга. */
     craft(sim2, p2, m3, done3) {
-      const r = BY_ID.get(m3.id), c2 = p2.c;
+      const r = BY_ID.get(m3.id), c2 = p2.c, n = r?.gear ? 1 : Math.max(1, Math.min(CRAFT_MANY, m3.n | 0));
       if (p2.dead || !r || !done3 && p2.cast) return;
       if (!r.open && !knows(c2, r.prof)) return sim2.note(p2, [`You need ${PROFESSIONS[r.prof].name[0]}`, `\u0422\u0440\u044F\u0431\u0432\u0430 \u0442\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F: ${PROFESSIONS[r.prof].name[1]}`]);
       if (Object.keys(r.cost).some((k) => Object.hasOwn(HERBS, k) && !c2.tried[k])) return sim2.note(p2, ["You do not know these herbs yet", "\u041E\u0449\u0435 \u043D\u0435 \u043F\u043E\u0437\u043D\u0430\u0432\u0430\u0448 \u0442\u0435\u0437\u0438 \u0431\u0438\u043B\u043A\u0438"]);
@@ -16400,10 +16418,10 @@ var craft = {
       const miss = r.id === "fish" && needTool(c2, "fish");
       if (miss) return sim2.note(p2, miss);
       if (r.id === "fish") return sim2.emit("castLine", p2);
-      for (const [k, n] of Object.entries(r.cost)) if ((c2.inv[k] ?? 0) < n) {
+      for (const [k, n2] of Object.entries(r.cost)) if ((c2.inv[k] ?? 0) < n2) {
         const have = c2.inv[k] ?? 0;
         const [en, bg] = matName(c2, k);
-        return sim2.note(p2, [`Not enough ${en} (${have}/${n})`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${bg} (${have}/${n})`]);
+        return sim2.note(p2, [`Not enough ${en} (${have}/${n2})`, `\u041D\u0435 \u0441\u0442\u0438\u0433\u0430: ${bg} (${have}/${n2})`]);
       }
       const made2 = produce(sim2, r, c2), better = (skill - r.lvl) / PROF_MAX * MASTERY.make;
       if (r.make && r.make.q < 3 && !BASES[r.make.b].slots && !BASES[r.make.b].relic && sim2.rnd() < better) {
@@ -16420,11 +16438,12 @@ var craft = {
       if (made2.length > free2.length) return sim2.note(p2, ["Your bag is full", "\u0420\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u0435 \u043F\u044A\u043B\u043D\u0430"]);
       if (!r.learn && done3 !== CRAFT_TIME) {
         const dur = CRAFT_TIME * (S2 ? 1 - GAIN.fast : 1), until = sim2.t + dur;
-        p2.cast = { id: "craft", a: {}, x: p2.x, z: p2.z, until, next: until, every: dur, run: () => craft.on.craft(sim2, p2, { id: r.id }, CRAFT_TIME) };
-        sim2.near(p2, { t: "castbar", id: p2.id, ability: r.gear ? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"] : r.name ?? (r.make ? BASES[r.make.b].name : MATS[r.give]) ?? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"], dur, craft: 1 }, 60);
+        const cast = { id: "craft", a: {}, x: p2.x, z: p2.z, until, next: until, every: dur, run: () => craft.on.craft(sim2, p2, { id: r.id, n }, CRAFT_TIME) }, name = r.gear ? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"] : r.name ?? (r.make ? BASES[r.make.b].name : MATS[r.give]) ?? ["Crafting", "\u0418\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430"];
+        p2.cast = cast;
+        sim2.near(p2, { t: "castbar", id: p2.id, ability: n > 1 ? name.map((x) => `${x} \xD7 ${n}`) : name, dur, craft: 1 }, 60);
         return sim2.near(p2, { t: "work", a: p2.id, k: jobOf(r) }, 50);
       }
-      for (const [k, n] of Object.entries(r.cost)) c2.inv[k] -= n;
+      for (const [k, n2] of Object.entries(r.cost)) c2.inv[k] -= n2;
       if (made2.next) delete mine2.next;
       if (r.make) for (const it of made2) it.worth = worth(r.cost);
       made2.forEach((it, k) => {
@@ -16441,14 +16460,18 @@ var craft = {
       }
       if (made2.fine) sim2.note(p2, ["A lucky piece! It came out rarer than the recipe.", "\u041A\u044A\u0441\u043C\u0435\u0442! \u0418\u0437\u043B\u0435\u0437\u0435 \u043F\u043E-\u0440\u044F\u0434\u043A\u043E \u043E\u0442 \u0440\u0435\u0446\u0435\u043F\u0442\u0430\u0442\u0430."], 0);
       if (made2[0]?.w) {
-        const n = WORK.name[made2[0].w], up = +(workUp(made2[0]) * 100).toFixed(1);
-        sim2.note(p2, [`${n[0]} quality: +${up}%`, `${n[1]} \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430: +${up}%`], 0);
+        const n2 = WORK.name[made2[0].w], up = +(workUp(made2[0]) * 100).toFixed(1);
+        sim2.note(p2, [`${n2[0]} quality: +${up}%`, `${n2[1]} \u0438\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430: +${up}%`], 0);
       }
       if (!r.learn) train2(sim2, p2, r.prof);
       if (made2.length) p2.v++;
       p2.send({ t: "crafted", id: r.id });
       sim2.emit("used", p2, "craft", r.id, 1);
       sim2.me(p2);
+      if (n > 1 && !r.learn) {
+        p2.cast = null;
+        craft.on.craft(sim2, p2, { id: r.id, n: n - 1 });
+      }
     }
   },
   used(sim2, p2, ev, id) {
@@ -16539,8 +16562,10 @@ var GESTURES = {
   sit: { name: ["Sit", "\u0421\u0435\u0434\u043D\u0438"], icon: "meditation", cmd: ["sit", "\u0441\u0435\u0434\u043D\u0438"], say: ["sits down.", "\u0441\u044F\u0434\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430."], to: ["sits down with", "\u0441\u044F\u0434\u0430 \u043F\u0440\u0438"] },
   kneel: { name: ["Kneel", "\u041A\u043E\u043B\u0435\u043D\u0438\u0447\u0438"], icon: "kneeling", cmd: ["kneel", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438"], say: ["kneels.", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438."], to: ["kneels before", "\u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0438 \u043F\u0440\u0435\u0434"] },
   horo: { name: ["Horo", "\u0425\u043E\u0440\u043E"], icon: "three-friends", cmd: ["horo", "\u0445\u043E\u0440\u043E"], say: ["dances a horo.", "\u0438\u0433\u0440\u0430\u0435 \u0445\u043E\u0440\u043E."], to: ["dances a horo with", "\u0438\u0433\u0440\u0430\u0435 \u0445\u043E\u0440\u043E \u0441"] },
-  dance: { name: ["Squat Dance", "\u041A\u043B\u0435\u043A\u043D\u0430\u043B \u0442\u0430\u043D\u0446"], icon: "musical-notes", cmd: ["dance", "\u0442\u0430\u043D\u0446"], say: ["kicks up a squat dance.", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u043A\u043B\u0435\u043A\u043D\u0430\u043B \u0438 \u0440\u0438\u0442\u0430 \u0441 \u043A\u0440\u0430\u043A\u0430."], to: ["dances for", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u0437\u0430"] }
+  dance: { name: ["Squat Dance", "\u041A\u043B\u0435\u043A\u043D\u0430\u043B \u0442\u0430\u043D\u0446"], icon: "musical-notes", cmd: ["dance", "\u0442\u0430\u043D\u0446"], say: ["kicks up a squat dance.", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u043A\u043B\u0435\u043A\u043D\u0430\u043B \u0438 \u0440\u0438\u0442\u0430 \u0441 \u043A\u0440\u0430\u043A\u0430."], to: ["dances for", "\u0442\u0430\u043D\u0446\u0443\u0432\u0430 \u0437\u0430"] },
+  campfire: { name: ["Fire Ritual", "\u0420\u0438\u0442\u0443\u0430\u043B \u043A\u0440\u0430\u0439 \u043E\u0433\u044A\u043D\u044F"], icon: "campfire", cmd: ["campfire", "\u043E\u0433\u044A\u043D"], say: ["prays to the old gods around the fire.", "\u0441\u0435 \u043C\u043E\u043B\u0438 \u043D\u0430 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0431\u043E\u0433\u043E\u0432\u0435 \u043E\u043A\u043E\u043B\u043E \u043E\u0433\u044A\u043D\u044F."], to: ["prays to the old gods with", "\u0441\u0435 \u043C\u043E\u043B\u0438 \u043D\u0430 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0431\u043E\u0433\u043E\u0432\u0435 \u0441"], dur: 30, walk: 1, ring: { r: 2.2, near: 5, speed: 1.2 } }
 };
+var MORALE = { id: "morale", name: ["Morale", "\u041C\u043E\u0440\u0430\u043B"], icon: "campfire", dur: 1800, s: { all: 0.05 } };
 var GESTURE_IDS = Object.keys(GESTURES);
 
 // src/sim/mounts.js
@@ -16666,7 +16691,8 @@ function start(sim2, p2, id) {
   if (p2.y < sim2.map.level(p2.x, p2.z) - 0.8) return sim2.note(p2, ["Not in the water", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432\u044A\u0432 \u0432\u043E\u0434\u0430\u0442\u0430"]);
   if (p2.form || p2.d.form || p2.d.hex) return sim2.note(p2, ["Not in this form", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u0432 \u0442\u043E\u0437\u0438 \u043E\u0431\u043B\u0438\u043A"]);
   if (p2.held || p2.cast) return;
-  if (!g2.walk) dismount(sim2, p2);
+  if (g2.ring && !fireAt(sim2.map, p2, g2.ring.near)) return sim2.note(p2, ["Stand next to a campfire", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u0434\u043E \u043E\u0433\u043D\u0438\u0449\u0435"]);
+  if (!g2.walk || g2.ring) dismount(sim2, p2);
   p2.gestT = sim2.t + WAIT;
   p2.gestN = (p2.gestN ?? 0) % 999 + 1;
   p2.gest = { id, code: p2.gestN * 32 + GESTURE_IDS.indexOf(id) + 1, x: p2.x, z: p2.z, until: g2.dur ? sim2.t + g2.dur : Infinity };
@@ -16683,17 +16709,28 @@ var gestures = {
   name: "gestures",
   on: { hold(sim2, p2, { on }) {
     p2.c.held = !!on;
-  }, gesture(sim2, p2, { id }) {
-    if (has(GESTURES, id)) start(sim2, p2, id);
+  }, gesture(sim2, p2, { id, off }) {
+    if (off) {
+      if (p2.gest && GESTURES[p2.gest.id].ring) stop(p2);
+    } else if (has(GESTURES, id)) start(sim2, p2, id);
   } },
   struck(sim2, p2) {
-    if (p2.gest && !GESTURES[p2.gest.id].walk) stop(p2);
+    if (p2.gest && (!GESTURES[p2.gest.id].walk || GESTURES[p2.gest.id].ring)) stop(p2);
   },
   tick(sim2) {
     for (const p2 of sim2.players.values()) {
       const g2 = p2.gest;
       if (!g2) continue;
       if (sim2.t < g2.soft) Object.assign(g2, { x: p2.x, z: p2.z });
+      const ring3 = GESTURES[g2.id].ring;
+      if (ring3 && !fireAt(sim2.map, p2, ring3.near)) {
+        stop(p2);
+        continue;
+      }
+      if (ring3 && sim2.t > g2.until && !p2.dead) {
+        sim2.buff(p2, { id: MORALE.id, name: MORALE.name, icon: MORALE.icon, until: sim2.t + MORALE.dur, bad: false, s: MORALE.s });
+        sim2.note(p2, ["The fire warmed your heart: Morale!", "\u041E\u0433\u044A\u043D\u044F\u0442 \u0442\u0438 \u0441\u0442\u043E\u043F\u043B\u0438 \u0441\u044A\u0440\u0446\u0435\u0442\u043E: \u041C\u043E\u0440\u0430\u043B!"], 0);
+      }
       if (sim2.t > g2.until || p2.dead || p2.auto || p2.held || p2.form || p2.d.form || p2.d.hex || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 || !GESTURES[g2.id].walk && Math.hypot(p2.x - g2.x, p2.z - g2.z) > 0.3) stop(p2);
     }
   }
@@ -17739,7 +17776,7 @@ function tickCast(sim2, p2) {
       c2.next += c2.every;
       c2.run();
     }
-    if (now >= c2.until) stopCast(sim2, p2, true);
+    if (p2.cast === c2 && now >= c2.until) stopCast(sim2, p2, true);
   } else if (now >= c2.until) {
     stopCast(sim2, p2, true);
     fire(sim2, p2, c2);
@@ -22103,7 +22140,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "db574e4c97") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "66276d05b0") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
