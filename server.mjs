@@ -4801,10 +4801,10 @@ var FJORD = [[650, 154, 27], [596, 166, 15], [430, 172, 17]];
 var WORLD_BOSSES = [["boss4", 960, 265], ["boss5", -960, 265], ["boss6", -730, -900], ["boss7", 730, -900], ["boss8", -660, -1590], ["boss9", 670, -1580]];
 var VOLCANO = { x: 670, z: -1580, r: 150, h: 44 };
 var DUNGEONS = [
-  { id: "crypt", name: ["The Sunken Crypt", "\u041F\u043E\u0442\u043E\u043F\u0435\u043D\u0430\u0442\u0430 \u043A\u0440\u0438\u043F\u0442\u0430"], lvl: [8, 10], x: 930, z: -130, yaw: -0.9, mobs: ["drowned", "smuggler"], boss: "boss_crypt" },
-  { id: "barrow", name: ["The Barrow of Kings", "\u041C\u043E\u0433\u0438\u043B\u0430\u0442\u0430 \u043D\u0430 \u0446\u0430\u0440\u0435\u0442\u0435"], lvl: [18, 20], x: -930, z: -130, yaw: 0.9, mobs: ["barrowdead", "karakondzhul"], boss: "boss_barrow" },
-  { id: "deepforge", name: ["The Deep Forge", "\u0414\u044A\u043B\u0431\u043E\u043A\u0430\u0442\u0430 \u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], lvl: [28, 30], x: -560, z: -1010, yaw: 1, mobs: ["golem", "forgedead"], boss: "boss_forge" },
-  { id: "cinderhall", name: ["The Cinder Halls", "\u0417\u0430\u043B\u0438\u0442\u0435 \u043D\u0430 \u0436\u0430\u0440\u0442\u0430"], lvl: [38, 40], x: 420, z: -1640, yaw: -0.3, mobs: ["ashdead", "magma"], boss: "boss_cinder" },
+  { id: "crypt", name: ["The Sunken Crypt", "\u041F\u043E\u0442\u043E\u043F\u0435\u043D\u0430\u0442\u0430 \u043A\u0440\u0438\u043F\u0442\u0430"], lvl: [8, 10], x: 930, z: -130, yaw: -0.9, mobs: ["tidenovice", "chorister", "penitent"], boss: "boss_crypt", glow: "#8fd0d8", pal: ["#2f6a72", "#3a5f60", "#1f4a58"] },
+  { id: "barrow", name: ["The Barrow of Kings", "\u041C\u043E\u0433\u0438\u043B\u0430\u0442\u0430 \u043D\u0430 \u0446\u0430\u0440\u0435\u0442\u0435"], lvl: [18, 20], x: -930, z: -130, yaw: 0.9, mobs: ["oathbound", "candlekeeper", "barrowhound"], boss: "boss_barrow", glow: "#b9b6a4", pal: ["#6a5644", "#54483a", "#3f342a"] },
+  { id: "deepforge", name: ["The Deep Forge", "\u0414\u044A\u043B\u0431\u043E\u043A\u0430\u0442\u0430 \u043A\u043E\u0432\u0430\u0447\u043D\u0438\u0446\u0430"], lvl: [28, 30], x: -560, z: -1010, yaw: 1, mobs: ["smelter", "bellowsbrute", "rivetcrawler"], boss: "boss_forge", glow: "#c8bcb8" },
+  { id: "cinderhall", name: ["The Cinder Halls", "\u0417\u0430\u043B\u0438\u0442\u0435 \u043D\u0430 \u0436\u0430\u0440\u0442\u0430"], lvl: [38, 40], x: 420, z: -1640, yaw: -0.3, mobs: ["ashacolyte", "slagbrute", "hatchling"], boss: "boss_cinder", glow: "#c8b0a8", pal: ["#4a2a28", "#352422", "#331d1e"] },
   // пет боса един след друг; foes: кой е във всяка стая след входа, двойките са само от елитни врагове; винаги е последен в списъка (виж inside.js)
   {
     id: "fivecourt",
@@ -4813,10 +4813,10 @@ var DUNGEONS = [
     x: -708,
     z: 66,
     yaw: 1.99,
-    mobs: ["bogdead", "witch"],
+    mobs: ["courthound", "courtier"],
     boss: "five_queen",
     glow: "#c8b8d8",
-    foes: [["mireboar", "bogdead"], "five_hound", ["bogdead", "witch"], "five_cook", ["witch", "karakondzhul"], "five_knight", ["karakondzhul", "karakondzhul"], "five_bell", ["barrowdead", "karakondzhul"], "five_queen"]
+    foes: [["courthound", "courthound"], ["courthound", "courthound"], "five_hound", ["scullion", "scullion"], "five_cook", ["hollowsquire", "hollowsquire"], "five_knight", ["bellacolyte", "bellacolyte"], "five_bell", ["courtier", "courtier"], "five_queen"]
   }
 ];
 var cave = (zone, en, bg, mobs, ore) => ({ zone, name: [en, bg], mobs, ore });
@@ -5006,23 +5006,60 @@ function build(q, flip) {
   q.side = q.rooms[4];
   q.h = 9;
 }
-function buildLong(q) {
-  const R2 = [[0, 0, 7, 7], [0, -34, 11, 9], [-38, -34, 13, 13], [-38, -76, 10, 11], [0, -76, 14, 13], [40, -76, 11, 10], [40, -118, 13, 14], [0, -118, 11, 10], [-40, -118, 14, 13], [-40, -160, 10, 11], [4, -160, 20, 18]];
-  q.rooms = R2.map(([x, z, w, d]) => ({ x, z, w, d }));
-  q.parts = [...q.rooms, ...q.rooms.slice(1).map((b, i) => {
-    const a2 = q.rooms[i], side = Math.abs(a2.x - b.x) > Math.abs(a2.z - b.z);
-    if (side) {
-      const s5 = Math.sign(b.x - a2.x), x1 = a2.x + s5 * (a2.w - 1), x2 = b.x - s5 * (b.w - 1);
-      return { x: (x1 + x2) / 2, z: b.z, w: Math.abs(x2 - x1) / 2 + 1, d: 2.5 };
-    }
-    const s4 = Math.sign(b.z - a2.z), z1 = a2.z + s4 * (a2.d - 1), z2 = b.z - s4 * (b.d - 1);
-    return { x: a2.x, z: (z1 + z2) / 2, w: 2.5, d: Math.abs(z2 - z1) / 2 + 1 };
-  })];
-  q.pillars = q.rooms.filter((o, i) => i && i % 2 === 0).flatMap((o) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a2, b]) => ({ x: o.x + a2 * (o.w - 4.5), z: o.z + b * (o.d - 4.5), r: 1 })));
-  q.deep = q.rooms[10];
-  q.side = q.rooms[1];
-  q.h = 9;
+function buildSpiral(q) {
+  q.rooms = [[0, 0, 6.5], [24, -18, 9.5], [44, -46, 10], [36, -82, 10.5], [2, -102, 9.5], [-32, -84, 10], [-38, -48, 9.5], [2, -58, 17]].map(([x, z, r]) => ({ x, z, r }));
+  q.parts = [...q.rooms, ...q.rooms.slice(1).map((b, i) => ({ x: q.rooms[i].x, z: q.rooms[i].z, x2: b.x, z2: b.z, r: 3 }))];
+  q.pillars = [...Array.from({ length: 6 }, (_, i) => ({ x: 2 + Math.sin(i * 1.047 + 0.5) * 11.5, z: -58 + Math.cos(i * 1.047 + 0.5) * 11.5, r: 1 })), { x: 40, z: -84, r: 1 }, { x: 32, z: -78, r: 1 }];
+  q.deep = q.rooms[7];
+  q.side = q.rooms[6];
+  q.h = 10;
+  q.soft = 1;
 }
+var ring2 = (x, z, r, n, at5) => Array.from({ length: n }, (_, i) => ({ x: x + Math.sin(i / n * 6.2832 + at5) * r, z: z + Math.cos(i / n * 6.2832 + at5) * r }));
+var tunnel = (a2, b, r) => ({ x: a2.x, z: a2.z, x2: b.x, z2: b.z, r });
+function buildRing(q) {
+  const c2 = { x: 0, z: -68 }, R2 = 44, W3 = ring2(c2.x, c2.z, R2, 24, 0), on = (i, r) => ({ ...W3[i], r });
+  q.rooms = [{ x: 0, z: 0, r: 6.5 }, on(4, 8.5), on(8, 9), on(12, 9), on(16, 9), on(20, 9), { ...c2, r: 18 }];
+  q.niches = [2, 6, 10, 14, 18, 22].map((i) => {
+    const a2 = i / 24 * 6.2832;
+    return { x: c2.x + Math.sin(a2) * (R2 + 5.2), z: c2.z + Math.cos(a2) * (R2 + 5.2), r: 3.6, a: a2 };
+  });
+  q.parts = [...q.rooms, ...q.niches, tunnel(q.rooms[0], W3[0], 2.8), ...W3.map((p2, i) => tunnel(p2, W3[(i + 1) % 24], 2.9)), tunnel(W3[12], c2, 2.8)];
+  q.pillars = [...ring2(c2.x, c2.z, 12.5, 6, 0).map((p2) => ({ ...p2, r: 1 })), { x: 0, z: c2.z + 14.2, r: 1.7 }];
+  q.deep = q.rooms[6];
+  q.side = q.rooms[5];
+  q.h = 9.5;
+  q.soft = 1;
+}
+var plat = (x, z, w, d) => ({ x, z, w, d });
+function buildForge(q) {
+  q.rooms = [plat(0, 0, 7, 7), plat(0, -38, 15, 11), plat(-46, -38, 11, 12), plat(-46, -86, 13, 12), plat(0, -86, 10, 10), plat(0, -134, 20, 18)];
+  q.parts = [...q.rooms, plat(0, -17, 2.5, 12.5), plat(-25, -38, 12.5, 2.5), plat(-46, -62, 2.5, 14.5), plat(-21.5, -86, 14, 2.5), plat(0, -106, 2.5, 12.5)];
+  q.pillars = [[-9, -32], [9, -32], [-9, -44], [9, -44], [-54, -94], [-38, -94]].map(([x, z]) => ({ x, z, r: 1.3 })).concat({ x: 0, z: -146, r: 2.6 });
+  q.deep = q.rooms[5];
+  q.side = q.rooms[4];
+  q.h = 22;
+  q.airy = 1;
+}
+function buildBones(q) {
+  q.rooms = [[0, 0, 6.5], [-7, -27, 8.5], [-43, -36, 8.5], [8, -60, 9], [46, -68, 8.5], [-7, -93, 9], [-45, -101, 9], [0, -138, 18]].map(([x, z, r]) => ({ x, z, r }));
+  q.spine = [0, 1, 3, 5, 7].map((i) => q.rooms[i]);
+  q.parts = [...q.rooms, ...q.spine.slice(1).map((b, i) => tunnel(q.spine[i], b, 3.6)), ...[[1, 2], [3, 4], [5, 6]].map(([a2, b]) => tunnel(q.rooms[a2], q.rooms[b], 2.8))];
+  q.deep = q.rooms[7];
+  q.side = q.rooms[6];
+  q.h = 11;
+  q.soft = q.hot = 1;
+}
+function buildCourt(q) {
+  q.rooms = [plat(0, 0, 7, 7), plat(0, -42, 17, 17), plat(-38, -32, 8, 7), plat(-66, -32, 11, 12), plat(-38, -54, 8, 7), plat(-66, -60, 11, 12), plat(38, -32, 8, 7), plat(66, -32, 11, 12), plat(38, -54, 8, 7), plat(66, -60, 11, 12), plat(0, -82, 9, 12), plat(0, -122, 20, 18)];
+  q.parts = [...q.rooms, plat(0, -16, 2.5, 11), ...[-1, 1].flatMap((s4) => [-32, -54].flatMap((z) => [plat(s4 * 23.5, z, 8.5, 2.5), plat(s4 * 50.5, z, 6.5, 2.5)])), plat(0, -64.5, 2.5, 8), plat(0, -99, 2.5, 7)];
+  q.pillars = [...[[-12, -112], [12, -112], [-12, -122], [12, -122], [-12, -132], [12, -132], [-6, -76], [6, -76], [-6, -88], [6, -88]].map(([x, z]) => ({ x, z, r: 1 })), { x: 0, z: -42, r: 2.6 }, { x: 0, z: -136, r: 1.6 }];
+  q.deep = q.rooms[11];
+  q.side = q.rooms[10];
+  q.h = 10;
+  q.gate = { x: 0, z: -66 };
+}
+var SHAPES = { crypt: buildSpiral, barrow: buildRing, deepforge: buildForge, cinderhall: buildBones, fivecourt: buildCourt };
 var INSIDE = [
   ...CAVES.map((c2, i) => ({ ...c2, id: "cave" + i, kind: "cave", lvl: ZONES[c2.zone].lvl })),
   ...DUNGEONS.map((d) => ({ ...d, kind: "dungeon", zone: ZONES.findIndex((z) => z.lvl[1] >= d.lvl[1] && z.at && Math.hypot(z.at[0] - d.x, z.at[1] - d.z) < 520) }))
@@ -5031,8 +5068,8 @@ function settle(q, i) {
   q.i = i;
   q.parts = [];
   q.pillars = [];
-  q.kind === "cave" ? carve(q, 900 + i * 31) : q.foes ? buildLong(q) : build(q, i & 1);
-  const ox = INSIDE_X + 250 + i % 5 * STEP, oz = ((i / 5 | 0) - 2) * STEP, all3 = /* @__PURE__ */ new Set([...q.parts, ...q.rooms, ...q.pillars, q.deep, q.side]);
+  q.kind === "cave" ? carve(q, 900 + i * 31) : (SHAPES[q.id] ?? ((o) => build(o, i & 1)))(q);
+  const ox = INSIDE_X + 250 + i % 5 * STEP, oz = ((i / 5 | 0) - 2) * STEP, all3 = /* @__PURE__ */ new Set([...q.parts, ...q.rooms, ...q.pillars, q.deep, q.side, ...q.gate ? [q.gate] : []]);
   for (const p2 of all3) {
     p2.x += ox;
     p2.z += oz;
@@ -5045,7 +5082,7 @@ function settle(q, i) {
   q.oz = oz;
   const e = (o) => (p2) => [p2.x - (p2.w ?? p2.r), p2.x + (p2.w ?? p2.r), p2.z - (p2.d ?? p2.r), p2.z + (p2.d ?? p2.r)][o], edge2 = (o, f2) => f2(...q.parts.map(e(o)));
   q.box = [edge2(0, Math.min) - 3, edge2(2, Math.min) - 3, edge2(1, Math.max) + 3, edge2(3, Math.max) + 3];
-  q.exit = { x: ox, z: oz + (q.kind === "cave" ? 4.6 : 6) };
+  q.exit = { x: ox, z: oz + (q.kind === "cave" || q.soft ? 4.6 : 6) };
   q.start = { x: ox, z: oz };
 }
 var OLD = INSIDE.length - 1;
@@ -7784,27 +7821,49 @@ var WILD = {
     stomp("ember_wave", "Eruption", "\u0418\u0437\u0440\u0438\u0433\u0432\u0430\u043D\u0435", { school: "fire", r: 8, max: 9, mult: 2.2 }),
     rain("ember_rain", "Rain of Fire", "\u041E\u0433\u043D\u0435\u043D \u0434\u044A\u0436\u0434", "falling-rocks", { school: "fire", n: 9 })
   ] }),
+  // Потопената крипта: срещат се само в нея
+  tidenovice: { name: ["Drowned Novice", "\u0423\u0434\u0430\u0432\u0435\u043D\u0430 \u043F\u043E\u0441\u043B\u0443\u0448\u043D\u0438\u0446\u0430"], lvl: [8, 10], hp: 1.1, dmg: 1.05, speed: 5, aggro: 12, weak: { storm: 1.3, holy: 1.3 }, loot: { cloth: [1, 2, 0.5], bone: [1, 1, 0.4] }, skills: [cleave("novice_censer", "Dripping Censer", "\u041C\u043E\u043A\u0440\u043E \u043A\u0430\u043D\u0434\u0438\u043B\u043E", { school: "water", mult: 1.6, fx: SLOW })] },
+  chorister: { name: ["Tidebound Chorister", "\u0425\u043E\u0440\u0438\u0441\u0442\u043A\u0430 \u043D\u0430 \u043F\u0440\u0438\u043B\u0438\u0432\u0430"], lvl: [8, 10], hp: 0.9, dmg: 1, speed: 4.8, aggro: 15, weak: { storm: 1.3 }, loot: { cloth: [1, 2, 0.5], essence: [1, 1, 0.15] }, skills: [s2("chorister_hymn", "Hymn of the Tide", "\u0425\u0438\u043C\u043D \u043D\u0430 \u043F\u0440\u0438\u043B\u0438\u0432\u0430", "heart-plus", { cast: 2.4, mend: 0.18, r: 14, kick: 1, every: 18, first: 6, max: 30 }), bolt("chorister_note", "Cold Note", "\u0421\u0442\u0443\u0434\u0435\u043D\u0430 \u043D\u043E\u0442\u0430", "water")] },
+  penitent: { name: ["Barnacle Penitent", "\u041F\u043E\u043A\u0430\u044F\u043D\u0438\u043A \u0441 \u0440\u0430\u043A\u043E\u0432\u0438\u043D\u0438"], lvl: [9, 10], hp: 1.6, dmg: 1.1, speed: 3.8, aggro: 10, weak: { storm: 1.2, fire: 0.8 }, loot: { stone: [1, 3, 0.6], gem: [1, 1, 0.08] }, skills: [stomp("penitent_kneel", "Heavy Kneel", "\u0422\u0435\u0436\u043A\u043E \u043A\u043E\u043B\u0435\u043D\u0438\u0447\u0435\u043D\u0435", { r: 5, mult: 1.9 }), boulder("penitent_shell", "Thrown Shell", "\u0425\u0432\u044A\u0440\u043B\u0435\u043D\u0430 \u0440\u0430\u043A\u043E\u0432\u0438\u043D\u0430", { mult: 1.3 })] },
+  // Могилата на царете
+  oathbound: { name: ["Oathbound Shieldbearer", "\u0417\u0430\u043A\u043B\u0435\u0442 \u0449\u0438\u0442\u043E\u043D\u043E\u0441\u0435\u0446"], lvl: [18, 20], hp: 1.45, dmg: 1.1, speed: 4.6, aggro: 12, parry: 0.08, weak: DEAD, loot: { bone: [2, 4, 0.8], silver: [1, 2, 0.3] }, skills: [s2("oath_wall", "Oath of the Wall", "\u041A\u043B\u0435\u0442\u0432\u0430\u0442\u0430 \u043D\u0430 \u0441\u0442\u0435\u043D\u0430\u0442\u0430", "shield", { cast: 1, guard: [6, -0.45], every: 20, first: 5, max: 8 }), cleave("oath_bash", "Shield Bash", "\u0423\u0434\u0430\u0440 \u0441 \u0449\u0438\u0442", { mult: 1.5, fx: { stun: [1] } })] },
+  candlekeeper: { name: ["Grave Candlekeeper", "\u041F\u0430\u0437\u0430\u0447 \u043D\u0430 \u0433\u0440\u043E\u0431\u043D\u0438\u0442\u0435 \u0441\u0432\u0435\u0449\u0438"], lvl: [18, 20], hp: 0.95, dmg: 1, speed: 4.8, aggro: 15, weak: DEAD, loot: { bone: [1, 2, 0.6], essence: [1, 2, 0.25] }, skills: [s2("candle_wake", "Relight", "\u0417\u0430\u043F\u0430\u043B\u0438 \u043E\u0442\u043D\u043E\u0432\u043E", "cursed-star", { cast: 2.8, wake: "oathbound", r: 14, kick: 1, every: 24, first: 3, max: 30 }), bolt("candle_curse", "Wax Curse", "\u0412\u043E\u0441\u044A\u0447\u043D\u043E \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u0435", "shadow", { fx: WEAK })] },
+  barrowhound: { name: ["Barrow Hound", "\u041C\u043E\u0433\u0438\u043B\u043D\u0430 \u0445\u0440\u044A\u0442\u043A\u0430"], lvl: [18, 19], hp: 1, dmg: 1.1, speed: 6.4, aggro: 13, dodge: 0.05, weak: DEAD, loot: { bone: [1, 3, 0.8], fang: [1, 2, 0.4] }, skills: [lunge("bhound_leap", "Grave Leap", "\u0413\u0440\u043E\u0431\u0435\u043D \u0441\u043A\u043E\u043A", { fx: { bleed: [6, 1] } })] },
+  // Дълбоката ковачница
+  smelter: { name: ["Chained Smelter", "\u041E\u043A\u043E\u0432\u0430\u043D \u043B\u0435\u044F\u0440"], lvl: [28, 30], hp: 1.3, dmg: 1.15, speed: 4.6, aggro: 13, weak: { water: 1.25, frost: 1.2, fire: 0.6 }, loot: { iron: [2, 4, 0.8], coal: [1, 3, 0.6] }, skills: [boulder("smelter_pour", "Molten Pour", "\u0418\u0437\u043B\u044F\u0442 \u043C\u0435\u0442\u0430\u043B", { school: "fire", fx: BURN }), cleave("smelter_chain", "Chain Lash", "\u0423\u0434\u0430\u0440 \u0441 \u0432\u0435\u0440\u0438\u0433\u0430", { r: 3.6, mult: 1.6 })] },
+  bellowsbrute: { name: ["Bellows Brute", "\u041C\u0435\u0445\u0430\u0440 \u0438\u0441\u043F\u043E\u043B\u0438\u043D"], lvl: [28, 30], hp: 1.6, dmg: 1.15, speed: 4, aggro: 11, weak: { water: 1.2 }, loot: { iron: [1, 3, 0.6], coal: [2, 4, 0.7] }, skills: [cleave("bellows_gust", "Great Gust", "\u041C\u043E\u0449\u0435\u043D \u043C\u044F\u0445", { cast: 1.4, r: 4.5, mult: 1.2, shove: 5, school: "air", max: 6 }), stomp("bellows_stomp", "Anvil Stomp", "\u0422\u0435\u0436\u043A\u0430 \u0441\u0442\u044A\u043F\u043A\u0430")] },
+  rivetcrawler: { name: ["Rivet Crawler", "\u041D\u0438\u0442\u043E\u0445\u043E\u0434\u0435\u0446"], lvl: [28, 29], hp: 0.8, dmg: 1, speed: 5.8, aggro: 13, weak: { storm: 1.3, water: 1.2 }, loot: { iron: [1, 2, 0.8] }, burst: s2("rivet_boom", "Boiler Burst", "\u0413\u0440\u044A\u043C\u043D\u0430\u043B \u043A\u043E\u0442\u0435\u043B", "fire-zone", { cast: 1.3, r: 3.4, mult: 1.5, school: "fire" }), skills: [bolt("rivet_shot", "Rivet Shot", "\u0418\u0437\u0441\u0442\u0440\u0435\u043B\u044F\u043D \u043D\u0438\u0442", "phys", { cast: 1.2, mult: 1.2, kick: 0 })] },
+  // Залите на жарта
+  ashacolyte: { name: ["Ash Acolyte", "\u041F\u043E\u0441\u043B\u0443\u0448\u043D\u0438\u043A \u043D\u0430 \u043F\u0435\u043F\u0435\u043B\u0442\u0430"], lvl: [38, 40], hp: 1, dmg: 1.05, speed: 4.8, aggro: 15, weak: FIRE, loot: { cloth: [2, 4, 0.5], essence: [1, 2, 0.3] }, skills: [s2("ash_psalm", "Psalm of Embers", "\u041F\u0441\u0430\u043B\u043C \u043D\u0430 \u0436\u0430\u0440\u0442\u0430", "fire-zone", { cast: 2.2, rally: [10, 0.25], r: 14, kick: 1, every: 22, first: 3, max: 30 }), bolt("ash_bolt", "Ember Bolt", "\u0421\u0442\u0440\u0435\u043B\u0430 \u043E\u0442 \u0436\u0430\u0440", "fire")] },
+  slagbrute: { name: ["Slag-Hearted Brute", "\u0418\u0441\u043F\u043E\u043B\u0438\u043D \u0441 \u0448\u043B\u0430\u043A\u043E\u0432\u043E \u0441\u044A\u0440\u0446\u0435"], lvl: [38, 40], hp: 1.55, dmg: 1.1, speed: 4.2, aggro: 11, weak: FIRE, phases: [0.5], rage: { dealt: 0.25, haste: 0.2 }, loot: { coal: [2, 5, 0.9], gem: [1, 1, 0.2] }, skills: [stomp("slag_burst", "Slag Eruption", "\u0418\u0437\u0440\u0438\u0433\u0432\u0430\u043D\u0435 \u043D\u0430 \u0448\u043B\u0430\u043A\u0430", { school: "fire", r: 6, mult: 2, fx: BURN }), boulder("slag_throw", "Molten Rock", "\u0420\u0430\u0437\u0442\u043E\u043F\u0435\u043D\u0430 \u0441\u043A\u0430\u043B\u0430", { school: "fire" })] },
+  hatchling: { name: ["Ember Hatchling", "\u0416\u0430\u0440\u043A\u043E \u0434\u0440\u0430\u043A\u043E\u043D\u0447\u0435"], lvl: [38, 39], hp: 0.9, dmg: 1.05, speed: 6, aggro: 13, dodge: 0.04, weak: FIRE, loot: { fang: [1, 2, 0.6], gem: [1, 1, 0.1] }, skills: [cleave("hatch_breath", "Little Breath", "\u041C\u0430\u043B\u044A\u043A \u043E\u0433\u043D\u0435\u043D \u0434\u044A\u0445", { school: "fire", r: 3.6, mult: 1.6, fx: BURN, max: 5 }), lunge("hatch_leap", "Hungry Hop", "\u0413\u043B\u0430\u0434\u0435\u043D \u0441\u043A\u043E\u043A", { min: 4, max: 13 })] },
+  // Дворът на петимата: всеки служи на своя господар
+  courthound: { name: ["Court Kennelhound", "\u0414\u0432\u043E\u0440\u0446\u043E\u0432\u0430 \u0445\u0440\u044A\u0442\u043A\u0430"], lvl: [10, 12], hp: 1, dmg: 1.05, speed: 6.2, aggro: 13, dodge: 0.04, weak: { fire: 1.2 }, loot: { fang: [1, 2, 0.6] }, skills: [lunge("chound_leap", "On Command", "\u041F\u043E \u043A\u043E\u043C\u0430\u043D\u0434\u0430", { fx: { bleed: [6, 1] } })] },
+  scullion: { name: ["Ladle's Scullion", "\u041F\u043E\u043C\u0430\u0433\u0430\u0447 \u0432 \u043A\u0443\u0445\u043D\u044F\u0442\u0430"], lvl: [13, 14], hp: 1.1, dmg: 1, speed: 4.8, aggro: 13, weak: { holy: 1.2 }, loot: { herb: [1, 2, 0.5], meat: [1, 2, 0.5] }, skills: [boulder("scull_pot", "Scalding Pot", "\u0412\u0440\u044F\u043B\u043E \u0433\u044A\u0440\u043D\u0435", { school: "fire", mult: 1.4, fx: BURN }), cleave("scull_ladle", "Ladle Smack", "\u0423\u0434\u0430\u0440 \u0441 \u0447\u0435\u0440\u043F\u0430\u043A", { mult: 1.6 })] },
+  hollowsquire: { name: ["Hollow Squire", "\u041A\u0443\u0445 \u043E\u0440\u044A\u0436\u0435\u043D\u043E\u0441\u0435\u0446"], lvl: [15, 16], hp: 1.25, dmg: 1.1, speed: 4.8, aggro: 12, parry: 0.14, weak: { storm: 1.25 }, loot: { iron: [1, 3, 0.7] }, skills: [lunge("squire_charge", "Empty Charge", "\u041F\u0440\u0430\u0437\u0435\u043D \u0449\u0443\u0440\u043C", { r: 2.6, min: 4, max: 16, mult: 1.5 }), cleave("squire_cut", "Drilled Cut", "\u0417\u0430\u0443\u0447\u0435\u043D \u0443\u0434\u0430\u0440")] },
+  bellacolyte: { name: ["Bell Acolyte", "\u041F\u043E\u0441\u043B\u0443\u0448\u043D\u0438\u043A \u043D\u0430 \u043A\u0430\u043C\u0431\u0430\u043D\u0430\u0442\u0430"], lvl: [17, 18], hp: 1.1, dmg: 1.05, speed: 4.6, aggro: 14, weak: { holy: 1.25 }, loot: { cloth: [1, 3, 0.5], essence: [1, 1, 0.2] }, skills: [stomp("bell_toll", "Slow Toll", "\u0411\u0430\u0432\u0435\u043D \u0437\u0432\u044A\u043D", { r: 6.5, mult: 1.2, school: "shadow", kick: 1, max: 8, fx: SLOW }), bolt("bell_word", "Hushed Word", "\u0422\u0438\u0445\u0430 \u0434\u0443\u043C\u0430", "shadow")] },
+  courtier: { name: ["Masked Courtier", "\u041C\u0430\u0441\u043A\u0438\u0440\u0430\u043D \u043F\u0440\u0438\u0434\u0432\u043E\u0440\u0435\u043D"], lvl: [18, 20], hp: 1.05, dmg: 1.15, speed: 5.4, aggro: 14, dodge: 0.08, weak: { fire: 1.15 }, loot: { cloth: [1, 3, 0.5], silver: [1, 3, 0.5] }, skills: [cleave("courtier_step", "Behind the Mask", "\u0417\u0430\u0434 \u043C\u0430\u0441\u043A\u0430\u0442\u0430", { cast: 1, behind: 1, mult: 1.6, r: 2.6, min: 3, max: 18, every: 12, first: 2, fx: { poison: [6, 1] } }), cleave("courtier_fan", "Poisoned Fan", "\u041E\u0442\u0440\u043E\u0432\u043D\u043E \u0432\u0435\u0442\u0440\u0438\u043B\u043E", { fx: { poison: [6, 1] } })] },
   // Босовете в дънджъните
   boss_crypt: boss({ name: ["Abbess Nereth", "\u0418\u0433\u0443\u043C\u0435\u043D\u0438\u044F \u041D\u0435\u0440\u0435\u0442"], lvl: [10, 10], hp: 6, dmg: 1.15, weak: { holy: 1.2, storm: 1.2 }, loot: { gem: [2, 3, 1], silver: [4, 8, 1] }, skills: [
-    call("nereth_call", "Evening Prayer", "\u0412\u0435\u0447\u0435\u0440\u043D\u044F", "drowned"),
+    call("nereth_call", "Evening Prayer", "\u0412\u0435\u0447\u0435\u0440\u043D\u044F", "tidenovice"),
     bolt("nereth_bolt", "Drowning Word", "\u0414\u0430\u0432\u0435\u0449\u0430 \u0434\u0443\u043C\u0430", "water", { mult: 1.6, every: 12, max: 40, fx: SLOW }),
     under("nereth_font", "Black Font", "\u0427\u0435\u0440\u0435\u043D \u043A\u0443\u043F\u0435\u043B", "big-wave", { school: "shadow" }),
     rain("nereth_flood", "Broken Vault", "\u041F\u0440\u043E\u043F\u0443\u043A\u0430\u043D \u0441\u0432\u043E\u0434", "falling-rocks")
   ] }),
   boss_barrow: boss({ name: ["King Undrel the Unburied", "\u041A\u0440\u0430\u043B \u0423\u043D\u0434\u0440\u0435\u043B \u041D\u0435\u043F\u043E\u0433\u0440\u0435\u0431\u0430\u043D\u0438\u044F\u0442"], lvl: [20, 20], hp: 6.2, dmg: 1.2, parry: 0.06, weak: DEAD, loot: { crown: [1, 1, 1], essence: [3, 5, 1], silver: [6, 10, 1] }, skills: [
-    call("undrel_guard", "To Your King", "\u041F\u0440\u0438 \u043A\u0440\u0430\u043B\u044F \u0441\u0438", "barrowdead"),
+    call("undrel_guard", "To Your King", "\u041F\u0440\u0438 \u043A\u0440\u0430\u043B\u044F \u0441\u0438", "oathbound"),
     cleave("undrel_cleave", "King's Justice", "\u041A\u0440\u0430\u043B\u0441\u043A\u043E \u043F\u0440\u0430\u0432\u043E\u0441\u044A\u0434\u0438\u0435", { r: 5, mult: 2.2, every: 8, max: 7 }),
     s2("undrel_grave", "Open Graves", "\u041E\u0442\u0432\u043E\u0440\u0435\u043D\u0438 \u0433\u0440\u043E\u0431\u043E\u0432\u0435", "cursed-star", { cast: 1.4, at: "all", r: 3, school: "shadow", mult: 1.6, every: 9, first: 3, max: 45, fx: { root: [1.5] } }),
     rain("undrel_stones", "Falling Stones", "\u041F\u0430\u0434\u0430\u0449\u0438 \u043A\u0430\u043C\u044A\u043D\u0438", "falling-rocks")
   ] }),
   boss_forge: boss({ name: ["Durgan, the Last Smith", "\u0414\u0443\u0440\u0433\u0430\u043D, \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F\u0442 \u043A\u043E\u0432\u0430\u0447"], lvl: [30, 30], hp: 6.5, dmg: 1.2, speed: 4.6, weak: { water: 1.25, frost: 1.2, fire: 0.5 }, loot: { gem: [3, 5, 1], silver: [10, 16, 1], iron: [10, 16, 1] }, skills: [
-    call("durgan_call", "More Hands", "\u041E\u0449\u0435 \u0440\u044A\u0446\u0435", "forgedead"),
+    call("durgan_call", "More Hands", "\u041E\u0449\u0435 \u0440\u044A\u0446\u0435", "smelter"),
     stomp("durgan_anvil", "Anvil Strike", "\u0423\u0434\u0430\u0440 \u043F\u043E \u043D\u0430\u043A\u043E\u0432\u0430\u043B\u043D\u044F\u0442\u0430", { r: 7, max: 8, mult: 2.4, fx: { stun: [1] } }),
     under("durgan_slag", "Slag Pour", "\u0418\u0437\u043B\u044F\u0442\u0430 \u0448\u043B\u0430\u043A\u0430", "fire-zone", { school: "fire", fx: BURN }),
     rain("durgan_sparks", "Shower of Sparks", "\u0414\u044A\u0436\u0434 \u043E\u0442 \u0438\u0441\u043A\u0440\u0438", "falling-rocks", { school: "fire" })
   ] }),
   boss_cinder: boss({ name: ["Vharzul, Herald of the Lamia", "\u0412\u0445\u0430\u0440\u0437\u0443\u043B, \u0432\u0435\u0441\u0442\u0438\u0442\u0435\u043B \u043D\u0430 \u043B\u0430\u043C\u044F\u0442\u0430"], lvl: [40, 40], hp: 7, dmg: 1.25, weak: FIRE, loot: { crown: [1, 2, 1], essence: [6, 9, 1], gem: [4, 6, 1] }, skills: [
-    call("vhar_call", "Rise from Ash", "\u0421\u0442\u0430\u043D\u0435\u0442\u0435 \u043E\u0442 \u043F\u0435\u043F\u0435\u043B\u0442\u0430", "ashdead"),
+    call("vhar_call", "Rise from Ash", "\u0421\u0442\u0430\u043D\u0435\u0442\u0435 \u043E\u0442 \u043F\u0435\u043F\u0435\u043B\u0442\u0430", "ashacolyte"),
     s2("vhar_doom", "Name of Fire", "\u0418\u043C\u0435\u0442\u043E \u043D\u0430 \u043E\u0433\u044A\u043D\u044F", "fire-zone", { cast: 2.6, bolt: 1, kick: 1, school: "fire", mult: 2, phase: 1, every: 20, first: 0, max: 40, fx: BURN }),
     cleave("vhar_cleave", "Molten Sweep", "\u0420\u0430\u0437\u0442\u043E\u043F\u0435\u043D \u0437\u0430\u043C\u0430\u0445", { school: "fire", r: 5.5, mult: 2.2, every: 8, max: 8 }),
     under("vhar_pillars", "Pillars of Fire", "\u041E\u0433\u043D\u0435\u043D\u0438 \u0441\u0442\u044A\u043B\u0431\u043E\u0432\u0435", "fire-zone", { school: "fire", fx: BURN }),
@@ -7814,14 +7873,14 @@ var WILD = {
   five_hound: boss({ name: ["Mirefang, Hound of the Court", "\u041C\u043E\u0447\u0443\u0440\u0437\u044A\u0431, \u0445\u0440\u044A\u0442\u043A\u0430\u0442\u0430 \u043D\u0430 \u0434\u0432\u043E\u0440\u0430"], lvl: [12, 12], hp: 4.4, dmg: 1.05, speed: 6, weak: { fire: 1.2 }, loot: { fang: [3, 5, 1], silver: [2, 4, 1] }, skills: [
     lunge("hound_leap", "Fetch", "\u0414\u043E\u043D\u0435\u0441\u0438", { r: 3, mult: 1.7, every: 8, min: 3, max: 26, fx: { bleed: [6, 1] } }),
     cleave("hound_tear", "Gate Bite", "\u0417\u0430\u0445\u0430\u043F\u043A\u0430 \u043D\u0430 \u043F\u0430\u0437\u0430\u0447\u0430", { r: 4, mult: 1.9 }),
-    call("hound_call", "The Pack Remembers", "\u0413\u043B\u0443\u0442\u043D\u0438\u0446\u0430\u0442\u0430 \u043F\u043E\u043C\u043D\u0438", "bloomwolf"),
+    call("hound_call", "The Pack Remembers", "\u0413\u043B\u0443\u0442\u043D\u0438\u0446\u0430\u0442\u0430 \u043F\u043E\u043C\u043D\u0438", "courthound"),
     stomp("hound_howl", "Howl at the Table", "\u0412\u043E\u0439 \u043A\u0440\u0430\u0439 \u043C\u0430\u0441\u0430\u0442\u0430", { r: 7, max: 9, fx: WEAK })
   ] }),
   five_cook: boss({ name: ["Grandmother Ladle", "\u0411\u0430\u0431\u0430 \u0427\u0435\u0440\u043F\u0430\u043A\u0430"], lvl: [14, 14], hp: 4.7, dmg: 1.05, weak: { holy: 1.2 }, loot: { herb: [3, 5, 1], silver: [3, 5, 1] }, skills: [
     rain("ladle_soup", "Boiling Soup", "\u0412\u0440\u044F\u043B\u0430 \u0447\u043E\u0440\u0431\u0430", "fire-zone", { school: "fire", phase: 0, first: 6, every: 13, fx: BURN }),
     bolt("ladle_spit", "Taste This", "\u041E\u043F\u0438\u0442\u0430\u0439 \u0442\u043E\u0432\u0430", "nature", { mult: 1.5, every: 11, max: 40, fx: { poison: [6, 0.5] } }),
     s2("ladle_sip", "A Little Sip", "\u041C\u0430\u043B\u043A\u0430 \u0433\u043B\u044A\u0442\u043A\u0430", "heart-plus", { cast: 2.8, heal: 0.08, kick: 1, phase: 1, every: 24, first: 4, max: 45 }),
-    call("ladle_call", "More Ingredients", "\u041E\u0449\u0435 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u0438", "mireboar")
+    call("ladle_call", "More Hands in the Kitchen", "\u041E\u0449\u0435 \u0440\u044A\u0446\u0435 \u0432 \u043A\u0443\u0445\u043D\u044F\u0442\u0430", "scullion")
   ] }),
   five_knight: boss({ name: ["Sir Corvane, the Empty Armour", "\u0421\u044A\u0440 \u041A\u043E\u0440\u0432\u0435\u0439\u043D, \u043F\u0440\u0430\u0437\u043D\u0430\u0442\u0430 \u0431\u0440\u043E\u043D\u044F"], lvl: [16, 16], hp: 5, dmg: 1.1, parry: 0.06, weak: { storm: 1.25 }, loot: { iron: [8, 14, 1], silver: [4, 7, 1] }, skills: [
     cleave("corvane_cleave", "Oath of Iron", "\u0416\u0435\u043B\u044F\u0437\u043D\u0430 \u043A\u043B\u0435\u0442\u0432\u0430", { r: 5, mult: 2.1, every: 8, max: 7 }),
@@ -7832,10 +7891,10 @@ var WILD = {
     bolt("tollen_word", "One for the Dead", "\u0415\u0434\u0438\u043D \u0443\u0434\u0430\u0440 \u0437\u0430 \u043C\u044A\u0440\u0442\u0432\u0438\u0442\u0435", "shadow", { mult: 1.6, every: 11, max: 40, fx: WEAK }),
     under("tollen_graves", "Two for the Living", "\u0414\u0432\u0430 \u0437\u0430 \u0436\u0438\u0432\u0438\u0442\u0435", "cursed-star", { school: "shadow", every: 10 }),
     stomp("tollen_toll", "Three for You", "\u0422\u0440\u0438 \u0437\u0430 \u0442\u0435\u0431", { school: "shadow", r: 8, max: 9, mult: 2.1, phase: 1, fx: SLOW }),
-    call("tollen_call", "Evening Service", "\u0412\u0435\u0447\u0435\u0440\u043D\u0430 \u0441\u043B\u0443\u0436\u0431\u0430", "bogdead")
+    call("tollen_call", "Evening Service", "\u0412\u0435\u0447\u0435\u0440\u043D\u0430 \u0441\u043B\u0443\u0436\u0431\u0430", "bellacolyte")
   ] }),
   five_queen: boss({ name: ["Queen Averil, Who Won", "\u041A\u0440\u0430\u043B\u0438\u0446\u0430 \u0410\u0432\u0435\u0440\u0438\u043B, \u043A\u043E\u044F\u0442\u043E \u043F\u043E\u0431\u0435\u0434\u0438"], lvl: [20, 20], hp: 6.3, dmg: 1.15, weak: { fire: 1.15, holy: 1.2 }, loot: { crown: [1, 1, 1], essence: [3, 5, 1], gem: [2, 3, 1] }, skills: [
-    call("averil_call", "Serve Me Still", "\u0421\u043B\u0443\u0436\u0435\u0442\u0435 \u043C\u0438 \u0438 \u0441\u0435\u0433\u0430", "barrowdead"),
+    call("averil_call", "Serve Me Still", "\u0421\u043B\u0443\u0436\u0435\u0442\u0435 \u043C\u0438 \u0438 \u0441\u0435\u0433\u0430", "courtier"),
     under("averil_thorns", "Garden of Knives", "\u0413\u0440\u0430\u0434\u0438\u043D\u0430 \u043E\u0442 \u043D\u043E\u0436\u043E\u0432\u0435", "root-tip", { school: "nature", fx: { root: [1.5] } }),
     s2("averil_ring", "The Empty Table", "\u041F\u0440\u0430\u0437\u043D\u0430\u0442\u0430 \u043C\u0430\u0441\u0430", "cursed-star", { cast: 1.9, at: "self", r: 14, inner: 4.5, school: "shadow", mult: 1.9, every: 16, first: 6, max: 18 }),
     bolt("averil_kiss", "Winner's Kiss", "\u0426\u0435\u043B\u0443\u0432\u043A\u0430\u0442\u0430 \u043D\u0430 \u043F\u043E\u0431\u0435\u0434\u0438\u0442\u0435\u043B\u044F", "shadow", { mult: 1.7, every: 13, max: 40, fx: SLOW }),
@@ -7879,6 +7938,23 @@ var WILD = {
   ] })
 };
 var WILD_ELITE = {
+  oathbound: ["Shield of the First King", "\u0429\u0438\u0442\u044A\u0442 \u043D\u0430 \u043F\u044A\u0440\u0432\u0438\u044F \u043A\u0440\u0430\u043B"],
+  candlekeeper: ["The Last Wick", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u044F\u0442 \u0444\u0438\u0442\u0438\u043B"],
+  barrowhound: ["Old Gravejaw", "\u0421\u0442\u0430\u0440\u0430\u0442\u0430 \u0433\u0440\u043E\u0431\u043D\u0430 \u0447\u0435\u043B\u044E\u0441\u0442"],
+  smelter: ["Overseer Brand", "\u041D\u0430\u0434\u0437\u0438\u0440\u0430\u0442\u0435\u043B\u044F\u0442 \u0411\u0440\u0430\u043D\u0434"],
+  bellowsbrute: ["The Great Lung", "\u0413\u043E\u043B\u0435\u043C\u0438\u044F\u0442 \u0434\u0440\u043E\u0431"],
+  rivetcrawler: ["Boilermother", "\u041C\u0430\u0439\u043A\u0430\u0442\u0430 \u043D\u0430 \u043A\u043E\u0442\u043B\u0438\u0442\u0435"],
+  ashacolyte: ["Prior Cinder", "\u041F\u0440\u0438\u043E\u0440\u044A\u0442 \u043D\u0430 \u0436\u0430\u0440\u0442\u0430"],
+  slagbrute: ["The Second Heart", "\u0412\u0442\u043E\u0440\u043E\u0442\u043E \u0441\u044A\u0440\u0446\u0435"],
+  hatchling: ["Firstbroken", "\u041F\u044A\u0440\u0432\u043E\u0442\u043E \u0438\u0437\u043B\u044E\u043F\u0435\u043D\u043E"],
+  courthound: ["The Favourite", "\u041B\u044E\u0431\u0438\u043C\u0435\u0446\u044A\u0442"],
+  scullion: ["The Head Cook", "\u0413\u043B\u0430\u0432\u043D\u0438\u044F\u0442 \u0433\u043E\u0442\u0432\u0430\u0447"],
+  hollowsquire: ["The Eldest Squire", "\u041D\u0430\u0439-\u0441\u0442\u0430\u0440\u0438\u044F\u0442 \u043E\u0440\u044A\u0436\u0435\u043D\u043E\u0441\u0435\u0446"],
+  bellacolyte: ["The Deaf Ringer", "\u0413\u043B\u0443\u0445\u0438\u044F\u0442 \u0437\u0432\u044A\u043D\u0430\u0440"],
+  courtier: ["The Unmasked", "\u0421\u0432\u0430\u043B\u0435\u043D\u0438\u044F\u0442 \u043E\u0431\u0440\u0430\u0437"],
+  tidenovice: ["Sister Maren", "\u0421\u0435\u0441\u0442\u0440\u0430 \u041C\u0430\u0440\u0435\u043D"],
+  chorister: ["The First Voice", "\u041F\u044A\u0440\u0432\u0438\u044F\u0442 \u0433\u043B\u0430\u0441"],
+  penitent: ["The Reefbound", "\u041E\u0431\u0440\u0430\u0441\u043D\u0430\u043B\u0438\u044F"],
   briarboar: ["Old Rosethorn", "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0428\u0438\u043F\u043A\u043E"],
   bloomwolf: ["Petalfang", "\u041B\u0438\u0441\u0442\u043E\u0437\u044A\u0431"],
   honeybear: ["Mother of Honey", "\u041C\u0430\u0439\u043A\u0430\u0442\u0430 \u043D\u0430 \u043C\u0435\u0434\u0430"],
@@ -13628,7 +13704,7 @@ var smooth = (a2, b, x) => {
   x = Math.min(1, Math.max(0, (x - a2) / (b - a2)));
   return x * x * (3 - 2 * x);
 };
-var ring2 = (x, z) => Math.hypot(x, z) + (noise(x / 45 + 50, z / 45) - 0.5) * 44;
+var ring3 = (x, z) => Math.hypot(x, z) + (noise(x / 45 + 50, z / 45) - 0.5) * 44;
 var NEW = ZONES.flatMap((z, i) => z.at ? [{ i, h: z.h, cx: z.at[0], cz: z.at[1], rx: z.at[2], rz: z.at[3] }] : []);
 var away = (o, x, z) => {
   const a2 = (x - o.cx) / o.rx, b = (z - o.cz) / o.rz;
@@ -13637,7 +13713,7 @@ var away = (o, x, z) => {
 function zoneOf(x, z, deep) {
   const home = Math.hypot(x, z);
   if (home < 446) {
-    const lane = Math.abs(z) + (noise(x / 40, z / 40 + 70) - 0.5) * 60, r = ring2(x, z);
+    const lane = Math.abs(z) + (noise(x / 40, z / 40 + 70) - 0.5) * 60, r = ring3(x, z);
     return r < 155 || x > 0 && lane < 80 ? 0 : r < 295 || x < 0 && lane < 80 ? 1 : 2;
   }
   let best = 2, bd = 1e9;
@@ -13762,6 +13838,7 @@ var NPC = {
   role: ["Keeper of the last ember", "\u041F\u0430\u0437\u0438\u0442\u0435\u043B\u043A\u0430 \u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0436\u0430\u0440"],
   lines: [["Come closer to the ember. It is small, but it has outlived thirty winters.", "\u0415\u043B\u0430 \u043F\u043E-\u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0436\u0430\u0440\u0442\u0430. \u041C\u0430\u043B\u043A\u0430 \u0435, \u043D\u043E \u043D\u0430\u0434\u0436\u0438\u0432\u044F \u0442\u0440\u0438\u0434\u0435\u0441\u0435\u0442 \u0437\u0438\u043C\u0438."], ["Everyone who came to this fire came from somewhere colder. Sit. Nobody here will ask.", "\u0412\u0441\u0435\u043A\u0438, \u043A\u043E\u0439\u0442\u043E \u0435 \u0434\u043E\u0448\u044A\u043B \u043F\u0440\u0438 \u0442\u043E\u0437\u0438 \u043E\u0433\u044A\u043D, \u0438\u0434\u0432\u0430 \u043E\u0442 \u043F\u043E-\u0441\u0442\u0443\u0434\u0435\u043D\u043E \u043C\u044F\u0441\u0442\u043E. \u0421\u0435\u0434\u043D\u0438. \u0422\u0443\u043A \u043D\u0438\u043A\u043E\u0439 \u043D\u044F\u043C\u0430 \u0434\u0430 \u0442\u0435 \u0440\u0430\u0437\u043F\u0438\u0442\u0432\u0430."]]
 };
+var RIDE = { nose: 1.75, tail: 1.1, r: 0.3 };
 var HURDLE = 0.85;
 var FENCE = { fence: [1.9, 0.12], hedge: [2.1, 0.4] };
 var fences = (t) => {
@@ -13773,7 +13850,7 @@ var fences = (t) => {
       if (Math.abs(x) > 4.6) out2.push(["fence", x, z, -a2 + Math.PI / 2, 1]);
     }
   }
-  return out2.map(([k, x, z, rot, ring3]) => ({ x: t.x + x, z: t.z + z, rot, w: FENCE[k][0], d: FENCE[k][1], ring: ring3 }));
+  return out2.map(([k, x, z, rot, ring4]) => ({ x: t.x + x, z: t.z + z, rot, w: FENCE[k][0], d: FENCE[k][1], ring: ring4 }));
 };
 var grown = (v, k) => {
   const back = (v.d ?? v.r) * (k - 1);
@@ -13940,7 +14017,7 @@ var CAMPS = [];
       const f2 = q.foes[k - 1];
       if (typeof f2 === "string") CAMPS.push({ type: f2, x: o.x, z: o.z, n: 1, r: 0, elite: 0, rest: DEEP_REST[1] });
       else f2?.forEach((type, i) => CAMPS.push({ type, x: o.x + (i ? 1 : -1) * w * 0.45, z: o.z, n: 1, r: 2.5, elite: 2, rest: DEEP_REST[0] }));
-    } else if (k) CAMPS.push({ type: last2 ? q.boss : q.mobs[k % 2], x: o.x, z: o.z, n: last2 ? 1 : 3, r: last2 ? 0 : Math.min(w, d) * 0.5, elite: !last2 && (k === 2 || k === 4) ? 1 : 0, rest: DEEP_REST[last2 ? 1 : 0] });
+    } else if (k) CAMPS.push({ type: last2 ? q.boss : q.mobs[k % q.mobs.length], x: o.x, z: o.z, n: last2 ? 1 : 3, r: last2 ? 0 : Math.min(w, d) * 0.45, elite: !last2 && (k === 2 || k === 4) ? 1 : 0, rest: DEEP_REST[last2 ? 1 : 0] });
   }
   const own = rng(7331);
   for (const q of SECRET) for (const o of q.rooms) for (let i = 0; i < q.grow[1]; i++) {
@@ -14472,6 +14549,11 @@ var MapState = class {
   }
   /** Премества тяло в (x,z) и го изтласква от препятствия. */
   /** from: откъде идва играчът [x, z]; само с него важат оградите, и остава от своята страна, колкото и бързо да тича. */
+  /** Ездитно животно: пред героя (back: зад него, при връщане) има още едно тяло на RIDE.nose метра; опре ли в нещо, избутва и героя. */
+  saddle(x, z, y, yaw, back) {
+    const k = back ? -RIDE.tail : RIDE.nose, dx = Math.sin(yaw) * k, dz = Math.cos(yaw) * k, [a2, b] = this.collide(x + dx, z + dz, y, RIDE.r, [x, z]);
+    return Math.hypot(a2 - x - dx, b - z - dz) < 1e-3 ? [x, z] : this.collide(a2 - dx, b - dz, y, 0.4, [x, z]);
+  }
   collide(x, z, y, r, from) {
     const out2 = [x, z];
     const circle2 = (cx, cz, cr) => {
@@ -16183,6 +16265,11 @@ var souls = {
 var ai = {
   name: "ai",
   killed(sim2, m3, players) {
+    if (m3.m.burst) {
+      const b = m3.m.burst, o = { n: sim2.nextId++, room: m3.room, x: m3.x, z: m3.z, r: b.r, inner: 0, at: sim2.t + b.cast, s: b, dmg: punch(m3) * b.mult };
+      sim2.zones.push(o);
+      sim2.near(o, { t: "zone", n: o.n, x: o.x, z: o.z, r: b.r, in: b.cast, id: m3.id });
+    }
     for (const p2 of players) {
       const got = {};
       for (const [k, [a2, b, ch]] of Object.entries(m3.m.loot)) if (sim2.rnd() < ch) got[k] = sim2.ri(a2, b);
@@ -16200,7 +16287,19 @@ var ai = {
     }
   }
 };
+var fallen = (sim2, m3, s4) => [...sim2.mobs.values()].find((o) => o.dead && !o.woke && !o.by && !o.owner && o.type === s4.wake && o.room === m3.room && sim2.t < o.dead && dist(o, m3) < s4.r);
+var shove = (sim2, m3, u, n) => {
+  const d = dist(m3, u) || 1;
+  let x = u.x, z = u.z;
+  for (let i = 0; i < n * 2; i++) {
+    const [a2, b] = sim2.map.collide(x + (u.x - m3.x) / d * 0.5, z + (u.z - m3.z) / d * 0.5, u.y, 0.5);
+    x = a2;
+    z = b;
+  }
+  sim2.teleport(u, x, z, 1, 0.3);
+};
 var curse = (sim2, m3, u, s4, dmg) => {
+  if (s4?.shove && u.c && m3 && !u.dead) shove(sim2, m3, u, s4.shove);
   if (s4?.hex && u.c) sim2.emit("hex", u, s4.hex);
   for (const k in s4?.fx) affect(sim2, m3, u, k, s4.fx[k], s4, dmg);
 };
@@ -16321,7 +16420,7 @@ function tickMob(sim2, m3, dt) {
   }
   m3.yaw = Math.atan2(foe.x - m3.x, foe.z - m3.z);
   phase(sim2, m3);
-  for (const s4 of m3.m.skills ?? []) if (now >= (m3.ready[s4.id] ?? 0) && m3.phase >= (s4.phase ?? 0) && d >= s4.min && d <= s4.max && !(m3.mute && s4.kick) && (!(s4.bolt || s4.leap) || !walled(sim2, m3, foe))) return begin(sim2, m3, s4, foe);
+  for (const s4 of m3.m.skills ?? []) if (now >= (m3.ready[s4.id] ?? 0) && m3.phase >= (s4.phase ?? 0) && d >= s4.min && d <= s4.max && !(m3.mute && s4.kick) && (!s4.wake || fallen(sim2, m3, s4)) && (!(s4.bolt || s4.leap) || !walled(sim2, m3, foe))) return begin(sim2, m3, s4, foe);
   if (d < W3.reach && Math.abs(foe.y - m3.y) < 2.4 && !walled(sim2, m3, foe)) {
     m3.mv = 0;
     m3.stuck = 0;
@@ -16352,6 +16451,11 @@ function begin(sim2, m3, s4, foe) {
   m3.ready[s4.id] = s4.once ? Infinity : until + s4.every * (m3.elite ? ELITE.wait : 1) * (0.9 + sim2.rnd() * 0.2);
   m3.swing = until + 0.6;
   m3.mv = 0;
+  if (s4.behind && !m3.pin) {
+    const [x, z] = sim2.map.collide(foe.x + (foe.x - m3.x) / (dist(m3, foe) || 1) * 1.8, foe.z + (foe.z - m3.z) / (dist(m3, foe) || 1) * 1.8, foe.y, 0.5);
+    glide(sim2, m3, x, z, 0.2, 0.1, { ab: s4.id, school: "shadow" });
+    m3.yaw = Math.atan2(foe.x - x, foe.z - z);
+  }
   sim2.near(m3, { t: "castbar", id: m3.id, ability: s4.id, name: s4.name, dur: s4.cast }, 60);
   const put = (x, z) => {
     const o = { n: sim2.nextId++, room: m3.room, x, z, r: s4.r, inner: s4.inner ?? 0, at: until, m: m3, s: s4, cast, dmg };
@@ -16396,6 +16500,27 @@ function land(sim2, m3, c2) {
     const n = Math.min(m3.maxHp - m3.hp, Math.round(m3.maxHp * s4.heal));
     m3.hp += n;
     sim2.near(m3, { t: "num", id: m3.id, n, k: "heal" });
+  }
+  if (s4.mend) {
+    for (const o of sim2.mobs.values()) if (!o.dead && !o.owner && o.room === m3.room && o.hp < o.maxHp && dist(o, m3) < s4.r) {
+      const n = Math.min(o.maxHp - o.hp, Math.round(o.maxHp * s4.mend));
+      o.hp += n;
+      sim2.near(o, { t: "num", id: o.id, n, k: "heal" });
+    }
+  }
+  if (s4.guard) sim2.buff(m3, { id: s4.id, eff: "shield", name: s4.name, icon: s4.icon, until: sim2.t + s4.guard[0], bad: false, s: { taken: s4.guard[1] } });
+  if (s4.rally) {
+    for (const o of sim2.mobs.values()) if (!o.dead && !o.owner && o.room === m3.room && dist(o, m3) < s4.r) sim2.buff(o, { id: s4.id, eff: "fury", name: s4.name, icon: s4.icon, until: sim2.t + s4.rally[0], bad: false, s: { dealt: s4.rally[1] } });
+  }
+  if (s4.wake) {
+    const b = fallen(sim2, m3, s4);
+    if (b) {
+      b.woke = 1;
+      const o = sim2.spawn(s4.wake, b.x, b.z);
+      o.by = m3.id;
+      o.room = m3.room;
+      if (foe) addThreat(sim2, o, foe, 5);
+    }
   }
   if (s4.summon) for (let i = 0; i < s4.summon[1]; i++) {
     const a2 = m3.yaw + (i ? 1.6 : -1.6), o = sim2.spawn(s4.summon[0], m3.x + Math.sin(a2) * 4, m3.z + Math.cos(a2) * 4);
@@ -17107,12 +17232,12 @@ var gestures = {
       const g2 = p2.gest;
       if (!g2) continue;
       if (sim2.t < g2.soft) Object.assign(g2, { x: p2.x, z: p2.z });
-      const ring3 = GESTURES[g2.id].ring;
-      if (ring3 && !fireAt(sim2.map, p2, ring3.near)) {
+      const ring4 = GESTURES[g2.id].ring;
+      if (ring4 && !fireAt(sim2.map, p2, ring4.near)) {
         stop(p2);
         continue;
       }
-      if (ring3 && sim2.t > g2.until && !p2.dead) {
+      if (ring4 && sim2.t > g2.until && !p2.dead) {
         sim2.buff(p2, { id: MORALE.id, name: MORALE.name, icon: MORALE.icon, until: sim2.t + MORALE.dur, bad: false, s: MORALE.s });
         sim2.note(p2, ["The fire warmed your heart: Morale!", "\u041E\u0433\u044A\u043D\u044F\u0442 \u0442\u0438 \u0441\u0442\u043E\u043F\u043B\u0438 \u0441\u044A\u0440\u0446\u0435\u0442\u043E: \u041C\u043E\u0440\u0430\u043B!"], 0);
       }
@@ -17741,7 +17866,7 @@ function use(sim2, p2, id, at5) {
   p2.cast = { ...job, x: p2.x, z: p2.z, until: now + dur };
   sim2.near(p2, { t: "castbar", id: p2.id, ability: id, dur, b: p2.cast.foe ?? p2.target ?? void 0 }, 60);
 }
-var fallen = (sim2, p2, r) => {
+var fallen2 = (sim2, p2, r) => {
   const l = [...sim2.players.values()].filter((q) => q.dead && dist(q, p2) < r);
   return l.find((q) => q.id === p2.target) ?? closest(l, p2);
 };
@@ -17759,7 +17884,7 @@ var NO = {
   bloom: (sim2, p2, m3, a2) => seeds(sim2, p2, a2.range).length ? null : ["You have no seeds nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430\u0448 \u0441\u0435\u043C\u0435\u043D\u0430"],
   burst: (sim2, p2) => traps(sim2, p2, ABILITIES.chain_burst.range).length ? null : ["You have no traps nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430\u0448 \u043A\u0430\u043F\u0430\u043D\u0438"],
   recall: (sim2, p2) => p2.c.pet ? null : ["Tame a beast first", "\u041F\u044A\u0440\u0432\u043E \u043E\u043F\u0438\u0442\u043E\u043C\u0438 \u0437\u0432\u044F\u0440"],
-  raise: (sim2, p2, m3, a2) => fallen(sim2, p2, a2.range) ? null : ["Nobody has fallen nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447"],
+  raise: (sim2, p2, m3, a2) => fallen2(sim2, p2, a2.range) ? null : ["Nobody has fallen nearby", "\u041D\u0430\u0431\u043B\u0438\u0437\u043E \u043D\u044F\u043C\u0430 \u043F\u0430\u0434\u043D\u0430\u043B \u0438\u0433\u0440\u0430\u0447"],
   echo(sim2, p2) {
     if (!p2.echo) return ["No spell to repeat yet", "\u041E\u0449\u0435 \u043D\u044F\u043C\u0430 \u043A\u0430\u043A\u0432\u043E \u0434\u0430 \u0441\u0435 \u043F\u043E\u0432\u0442\u043E\u0440\u0438"];
     const a2 = tuned(p2, p2.echo.id), foe = wants(a2) && target(sim2, p2);
@@ -18081,7 +18206,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
       say2("buff", { b: p2.id });
     },
     raise() {
-      const q = fallen(sim2, p2, a2.range);
+      const q = fallen2(sim2, p2, a2.range);
       if (!q) return;
       const l = dist(p2, q) || 1;
       let [x, z] = sim2.map.collide(p2.x + (p2.x - q.x) / l * 1.4, p2.z + (p2.z - q.z) / l * 1.4, p2.y, 0.4, [p2.x, p2.z]);
@@ -19295,6 +19420,21 @@ var places = {
     } else if (q?.kind === "dungeon") p2.room = copyOf(sim2, p2, q);
   },
   tick(sim2) {
+    for (const p2 of sim2.players.values()) {
+      const r = p2.room && sim2.rooms.get(p2.room);
+      if (!r?.q.gate) {
+        p2.seal = null;
+        continue;
+      }
+      const { q } = r, n = [...sim2.mobs.values()].filter((m3) => m3.room === p2.room && m3.m.boss && m3.type !== q.boss && !m3.dead).length, past = p2.z < q.gate.z;
+      if (p2.seal !== n) p2.send({ t: "seal", n: p2.seal = n });
+      if (!past) p2.beyond = false;
+      else if (!n) p2.beyond = true;
+      else if (!p2.beyond && !p2.dead) {
+        sim2.teleport(p2, q.gate.x, q.gate.z + 3, 1, 0.3);
+        sim2.note(p2, [`The throne room is sealed. Lords still standing: ${n}.`, `\u0422\u0440\u043E\u043D\u043D\u0430\u0442\u0430 \u0437\u0430\u043B\u0430 \u0435 \u0437\u0430\u043F\u0435\u0447\u0430\u0442\u0430\u043D\u0430. \u041E\u0441\u0442\u0430\u043D\u0430\u043B\u0438 \u0433\u043E\u0441\u043F\u043E\u0434\u0430\u0440\u0438: ${n}.`]);
+      }
+    }
     if (sim2.t < (sim2.placeT ?? 0)) return;
     sim2.placeT = sim2.t + 1;
     for (const [key, r] of sim2.rooms) {
@@ -20377,7 +20517,7 @@ var pip = RABBITS.find((r) => r.id === "pip");
 var king = RABBITS.find((r) => r.id === "longear");
 var sairis = NPCS.find((n) => n.deed === "named");
 var alive = (sim2, id) => [...sim2.mobs.values()].find((m3) => m3.type === id && !m3.dead);
-var fallen2 = (sim2) => ({ t: "legends", list: Object.fromEntries(Object.entries(sim2.legends).map(([id, l]) => [id, l.by])) });
+var fallen3 = (sim2) => ({ t: "legends", list: Object.fromEntries(Object.entries(sim2.legends).map(([id, l]) => [id, l.by])) });
 var mood = (sim2, m3, id, name, icon, s4, until = sim2.t + 1.5) => {
   const old2 = m3.buffs.get(id);
   if (old2 && JSON.stringify(old2.s) === JSON.stringify(s4)) old2.until = until;
@@ -20619,7 +20759,7 @@ var legends = {
     p2.c.lore ??= [];
     p2.c.slain ??= [];
     if (p2.c.slain.includes("leg_hunter")) p2.c.hunter ??= 1;
-    p2.send(fallen2(sim2));
+    p2.send(fallen3(sim2));
     if (p2.c.mark && !p2.c.markV && p2.c.slain.includes("leg_hunter")) clean(sim2, p2);
     markBuff(sim2, p2);
     recall(p2);
@@ -20667,7 +20807,7 @@ var legends = {
     const l = sim2.legends[m3.type], by2 = players.map((p2) => p2.c.name);
     if (!l && by2.length) {
       sim2.legends[m3.type] = { by: by2, back: sim2.t + LEGEND.back };
-      sim2.all(fallen2(sim2));
+      sim2.all(fallen3(sim2));
       sim2.all({ t: "legend", k: "fall", id: m3.type, by: by2 });
     } else if (l) l.back = sim2.t + LEGEND.back;
   },
@@ -21889,19 +22029,19 @@ function net() {
   };
   for (const r of ROADS) r.slice(1).forEach((p2, i) => link(node(...r[i]), node(...p2)));
   for (const t of TOWNS) {
-    const R2 = Math.max((t.wall ?? t.r) + 9, ...t.houses.filter((h2) => /wall|fence|house/.test(h2.model)).map((h2) => Math.hypot(h2.x - t.x, h2.z - t.z) + h2.r + 3.5)), ends = nodes.filter((n) => len(n.at, [t.x, t.z]) < R2 + 3).map((n) => ({ n, a: Math.atan2(n.at[0] - t.x, n.at[1] - t.z) })), N3 = 40, ring3 = [];
+    const R2 = Math.max((t.wall ?? t.r) + 9, ...t.houses.filter((h2) => /wall|fence|house/.test(h2.model)).map((h2) => Math.hypot(h2.x - t.x, h2.z - t.z) + h2.r + 3.5)), ends = nodes.filter((n) => len(n.at, [t.x, t.z]) < R2 + 3).map((n) => ({ n, a: Math.atan2(n.at[0] - t.x, n.at[1] - t.z) })), N3 = 40, ring4 = [];
     if (ends.length < 2) continue;
-    for (let i = 0; i < N3; i++) ring3.push({ at: [t.x + Math.sin(i / N3 * 2 * Math.PI) * R2, t.z + Math.cos(i / N3 * 2 * Math.PI) * R2], to: [] });
-    ring3.forEach((n, i) => {
-      const m3 = ring3[(i + 1) % N3], y = terrainY(...n.at), dy = Math.abs(terrainY(...m3.at) - y);
+    for (let i = 0; i < N3; i++) ring4.push({ at: [t.x + Math.sin(i / N3 * 2 * Math.PI) * R2, t.z + Math.cos(i / N3 * 2 * Math.PI) * R2], to: [] });
+    ring4.forEach((n, i) => {
+      const m3 = ring4[(i + 1) % N3], y = terrainY(...n.at), dy = Math.abs(terrainY(...m3.at) - y);
       const near4 = NODE_LIST.some((o) => o.r && len([o.x, o.z], n.at) < o.r + 2.5) ? 1.5 : 0;
       link(n, m3, y < 1 ? 60 : near4 + 1.15 + Math.max(0, dy / len(n.at, m3.at) - 0.15) * 40);
     });
     for (const e of ends) {
-      const near4 = ring3.slice().sort((a2, b) => len(a2.at, e.n.at) - len(b.at, e.n.at));
+      const near4 = ring4.slice().sort((a2, b) => len(a2.at, e.n.at) - len(b.at, e.n.at));
       for (const n of near4.slice(0, 5)) link(e.n, n, 1.1);
     }
-    nodes.push(...ring3);
+    nodes.push(...ring4);
   }
 }
 var round3 = (l) => [l[0], ...l.slice(1).flatMap((p2, i) => {
@@ -22641,7 +22781,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "2280e0d359") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "1f70cd2aea") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
