@@ -4766,14 +4766,22 @@ var NEW_TOWNS = [
 ];
 var TOWN_SHOPS = NEW_TOWNS.flatMap((t) => t.shops);
 var TOWN_TRAINERS = NEW_TOWNS.map((t) => t.trainer);
+var laid = (l) => l.map(([x, z]) => {
+  const t = NEW_TOWNS.find((t2) => Math.hypot(t2.x - x, t2.z - z) < 37);
+  if (!t) return [x, z];
+  const d = Math.hypot(t.x - x, t.z - z), k = (t.wall ?? t.r) / d;
+  return [t.x + (x - t.x) * k, t.z + (z - t.z) * k];
+});
 var ROADS = [
   [[0, 42], [50, 34], [130, 10], [260, -6], [400, 0], [520, 24], [614, 40]],
   [[0, -42], [-60, -34], [-150, -10], [-280, -2], [-330, -24], [-400, -28], [-520, 24], [-614, 40]],
-  [[0, -42], [12, -120], [0, -250], [0, -400], [0, -640]],
-  [[0, -640], [-120, -690], [-264, -700]],
-  [[0, -640], [120, -690], [264, -700]],
-  [[-650, 4], [-740, -150], [-750, -330], [-690, -560], [-500, -680], [-336, -700]],
-  [[650, 4], [740, -150], [750, -330], [690, -560], [500, -680], [336, -700]],
+  [[0, -42], [12, -120], [0, -250], [0, -400]],
+  [[0, -400], [-190, -650], [-222, -694]],
+  [[0, -400], [130, -650], [160, -693]],
+  // право към двата града
+  [[-264, -700], [-222, -694], [0, -690], [160, -693], [264, -700]],
+  [[-650, 4], [-640, -90], [-430, -640], [-385, -690], [-336, -700]],
+  [[650, 4], [640, -90], [440, -630], [395, -690], [336, -700]],
   [[-300, -736], [-350, -900], [-310, -1100], [-330, -1294]],
   [[300, -736], [350, -900], [310, -1100], [330, -1294]],
   [[-294, -1330], [-150, -1360], [0, -1370], [150, -1360], [294, -1330]],
@@ -4781,12 +4789,14 @@ var ROADS = [
   [[-686, 40], [-820, -40], [-922, -124]],
   [[-350, -900], [-450, -960], [-552, -1002]],
   [[330, -1366], [370, -1500], [416, -1632]]
-].map((l) => l.map(([x, z]) => {
-  const t = NEW_TOWNS.find((t2) => Math.hypot(t2.x - x, t2.z - z) < 37);
-  if (!t) return [x, z];
-  const d = Math.hypot(t.x - x, t.z - z), k = (t.wall ?? t.r) / d;
-  return [t.x + (x - t.x) * k, t.z + (z - t.z) * k];
-}));
+].map(laid);
+var OLD_ROADS = [ROADS[0], ROADS[1], ...[
+  [[0, -42], [12, -120], [0, -250], [0, -400], [0, -640]],
+  [[0, -640], [-120, -690], [-264, -700]],
+  [[0, -640], [120, -690], [264, -700]],
+  [[-650, 4], [-740, -150], [-750, -330], [-690, -560], [-500, -680], [-336, -700]],
+  [[650, 4], [740, -150], [750, -330], [690, -560], [500, -680], [336, -700]]
+].map(laid), ...ROADS.slice(8)];
 var FJORD = [[650, 154, 27], [596, 166, 15], [430, 172, 17]];
 var WORLD_BOSSES = [["boss4", 960, 265], ["boss5", -960, 265], ["boss6", -730, -900], ["boss7", 730, -900], ["boss8", -660, -1590], ["boss9", 670, -1580]];
 var VOLCANO = { x: 670, z: -1580, r: 150, h: 44 };
@@ -5116,8 +5126,8 @@ var RARES = [
 ];
 var spot = (id, zone, x, z, lvl, en, bg, fish) => ({ id, zone, x, z, r: 12, lvl, name: [en, bg], fish });
 var FISH_SPOTS = [
-  spot("sunpool", 0, 432, 0, 1, "Sunlit Shallows", "\u0421\u043B\u044A\u043D\u0447\u0435\u0432\u0438\u044F\u0442 \u043F\u043B\u0438\u0442\u0447\u0430\u043A", "goldfin"),
-  spot("elderbank", 1, -408, -12, 8, "Elder Bank", "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0431\u0440\u044F\u0433", "mossback"),
+  spot("sunpool", 0, 417, 45, 1, "Sunlit Shallows", "\u0421\u043B\u044A\u043D\u0447\u0435\u0432\u0438\u044F\u0442 \u043F\u043B\u0438\u0442\u0447\u0430\u043A", "goldfin"),
+  spot("elderbank", 1, -420, -36, 8, "Elder Bank", "\u0421\u0442\u0430\u0440\u0438\u044F\u0442 \u0431\u0440\u044F\u0433", "mossback"),
   spot("icehole", 2, -144, -384, 16, "Blue Ice Hole", "\u0421\u0438\u043D\u044F\u0442\u0430 \u0434\u0443\u043F\u043A\u0430", "glassfish"),
   spot("wreck", 3, 540, 396, 5, "The Sunken Mast", "\u041F\u043E\u0442\u044A\u043D\u0430\u043B\u0430\u0442\u0430 \u043C\u0430\u0447\u0442\u0430", "moonray"),
   spot("blackpool", 4, -516, 252, 16, "Black Pool", "\u0427\u0435\u0440\u043D\u0438\u044F\u0442 \u0432\u0438\u0440", "ghosteel"),
@@ -6967,7 +6977,7 @@ var DRIVERS = {
     ["The road floats a little in spring. Do not look down and it will not notice you.", "\u041D\u0430\u043F\u0440\u043E\u043B\u0435\u0442 \u043F\u044A\u0442\u044F\u0442 \u043C\u0430\u043B\u043A\u043E \u043F\u043B\u0430\u0432\u0430. \u041D\u0435 \u0433\u043B\u0435\u0434\u0430\u0439 \u043D\u0430\u0434\u043E\u043B\u0443 \u0438 \u043D\u044F\u043C\u0430 \u0434\u0430 \u0442\u0435 \u0437\u0430\u0431\u0435\u043B\u0435\u0436\u0438."]
   ],
   stonewatch: [
-    [3, -1],
+    [5, 0],
     "wagoner_brannoc",
     "Brannoc Hillhorn",
     "\u0411\u0440\u0430\u043D\u043E\u043A \u0425\u044A\u043B\u043C\u043E\u0440\u043E\u0433",
@@ -6975,7 +6985,7 @@ var DRIVERS = {
     ["Uphill the horse pulls. Downhill we pray. Both cost the same.", "\u041D\u0430\u0433\u043E\u0440\u0435 \u043A\u043E\u043D\u044F\u0442 \u0442\u0435\u0433\u043B\u0438. \u041D\u0430\u0434\u043E\u043B\u0443 \u0441\u0435 \u043C\u043E\u043B\u0438\u043C. \u0426\u0435\u043D\u0430\u0442\u0430 \u0435 \u0435\u0434\u043D\u0430."]
   ],
   crimsonrest: [
-    [4, -1],
+    [5, -1],
     "wagoner_liriel",
     "Liriel Redrein",
     "\u041B\u0438\u0440\u0438\u0435\u043B \u0427\u0435\u0440\u0432\u0435\u043D\u043E\u044E\u0437\u0434\u0430",
@@ -6983,7 +6993,7 @@ var DRIVERS = {
     ["The leaves get into the wagon. By evening I carry more forest than people.", "\u041B\u0438\u0441\u0442\u0430\u0442\u0430 \u0432\u043B\u0438\u0437\u0430\u0442 \u0432 \u043A\u0430\u0440\u0443\u0446\u0430\u0442\u0430. \u0414\u043E \u0432\u0435\u0447\u0435\u0440\u0442\u0430 \u0432\u043E\u0437\u044F \u043F\u043E\u0432\u0435\u0447\u0435 \u0433\u043E\u0440\u0430, \u043E\u0442\u043A\u043E\u043B\u043A\u043E\u0442\u043E \u0445\u043E\u0440\u0430."]
   ],
   rimegate: [
-    [7, -1],
+    [8, -1],
     "wagoner_hjolm",
     "Hjolm Icewheel",
     "\u0425\u044C\u043E\u043B\u043C \u041B\u0435\u0434\u0435\u043D\u043E\u0442\u043E \u043A\u043E\u043B\u0435\u043B\u043E",
@@ -6991,7 +7001,7 @@ var DRIVERS = {
     ["There are furs under the seat. There is also a badger. We do not discuss the badger.", "\u041F\u043E\u0434 \u0441\u0435\u0434\u0430\u043B\u043A\u0430\u0442\u0430 \u0438\u043C\u0430 \u043A\u043E\u0436\u0438. \u0418\u043C\u0430 \u0438 \u044F\u0437\u043E\u0432\u0435\u0446. \u0417\u0430 \u044F\u0437\u043E\u0432\u0435\u0446\u0430 \u043D\u0435 \u0433\u043E\u0432\u043E\u0440\u0438\u043C."]
   ],
   cinderfall: [
-    [8, -1],
+    [9, -1],
     "wagoner_sabrak",
     "Sabrak Ashwagon",
     "\u0421\u0430\u0431\u0440\u0430\u043A \u041F\u0435\u043F\u0435\u043B\u043E\u043A\u043E\u043B\u0430",
@@ -13647,7 +13657,8 @@ var segDist = ([ax, az], [bx, bz], x, z) => {
   const u = x - ax - dx * t, v = z - az - dz * t;
   return Math.sqrt(u * u + v * v);
 };
-var SEGS = ROADS.flatMap((l) => l.slice(1).map((b, i) => ({ a: l[i], b, x1: Math.min(l[i][0], b[0]), x2: Math.max(l[i][0], b[0]), z1: Math.min(l[i][1], b[1]), z2: Math.max(l[i][1], b[1]) })));
+var segsOf = (roads2) => roads2.flatMap((l) => l.slice(1).map((b, i) => ({ a: l[i], b, x1: Math.min(l[i][0], b[0]), x2: Math.max(l[i][0], b[0]), z1: Math.min(l[i][1], b[1]), z2: Math.max(l[i][1], b[1]) })));
+var SEGS = segsOf(OLD_ROADS);
 function roadDist(x, z, max = 60) {
   let d = max;
   for (const s4 of SEGS) if (x > s4.x1 - d && x < s4.x2 + d && z > s4.z1 - d && z < s4.z2 + d) d = Math.min(d, segDist(s4.a, s4.b, x, z));
@@ -13710,12 +13721,14 @@ function rawHeight(x, z) {
 }
 var H = new Float32Array(NX * NZ);
 var ZONE = new Uint8Array(NX * NZ);
-for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
-  const x = i * CELL + X0, z = j * CELL + Z0;
-  H[j * NX + i] = rawHeight(x, z);
-  ZONE[j * NX + i] = zoneOf(x, z, H[j * NX + i] < -7);
-}
-{
+var raise = () => {
+  for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
+    const x = i * CELL + X0, z = j * CELL + Z0;
+    H[j * NX + i] = rawHeight(x, z);
+    ZONE[j * NX + i] = zoneOf(x, z, H[j * NX + i] < -7);
+  }
+};
+var sink = () => {
   const was = H.slice(), deepAt = (h2) => h2 - DEEP * smooth(-1.3, -6, h2);
   for (let j = 1; j < NZ - 1; j++) for (let i = 1; i < NX - 1; i++) {
     const k = j * NX + i;
@@ -13724,7 +13737,10 @@ for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
     for (let b = -1; b < 2; b++) for (let a2 = -1; a2 < 2; a2++) if (was[k + b * NX + a2] >= -1.3) ok = 0;
     if (ok) H[k] = deepAt(was[k]);
   }
-}
+};
+raise();
+var raw = H.slice();
+sink();
 function biome(x, z) {
   const q = indoors(x, z);
   if (q) return q.zone;
@@ -14091,6 +14107,87 @@ var CAMPS = [];
   }
 }
 var WHEN2 = NODE_LIST.map((n) => NODES[n.type].when);
+var level = () => {
+  const at5 = (x, z) => H[Math.round((z - Z0) / CELL) * NX + Math.round((x - X0) / CELL)], dots = /* @__PURE__ */ new Map(), segs = [];
+  const dot = (x, z) => {
+    const k = `${x.toFixed(1)},${z.toFixed(1)}`;
+    if (!dots.has(k)) {
+      const n = Math.max(1.9, at5(x, z));
+      dots.set(k, { x, z, n, y: n, to: [], pin: Math.hypot(x, z) < 394 || NEW_TOWNS.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + 6) || INSIDE.some((d) => Math.hypot(d.x - x, d.z - z) < 12) });
+    }
+    return dots.get(k);
+  };
+  for (const l of ROADS) for (let i = 1; i < l.length; i++) {
+    const [a2, b] = [l[i - 1], l[i]], n = Math.ceil(Math.hypot(b[0] - a2[0], b[1] - a2[1]) / 5);
+    for (let k = 0; k < n; k++) {
+      const p2 = dot(a2[0] + (b[0] - a2[0]) * k / n, a2[1] + (b[1] - a2[1]) * k / n), q = dot(a2[0] + (b[0] - a2[0]) * (k + 1) / n, a2[1] + (b[1] - a2[1]) * (k + 1) / n);
+      p2.to.push(q);
+      q.to.push(p2);
+      segs.push([p2, q]);
+    }
+  }
+  const list3 = [...dots.values()];
+  list3.forEach((p2, i) => {
+    p2.i = i;
+  });
+  const Y = Float64Array.from(list3, (p2) => p2.y), free2 = list3.filter((p2) => !p2.pin), A2 = Int32Array.from(free2, (p2) => p2.to[0].i), B2 = Int32Array.from(free2, (p2) => p2.to.at(-1).i), I = Int32Array.from(free2, (p2) => p2.i), N3 = Float64Array.from(free2, (p2) => p2.n * 3e-3);
+  for (let i = 0; i < 1500; i++) for (let k = 0; k < I.length; k++) Y[I[k]] = (Y[A2[k]] + Y[B2[k]]) * 0.4985 + N3[k];
+  list3.forEach((p2, i) => {
+    p2.y = Y[i];
+  });
+  const REACH = 60, near4 = new Float32Array(NX * NZ).fill(REACH), sum2 = new Float32Array(NX * NZ), part2 = new Float32Array(NX * NZ);
+  for (const [p2, q] of segs) if (Math.hypot(p2.x, p2.z) > 330) for (let j = Math.max(0, Math.ceil((Math.min(p2.z, q.z) - REACH - Z0) / CELL)); j < NZ && j * CELL + Z0 < Math.max(p2.z, q.z) + REACH; j++) for (let i = Math.max(0, Math.ceil((Math.min(p2.x, q.x) - REACH - X0) / CELL)); i < NX && i * CELL + X0 < Math.max(p2.x, q.x) + REACH; i++) {
+    const dx = i * CELL + X0 - (p2.x + q.x) / 2, dz = j * CELL + Z0 - (p2.z + q.z) / 2, d = Math.max(0, Math.sqrt(dx * dx + dz * dz) - 1), k = j * NX + i;
+    if (d >= REACH) continue;
+    const e = d + 1, w = 1 / (e * e * e * e);
+    near4[k] = Math.min(near4[k], d);
+    sum2[k] += (p2.y + q.y) / 2 * w;
+    part2[k] += w;
+  }
+  for (let k = 0; k < H.length; k++) if (part2[k]) {
+    const x = k % NX * CELL + X0, z = (k / NX | 0) * CELL + Z0, r = Math.hypot(x, z);
+    if (r <= 386) continue;
+    let w = smooth(386, 400, r);
+    for (const t of NEW_TOWNS) w *= smooth(t.r + 4, t.r + 16, Math.hypot(t.x - x, t.z - z));
+    for (const d of INSIDE) w *= smooth(7, 14, Math.hypot(d.x - x, d.z - z));
+    const y = sum2[k] / part2[k], rise2 = Math.abs(y - H[k]), out2 = Math.min(REACH, 11 + rise2 * (y > H[k] ? 1.3 : 2.4));
+    H[k] += (y - H[k]) * w * (1 - smooth(5, out2, near4[k]));
+  }
+};
+{
+  const outside2 = NODE_LIST.filter((n) => n.x < INSIDE_X), was = outside2.map((n) => terrainY(n.x, n.z));
+  const gone = segsOf(OLD_ROADS.filter((r) => !ROADS.includes(r))), fresh4 = segsOf(ROADS.filter((r) => !OLD_ROADS.includes(r))), done3 = new Uint8Array(NX * NZ);
+  SEGS = segsOf(ROADS);
+  H.set(raw);
+  for (const s4 of [...gone, ...fresh4]) for (let j = Math.max(0, Math.floor((s4.z1 - 20 - Z0) / CELL)); j < NZ && j * CELL + Z0 <= s4.z2 + 20; j++) for (let i = Math.max(0, Math.floor((s4.x1 - 20 - X0) / CELL)); i < NX && i * CELL + X0 <= s4.x2 + 20; i++) {
+    const k = j * NX + i, x = i * CELL + X0, z = j * CELL + Z0;
+    if (done3[k] || segDist(s4.a, s4.b, x, z) > 20) continue;
+    done3[k] = 1;
+    H[k] = rawHeight(x, z);
+    ZONE[k] = zoneOf(x, z, H[k] < -7);
+  }
+  level();
+  sink();
+  const near4 = (x, z, ok) => {
+    for (let r = 6; r < 90; r += 3) for (let a2 = 0; a2 < 6.28; a2 += 0.4) {
+      const X = x + Math.cos(a2) * r, Z = z + Math.sin(a2) * r;
+      if (ok(X, Z)) return [X, Z];
+    }
+    return [x, z];
+  };
+  outside2.forEach((n, i) => {
+    let y = terrainY(n.x, n.z);
+    if (was[i] < -4 && y > was[i] + 0.5) {
+      [n.x, n.z] = near4(n.x, n.z, (x, z) => Math.abs(terrainY(x, z) - was[i]) < 1.5 && roadDist(x, z) > 18);
+      y = terrainY(n.x, n.z);
+    }
+    n.y += y - was[i];
+  });
+  for (const c2 of CAMPS) if (c2.x < INSIDE_X && Math.hypot(c2.x, c2.z) > 386 && roadDist(c2.x, c2.z) < 13) {
+    const b = biome(c2.x, c2.z);
+    [c2.x, c2.z] = near4(c2.x, c2.z, (x, z) => roadDist(x, z) > 15 && terrainY(x, z) > 1 && biome(x, z) === b && !townAt(x, z, 22));
+  }
+}
 var Gone = class extends Set {
   has(i) {
     return super.has(i) || WHEN2[i] !== void 0 && !awake(WHEN2[i], this.now);
@@ -14164,11 +14261,12 @@ var MapState = class {
     this.pieces = new Grid();
     this.byId = /* @__PURE__ */ new Map();
     this.rocks = [];
-    this.gone = new Gone(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 52 || castleAt(n.x, n.z)).map((n) => n.i));
+    this.gone = new Gone(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 52 || castleAt(n.x, n.z) || n.x < INSIDE_X && roadDist(n.x, n.z, 9) < 4).map((n) => n.i));
     this.sea = 0;
     for (const n of NODE_LIST) this.nodes.add(n);
   }
   addPiece(p2) {
+    if (!kind2(p2.type) && !p2.level && p2.x < INSIDE_X) p2.y = Math.max(p2.y, terrainY(p2.x, p2.z));
     this.byId.set(p2.id, p2);
     this.pieces.add(p2);
   }
@@ -14181,7 +14279,7 @@ var MapState = class {
     return p2;
   }
   /** Къде ще застане част: стъпка 3 м, стените по ръбовете, височината идва от съседната постройка. */
-  snap(type, x, z, rot, level) {
+  snap(type, x, z, rot, level2) {
     rot &= 3;
     const p2 = { type, rot, x, z };
     const cx = Math.round(x / 3) * 3, cz = Math.round(z / 3) * 3;
@@ -14201,7 +14299,7 @@ var MapState = class {
     } else {
       p2.x = Math.round(x * 2) / 2;
       p2.z = Math.round(z * 2) / 2;
-      p2.y = this.groundAt(p2.x, p2.z, level === 0 ? terrainY(p2.x, p2.z) + 1.6 : terrainY(p2.x, p2.z) + level * LEVEL_H + 1.6);
+      p2.y = this.groundAt(p2.x, p2.z, level2 === 0 ? terrainY(p2.x, p2.z) + 1.6 : terrainY(p2.x, p2.z) + level2 * LEVEL_H + 1.6);
       p2.base = p2.y;
       p2.level = 0;
       return p2;
@@ -14221,8 +14319,8 @@ var MapState = class {
       base2 += 0.12;
     }
     p2.base = base2;
-    p2.level = level;
-    p2.y = base2 + level * LEVEL_H;
+    p2.level = level2;
+    p2.y = base2 + level2 * LEVEL_H;
     return p2;
   }
   /** Празен текст, ако може да се строи; иначе причината (двойка). who: имената на строителя и групата му; без него чуждите къщи не се гледат. */
@@ -14504,7 +14602,7 @@ var giftsLeft = (c2, id, t) => {
   return GIFT.day - (f2?.d === today(t) ? f2.n : 0);
 };
 var rec2 = (c2, id) => c2.favor[id] ??= { p: 0, d: -1, n: 0, got: 0, know: {} };
-function raise(sim2, p2, id, n) {
+function raise2(sim2, p2, id, n) {
   const { c: c2 } = p2, was = hearts(c2, id), f2 = rec2(c2, id);
   f2.p = Math.min(HEARTS.at(-1), f2.p + n);
   const now = hearts(c2, id);
@@ -14526,7 +14624,7 @@ var favor = {
     for (const q of QUESTS.slice(0, c2.quest ?? 0)) if (PEOPLE2.has(q.by)) rec2(c2, q.by).p = Math.min(HEARTS.at(-1), rec2(c2, q.by).p + GIFT.helped);
   },
   used(sim2, p2, ev, id) {
-    if (ev === "helped" && PEOPLE2.has(id)) raise(sim2, p2, id, GIFT.helped);
+    if (ev === "helped" && PEOPLE2.has(id)) raise2(sim2, p2, id, GIFT.helped);
   },
   on: {
     gift(sim2, p2, { id, mat: mat2 }) {
@@ -14547,7 +14645,7 @@ var favor = {
       }
       f2.n++;
       c2.inv[mat2]--;
-      say2(k, { hearts: raise(sim2, p2, id, GIFT[k]) });
+      say2(k, { hearts: raise2(sim2, p2, id, GIFT[k]) });
       sim2.emit("used", p2, "gift", mat2, 1);
       sim2.me(p2);
     }
@@ -15540,11 +15638,11 @@ function base(p2) {
   };
 }
 function finish2(p2, d) {
-  const s4 = { dmg: 0, spell: 0, hp: 0, crit: 0, dodge: 0 }, cap2 = RULES.cap, raw = d.dmg, own = attrs(p2.c);
+  const s4 = { dmg: 0, spell: 0, hp: 0, crit: 0, dodge: 0 }, cap2 = RULES.cap, raw2 = d.dmg, own = attrs(p2.c);
   if (d.all) for (const a2 in ATTR) d[a2] = Math.round(d[a2] * (1 + d.all));
   for (const a2 in ATTR) for (const k in ATTR[a2]) s4[k] += ATTR[a2][k] * (k === "crit" || k === "dodge" ? d[a2] : d[a2] - own[a2]);
-  d.dmg = Math.max(1, raw * (1 + s4.dmg));
-  d.spell = Math.max(1, (raw + d.spell) * (1 + s4.spell));
+  d.dmg = Math.max(1, raw2 * (1 + s4.dmg));
+  d.spell = Math.max(1, (raw2 + d.spell) * (1 + s4.spell));
   d.maxHp = Math.max(1, Math.round(d.maxHp * (1 + s4.hp) * (1 + d.hp)));
   if (CLASSES[p2.c.cls].mana) {
     d.maxRes = Math.round(MANA.base + MANA.int * d.int);
@@ -18472,14 +18570,14 @@ for (const z of [0, 3, 6]) HOUSE.push([z === 3 ? "window" : "wall", -1.4, z, 1, 
 for (const z of [0, 3, 6]) HOUSE.push(["roof", 0, z, 3, 1], ["roof", 3, z, 1, 1]);
 for (const z of [-1.4, 7.4]) HOUSE.push(["gable", 0, z, 0, 1], ["gable", 3, z, 2, 1]);
 HOUSE.push(["rug", 1.5, 3, 0, 0], ["table", 1.5, 3, 0, 0], ["chair", 1.5, 4, 2, 0], ["chair", 1.5, 2, 0, 0], ["bed", -0.5, -0.5, 0, 0], ["chest", 1.5, -0.9, 0, 0], ["shelf", 3.9, 0.5, 3, 0], ["lamp", 0.5, -1, 0, 0], ["bench", 3.6, 3, 1, 0], ["lamp", 4, 6.8, 0, 0], ["barrel", -2.5, 6.5, 0, 0], ["torch", 2, 9, 0, 0], ["banner", -2.2, 8.4, 0, 0]);
-function raise2(sim2, p2) {
+function raise3(sim2, p2) {
   for (let r = 6; r < 60; r += 3) for (let a2 = 0; a2 < 6.28; a2 += 3 / r) {
     const ox = Math.round((p2.x + Math.cos(a2) * r) / 3) * 3, oz = Math.round((p2.z + Math.sin(a2) * r) / 3) * 3, ys = [];
     for (const x of [-1.5, 1.5, 4.5]) for (const z of [-1.5, 3, 7.5, 10]) ys.push(terrainY(ox + x, oz + z));
     if (Math.max(...ys) - Math.min(...ys) > 0.7) continue;
     const put = [], first = HOUSE.slice(0, 6).sort((a3, b) => terrainY(ox + b[1], oz + b[2]) - terrainY(ox + a3[1], oz + a3[2]));
-    const ok = [...first, ...HOUSE.slice(6)].every(([type, x, z, rot, level]) => {
-      const q = sim2.map.snap(type, ox + x, oz + z, rot, level);
+    const ok = [...first, ...HOUSE.slice(6)].every(([type, x, z, rot, level2]) => {
+      const q = sim2.map.snap(type, ox + x, oz + z, rot, level2);
       if (sim2.map.canPlace(q, circle(p2))) return false;
       q.id = sim2.nextId++;
       q.owner = p2.c.name;
@@ -18550,7 +18648,7 @@ var house = {
       done2(sim2, p2, m3.id, b);
     }
   },
-  admin: { "house \u043A\u044A\u0449\u0430": raise2 }
+  admin: { "house \u043A\u044A\u0449\u0430": raise3 }
 };
 
 // src/sim/basics.js
@@ -22248,7 +22346,7 @@ var Sim = class {
     p2.z = m3.z;
     p2.yaw = m3.yaw;
     p2.an = m3.an | 0;
-    p2.y = Math.min(terrainY(p2.x, p2.z) + 16, Math.max(terrainY(p2.x, p2.z) - 0.3, m3.y));
+    p2.y = Math.min(Math.max(terrainY(p2.x, p2.z) + 16, this.map.level(p2.x, p2.z)), Math.max(terrainY(p2.x, p2.z) - 0.3, m3.y));
   }
   // ---------- общо за частите ----------
   hurt(from, to, n, o) {
@@ -22523,11 +22621,11 @@ wss.on("connection", (ws, req) => {
   }, 1e3);
   ws.on("error", () => {
   });
-  ws.on("message", async (raw) => {
+  ws.on("message", async (raw2) => {
     if (++count3 > 60) return ws.close();
     let m3;
     try {
-      m3 = JSON.parse(raw);
+      m3 = JSON.parse(raw2);
     } catch {
       return;
     }
@@ -22543,7 +22641,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "1aca90f7d8") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "2280e0d359") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
