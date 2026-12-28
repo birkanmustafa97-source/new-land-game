@@ -14237,6 +14237,20 @@ var MapState = class {
   }
 };
 
+// src/data/party.js
+var PARTY = { friends: 50, notes: 40, noteLen: 28, ping: 90, buffs: 7, max: 5, ask: 30, away: 300 };
+var SHARE = { q: 1, sec: 45, range: 70 };
+var PRIZED = { price: 40, also: ["mithril", "relicpart", "moonflower", "raskovnik", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom"] };
+var NOTE_COLORS = ["#7dffc4", "#ff5a4a", "#ffd24a", "#5ab4ff", "#d08aff", "#ffffff"];
+var SIGNS = [
+  [["Star", "\u0417\u0432\u0435\u0437\u0434\u0430"], "#ffe14a", "M12 1.5l3.2 6.9 7.4.9-5.5 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.4 9.3l7.4-.9z"],
+  [["Circle", "\u041A\u0440\u044A\u0433"], "#ff9a2e", "M12 2a10 10 0 1 0 .01 0zM12 7.5a4.5 4.5 0 1 1-.01 0z"],
+  [["Diamond", "\u0420\u043E\u043C\u0431"], "#d06bff", "M12 1l8 11-8 11-8-11z"],
+  [["Square", "\u041A\u0432\u0430\u0434\u0440\u0430\u0442"], "#3fa8ff", "M3 3h18v18H3z"],
+  [["Triangle", "\u0422\u0440\u0438\u044A\u0433\u044A\u043B\u043D\u0438\u043A"], "#4fe05a", "M12 2.5L22.5 21h-21z"]
+];
+var SIGN_RANGE = 80;
+
 // src/sim/favor.js
 var PEOPLE2 = new Map([...SHOPS, ...NPCS].map((o) => [o.id, o]));
 var hearts = (c2, id) => {
@@ -14479,19 +14493,6 @@ var curses = {
     }
   }
 };
-
-// src/data/party.js
-var PARTY = { friends: 50, notes: 40, noteLen: 28, ping: 90, buffs: 7, max: 5, ask: 30, away: 300 };
-var SHARE = { q: 1, sec: 45, range: 70 };
-var NOTE_COLORS = ["#7dffc4", "#ff5a4a", "#ffd24a", "#5ab4ff", "#d08aff", "#ffffff"];
-var SIGNS = [
-  [["Star", "\u0417\u0432\u0435\u0437\u0434\u0430"], "#ffe14a", "M12 1.5l3.2 6.9 7.4.9-5.5 5.1 1.5 7.4L12 18.1l-6.6 3.7 1.5-7.4L1.4 9.3l7.4-.9z"],
-  [["Circle", "\u041A\u0440\u044A\u0433"], "#ff9a2e", "M12 2a10 10 0 1 0 .01 0zM12 7.5a4.5 4.5 0 1 1-.01 0z"],
-  [["Diamond", "\u0420\u043E\u043C\u0431"], "#d06bff", "M12 1l8 11-8 11-8-11z"],
-  [["Square", "\u041A\u0432\u0430\u0434\u0440\u0430\u0442"], "#3fa8ff", "M3 3h18v18H3z"],
-  [["Triangle", "\u0422\u0440\u0438\u044A\u0433\u044A\u043B\u043D\u0438\u043A"], "#4fe05a", "M12 2.5L22.5 21h-21z"]
-];
-var SIGN_RANGE = 80;
 
 // src/sim/share.js
 var SHARED = "*";
@@ -15038,7 +15039,7 @@ var items = {
         q.send({ t: "gain", text: [`+${en}`, `+${bg}`], got: 1 });
         if (q !== p2) sim2.me(q);
       }
-      if (e.mats) sim2.give(p2, e.mats);
+      if (e.mats) sim2.give(p2, e.mats, !e.by);
       const body = e.m && sim2.mobs.get(e.m);
       if (body?.dead && !body.skin && ![...sim2.loot.values()].some((l) => l.some((x) => x.m === e.m))) body.gone = Math.min(body.gone, sim2.t + 3);
       if (e.who) tellAll(sim2, e, { t: "took", id: e.id, by: p2.id });
@@ -16236,6 +16237,7 @@ function gatherHerb(sim2, p2, from, bonus) {
   p2.c.inv[id] = (p2.c.inv[id] ?? 0) + 1;
   const [en, bg] = herbName(p2.c, id);
   p2.send({ t: "gain", text: [`+1 ${en}`, `+1 ${bg}`], item: id });
+  sim2.tellFind(p2, id, 1, (q) => herbName(q.c, id));
 }
 function poisonOn(sim2, p2, k, herb) {
   const P = POISONS[k], T2 = p2.c.poisonT ??= {};
@@ -16502,7 +16504,7 @@ var craft = {
     if (taught && sim2.rnd() < (skill - 1) / PROF_MAX * MASTERY.gather + (own.more ?? 0)) got[id] = 1;
     if (sim2.rnd() < season2.chance) got[season2.mat] = 1;
     train2(sim2, p2, g2.prof);
-    if (Object.keys(got).length) sim2.give(p2, got);
+    if (Object.keys(got).length) sim2.give(p2, got, 1);
     if (id in HERB_CHANCE) gatherHerb(sim2, p2, id, taught ? 1 + skill / PROF_MAX : UNTAUGHT);
     sim2.me(p2);
   },
@@ -18271,7 +18273,7 @@ var basics = {
       if (whole) delete own.next;
       let got = 0;
       for (let k = whole ? def.hits - (sim2.hits.get(i) ?? 0) : 1; k-- > 0; ) got += sim2.ri(...def.n);
-      sim2.give(p2, { [def.item]: got });
+      sim2.give(p2, { [def.item]: got }, 1);
       sim2.xp(p2, def.xp ?? (def.item === "silver" ? 16 : def.item === "iron" || def.item === "coal" ? 9 : def.item === "copper" ? 6 : 2));
       sim2.emit("used", p2, "gather", def.item, got);
       sim2.me(p2);
@@ -18989,7 +18991,7 @@ function find3(sim2, p2, id) {
   const f = p2.c.finds?.day === day(sim2) ? p2.c.finds : p2.c.finds = { day: day(sim2), n: 0 };
   if (f.n >= FIND_CAP) return;
   f.n++;
-  sim2.give(p2, { [id]: 1 });
+  sim2.give(p2, { [id]: 1 }, 1);
 }
 var fresh2 = (c2) => RECIPES.filter((r) => r.rare && !r.rift && !r.learn && !c2.recipes?.includes(r.id) && !c2.inv[SCROLL(r.id)]);
 var scroll = (sim2, c2) => {
@@ -19071,7 +19073,7 @@ var research = {
     if (!prof2 || !knows(c2, prof2)) return;
     if (id === "shard" && sim2.rnd() < DIGS.scroll) {
       const s4 = scroll(sim2, c2);
-      if (s4) sim2.give(p2, { [s4]: 1 });
+      if (s4) sim2.give(p2, { [s4]: 1 }, 1);
     }
     if (id === "berry" && needTool(c2, "herb")) return;
     const h2 = hourOf(sim2.t), k = stage(c2, prof2) > 2 ? 1.5 : 1;
@@ -19797,7 +19799,7 @@ var events = {
   used(sim2, p2, k, id) {
     const Y = SEASON_LIFE[seasonOf2(sim2)].yield;
     if (k === "gather" && sim2.rnd() < (Y[id] ?? 0)) sim2.give(p2, { [id]: 1 });
-    if (k === "gather" && isNight(sim2.t) && sim2.rnd() < NIGHT.moonflower) sim2.give(p2, { moonflower: 1 });
+    if (k === "gather" && isNight(sim2.t) && sim2.rnd() < NIGHT.moonflower) sim2.give(p2, { moonflower: 1 }, 1);
     if (k === "eat" && id === "breathpot") sim2.buff(p2, { id: "breath", name: ["Deep Breath", "\u0414\u044A\u043B\u044A\u0433 \u0434\u044A\u0445"], icon: "breathpot", until: sim2.t + 300, bad: false, s: { breath: 60 } });
     if (k === "mad") {
       omen(sim2, "mad", both2((i) => `${p2.c.name}${[" has gone mad", " \u043F\u043E\u043B\u0443\u0434\u044F"][i]}`), ["Soon they can strike anyone. They are marked on the map", "\u0421\u043A\u043E\u0440\u043E \u0449\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0443\u0434\u0440\u044F \u0432\u0441\u0435\u043A\u0438\u0433\u043E. \u041E\u0442\u0431\u0435\u043B\u044F\u0437\u0430\u043D \u0435 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430"]);
@@ -20714,7 +20716,7 @@ var loot = (sim2, p2, kind3, lvl) => {
   sim2.emit("used", p2, "chest", kind3, Math.max(1, lvl));
 };
 var extra = (sim2, p2, table) => {
-  for (const [k, ch] of Object.entries(EXTRA[table] ?? {})) if (sim2.rnd() < ch) sim2.give(p2, { [k]: 1 });
+  for (const [k, ch] of Object.entries(EXTRA[table] ?? {})) if (sim2.rnd() < ch) sim2.give(p2, { [k]: 1 }, 1);
 };
 var empty = (sim2, c2, key) => {
   const now = sim2.now();
@@ -21083,9 +21085,9 @@ var secrets = {
       realm ? room.took.add(c2.name) : empty(sim2, c2, key);
       loot(sim2, p2, CACHE[o.kind].loot, realm ? room.lvl : o.lvl);
       if (realm) {
-        sim2.give(p2, { riftshard: 2 + Math.floor(sim2.rnd() * 2) });
+        sim2.give(p2, { riftshard: 2 + Math.floor(sim2.rnd() * 2) }, 1);
         const left2 = RECIPES.filter((r) => r.rift && !c2.recipes?.includes(r.id) && !c2.inv[SCROLL(r.id)]);
-        if (left2.length && sim2.rnd() < PORTAL.rift) sim2.give(p2, { [SCROLL(pick4(sim2, left2).id)]: 1 });
+        if (left2.length && sim2.rnd() < PORTAL.rift) sim2.give(p2, { [SCROLL(pick4(sim2, left2).id)]: 1 }, 1);
         c2.took = 1;
       }
       sim2.me(p2);
@@ -21362,7 +21364,7 @@ var fishing = {
       if (!p2.fish.on) return end3(sim2, p2, ["Too early. You scared the fish.", "\u0418\u0437\u0431\u044A\u0440\u0437\u0430. \u041F\u043E\u0434\u043F\u043B\u0430\u0448\u0438 \u0440\u0438\u0431\u0430\u0442\u0430."]);
       const at5 = p2.fish.at, own = specOf(p2.c, "fishing"), k = 1 + GAIN.extra[stage(p2.c, "fishing")], chance = ([a2, b], more = 0, x = 1) => sim2.rnd() < (a2 + b * profOf(p2.c, "fishing").l / PROF_MAX + more) * x;
       end3(sim2, p2, null, 1);
-      sim2.give(p2, { [at5 && chance(FISH_LUCK.fish, own.fish) ? at5.fish : RECIPE.give]: RECIPE.n });
+      sim2.give(p2, { [at5 && chance(FISH_LUCK.fish, own.fish) ? at5.fish : RECIPE.give]: RECIPE.n }, 1);
       if (at5 && chance(FISH_LUCK.sunk, 0, k * (own.sunk ?? 1))) sunk(sim2, p2, at5);
       train2(sim2, p2, RECIPE.prof);
       p2.send({ t: "crafted", id: RECIPE.id });
@@ -21890,10 +21892,17 @@ var Sim = class {
   station(p2, type) {
     return station(this, p2, type);
   }
-  give(p2, mats) {
+  /** found: намерено е по света, а не изработено, купено или разменено; групата научава за ценното. */
+  give(p2, mats, found2) {
     for (const [k, n] of Object.entries(mats)) {
       p2.c.inv[k] = (p2.c.inv[k] ?? 0) + n;
       p2.send({ t: "gain", text: both2((i) => `+${n} ${MATS[k][i]}`), item: k, got: 1 });
+      if (found2) this.tellFind(p2, k, n);
+    }
+  }
+  tellFind(p2, k, n, name = () => MATS[k]) {
+    if (p2.party && n > 0 && (PRIZED.also.includes(k) || priceOf(k) >= PRIZED.price)) {
+      for (const { p: q } of p2.party.who) if (q && q !== p2) q.send({ t: "chat", text: both2((i) => `${p2.c.name} ${["takes", "\u0432\u0437\u0438\u043C\u0430"][i]}: ${n} ${name(q)[i]}`) });
     }
   }
   pay(p2, cost) {
@@ -22159,7 +22168,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "b0569ba51b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "b010b211bb") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
