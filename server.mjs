@@ -9664,7 +9664,15 @@ A(
   "Void Rift",
   "\u0420\u0430\u0437\u043B\u043E\u043C \u0432 \u043D\u0438\u0449\u043E\u0442\u043E",
   "magic-portal",
-  { kind: "zone", range: 25, school: "shadow", cost: 45, cd: 30, area: { r: 7, dur: 5, every: 0.5, mult: 0.45, pull: 1.4 }, after: { withering_curse: 1.15 } },
+  { kind: "zone", range: 25, school: "shadow", cost: 45, cd: 30, area: {
+    r: 7,
+    dur: 5,
+    every: 0.5,
+    mult: 0.45,
+    pull: 1.4,
+    drag: 2
+    /* м/с, с които влачи противника в дуел: тичането (4,8) го надвива */
+  }, after: { withering_curse: 1.15 } },
   "A rift pulls enemies in and tears at them for {amult%} damage every {every} sec.",
   "\u0420\u0430\u0437\u043B\u043E\u043C \u0437\u0430\u0441\u043C\u0443\u043A\u0432\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435\u0442\u0435 \u0438 \u0433\u0438 \u0440\u0430\u0437\u043A\u044A\u0441\u0432\u0430 \u0437\u0430 {amult%} \u0449\u0435\u0442\u0438 \u043D\u0430 \u0432\u0441\u0435\u043A\u0438 {every} \u0441\u0435\u043A."
 );
@@ -11903,7 +11911,7 @@ for (const r of RECIPES.filter((r2) => r2.rare)) {
 }
 
 // src/data/pieces.js
-var BUILD = { max: 600, claim: 12, road: 3, box: 16 };
+var BUILD = { max: 600, claim: 12, road: 3, box: 16, deep: 600 };
 var PIECES = {
   floor: { cat: "build", k: "f", name: ["Floor", "\u041F\u043E\u0434"], cost: { wood: 3 }, desc: ["A foundation or a ceiling. Start here.", "\u041E\u0441\u043D\u043E\u0432\u0430 \u0438\u043B\u0438 \u0442\u0430\u0432\u0430\u043D. \u0417\u0430\u043F\u043E\u0447\u043D\u0438 \u043E\u0442 \u043D\u0435\u0433\u043E."] },
   wall: { cat: "build", k: "w", name: ["Wall", "\u0421\u0442\u0435\u043D\u0430"], cost: { wood: 3 }, desc: ["Stops players and enemies.", "\u0421\u043F\u0438\u0440\u0430 \u0438\u0433\u0440\u0430\u0447\u0438 \u0438 \u0432\u0440\u0430\u0433\u043E\u0432\u0435."] },
@@ -14402,7 +14410,12 @@ var MapState = class {
   }
   /** Празен текст, ако може да се строи; иначе причината (двойка). who: имената на строителя и групата му; без него чуждите къщи не се гледат. */
   canPlace(p2, who2) {
-    const K = kind2(p2.type);
+    const K = kind2(p2.type), deep = indoors(p2.x, p2.z);
+    if (deep?.kind === "dungeon") {
+      if (p2.type !== "fire") return ["Only a campfire can be built in a dungeon", "\u0412 \u0434\u044A\u043D\u0434\u0436\u044A\u043D \u043C\u043E\u0436\u0435 \u0441\u0430\u043C\u043E \u043E\u0433\u043D\u0438\u0449\u0435"];
+      const [x, z] = this.collide(p2.x, p2.z, p2.y, 0.7);
+      return Math.hypot(x - p2.x, z - p2.z) > 0.05 ? ["There is no room here", "\u0422\u0443\u043A \u043D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E"] : "";
+    }
     if (townAt(p2.x, p2.z, 8)) return ["Too close to a town", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u043D\u0430\u0441\u0435\u043B\u0435\u043D\u043E \u043C\u044F\u0441\u0442\u043E"];
     if (indoors(p2.x, p2.z) || p2.x < X0 + 20 || p2.x > X1 - 20 || p2.z < Z0 + 20 || p2.z > Z1 - 20 || p2.type !== "bridge" && terrainY(p2.x, p2.z) < 0.2) return ["You cannot build here", "\u0422\u0443\u043A \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0441\u0435 \u0441\u0442\u0440\u043E\u0438"];
     if (castleAt(p2.x, p2.z, 4)) return ["Too close to a castle", "\u0422\u0432\u044A\u0440\u0434\u0435 \u0431\u043B\u0438\u0437\u043E \u0434\u043E \u0437\u0430\u043C\u044A\u043A"];
@@ -18412,6 +18425,10 @@ function tickAreas(sim2) {
     if (!o.quiet) sim2.near(q, { t: "fx", k: "pulse", ab: a2.id, school: a2.school, x: q.x, z: q.z, r: o.r, b: o.one ? list3[0]?.id : void 0 });
     for (const m3 of list3) {
       if (o.pull && m3.m && !m3.m.boss) step(sim2, m3, q.x, q.z, o.pull / 0.05, 0.05);
+      if (o.drag && m3.c && m3.duel && m3.duel === p2.duel && m3.d.speed) {
+        m3.budget += o.drag * o.every;
+        m3.send({ t: "drag", x: q.x, z: q.z, v: o.drag, dur: o.every + 0.15 });
+      }
       if (o.mult && !hurt(sim2, p2, m3, q.pw * o.mult, { school: a2.school, heavy: a2.heavy })) continue;
       for (const k in o.fx) affect(sim2, p2, m3, k, o.fx[k], a2, q.pw);
     }
@@ -18821,6 +18838,25 @@ function inFire(sim2, p2) {
   });
   return y !== null && p2.y < y + S2.high;
 }
+function embers(sim2) {
+  if (sim2.t < (sim2.emberT ?? 0)) return;
+  sim2.emberT = sim2.t + 0.25;
+  for (const q of sim2.map.byId.values()) if (q.room && (sim2.t > q.until || !sim2.rooms.has(q.room))) sim2.map.removePiece(q.id);
+  for (const p2 of sim2.players.values()) {
+    const seen4 = p2.fires ??= /* @__PURE__ */ new Set();
+    if (!p2.room && !seen4.size) continue;
+    for (const id of seen4) if (sim2.map.byId.get(id)?.room !== p2.room) {
+      seen4.delete(id);
+      p2.send({ t: "piece", del: id });
+    }
+    if (p2.room) {
+      for (const q of sim2.map.byId.values()) if (q.room === p2.room && !seen4.has(q.id)) {
+        seen4.add(q.id);
+        p2.send({ t: "piece", p: q });
+      }
+    }
+  }
+}
 function scorch(sim2, p2) {
   if (p2.dead || p2.god || sim2.t < (p2.scorchT ?? 0) || !inFire(sim2, p2)) return;
   p2.scorchT = sim2.t + RULES.scorch.every;
@@ -18837,6 +18873,7 @@ var basics = {
   tick(sim2) {
     sim2.map.gone.now = skyNow(sim2.t, sim2.season ?? seasonAt(sim2.t), sim2.ev);
     for (const p2 of sim2.players.values()) scorch(sim2, p2);
+    embers(sim2);
     for (let i = sim2.regrow.length; i--; ) if (sim2.regrow[i].at < sim2.t) {
       const [{ i: n }] = sim2.regrow.splice(i, 1);
       sim2.map.gone.delete(n);
@@ -18906,12 +18943,23 @@ var basics = {
       const q = sim2.map.snap(m3.type, m3.x, m3.z, m3.rot | 0, Math.min(3, Math.max(0, m3.level | 0)));
       const bad = sim2.map.canPlace(q, circle(p2));
       if (bad) return sim2.note(p2, bad);
+      const deep = p2.room && indoors(q.x, q.z)?.kind === "dungeon";
+      if (!deep && indoors(q.x, q.z)) return;
+      if (deep) {
+        if (sim2.t - p2.combat < RULES.fight) return sim2.note(p2, ["Not while fighting", "\u041D\u0435 \u043C\u043E\u0436\u0435 \u043F\u043E \u0432\u0440\u0435\u043C\u0435 \u043D\u0430 \u0431\u0438\u0442\u043A\u0430"]);
+        if (Math.abs(q.y - p2.y) > 1.2) return sim2.note(p2, ["There is no room here", "\u0422\u0443\u043A \u043D\u044F\u043C\u0430 \u043C\u044F\u0441\u0442\u043E"]);
+        if ([...sim2.map.byId.values()].some((o) => o.room && o.owner === p2.c.name)) return sim2.note(p2, ["Your campfire is still burning", "\u041E\u0433\u043D\u0438\u0449\u0435\u0442\u043E \u0442\u0438 \u043E\u0449\u0435 \u0433\u043E\u0440\u0438"]);
+      }
       if (!sim2.pay(p2, PIECES[m3.type].cost)) return;
       q.id = sim2.nextId++;
       q.owner = p2.c.name;
+      if (deep) {
+        q.room = p2.room;
+        q.until = sim2.t + BUILD.deep;
+      }
       sim2.map.addPiece(q);
       if (q.type === "bed") p2.c.bed = q.id;
-      sim2.all({ t: "piece", p: q });
+      if (!deep) sim2.all({ t: "piece", p: q });
       sim2.near(p2, { t: "work", a: p2.id, k: "build" }, 50);
       sim2.emit("used", p2, "build", q.type, 1);
       sim2.me(p2);
@@ -18923,7 +18971,7 @@ var basics = {
       if (!boxEmpty(sim2, id)) return sim2.note(p2, ["Empty the chest first", "\u041F\u044A\u0440\u0432\u043E \u0438\u0437\u043F\u0440\u0430\u0437\u043D\u0438 \u0441\u0430\u043D\u0434\u044A\u043A\u0430"]);
       sim2.map.removePiece(id);
       for (const [k, n] of Object.entries(PIECES[q.type].cost)) if (n > 1) p2.c.inv[k] = (p2.c.inv[k] ?? 0) + Math.floor(n / 2);
-      sim2.all({ t: "piece", del: id });
+      if (!q.room) sim2.all({ t: "piece", del: id });
       sim2.me(p2);
     }
   },
@@ -20070,7 +20118,7 @@ function havens(sim2) {
   const ev = sim2.ev, flood = ev?.kind === "flood";
   if (!flood && ev?.kind !== "storm") return false;
   let more = false;
-  for (const p2 of people(sim2)) if (out(p2) && !(flood && terrainY(p2.x, p2.z) > FLOOD.high + 3) && !ev.spots.some((s4) => dist(s4, p2) < 80)) {
+  for (const p2 of people(sim2)) if (out(p2) && !p2.trip && !(flood && terrainY(p2.x, p2.z) > FLOOD.high + 3) && !ev.spots.some((s4) => dist(s4, p2) < 80)) {
     const s4 = spotNear(sim2, p2, flood ? 22 : 40, flood ? 45 : 70, () => true, flood ? 1.4 : 1.5);
     if (s4) {
       ev.spots.push(s4);
@@ -20188,7 +20236,7 @@ var RUN = {
   storm(sim2, ev) {
     const S2 = STORMS[ev.style], open = [];
     for (const p2 of people(sim2)) {
-      if (p2.dead || inTown(p2) || indoors2(p2)) {
+      if (p2.dead || p2.trip || inTown(p2) || indoors2(p2)) {
         p2.bare = 0;
         continue;
       }
@@ -22286,7 +22334,7 @@ var Sim = class {
     for (const b of BOSSES) this.spawn(b.type, b.x, b.z);
   }
   save() {
-    const out2 = { t: this.t, nextId: this.nextId, graves: this.graves, pieces: [...this.map.byId.values()] };
+    const out2 = { t: this.t, nextId: this.nextId, graves: this.graves, pieces: [...this.map.byId.values()].filter((q) => !q.room) };
     this.emit("save", out2);
     return out2;
   }
@@ -22319,7 +22367,7 @@ var Sim = class {
     const p2 = { admin: admin3, id: "p" + this.nextId++, c: c2, send, x: c2.x, z: c2.z, y: terrainY(c2.x, c2.z), yaw: 0, an: 0, res: 0, sta: 100, cds: {}, gcd: 0, swing: 0, target: null, auto: false, cast: null, react: -99, used: {}, procs: {}, buffs: /* @__PURE__ */ new Map(), mod: {}, flag: 0, combat: -99, seen: /* @__PURE__ */ new Map(), dead: false, moveT: this.t, budget: 8, gatherT: 0, chatT: 0, tp: 0, v: 1 };
     p2.y = this.map.floatAt(p2.x, p2.z, p2.y + 4);
     this.players.set(p2.id, p2);
-    send({ t: "hi", id: p2.id, adm: admin3, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()], gone: [...this.map.gone] });
+    send({ t: "hi", id: p2.id, adm: admin3, x: p2.x, y: p2.y, z: p2.z, time: this.t, pieces: [...this.map.byId.values()].filter((q) => !q.room), gone: [...this.map.gone] });
     if (clock.fix !== null) send({ t: "sky", h: clock.fix });
     this.emit("join", p2);
     this.stats(p2);
@@ -22781,7 +22829,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "1f70cd2aea") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "cd4e51a764") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
