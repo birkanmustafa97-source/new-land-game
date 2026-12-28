@@ -5022,7 +5022,7 @@ function settle(q, i) {
   }
   q.ox = ox;
   q.oz = oz;
-  const e = (o) => (p2) => [p2.x - (p2.w ?? p2.r), p2.x + (p2.w ?? p2.r), p2.z - (p2.d ?? p2.r), p2.z + (p2.d ?? p2.r)][o], edge2 = (o, f) => f(...q.parts.map(e(o)));
+  const e = (o) => (p2) => [p2.x - (p2.w ?? p2.r), p2.x + (p2.w ?? p2.r), p2.z - (p2.d ?? p2.r), p2.z + (p2.d ?? p2.r)][o], edge2 = (o, f2) => f2(...q.parts.map(e(o)));
   q.box = [edge2(0, Math.min) - 3, edge2(2, Math.min) - 3, edge2(1, Math.max) + 3, edge2(3, Math.max) + 3];
   q.exit = { x: ox, z: oz + (q.kind === "cave" ? 4.6 : 6) };
   q.start = { x: ox, z: oz };
@@ -6726,8 +6726,8 @@ var HOSTS = {
 };
 var HOMES = Object.keys(TOWN).flatMap((town2, t) => [0, 1].map((k) => {
   const [en, bg] = TOWN[town2], id = `${k ? "hearth" : "guild"}_${town2}`, host = HOSTS[town2], who2 = k ? [{ id: host[0], name: host[1], role: host[2], lines: [host[3], host[4]], look: host[5] }] : MASTERS.map((m3, i) => {
-    const [ne, nb, f] = NAMES[town2][i];
-    return { id: `master_${town2}${i}`, name: [ne, nb], role: m3.role, teach: m3.teach, also: m3.also ?? [], hello: m3.say, lines: [m3.say], look: { ...m3.look, ...f && { f: 1 }, pal: { 6: ["#3a2a1e", "#a5632a", "#c9a96a", "#5a5048", "#1f1d24"][(t + i * 2) % 5], 0: ["#7a4a2c", "#4a5a6a", "#5d6a3a", "#6a3a4a", "#8a6a34"][(t * 2 + i) % 5] } } };
+    const [ne, nb, f2] = NAMES[town2][i];
+    return { id: `master_${town2}${i}`, name: [ne, nb], role: m3.role, teach: m3.teach, also: m3.also ?? [], hello: m3.say, lines: [m3.say], look: { ...m3.look, ...f2 && { f: 1 }, pal: { 6: ["#3a2a1e", "#a5632a", "#c9a96a", "#5a5048", "#1f1d24"][(t + i * 2) % 5], 0: ["#7a4a2c", "#4a5a6a", "#5d6a3a", "#6a3a4a", "#8a6a34"][(t * 2 + i) % 5] } } };
   });
   return { id, town: town2, home: 1, name: k ? [`${host[1][0]}'s House`, `\u041A\u044A\u0449\u0430\u0442\u0430 \u043D\u0430 ${host[1][1]}`] : [`${en} Crafters' Guild`, `\u0417\u0430\u043D\u0430\u044F\u0442\u0447\u0438\u0439\u0441\u043A\u0430\u0442\u0430 \u0433\u0438\u043B\u0434\u0438\u044F: ${bg}`], pal: LOOK[town2], people: who2.map((p2) => ({ range: 3.5, home: id, x: 0, z: 0, ...p2 })) };
 }));
@@ -6998,6 +6998,69 @@ var WAGONERS = STOPS.map((s4) => {
   return { id, name: [en, bg], x: s4.stand[0], z: s4.stand[1], range: 4, look, lines, caravan: s4.id, role: ["Caravans", "\u041A\u0430\u0440\u0430\u0432\u0430\u043D\u0438"], face: [s4.x, s4.z] };
 });
 
+// src/data/masterwork.js
+var RECIPE_DROP = { elite: { 1: 0.015 }, rare: { 1: 0.25, 2: 0.04 }, boss: { 1: 0.25, 2: 0.06, 3: 5e-3 }, legend: { 2: 0.3, 3: 0.05 } };
+var RECIPE_GAP = 10;
+var RECIPE_LVL = 0.4;
+var RANK = [null, ["Rare recipe", "\u0420\u044F\u0434\u043A\u0430 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"], ["Epic recipe", "\u0415\u043F\u0438\u0447\u043D\u0430 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"], ["Legendary recipe", "\u041B\u0435\u0433\u0435\u043D\u0434\u0430\u0440\u043D\u0430 \u0440\u0435\u0446\u0435\u043F\u0442\u0430"]];
+var MASTER_LVL = 40;
+var MASTERWORKS = {
+  mw_gate: {
+    name: ["The Last Gate", "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0432\u0440\u0430\u0442\u0430"],
+    slot: "off",
+    kind: "shield",
+    icon: "shield",
+    cls: ["warrior", "druid", "shaman"],
+    cd: 120,
+    n: 2,
+    dur: 10,
+    desc: ["Once every 2 min, when you block a hit, the next two hits within 10 s are stopped whole. Attacks marked on the ground still hurt.", "\u0412\u0435\u0434\u043D\u044A\u0436 \u043D\u0430 2 \u043C\u0438\u043D, \u0449\u043E\u043C \u0431\u043B\u043E\u043A\u0438\u0440\u0430\u0448 \u0443\u0434\u0430\u0440, \u0441\u043B\u0435\u0434\u0432\u0430\u0449\u0438\u0442\u0435 \u0434\u0432\u0430 \u0434\u043E 10 \u0441\u0435\u043A \u0441\u043F\u0438\u0440\u0430\u0442 \u0438\u0437\u0446\u044F\u043B\u043E. \u0423\u0434\u0430\u0440\u0438\u0442\u0435, \u043E\u0442\u0431\u0435\u043B\u044F\u0437\u0430\u043D\u0438 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430, \u043F\u0430\u043A \u0431\u043E\u043B\u044F\u0442."]
+  },
+  mw_hide: {
+    name: ["Hide of Yesterday's Beast", "\u041A\u043E\u0436\u0430\u0442\u0430 \u043D\u0430 \u0412\u0447\u0435\u0440\u0430\u0448\u043D\u0438\u044F \u0437\u0432\u044F\u0440"],
+    slot: "chest",
+    kind: "leather",
+    icon: "chest-armor",
+    cls: ["ranger", "rogue", "druid"],
+    dur: 3,
+    v: 0.25,
+    desc: ["After you roll you run 25% faster for 3 s.", "\u0421\u043B\u0435\u0434 \u043F\u0440\u0435\u0442\u044A\u0440\u043A\u0430\u043B\u044F\u043D\u0435 \u0442\u0438\u0447\u0430\u0448 \u0441 25% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0437\u0430 3 \u0441\u0435\u043A."]
+  },
+  mw_hem: {
+    name: ["Hem of the Sky", "\u041D\u0435\u0431\u0435\u0441\u0435\u043D \u043F\u043E\u0434\u0433\u044A\u0432"],
+    slot: "back",
+    kind: "back",
+    icon: "cape",
+    desc: ["When you drop from a height it carries you like a glider and you land softly.", "\u0429\u043E\u043C \u043F\u0430\u0434\u043D\u0435\u0448 \u043E\u0442 \u0432\u0438\u0441\u043E\u043A\u043E, \u0442\u0435 \u043D\u043E\u0441\u0438 \u043A\u0430\u0442\u043E \u0433\u043B\u0430\u0439\u0434\u0435\u0440 \u0438 \u043A\u0430\u0446\u0430\u0448 \u043C\u0435\u043A\u043E."]
+  },
+  mw_eye: {
+    name: ["The Seventh Eye", "\u0421\u0435\u0434\u043C\u043E\u0442\u043E \u043E\u043A\u043E"],
+    slot: "neck",
+    kind: "neck",
+    icon: "gem-pendant",
+    desc: ["Shows the rare named creatures of the land you are in on your map.", "\u041F\u043E\u043A\u0430\u0437\u0432\u0430 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430 \u0442\u0438 \u0440\u0435\u0434\u043A\u0438\u0442\u0435 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0441 \u0438\u043C\u0435\u043D\u0430 \u0432 \u0437\u0435\u043C\u044F\u0442\u0430, \u0432 \u043A\u043E\u044F\u0442\u043E \u0441\u0438."]
+  },
+  mw_heart: {
+    name: ["Clockwork Heart", "\u0421\u044A\u0440\u0446\u0435 \u0441 \u043F\u0440\u0443\u0436\u0438\u043D\u0430"],
+    slot: "belt",
+    kind: "belt",
+    icon: "belt",
+    cd: 600,
+    v: 0.25,
+    low: 0.2,
+    desc: ["Once every 10 min, when you fall under 20% health, it gives back 25%. Not in duels.", "\u0412\u0435\u0434\u043D\u044A\u0436 \u043D\u0430 10 \u043C\u0438\u043D, \u0449\u043E\u043C \u043E\u0441\u0442\u0430\u043D\u0435\u0448 \u043F\u043E\u0434 20% \u0436\u0438\u0432\u043E\u0442, \u0442\u0438 \u0432\u0440\u044A\u0449\u0430 25%. \u041D\u0435 \u0438 \u0432 \u0434\u0443\u0435\u043B."]
+  },
+  mw_name: {
+    name: ["The Unwritten Name", "\u041D\u0435\u043D\u0430\u043F\u0438\u0441\u0430\u043D\u043E\u0442\u043E \u0438\u043C\u0435"],
+    slot: "off",
+    kind: "tome",
+    icon: "spell-book",
+    cls: ["mage", "soulbinder"],
+    desc: ["Your first spell at an enemy in every fight costs nothing.", "\u041F\u044A\u0440\u0432\u0430\u0442\u0430 \u0442\u0438 \u043C\u0430\u0433\u0438\u044F \u043F\u043E \u0432\u0440\u0430\u0433 \u0432\u044A\u0432 \u0432\u0441\u044F\u043A\u0430 \u0431\u0438\u0442\u043A\u0430 \u0435 \u0431\u0435\u0437 \u0446\u0435\u043D\u0430."]
+  }
+};
+var BOUND = ["It is bound to you: it cannot be given, traded, sold on the market or dropped", "\u0412\u044A\u0440\u0437\u0430\u043D \u0435 \u0437\u0430 \u0442\u0435\u0431: \u043D\u0435 \u0441\u0435 \u0434\u0430\u0432\u0430, \u0440\u0430\u0437\u043C\u0435\u043D\u044F, \u043F\u0443\u0441\u043A\u0430 \u0438 \u043D\u0435 \u0441\u0435 \u043F\u0440\u043E\u0434\u0430\u0432\u0430 \u043D\u0430 \u043F\u0430\u0437\u0430\u0440\u0430"];
+
 // src/data/items.js
 var MAX_ILVL = 40;
 var BAG_BASE = 20;
@@ -7053,7 +7116,7 @@ var CLASS_GEAR = {
   shaman: { name: ["Shaman", "\u0428\u0430\u043C\u0430\u043D"], armor: "mail", weapons: ["stormstaff", "mace", "axe"], off: ["shield", "totem"], pool: ["int", "str", "vit", "crit", "haste"] }
 };
 var CLASS_IDS = Object.keys(CLASS_GEAR);
-var who = (f) => CLASS_IDS.filter((c2) => f(CLASS_GEAR[c2]));
+var who = (f2) => CLASS_IDS.filter((c2) => f2(CLASS_GEAR[c2]));
 var GRADES = 10;
 var gradeLvl = (g2) => g2 * 4 + 1;
 var gradeOf = (lvl) => Math.min(GRADES - 1, Math.max(0, Math.floor((lvl - 1) / 4)));
@@ -7145,6 +7208,8 @@ var SECRETS = [
 ];
 for (const r of SECRETS) add(`relic_${r.id}`, { ...r.out, cls: CLASS_IDS, lvl: 1, look: 3, relic: 1, crafted: 1, icon: "rune-stone" });
 for (const [id, { s: s4, ...r }] of Object.entries(LEGEND_RELICS)) add(`relic_${id}`, { ...r, cls: CLASS_IDS, lvl: 1, look: 4, relic: 1, crafted: 1 });
+for (const [id, m3] of Object.entries(MASTERWORKS)) add(id, { name: m3.name, slot: m3.slot, kind: m3.kind, icon: m3.icon, cls: m3.cls ?? CLASS_IDS, lvl: 1, look: 4, relic: 1, crafted: 1 });
+add("cogbelt8", { name: ["Geared Girdle", "\u041F\u043E\u044F\u0441 \u0441\u044A\u0441 \u0437\u044A\u0431\u0447\u0430\u0442\u043A\u0438"], slot: "belt", kind: "belt", icon: "belt", cls: CLASS_IDS, lvl: gradeLvl(8), look: 4, crafted: 1 });
 var OLD_DMG = [0, 6, 14, 26, 38];
 var OLD_ARMOR = [0, 14, 32, 58, 85];
 var OLD_SPLIT = { chest: 0.32, legs: 0.24, head: 0.16, shoulders: 0.12, hands: 0.08, feet: 0.08 };
@@ -11019,6 +11084,59 @@ var ALL = Object.fromEntries(Object.keys(CLASSES).flatMap((cls) => [[cls, TALENT
 var talentsOf = ({ cls, sub }) => ALL[sub] ?? ALL[cls];
 var respecPrice = (lvl) => lvl * 40;
 
+// src/data/forage.js
+var f = (en, bg, need, price2, den, dbg, more) => ({ name: [en, bg], need, price: price2, desc: [den, dbg], ...more });
+var NIGHT = [0.78, 0.2];
+var DAY = [0.2, 0.78];
+var FORAGE = {
+  dewbell: f("Dewbell", "\u0420\u043E\u0441\u043D\u0430 \u043A\u0430\u043C\u0431\u0430\u043D\u043A\u0430", 1, 7, "Opens in the green meadows, only in the morning.", "\u041E\u0442\u0432\u0430\u0440\u044F \u0441\u0435 \u043F\u043E \u0437\u0435\u043B\u0435\u043D\u0438\u0442\u0435 \u043F\u043E\u043B\u044F\u043D\u0438, \u0441\u0430\u043C\u043E \u0441\u0443\u0442\u0440\u0438\u043D.", { zones: [0, 3], when: { h: [0.2, 0.42] } }),
+  wheatbee: f("Wheatbee", "\u0416\u0438\u0442\u043D\u0430 \u043F\u0447\u0435\u043B\u0438\u0446\u0430", 10, 9, "Grows in the meadows in summer.", "\u0420\u0430\u0441\u0442\u0435 \u043F\u043E \u043F\u043E\u043B\u044F\u043D\u0438\u0442\u0435 \u043F\u0440\u0435\u0437 \u043B\u044F\u0442\u043E\u0442\u043E.", { zones: [0, 3], when: { seasons: ["summer"] } }),
+  sicklefern: f("Sickle Fern", "\u0421\u044A\u0440\u043F\u043E\u0432\u0430 \u043F\u0430\u043F\u0440\u0430\u0442", 15, 8, "Common in the dark woods.", "\u0421\u0440\u0435\u0449\u0430 \u0441\u0435 \u0447\u0435\u0441\u0442\u043E \u0432 \u0442\u044A\u043C\u043D\u0438\u0442\u0435 \u0433\u043E\u0440\u0438.", { zones: [1, 4] }),
+  starwater: f("Starwater Lily", "\u0412\u043E\u0434\u043D\u0430 \u0437\u0432\u0435\u0437\u0434\u0430", 20, 12, "Floats on shallow water.", "\u041F\u043B\u0430\u0432\u0430 \u0432\u044A\u0440\u0445\u0443 \u043F\u043B\u0438\u0442\u043A\u0430\u0442\u0430 \u0432\u043E\u0434\u0430.", { zones: [0, 1, 3, 4], at: "water" }),
+  lanterncap: f("Lanterncap", "\u0424\u0435\u043D\u0435\u0440\u043D\u0430 \u0433\u044A\u0431\u0430", 25, 14, "Glows in the dark woods, only at night.", "\u0421\u0432\u0435\u0442\u0438 \u0432 \u0442\u044A\u043C\u043D\u0438\u0442\u0435 \u0433\u043E\u0440\u0438, \u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C.", { zones: [1, 4], shroom: 1, when: { h: NIGHT } }),
+  autumntongue: f("Autumn Tongue", "\u0415\u0441\u0435\u043D\u0435\u043D \u0435\u0437\u0438\u043A", 30, 16, "A forest mushroom of the autumn.", "\u0413\u043E\u0440\u0441\u043A\u0430 \u0433\u044A\u0431\u0430, \u043A\u043E\u044F\u0442\u043E \u0440\u0430\u0441\u0442\u0435 \u0441\u0430\u043C\u043E \u043D\u0430\u0435\u0441\u0435\u043D.", { zones: [1, 5, 6], shroom: 1, when: { seasons: ["autumn"] } }),
+  rimeear: f("Rime Ear", "\u0421\u043A\u0440\u0435\u0436\u043D\u043E \u0443\u0445\u043E", 40, 20, "Grows in the snow, only in winter.", "\u0420\u0430\u0441\u0442\u0435 \u0432 \u0441\u043D\u0435\u0433\u0430, \u0441\u0430\u043C\u043E \u043F\u0440\u0435\u0437 \u0437\u0438\u043C\u0430\u0442\u0430.", { zones: [2, 7], shroom: 1, when: { seasons: ["winter"] } }),
+  coralroot: f("Deep Coralroot", "\u0414\u044A\u043B\u0431\u043E\u043A \u043A\u043E\u0440\u0430\u043B", 45, 22, "Lies on the sea floor. You have to dive for it.", "\u0421\u0442\u043E\u0438 \u043D\u0430 \u043C\u043E\u0440\u0441\u043A\u043E\u0442\u043E \u0434\u044A\u043D\u043E. \u0422\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0435 \u0433\u043C\u0443\u0440\u043D\u0435\u0448 \u0437\u0430 \u043D\u0435\u0433\u043E.", { zones: null, at: "deep", many: 60 }),
+  stormvoice: f("Stormvoice", "\u0411\u0443\u0440\u0435\u043D \u0433\u043B\u0430\u0441", 50, 30, "Rises on the high slopes while a storm rages.", "\u041F\u043E\u043A\u0430\u0437\u0432\u0430 \u0441\u0435 \u043F\u043E \u0432\u0438\u0441\u043E\u043A\u0438\u0442\u0435 \u0441\u043A\u043B\u043E\u043D\u043E\u0432\u0435, \u0434\u043E\u043A\u0430\u0442\u043E \u0432\u0438\u043B\u043D\u0435\u0435 \u0431\u0443\u0440\u044F.", { zones: [5, 7], at: "high", when: { storm: 1 } }),
+  widowveil: f("Widowveil", "\u0412\u0434\u043E\u0432\u0438\u0448\u043A\u0438 \u0432\u043E\u0430\u043B", 55, 26, "Hides in the swamps and shows itself only at night.", "\u041A\u0440\u0438\u0435 \u0441\u0435 \u0432 \u0431\u043B\u0430\u0442\u0430\u0442\u0430 \u0438 \u0441\u0435 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C.", { zones: [4], shroom: 1, many: 24, when: { h: NIGHT } }),
+  ashrose: f("Ash Rose", "\u041F\u0435\u043F\u0435\u043B\u043D\u0430 \u0440\u043E\u0437\u0430", 70, 36, "Blooms on the burnt lands by day.", "\u0426\u044A\u0444\u0442\u0438 \u043F\u043E \u0438\u0437\u0433\u043E\u0440\u0435\u043B\u0438\u0442\u0435 \u0437\u0435\u043C\u0438, \u0441\u0430\u043C\u043E \u0434\u0435\u043D\u0435\u043C.", { zones: [8], many: 24, when: { h: DAY } }),
+  sevenleaf: f("Sevenleaf", "\u0421\u0435\u0434\u043C\u043E\u043B\u0438\u0441\u0442\u043D\u0438\u043A", 85, 90, "Very rare. Seven leaves, one for each of the old names. Only in the deep of the night.", "\u041C\u043D\u043E\u0433\u043E \u0440\u044F\u0434\u044A\u043A. \u0421\u0435\u0434\u0435\u043C \u043B\u0438\u0441\u0442\u0430, \u043F\u043E \u0435\u0434\u0438\u043D \u0437\u0430 \u0432\u0441\u044F\u043A\u043E \u043E\u0442 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0438\u043C\u0435\u043D\u0430. \u0421\u0430\u043C\u043E \u0432 \u0434\u044A\u043B\u0431\u043E\u043A\u0430\u0442\u0430 \u043D\u043E\u0449.", { zones: [0, 1, 2, 3, 4, 5, 6, 7, 8], many: 2, when: { h: [0.9, 0.1] } })
+};
+var WILD2 = { of: 1.1, from: 3, to: 11, many: 12 };
+var GROWN = [{ share: 0.6, s: 0.8, n: [1, 1] }, { share: 0.3, s: 1.05, n: [2, 2] }, { share: 0.1, s: 1.5, n: [3, 4], more: 15 }];
+var within = ([a2, b], h2) => a2 < b ? h2 >= a2 && h2 < b : h2 >= a2 || h2 < b;
+var awake = (when, now) => !when || !now || (!when.h || within(when.h, now.h)) && (!when.seasons || when.seasons.includes(now.season)) && (!when.storm || !!now.storm);
+var good = (group, dur) => (prof2, skill, icon, cost, en, bg, s4, den, dbg) => ({ prof: prof2, skill, icon, cost, name: [en, bg], fx: { dur: dur * 60, group, s: s4 }, desc: group === "dish" ? [`${den} for ${dur} min. One special dish at a time.`, `${dbg} \u0437\u0430 ${dur} \u043C\u0438\u043D. \u0421\u0430\u043C\u043E \u0435\u0434\u043D\u043E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u043E \u044F\u0441\u0442\u0438\u0435 \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.`] : group === "flask" ? [`${den} for ${dur} min. One flask at a time.`, `${dbg} \u0437\u0430 ${dur} \u043C\u0438\u043D. \u0421\u0430\u043C\u043E \u0435\u0434\u0438\u043D \u0444\u043B\u0430\u0441\u043A \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.`] : [`${den} for ${dur} min. Takes the place of an elixir.`, `${dbg} \u0437\u0430 ${dur} \u043C\u0438\u043D. \u0417\u0430\u0435\u043C\u0430 \u043C\u044F\u0441\u0442\u043E\u0442\u043E \u043D\u0430 \u0435\u043B\u0438\u043A\u0441\u0438\u0440.`] });
+var brew = good("brew", 15);
+var dish2 = good("dish", 20);
+var flask = good("flask", 30);
+var GOODS = {
+  dewdraught: brew("alchemy", 5, "elixir_spring", { dewbell: 2, vial: 1 }, "Dewbell Draught", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043E\u0442 \u0440\u043E\u0441\u043D\u0430 \u043A\u0430\u043C\u0431\u0430\u043D\u043A\u0430", { vit: 4 }, "+4 Stamina", "+4 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  beeloaf: dish2("cooking", 12, "hot-meal", { wheatbee: 2, salt: 1 }, "Wheatbee Loaf", "\u041F\u0447\u0435\u043B\u043D\u0430 \u043F\u0438\u0442\u0430", { vit: 5 }, "+5 Stamina", "+5 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  fernwraps: brew("leatherworking", 15, "animal-hide", { sicklefern: 3, hide: 4 }, "Fern-tanned Wraps", "\u041D\u0430\u0432\u043E\u0438, \u0449\u0430\u0432\u0435\u043D\u0438 \u0441 \u043F\u0430\u043F\u0440\u0430\u0442", { agi: 5 }, "+5 Agility", "+5 \u043B\u043E\u0432\u043A\u043E\u0441\u0442"),
+  starink: brew("inscription", 22, "scroll", { starwater: 2, parchment: 1 }, "Starwater Script", "\u041F\u0438\u0441\u043C\u043E \u0441 \u043C\u0430\u0441\u0442\u0438\u043B\u043E \u043E\u0442 \u0432\u043E\u0434\u043D\u0430 \u0437\u0432\u0435\u0437\u0434\u0430", { int: 6 }, "+6 Intellect", "+6 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
+  lanterndraught: brew("alchemy", 28, "elixir_mind", { lanterncap: 2, vial: 1 }, "Lantern Draught", "\u0424\u0435\u043D\u0435\u0440\u043D\u0430 \u043E\u0442\u0432\u0430\u0440\u0430", { int: 5, nightSight: 1 }, "+5 Intellect and sight in the dark", "+5 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 \u0432\u0438\u0436\u0434\u0430\u0448 \u0432 \u0442\u044A\u043C\u043D\u043E\u0442\u043E"),
+  tongueroast: dish2("cooking", 32, "cooked", { autumntongue: 2, meat: 3, salt: 1 }, "Autumn Tongue Roast", "\u041F\u0435\u0447\u0435\u043D \u0435\u0441\u0435\u043D\u0435\u043D \u0435\u0437\u0438\u043A", { str: 6, vit: 4 }, "+6 Strength, +4 Stamina", "+6 \u0441\u0438\u043B\u0430, +4 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  rimebroth: dish2("cooking", 42, "stew", { rimeear: 2, meat: 2, salt: 1 }, "Rime Ear Broth", "\u0427\u043E\u0440\u0431\u0430 \u043E\u0442 \u0441\u043A\u0440\u0435\u0436\u043D\u043E \u0443\u0445\u043E", { vit: 7, coldWard: 1 }, "+7 Stamina and 40% less frost damage", "+7 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043B\u0435\u0434"),
+  coralbreath: brew("alchemy", 48, "elixir_tide", { coralroot: 2, vial: 1 }, "Coral Breath", "\u041A\u043E\u0440\u0430\u043B\u043E\u0432 \u0434\u044A\u0445", { breath: 180, vit: 7 }, "+180 sec of breath underwater, +7 Stamina", "+180 \u0441\u0435\u043A \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430, +7 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  stormscript: brew("inscription", 52, "lightning-arc", { stormvoice: 2, parchment: 2 }, "Storm-written Script", "\u041F\u0438\u0441\u043C\u043E, \u043F\u0438\u0441\u0430\u043D\u043E \u043E\u0442 \u0431\u0443\u0440\u044F", { speed: 0.08, stormWard: 1 }, "8% faster and 40% less storm damage", "8% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u0431\u0443\u0440\u0438"),
+  widowsash: brew("tailoring", 58, "feather", { widowveil: 2, cloth: 6, thread: 1 }, "Widowveil Sash", "\u0412\u0434\u043E\u0432\u0438\u0448\u043A\u0438 \u043F\u043E\u044F\u0441", { crit: 0.04 }, "+4% Critical Strike", "+4% \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"),
+  ashflask: flask("alchemy", 72, "flask_ember", { ashrose: 3, essence: 1, vial: 1 }, "Flask of the Ash Rose", "\u0424\u043B\u0430\u0441\u043A \u043E\u0442 \u043F\u0435\u043F\u0435\u043B\u043D\u0430 \u0440\u043E\u0437\u0430", { int: 13, vit: 8 }, "+13 Intellect, +8 Stamina", "+13 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +8 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  sevenflask: flask("alchemy", 88, "flask_titan", { sevenleaf: 1, essence: 2, vial: 1 }, "Flask of Seven Names", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0441\u0435\u0434\u0435\u043C\u0442\u0435 \u0438\u043C\u0435\u043D\u0430", { str: 11, agi: 11, int: 11, vit: 6 }, "+11 to all attributes, +6 Stamina", "+11 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  // старите билки и гъби, които почти не се ползваха
+  yellowribbon: brew("tailoring", 8, "feather", { yellowstainer: 2, cloth: 3 }, "Yellow-dyed Ribbon", "\u041B\u0435\u043D\u0442\u0430, \u0431\u043E\u044F\u0434\u0438\u0441\u0430\u043D\u0430 \u0432 \u0436\u044A\u043B\u0442\u043E", { int: 4 }, "+4 Intellect", "+4 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
+  sleeptea: dish2("cooking", 15, "cauldron", { sleepweed: 2, thyme: 1 }, "Slumber Tea", "\u041F\u0440\u0438\u0441\u043F\u0438\u0432\u0435\u043D \u0447\u0430\u0439", { resRegen: 0.15 }, "15% faster mana, rage and energy recovery", "15% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
+  porcinistew: dish2("cooking", 18, "stew", { porcini: 2, meat: 2, salt: 1 }, "Porcini Stew", "\u042F\u0445\u043D\u0438\u044F \u0441 \u043C\u0430\u043D\u0430\u0442\u0430\u0440\u043A\u0438", { vit: 6 }, "+6 Stamina", "+6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  parasolpan: dish2("cooking", 22, "hot-meal", { parasol: 2, meat: 1, salt: 1 }, "Stuffed Parasols", "\u041F\u044A\u043B\u043D\u0435\u043D\u0438 \u0441\u044A\u0440\u043D\u0435\u043B\u0438", { int: 6 }, "+6 Intellect", "+6 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
+  deviltan: brew("leatherworking", 28, "animal-hide", { devilbolete: 2, hide: 5 }, "Devil-tanned Straps", "\u0420\u0435\u043C\u044A\u0446\u0438, \u0449\u0430\u0432\u0435\u043D\u0438 \u0441 \u0434\u044F\u0432\u043E\u043B\u0441\u043A\u0430 \u0433\u044A\u0431\u0430", { str: 6 }, "+6 Strength", "+6 \u0441\u0438\u043B\u0430"),
+  dizzysash: brew("tailoring", 30, "feather", { dizzyweed: 2, cloth: 5 }, "Dizzyweave Sash", "\u041E\u043C\u0430\u0439\u043D\u043E \u0442\u044A\u043A\u0430\u043D \u043F\u043E\u044F\u0441", { dodge: 0.03 }, "+3% Dodge", "+3% \u0434\u043E\u0434\u0436"),
+  puffveil: brew("alchemy", 33, "elixir_swift", { puffball: 2, vial: 1 }, "Dustveil Potion", "\u041E\u0442\u0432\u0430\u0440\u0430 \u043E\u0442 \u043F\u044A\u0440\u0445\u0443\u0442\u043A\u0430", { agi: 6 }, "+6 Agility", "+6 \u043B\u043E\u0432\u043A\u043E\u0441\u0442"),
+  redscript: brew("inscription", 36, "scroll", { flyagaric: 2, parchment: 1 }, "Red Ink Script", "\u041F\u0438\u0441\u043C\u043E \u0441 \u0447\u0435\u0440\u0432\u0435\u043D\u043E \u043C\u0430\u0441\u0442\u0438\u043B\u043E", { crit: 0.03 }, "+3% Critical Strike", "+3% \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"),
+  thornwraps: brew("leatherworking", 38, "animal-hide", { bloodthorn: 2, thickhide: 1 }, "Thornhide Wraps", "\u041D\u0430\u0432\u043E\u0438 \u0441 \u043A\u044A\u0440\u0432\u0430\u0432 \u0442\u0440\u044A\u043D", { agi: 6, thornWard: 1 }, "+6 Agility and 40% less nature damage", "+6 \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043F\u0440\u0438\u0440\u043E\u0434\u0430"),
+  ghostscript: brew("inscription", 45, "scroll", { datura: 2, parchment: 1 }, "Ghostwriter's Script", "\u041F\u0438\u0441\u043C\u043E \u043E\u0442 \u043F\u0440\u0438\u0437\u0440\u0430\u0447\u0435\u043D \u043F\u0438\u0441\u0430\u0440", { int: 6, shadeWard: 1 }, "+6 Intellect and 40% less shadow damage", "+6 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u0441\u044F\u043D\u043A\u0430"),
+  keyleaftea: brew("alchemy", 60, "elixir_edge", { raskovnik: 1, vial: 1 }, "Keyleaf Tea", "\u0427\u0430\u0439 \u043E\u0442 \u0440\u0430\u0437\u043A\u043E\u0432\u043D\u0438\u0447\u0435", { sense: 1 }, "The map shows locked chests nearby", "\u041A\u0430\u0440\u0442\u0430\u0442\u0430 \u043F\u043E\u043A\u0430\u0437\u0432\u0430 \u0437\u0430\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0442\u0435 \u0441\u0430\u043D\u0434\u044A\u0446\u0438 \u043D\u0430\u043E\u043A\u043E\u043B\u043E")
+};
+
 // src/data/research.js
 var STUDY = [{ lvl: 10, n: 10, min: 10 }, { lvl: 25, n: 25, min: 30 }, { lvl: 50, n: 50, min: 120 }, { lvl: 75, n: 75, min: 360 }, { lvl: 100, n: 100, min: 720, master: 1 }];
 var page = (n) => ({ oldpage: n });
@@ -11070,16 +11188,16 @@ var KNACKS = {
 };
 var SPEC_PRICE = 1e4;
 var spec = (en, bg, den, dbg, more) => ({ name: [en, bg], desc: [den, dbg], ...more });
-var good = (en, bg, den, dbg, slots2) => spec(en, bg, `Better quality for ${den}.`, `\u041F\u043E-\u0434\u043E\u0431\u0440\u043E \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u043D\u0430 ${dbg}.`, { slots: slots2 });
+var good2 = (en, bg, den, dbg, slots2) => spec(en, bg, `Better quality for ${den}.`, `\u041F\u043E-\u0434\u043E\u0431\u0440\u043E \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u043E \u043D\u0430 ${dbg}.`, { slots: slots2 });
 var again = (en, bg, den, dbg, of) => spec(en, bg, `25% chance for one more: ${den}.`, `25% \u0448\u0430\u043D\u0441 \u0437\u0430 \u043E\u0449\u0435 \u0435\u0434\u043D\u0430 \u0431\u0440\u043E\u0439\u043A\u0430: ${dbg}.`, { of });
 var HANDS = ["main", "off", "ranged"];
 var SKILL_UP = 20;
 var AGAIN = 0.25;
 var SPECS = {
-  blacksmithing: [good("Weaponsmith", "\u041E\u0440\u044A\u0436\u0435\u0439\u043D\u0438\u043A", "weapons and shields", "\u043E\u0440\u044A\u0436\u0438\u044F\u0442\u0430 \u0438 \u0449\u0438\u0442\u043E\u0432\u0435\u0442\u0435", HANDS), good("Armorsmith", "\u0411\u0440\u043E\u043D\u043D\u0438\u043A", "armor", "\u0431\u0440\u043E\u043D\u0438\u0442\u0435", null)],
-  leatherworking: [good("Bowyer", "\u041B\u044A\u043A\u0430\u0440", "bows", "\u043B\u044A\u043A\u043E\u0432\u0435\u0442\u0435", HANDS), good("Tanner", "\u041A\u043E\u0436\u0430\u0440", "armor", "\u0431\u0440\u043E\u043D\u0438\u0442\u0435", null)],
-  tailoring: [good("Staffwright", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440 \u043D\u0430 \u0436\u0435\u0437\u043B\u0438", "staves", "\u0436\u0435\u0437\u043B\u0438\u0442\u0435", HANDS), good("Robemaker", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440 \u043D\u0430 \u0440\u043E\u0431\u0438", "robes and cloaks", "\u0440\u043E\u0431\u0438\u0442\u0435 \u0438 \u043D\u0430\u043C\u0435\u0442\u0430\u043B\u0430\u0442\u0430", null)],
-  jewelcrafting: [again("Gemcutter", "\u0428\u043B\u0438\u0444\u043E\u0432\u0447\u0438\u043A", "cut gems", "\u0448\u043B\u0438\u0444\u043E\u0432\u0430\u043D\u0438 \u043A\u0430\u043C\u044A\u043D\u0438", /^jw_(?!ring|neck)/), good("Goldsmith", "\u0417\u043B\u0430\u0442\u0430\u0440", "rings and amulets", "\u043F\u0440\u044A\u0441\u0442\u0435\u043D\u0438\u0442\u0435 \u0438 \u0430\u043C\u0443\u043B\u0435\u0442\u0438\u0442\u0435", null)],
+  blacksmithing: [good2("Weaponsmith", "\u041E\u0440\u044A\u0436\u0435\u0439\u043D\u0438\u043A", "weapons and shields", "\u043E\u0440\u044A\u0436\u0438\u044F\u0442\u0430 \u0438 \u0449\u0438\u0442\u043E\u0432\u0435\u0442\u0435", HANDS), good2("Armorsmith", "\u0411\u0440\u043E\u043D\u043D\u0438\u043A", "armor", "\u0431\u0440\u043E\u043D\u0438\u0442\u0435", null)],
+  leatherworking: [good2("Bowyer", "\u041B\u044A\u043A\u0430\u0440", "bows", "\u043B\u044A\u043A\u043E\u0432\u0435\u0442\u0435", HANDS), good2("Tanner", "\u041A\u043E\u0436\u0430\u0440", "armor", "\u0431\u0440\u043E\u043D\u0438\u0442\u0435", null)],
+  tailoring: [good2("Staffwright", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440 \u043D\u0430 \u0436\u0435\u0437\u043B\u0438", "staves", "\u0436\u0435\u0437\u043B\u0438\u0442\u0435", HANDS), good2("Robemaker", "\u041C\u0430\u0439\u0441\u0442\u043E\u0440 \u043D\u0430 \u0440\u043E\u0431\u0438", "robes and cloaks", "\u0440\u043E\u0431\u0438\u0442\u0435 \u0438 \u043D\u0430\u043C\u0435\u0442\u0430\u043B\u0430\u0442\u0430", null)],
+  jewelcrafting: [again("Gemcutter", "\u0428\u043B\u0438\u0444\u043E\u0432\u0447\u0438\u043A", "cut gems", "\u0448\u043B\u0438\u0444\u043E\u0432\u0430\u043D\u0438 \u043A\u0430\u043C\u044A\u043D\u0438", /^jw_(?!ring|neck)/), good2("Goldsmith", "\u0417\u043B\u0430\u0442\u0430\u0440", "rings and amulets", "\u043F\u0440\u044A\u0441\u0442\u0435\u043D\u0438\u0442\u0435 \u0438 \u0430\u043C\u0443\u043B\u0435\u0442\u0438\u0442\u0435", null)],
   alchemy: [spec("Apothecary", "\u0410\u043F\u0442\u0435\u043A\u0430\u0440", "Potions you drink heal 20% more.", "\u041E\u0442\u0432\u0430\u0440\u0438\u0442\u0435, \u043A\u043E\u0438\u0442\u043E \u043F\u0438\u0435\u0448, \u043B\u0435\u043A\u0443\u0432\u0430\u0442 \u0441 20% \u043F\u043E\u0432\u0435\u0447\u0435.", { heal: 1.2 }), spec("Elixir Master", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440\u0434\u0436\u0438\u044F", "Elixirs and flasks you drink last 25% longer.", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440\u0438\u0442\u0435 \u0438 \u0444\u043B\u0430\u0441\u043A\u043E\u0432\u0435\u0442\u0435, \u043A\u043E\u0438\u0442\u043E \u043F\u0438\u0435\u0448, \u0442\u0440\u0430\u044F\u0442 \u0441 25% \u043F\u043E\u0432\u0435\u0447\u0435.", { long: 1.25 })],
   cooking: [spec("Host", "\u0414\u043E\u043C\u0430\u043A\u0438\u043D", "Special and shared dishes you serve last 25% longer.", "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0438\u0442\u0435 \u0438 \u043E\u0431\u0449\u0438\u0442\u0435 \u044F\u0441\u0442\u0438\u044F \u043E\u0442 \u0442\u0432\u043E\u0438\u0442\u0435 \u0440\u044A\u0446\u0435 \u0442\u0440\u0430\u044F\u0442 \u0441 25% \u043F\u043E\u0432\u0435\u0447\u0435.", { long: 1.25 }), again("Provisioner", "\u0421\u043D\u0430\u0431\u0434\u0438\u0442\u0435\u043B", "ordinary meals", "\u043E\u0431\u0438\u043A\u043D\u043E\u0432\u0435\u043D\u0438 \u044F\u0441\u0442\u0438\u044F", /^(?!dish_|table_)/)],
   inscription: [again("Runecarver", "\u0420\u0435\u0437\u0431\u0430\u0440 \u043D\u0430 \u0440\u0443\u043D\u0438", "runes", "\u0440\u0443\u043D\u0438", /^(rn_(?!script)|r_dragon)/), again("Scribe", "\u041F\u0438\u0441\u0430\u0440", "runescripts", "\u0440\u0443\u043D\u043D\u0438 \u043F\u0438\u0441\u043C\u0430", /^rn_script/)],
@@ -11103,7 +11221,7 @@ var FINDS = [
   { mat: "moonscale", prof: "fishing", from: 0.78, to: 0.2, chance: 0.2 },
   { mat: "stormglass", storm: 1, chance: 0.15 }
 ];
-var findNow = (f, h2) => f.from < f.to ? h2 >= f.from && h2 < f.to : h2 >= f.from || h2 < f.to;
+var findNow = (f2, h2) => f2.from < f2.to ? h2 >= f2.from && h2 < f2.to : h2 >= f2.from || h2 < f2.to;
 var mat = (en, bg, icon, price2, den, dbg) => ({ name: [en, bg], icon, price: price2, desc: [den, dbg] });
 var NEW_MATS = {
   dewdrop: mat("Morning Dew", "\u0423\u0442\u0440\u0438\u043D\u043D\u0430 \u0440\u043E\u0441\u0430", "droplets", 14, "Found on herbs in the early morning.", "\u041D\u0430\u043C\u0438\u0440\u0430 \u0441\u0435 \u043F\u043E \u0431\u0438\u043B\u043A\u0438\u0442\u0435 \u0440\u0430\u043D\u043E \u0441\u0443\u0442\u0440\u0438\u043D."),
@@ -11112,6 +11230,7 @@ var NEW_MATS = {
   moonscale: mat("Moon Scale", "\u041B\u0443\u043D\u043D\u0430 \u043B\u044E\u0441\u043F\u0430", "moon", 16, "Fish carry it only at night.", "\u0420\u0438\u0431\u0438\u0442\u0435 \u044F \u043D\u043E\u0441\u044F\u0442 \u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C."),
   stormglass: mat("Stormglass", "\u0411\u0443\u0440\u0435\u043D\u043E\u0441\u043D\u043E \u0441\u0442\u044A\u043A\u043B\u043E", "lightning-arc", 40, "Gathered only while a storm rages.", "\u0421\u044A\u0431\u0438\u0440\u0430 \u0441\u0435 \u0441\u0430\u043C\u043E \u0434\u043E\u043A\u0430\u0442\u043E \u0432\u0438\u043B\u043D\u0435\u0435 \u0431\u0443\u0440\u044F."),
   oldpage: mat("Page of a Lost Craft", "\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u043E\u0442 \u0437\u0430\u0431\u0440\u0430\u0432\u0435\u043D \u0437\u0430\u043D\u0430\u044F\u0442", "scroll", 120, "The lords of the dungeons guard them. Needed for the last two steps of any profession.", "\u041F\u0430\u0437\u044F\u0442 \u0433\u0438 \u0433\u043E\u0441\u043F\u043E\u0434\u0430\u0440\u0438\u0442\u0435 \u043D\u0430 \u0434\u044A\u043D\u0434\u0436\u044A\u043D\u0438\u0442\u0435. \u0422\u0440\u044F\u0431\u0432\u0430 \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0442\u0435 \u0434\u0432\u0435 \u0441\u0442\u0435\u043F\u0435\u043D\u0438 \u043D\u0430 \u0432\u0441\u044F\u043A\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F."),
+  legendember: mat("Ember of a Legend", "\u0416\u0430\u0440\u0430\u0432\u0430 \u043E\u0442 \u043B\u0435\u0433\u0435\u043D\u0434\u0430", "burning-embers", 400, "Each of the seven legends leaves one behind. Without it no legendary piece can be made.", "\u0412\u0441\u044F\u043A\u0430 \u043E\u0442 \u0441\u0435\u0434\u0435\u043C\u0442\u0435 \u043B\u0435\u0433\u0435\u043D\u0434\u0438 \u043E\u0441\u0442\u0430\u0432\u044F \u043F\u043E \u0435\u0434\u043D\u0430. \u0411\u0435\u0437 \u043D\u0435\u044F \u043D\u0435 \u0441\u0435 \u043F\u0440\u0430\u0432\u0438 \u043B\u0435\u0433\u0435\u043D\u0434\u0430\u0440\u0435\u043D \u043F\u0440\u0435\u0434\u043C\u0435\u0442."),
   shard: mat("Clay Shard", "\u0413\u043B\u0438\u043D\u0435\u043D\u043E \u043F\u0430\u0440\u0447\u0435", "round-potion", 6, "Dug up at old dig sites with a pickaxe.", "\u0418\u0437\u043A\u043E\u043F\u0430\u0432\u0430 \u0441\u0435 \u0441 \u043A\u0438\u0440\u043A\u0430 \u043D\u0430 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438."),
   oldcoin: mat("Old Kingdom Coin", "\u041C\u043E\u043D\u0435\u0442\u0430 \u043E\u0442 \u0441\u0442\u0430\u0440\u043E\u0442\u043E \u0446\u0430\u0440\u0441\u0442\u0432\u043E", "moon-orbit", 24, "Sometimes lies in old dig sites.", "\u041F\u043E\u043D\u044F\u043A\u043E\u0433\u0430 \u043B\u0435\u0436\u0438 \u0432 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438."),
   relicpart: mat("Relic Fragment", "\u0427\u0430\u0441\u0442 \u043E\u0442 \u0440\u0435\u043B\u0438\u043A\u0432\u0430", "broken-shield", 28, "Sometimes lies in old dig sites. Several of them make a relic whole again.", "\u041F\u043E\u043D\u044F\u043A\u043E\u0433\u0430 \u043B\u0435\u0436\u0438 \u0432 \u0441\u0442\u0430\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u043A\u043E\u043F\u043A\u0438. \u041E\u0442 \u043D\u044F\u043A\u043E\u043B\u043A\u043E \u0441\u0435 \u0441\u0433\u043B\u043E\u0431\u044F\u0432\u0430 \u0446\u044F\u043B\u0430 \u0440\u0435\u043B\u0438\u043A\u0432\u0430.")
@@ -11142,7 +11261,7 @@ var TABLES = {
   table_hunt: board(50, "hot-meal", { meat: 8, mandrake: 2, duskresin: 1, salt: 3 }, "Hunters' Table", "\u041B\u043E\u0432\u0434\u0436\u0438\u0439\u0441\u043A\u0430 \u0442\u0440\u0430\u043F\u0435\u0437\u0430", { ...all2(7), vit: 4 }, "+7 to all attributes, +4 Stamina", "+7 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +4 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
   table_storm: board(75, "hot-meal", { meat: 10, bloodpetal: 2, stormglass: 1, salt: 4 }, "Table of the Storm", "\u0411\u0443\u0440\u043D\u0430 \u0442\u0440\u0430\u043F\u0435\u0437\u0430", { ...all2(10), vit: 6 }, "+10 to all attributes, +6 Stamina", "+10 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442")
 };
-var ICON_OF = Object.fromEntries(Object.entries({ ...NEW_MATS, ...OLD_RELICS, ...KITS, ...TABLES }).map(([k, x]) => [k, x.icon]));
+var ICON_OF = Object.fromEntries(Object.entries({ ...NEW_MATS, ...OLD_RELICS, ...KITS, ...TABLES, ...GOODS }).map(([k, x]) => [k, x.icon]));
 var DIGS = { n: 90, scroll: 0.03 };
 
 // src/sim/util.js
@@ -11165,7 +11284,7 @@ var isNight = (t) => {
 var dist = (a2, b) => a2.room && b.room && a2.room !== b.room ? Infinity : Math.hypot(a2.x - b.x, a2.z - b.z);
 var num = (v) => typeof v === "number" && Number.isFinite(v);
 var has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
-var both2 = (f) => [f(0), f(1)];
+var both2 = (f2) => [f2(0), f2(1)];
 function seeded(text2) {
   let h2 = 2166136261;
   for (const ch of text2) h2 = Math.imul(h2 ^ ch.codePointAt(0), 16777619);
@@ -11216,7 +11335,7 @@ var WARD = { hurt: 0.4, dur: 0.5 };
 var VENOM = { mult: 0.15, were: 3 };
 var EAT_WAIT = 10;
 var UNKNOWN = { mushroom: ["Unknown mushroom", "\u041D\u0435\u043F\u043E\u0437\u043D\u0430\u0442\u0430 \u0433\u044A\u0431\u0430"], herb: ["Unknown herb", "\u041D\u0435\u043F\u043E\u0437\u043D\u0430\u0442\u0430 \u0431\u0438\u043B\u043A\u0430"] };
-var HERB_CHANCE = { wood: 0.2, berry: 0.7, mob: 0.05 };
+var HERB_CHANCE = { wood: 0.1, berry: 0.35, mob: 0.025 };
 var POISONS = {
   weak: { id: "poison_weak", name: ["Mild Poison", "\u041B\u0435\u043A\u0430 \u043E\u0442\u0440\u043E\u0432\u0430"], say: ["It passes in 3 min, and health recovers half as fast. Chamomile or a minor antidote removes it at once.", "\u041C\u0438\u043D\u0430\u0432\u0430 \u0437\u0430 3 \u043C\u0438\u043D, \u0430 \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u041B\u0430\u0439\u043A\u0430 \u0438\u043B\u0438 \u043B\u0435\u043A \u0430\u043D\u0442\u0438\u0434\u043E\u0442 \u044F \u043C\u0430\u0445\u0430 \u0432\u0435\u0434\u043D\u0430\u0433\u0430."], lasts: 180, rest: 0.5, icon: "poison-bottle", s: {}, dps: 0 },
   bleed: { id: "bleed", name: ["Bleeding", "\u041A\u044A\u0440\u0432\u0435\u043D\u0435"], say: ["You ate Bloodthorn. It passes in 45 sec, and health recovers three times slower. Yarrow stops it at once.", "\u041E\u0442 \u0438\u0437\u044F\u0434\u0435\u043D \u043A\u044A\u0440\u0432\u0430\u0432 \u0442\u0440\u044A\u043D. \u041C\u0438\u043D\u0430\u0432\u0430 \u0437\u0430 45 \u0441\u0435\u043A, \u0430 \u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0441\u0435 \u0432\u0440\u044A\u0449\u0430 \u0442\u0440\u0438 \u043F\u044A\u0442\u0438 \u043F\u043E-\u0431\u0430\u0432\u043D\u043E. \u0411\u044F\u043B \u0440\u0430\u0432\u043D\u0435\u0446 \u0433\u043E \u0441\u043F\u0438\u0440\u0430 \u0432\u0435\u0434\u043D\u0430\u0433\u0430."], lasts: 45, rest: 1 / 3, icon: "bleeding-wound", s: { bleed: 1 }, dps: 0, every: 2, hit: 0.03 },
@@ -11227,21 +11346,21 @@ var POISONS = {
 var POISON_FLOOR = 0.2;
 var MAD = { min: 30, max: 300, arm: 10, cooldown: 12 * 3600 * 1e3, rob: 0.1, lvl: 5, name: ["Madness", "\u041B\u0443\u0434\u043E\u0441\u0442"], icon: "screaming" };
 var pot = (en, bg, fx, den, dbg, more) => ({ name: [en, bg], fx, desc: [den, dbg], icon: "potion-ball", ...more });
-var brew = (en, bg, skill, cost, icon, long, s4, den, dbg) => ({ ...pot(en, bg, { dur: long ? 1800 : 900, group: long ? "flask" : "brew", s: s4 }, `${den} for ${long ? 30 : 15} min. One ${long ? "flask" : "elixir"} at a time.`, `${dbg} \u0437\u0430 ${long ? 30 : 15} \u043C\u0438\u043D. \u0421\u0430\u043C\u043E \u0435\u0434\u0438\u043D ${long ? "\u0444\u043B\u0430\u0441\u043A" : "\u0435\u043B\u0438\u043A\u0441\u0438\u0440"} \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.`), icon, skill, cost });
+var brew2 = (en, bg, skill, cost, icon, long, s4, den, dbg) => ({ ...pot(en, bg, { dur: long ? 1800 : 900, group: long ? "flask" : "brew", s: s4 }, `${den} for ${long ? 30 : 15} min. One ${long ? "flask" : "elixir"} at a time.`, `${dbg} \u0437\u0430 ${long ? 30 : 15} \u043C\u0438\u043D. \u0421\u0430\u043C\u043E \u0435\u0434\u0438\u043D ${long ? "\u0444\u043B\u0430\u0441\u043A" : "\u0435\u043B\u0438\u043A\u0441\u0438\u0440"} \u043D\u0430\u0432\u0435\u0434\u043D\u044A\u0436.`), icon, skill, cost });
 var BREWS = {
-  elixir_might: brew("Elixir of Might", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043C\u043E\u0449\u0442\u0430", 10, { goldenroot: 2 }, "elixir_might", 0, { str: 5 }, "+5 Strength", "+5 \u0441\u0438\u043B\u0430"),
-  elixir_swift: brew("Elixir of the Fox", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043B\u0438\u0441\u0438\u0446\u0430\u0442\u0430", 12, { goldenroot: 1, herb: 2 }, "elixir_swift", 0, { agi: 5 }, "+5 Agility", "+5 \u043B\u043E\u0432\u043A\u043E\u0441\u0442"),
-  elixir_mind: brew("Elixir of Insight", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043F\u0440\u043E\u0437\u0440\u0435\u043D\u0438\u0435\u0442\u043E", 14, { goldenroot: 1, thyme: 1 }, "elixir_mind", 0, { int: 5 }, "+5 Intellect", "+5 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
-  elixir_tide: brew("Elixir of the Tides", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043F\u0440\u0438\u043B\u0438\u0432\u0438\u0442\u0435", 15, { tidebloom: 2 }, "elixir_tide", 0, { breath: 90, vit: 3 }, "+90 sec of breath underwater, +3 Stamina", "+90 \u0441\u0435\u043A \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430, +3 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
-  elixir_iron: brew("Ironhide Elixir", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0436\u0435\u043B\u044F\u0437\u043D\u0430\u0442\u0430 \u043A\u043E\u0436\u0430", 25, { mandrake: 2 }, "elixir_iron", 0, { vit: 8 }, "+8 Stamina", "+8 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
-  elixir_edge: brew("Elixir of the Keen Eye", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043E\u0441\u0442\u0440\u043E\u0442\u043E \u043E\u043A\u043E", 40, { frostlily: 2, mandrake: 1 }, "elixir_edge", 0, { crit: 0.04 }, "+4% Critical Strike", "+4% \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"),
-  elixir_spring: brew("Elixir of the Clear Spring", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0431\u0438\u0441\u0442\u0440\u0438\u044F \u0438\u0437\u0432\u043E\u0440", 30, { frostlily: 1, thyme: 2 }, "elixir_spring", 0, { resRegen: 0.25 }, "25% faster mana, rage and energy recovery", "25% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
-  flask_titan: brew("Flask of the Titan", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0442\u0438\u0442\u0430\u043D\u0430", 55, { stonebloom: 3, essence: 1 }, "flask_titan", 1, { str: 12, vit: 6 }, "+12 Strength, +6 Stamina", "+12 \u0441\u0438\u043B\u0430, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
-  flask_hunt: brew("Flask of the Hunt", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043B\u043E\u0432\u0430", 60, { bloodpetal: 3, essence: 1 }, "flask_hunt", 1, { agi: 12, vit: 6 }, "+12 Agility, +6 Stamina", "+12 \u043B\u043E\u0432\u043A\u043E\u0441\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
-  flask_sage: brew("Flask of the Sage", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043C\u044A\u0434\u0440\u0435\u0446\u0430", 60, { frostlily: 3, essence: 1 }, "flask_sage", 1, { int: 12, vit: 6 }, "+12 Intellect, +6 Stamina", "+12 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
-  flask_well: brew("Flask of the Deep Well", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0434\u044A\u043B\u0431\u043E\u043A\u0438\u044F \u043A\u043B\u0430\u0434\u0435\u043D\u0435\u0446", 65, { frostlily: 2, moonflower: 1, essence: 1 }, "flask_well", 1, { int: 6, resRegen: 0.4 }, "+6 Intellect and 40% faster mana, rage and energy recovery", "+6 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
-  flask_winter: brew("Flask of Endless Winter", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0432\u0435\u0447\u043D\u0430\u0442\u0430 \u0437\u0438\u043C\u0430", 80, { icethistle: 3, essence: 2 }, "flask_winter", 1, { vit: 20, coldWard: 1 }, "+20 Stamina and 40% less frost damage", "+20 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043B\u0435\u0434"),
-  flask_ember: brew("Flask of the Last Ember", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0436\u0430\u0440", 80, { emberbloom: 3, essence: 2 }, "flask_ember", 1, { str: 10, agi: 10, int: 10, heatWard: 1 }, "+10 to all attributes and 40% less fire damage", "+10 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043E\u0433\u044A\u043D")
+  elixir_might: brew2("Elixir of Might", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043C\u043E\u0449\u0442\u0430", 10, { goldenroot: 2 }, "elixir_might", 0, { str: 5 }, "+5 Strength", "+5 \u0441\u0438\u043B\u0430"),
+  elixir_swift: brew2("Elixir of the Fox", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043B\u0438\u0441\u0438\u0446\u0430\u0442\u0430", 12, { goldenroot: 1, herb: 2 }, "elixir_swift", 0, { agi: 5 }, "+5 Agility", "+5 \u043B\u043E\u0432\u043A\u043E\u0441\u0442"),
+  elixir_mind: brew2("Elixir of Insight", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043F\u0440\u043E\u0437\u0440\u0435\u043D\u0438\u0435\u0442\u043E", 14, { goldenroot: 1, thyme: 1 }, "elixir_mind", 0, { int: 5 }, "+5 Intellect", "+5 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442"),
+  elixir_tide: brew2("Elixir of the Tides", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043F\u0440\u0438\u043B\u0438\u0432\u0438\u0442\u0435", 15, { tidebloom: 2 }, "elixir_tide", 0, { breath: 90, vit: 3 }, "+90 sec of breath underwater, +3 Stamina", "+90 \u0441\u0435\u043A \u0432\u044A\u0437\u0434\u0443\u0445 \u043F\u043E\u0434 \u0432\u043E\u0434\u0430, +3 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  elixir_iron: brew2("Ironhide Elixir", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0436\u0435\u043B\u044F\u0437\u043D\u0430\u0442\u0430 \u043A\u043E\u0436\u0430", 25, { mandrake: 2 }, "elixir_iron", 0, { vit: 8 }, "+8 Stamina", "+8 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  elixir_edge: brew2("Elixir of the Keen Eye", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u043E\u0441\u0442\u0440\u043E\u0442\u043E \u043E\u043A\u043E", 40, { frostlily: 2, mandrake: 1 }, "elixir_edge", 0, { crit: 0.04 }, "+4% Critical Strike", "+4% \u043A\u0440\u0438\u0442\u0438\u0447\u0435\u043D \u0443\u0434\u0430\u0440"),
+  elixir_spring: brew2("Elixir of the Clear Spring", "\u0415\u043B\u0438\u043A\u0441\u0438\u0440 \u043D\u0430 \u0431\u0438\u0441\u0442\u0440\u0438\u044F \u0438\u0437\u0432\u043E\u0440", 30, { frostlily: 1, thyme: 2 }, "elixir_spring", 0, { resRegen: 0.25 }, "25% faster mana, rage and energy recovery", "25% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
+  flask_titan: brew2("Flask of the Titan", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0442\u0438\u0442\u0430\u043D\u0430", 55, { stonebloom: 3, essence: 1 }, "flask_titan", 1, { str: 12, vit: 6 }, "+12 Strength, +6 Stamina", "+12 \u0441\u0438\u043B\u0430, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  flask_hunt: brew2("Flask of the Hunt", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043B\u043E\u0432\u0430", 60, { bloodpetal: 3, essence: 1 }, "flask_hunt", 1, { agi: 12, vit: 6 }, "+12 Agility, +6 Stamina", "+12 \u043B\u043E\u0432\u043A\u043E\u0441\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  flask_sage: brew2("Flask of the Sage", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043C\u044A\u0434\u0440\u0435\u0446\u0430", 60, { frostlily: 3, essence: 1 }, "flask_sage", 1, { int: 12, vit: 6 }, "+12 Intellect, +6 Stamina", "+12 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442, +6 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442"),
+  flask_well: brew2("Flask of the Deep Well", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0434\u044A\u043B\u0431\u043E\u043A\u0438\u044F \u043A\u043B\u0430\u0434\u0435\u043D\u0435\u0446", 65, { frostlily: 2, moonflower: 1, essence: 1 }, "flask_well", 1, { int: 6, resRegen: 0.4 }, "+6 Intellect and 40% faster mana, rage and energy recovery", "+6 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u0431\u044A\u0440\u0437\u043E \u0432\u044A\u0437\u0441\u0442\u0430\u043D\u043E\u0432\u044F\u0432\u0430\u043D\u0435 \u043D\u0430 \u043C\u0430\u043D\u0430, \u044F\u0440\u043E\u0441\u0442 \u0438 \u0435\u043D\u0435\u0440\u0433\u0438\u044F"),
+  flask_winter: brew2("Flask of Endless Winter", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u0432\u0435\u0447\u043D\u0430\u0442\u0430 \u0437\u0438\u043C\u0430", 80, { icethistle: 3, essence: 2 }, "flask_winter", 1, { vit: 20, coldWard: 1 }, "+20 Stamina and 40% less frost damage", "+20 \u0438\u0437\u0434\u0440\u044A\u0436\u043B\u0438\u0432\u043E\u0441\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043B\u0435\u0434"),
+  flask_ember: brew2("Flask of the Last Ember", "\u0424\u043B\u0430\u0441\u043A \u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0430\u0442\u0430 \u0436\u0430\u0440", 80, { emberbloom: 3, essence: 2 }, "flask_ember", 1, { str: 10, agi: 10, int: 10, heatWard: 1 }, "+10 to all attributes and 40% less fire damage", "+10 \u0441\u0438\u043B\u0430, \u043B\u043E\u0432\u043A\u043E\u0441\u0442 \u0438 \u0438\u043D\u0442\u0435\u043B\u0435\u043A\u0442 \u0438 40% \u043F\u043E-\u043C\u0430\u043B\u043A\u043E \u0449\u0435\u0442\u0438 \u043E\u0442 \u043E\u0433\u044A\u043D")
 };
 var POTIONS = {
   ...BREWS,
@@ -11264,6 +11383,7 @@ var POTIONS = {
   // готви се от каменна гъба и мъх (не се вари в котела)
   ...KITS,
   ...TABLES,
+  ...GOODS,
   // от втората степен на професиите (research.js)
   ...DISHES,
   // готвят се от съставките на редките врагове и риболова (rare.js)
@@ -11436,7 +11556,7 @@ var MATS = {
   ...SCRIPTS
 };
 for (const [id, h2] of Object.entries(HERBS)) MATS[id] = UNKNOWN[h2.type];
-for (const [id, p2] of Object.entries({ ...POTIONS, ...RUNES, ...GADGETS, ...PARTS, ...GEMS, ...NEW_MATS, ...OLD_RELICS })) MATS[id] = p2.name;
+for (const [id, p2] of Object.entries({ ...POTIONS, ...RUNES, ...GADGETS, ...PARTS, ...GEMS, ...NEW_MATS, ...OLD_RELICS, ...FORAGE })) MATS[id] = p2.name;
 var FOODS = {
   berry: { heal: 0.18, desc: ["Restores 18% health.", "\u0412\u0440\u044A\u0449\u0430 18% \u0436\u0438\u0432\u043E\u0442."] },
   cooked: { heal: 0.3, hp: 0.15, dur: 480, desc: ["Restores 30% health. +15% health for 8 min.", "\u0412\u0440\u044A\u0449\u0430 30% \u0436\u0438\u0432\u043E\u0442, +15% \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 8 \u043C\u0438\u043D."] },
@@ -11453,7 +11573,7 @@ var FOODS = {
   elixir: { heal: 0.1, hp: 0.25, dur: 1200, desc: ["+25% health for 20 min.", "+25% \u0436\u0438\u0432\u043E\u0442 \u0437\u0430 20 \u043C\u0438\u043D."] }
 };
 var DRINKS = ["healpot", "breathpot", "elixir"];
-var isMeal = (id) => Object.hasOwn(DISHES, id) || Object.hasOwn(TABLES, id) || Object.hasOwn(FOODS, id) && !DRINKS.includes(id);
+var isMeal = (id) => GOODS[id]?.prof === "cooking" || Object.hasOwn(DISHES, id) || Object.hasOwn(TABLES, id) || Object.hasOwn(FOODS, id) && !DRINKS.includes(id);
 var prof = (en, bg, icon, main2 = false) => ({ name: [en, bg], icon, main: main2 });
 var PROFESSIONS = {
   blacksmithing: prof("Blacksmithing", "\u041A\u043E\u0432\u0430\u0447\u0435\u0441\u0442\u0432\u043E", "anvil", true),
@@ -11492,7 +11612,8 @@ var GATHER = {
   gold: { prof: "mining", extra: [["gem", 0.15]] },
   mithril: { prof: "mining", extra: [["gem", 0.2], ["silver", 0.15]] },
   starore: { prof: "mining", extra: [["gem", 0.3], ["essence", 0.1]] },
-  ...Object.fromEntries(["goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom"].map((k) => [k, { prof: "herbalism", extra: [["herb", 0.6], ["moonflower", 0.1]] }]))
+  ...Object.fromEntries(["goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom"].map((k) => [k, { prof: "herbalism", extra: [["herb", 0.6], ["moonflower", 0.1]] }])),
+  ...Object.fromEntries([...Object.keys(FORAGE), ...Object.keys(HERBS)].map((k) => [k, { prof: "herbalism", extra: [["herb", 0.3], ["moonflower", FORAGE[k] ? 0.08 : 0.02]] }]))
 };
 var HIDES = [{ mat: "primehide", lvl: 25, need: 50 }, { mat: "thickhide", lvl: 11, need: 20 }];
 var MOB_MATS = {
@@ -11519,7 +11640,7 @@ var TOOLS = {
   axe: tool("Woodcutter's Axe", "\u0411\u0440\u0430\u0434\u0432\u0430", "wood-axe", 12, "wood", "hardwood", "ironwood"),
   pick: tool("Pickaxe", "\u041A\u0438\u0440\u043A\u0430", "war-pick", 12, "stone", "copper", "iron", "silver", "coal", "gold", "mithril", "starore", "shard"),
   knife: tool("Skinning Knife", "\u041D\u043E\u0436 \u0437\u0430 \u0434\u0440\u0430\u043D\u0435", "curvy-knife", 12, "skin"),
-  sickle: tool("Sickle", "\u0421\u044A\u0440\u043F", "sickle", 10, "herb", "goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom"),
+  sickle: tool("Sickle", "\u0421\u044A\u0440\u043F", "sickle", 10, "herb", "goldenroot", "mandrake", "frostlily", "stonebloom", "bloodpetal", "icethistle", "emberbloom", "tidebloom", ...Object.keys(FORAGE).filter((k) => !FORAGE[k].shroom), ...Object.keys(HERBS).filter((k) => HERBS[k].type === "herb")),
   rod: tool("Fishing Rod", "\u0412\u044A\u0434\u0438\u0446\u0430", "fishing-pole", 10, "fish")
 };
 var START_COIN = 25;
@@ -11531,7 +11652,7 @@ var SKIN_RANGE = 4;
 var RECIPES = [];
 var rec = (id, prof2, lvl, at5, cost, out2) => RECIPES.push({ id, prof: prof2, lvl, at: at5, cost, ...out2 });
 var give = (give2, n = 1) => ({ give: give2, n, name: MATS[give2] });
-var make = (b, q) => ({ make: { b, q }, name: BASES[b].name });
+var make = (b, q, l) => ({ make: { b, q, l }, name: BASES[b].name });
 var gear = (gear2, tier, en, bg) => ({ gear: gear2, tier, name: [en, bg] });
 rec("w1", "blacksmithing", 1, "bench", { wood: 10, stone: 8 }, gear("weapon", 1, "Stone Weapon", "\u041A\u0430\u043C\u0435\u043D\u043D\u043E \u043E\u0440\u044A\u0436\u0438\u0435"));
 rec("a1", "leatherworking", 1, "bench", { hide: 8, wood: 4 }, gear("armor", 1, "Leather Armor", "\u041A\u043E\u0436\u0435\u043D\u0430 \u0431\u0440\u043E\u043D\u044F"));
@@ -11613,10 +11734,12 @@ rec("ct_elite", "cartography", 20, "bench", { parchment: 2, coal: 1, fang: 3 }, 
 rec("ct_portal", "cartography", 28, "bench", { parchment: 3, essence: 2, moonflower: 1 }, give("chart_portal"));
 rec("ct_piece", "cartography", 40, "bench", { parchment: 4, essence: 2, silver: 3 }, give("mappiece"));
 for (const [id, k] of Object.entries(KITS)) rec(`st_${id}`, k.prof, 25, k.prof === "blacksmithing" || k.prof === "engineering" ? "forge" : "bench", k.cost, { ...give(id, 2), stage: 2 });
+for (const [id, k] of Object.entries(GOODS)) rec(id, k.prof, k.skill, k.prof === "cooking" ? "fire" : "bench", k.cost, give(id, k.fx.group === "flask" ? 1 : 2));
+for (const [id, x] of Object.entries(FORAGE)) PRICE[id] = x.price;
 for (const [id, k] of Object.entries(TABLES)) rec(id, "cooking", k.skill, "fire", k.cost, { ...give(id), stage: 2 });
 rec("ct_dig", "cartography", 25, "bench", { parchment: 2, shard: 6 }, { ...give("chart_dig"), stage: 2 });
 for (const [id, k] of Object.entries(OLD_RELICS)) rec(`ar_${id}`, "archaeology", k.lvl, "bench", k.cost, give(id));
-var rare2 = (id, prof2, lvl, at5, cost, out2) => rec(id, prof2, lvl, at5, cost, { ...out2, rare: 1 });
+var rare2 = (id, prof2, lvl, at5, cost, out2) => rec(id, prof2, lvl, at5, cost, { ...out2, rare: 1, rank: 1 });
 rare2("r_ring", "jewelcrafting", 30, "bench", { silver: 10, gem: 6, essence: 3 }, make("ring4", 3));
 rare2("r_neck", "jewelcrafting", 50, "bench", { silver: 16, gem: 8, moonflower: 3 }, make("neck6", 3));
 rare2("r_sword", "blacksmithing", 40, "forge", { iron: 30, silver: 10, essence: 4, flux: 3 }, make("sword4", 3));
@@ -11630,13 +11753,39 @@ rare2("r_blossom", "alchemy", 25, "bench", { blossom: 5, moonflower: 2, vial: 1 
 rare2("r_sun", "cooking", 25, "fire", { sunherb: 4, meat: 4, salt: 2 }, give("feast", 2));
 rare2("r_shroom", "cooking", 25, "fire", { mushroom: 5, fish: 3, salt: 1 }, give("fishstew", 3));
 rare2("r_snow", "alchemy", 25, "bench", { snowdrop: 5, frost: 2, vial: 1 }, give("healpot", 4));
-var rift = (id, prof2, lvl, at5, cost, out2) => rec(id, prof2, lvl, at5, cost, { ...out2, rare: 1, rift: 1 });
+var rift = (id, prof2, lvl, at5, cost, out2) => rec(id, prof2, lvl, at5, cost, { ...out2, rare: 1, rank: 2, rift: 1 });
 rift("x_sword", "blacksmithing", 50, "forge", { riftshard: 6, silver: 20, gem: 4, flux: 4 }, make("sword6", 4));
 rift("x_plate", "blacksmithing", 55, "forge", { riftshard: 7, iron: 40, silver: 16, flux: 4 }, make("plate_chest6", 4));
 rift("x_bow", "leatherworking", 50, "bench", { riftshard: 6, wood: 50, resin: 14, fang: 8 }, make("bow6", 4));
 rift("x_leather", "leatherworking", 55, "bench", { riftshard: 7, hide: 50, thread: 8 }, make("leather_chest6", 4));
 rift("x_cloth", "tailoring", 55, "bench", { riftshard: 7, cloth: 45, essence: 6, thread: 8 }, make("cloth_chest6", 4));
 rift("x_ring", "jewelcrafting", 55, "bench", { riftshard: 5, silver: 20, gem: 10 }, make("ring6", 4));
+rare2("r_shield", "blacksmithing", 45, "forge", { silver: 24, hardwood: 8, gem: 3, flux: 4 }, make("shield5", 3));
+rare2("r_pauldrons", "blacksmithing", 60, "forge", { mithril: 24, gem: 4, flux: 4, essence: 3 }, make("plate_shoulders7", 3));
+rare2("r_hood", "leatherworking", 45, "bench", { thickhide: 20, silver: 6, thread: 4 }, make("leather_head5", 3));
+rare2("r_mantle", "leatherworking", 60, "bench", { primehide: 20, essence: 4, thread: 5 }, make("leather_shoulders7", 3));
+rare2("r_circlet", "tailoring", 45, "bench", { cloth: 24, silver: 6, thread: 4 }, make("cloth_head5", 3));
+rare2("r_drape", "tailoring", 60, "bench", { cloth: 32, essence: 6, moonflower: 3, thread: 5 }, make("cloth_shoulders7", 3));
+rare2("r_band", "jewelcrafting", 45, "bench", { silver: 18, gem: 7, moonflower: 2 }, make("ring5", 3));
+rare2("r_locket", "jewelcrafting", 65, "bench", { mithril: 16, gem: 8, essence: 4 }, make("neck7", 3));
+rare2("r_kit", "engineering", 45, "forge", { silver: 12, thickhide: 8, gem: 2 }, make("kit5", 3));
+rare2("r_quiver", "engineering", 60, "bench", { ironwood: 10, primehide: 8, mithril: 6 }, make("quiver7", 3));
+rare2("r_tome", "inscription", 45, "bench", { parchment: 16, silver: 8, gem: 3 }, make("tome5", 3));
+rare2("r_totem", "inscription", 60, "bench", { ironwood: 12, mithril: 6, essence: 5 }, make("totem7", 3));
+var epic = (id, prof2, at5, cost, out2) => rec(id, prof2, 80, at5, { ...cost, oldpage: 1 }, { ...out2, rare: 1, rank: 2 });
+epic("e_mace", "blacksmithing", "forge", { starore: 28, gem: 6, essence: 8, flux: 6 }, make("mace8", 4));
+epic("e_bow", "leatherworking", "bench", { ironwood: 24, primehide: 12, starore: 8, essence: 8 }, make("bow8", 4));
+epic("e_mantle", "tailoring", "bench", { cloth: 50, starore: 8, essence: 10, moonflower: 5 }, make("cloth_shoulders8", 4));
+epic("e_neck", "jewelcrafting", "bench", { starore: 18, gem: 12, essence: 8 }, make("neck8", 4));
+epic("e_belt", "engineering", "forge", { starore: 18, mithril: 12, gem: 6, primehide: 8 }, make("cogbelt8", 4));
+epic("e_totem", "inscription", "bench", { ironwood: 24, starore: 10, gem: 6, essence: 8 }, make("totem8", 4));
+var legendary = (id, prof2, at5, cost) => rec(`l_${id}`, prof2, 90, at5, { ...cost, oldpage: 3, legendember: 1 }, { ...make(id, 4, MASTER_LVL), rare: 1, rank: 3, bound: 1 });
+legendary("mw_gate", "blacksmithing", "forge", { starore: 40, ironwood: 12, gem: 8 });
+legendary("mw_hide", "leatherworking", "bench", { primehide: 50, starore: 10, essence: 12 });
+legendary("mw_hem", "tailoring", "bench", { cloth: 80, moonflower: 10, essence: 16 });
+legendary("mw_eye", "jewelcrafting", "bench", { starore: 24, gem: 20, essence: 12 });
+legendary("mw_heart", "engineering", "forge", { starore: 30, mithril: 20, gem: 10 });
+legendary("mw_name", "inscription", "bench", { parchment: 40, starore: 10, essence: 20 });
 var SCROLL = (id) => `scroll_${id}`;
 var worth = (cost, n = 1) => Math.ceil(Object.entries(cost).reduce((a2, [k, v]) => a2 + priceOf(k) * v, 0) * 1.2 / n);
 PRICE.riftshard = 150;
@@ -11648,10 +11797,10 @@ for (const id of Object.keys(HERBS)) PRICE[id] = 4;
 for (const [id, t] of Object.entries(TOOLS)) PRICE[id] = t.price;
 for (const r of RECIPES) if (r.give) PRICE[r.give] = Math.max(PRICE[r.give] ?? 0, worth(r.cost, r.n));
 for (const id of Object.keys(POTIONS)) PRICE[id] ??= worth(herbCost(POTIONS[id].in ?? []));
-for (const r of RECIPES) if (r.rare) PRICE[SCROLL(r.id)] = 100 + r.lvl * 10;
+for (const r of RECIPES) if (r.rare) PRICE[SCROLL(r.id)] = (100 + r.lvl * 10) * [1, 1, r.rift ? 1 : 3, 10][r.rank];
 for (const r of RECIPES.filter((r2) => r2.rare)) {
   const s4 = SCROLL(r.id);
-  MATS[s4] = [`Recipe: ${r.name[0]}`, `\u0420\u0435\u0446\u0435\u043F\u0442\u0430: ${r.name[1]}`];
+  MATS[s4] = [0, 1].map((i) => `${r.rift ? ["Recipe", "\u0420\u0435\u0446\u0435\u043F\u0442\u0430"][i] : RANK[r.rank][i]}: ${r.name[i]}`);
   RECIPES.push({ id: `learn_${r.id}`, prof: r.prof, lvl: 1, at: null, cost: { [s4]: 1 }, learn: r.id, name: MATS[s4] });
 }
 
@@ -11726,7 +11875,15 @@ var NODES = {
   icethistle: { name: ["Ice Thistle", "\u041B\u0435\u0434\u0435\u043D \u0431\u043E\u0434\u0438\u043B"], item: "icethistle", as: "berry", need: 75, xp: 22, r: 0, hits: 1, n: [1, 2] },
   tidebloom: { name: ["Tidebloom", "\u041F\u0440\u0438\u043B\u0438\u0432\u0435\u043D \u0446\u0432\u044F\u0442"], item: "tidebloom", as: "berry", need: 1, xp: 8, r: 0, hits: 1, n: [1, 2], wet: 1 },
   // под водата: стига се само с гмуркане
-  emberbloom: { name: ["Emberbloom", "\u0416\u0430\u0440\u0435\u043D \u0446\u0432\u044F\u0442"], item: "emberbloom", as: "berry", need: 75, xp: 22, r: 0, hits: 1, n: [1, 2] }
+  emberbloom: { name: ["Emberbloom", "\u0416\u0430\u0440\u0435\u043D \u0446\u0432\u044F\u0442"], item: "emberbloom", as: "berry", need: 75, xp: 22, r: 0, hits: 1, n: [1, 2] },
+  // дивите: новите растения и всяка билка и гъба (wild: рисува се само отблизо)
+  ...Object.fromEntries(Object.entries(FORAGE).map(([k, x]) => [k, { name: x.name, item: k, as: "berry", need: x.need, xp: 4 + Math.round(x.need / 4), r: 0, hits: 1, n: [1, 2], wild: 1, when: x.when, ...x.at === "deep" && { wet: 1 } }])),
+  ...Object.fromEntries(Object.entries(HERBS).map(([k, x]) => [k, { name: x.name, item: k, as: "berry", need: x.w < 1 ? 60 : x.w < 3 ? 30 : x.w < 5 ? 10 : 0, xp: x.w < 1 ? 16 : x.w < 5 ? 6 : 3, r: 0, hits: 1, n: [1, 2], wild: 1, ...(x.night !== void 0 || x.seasons) && { when: { ...x.night !== void 0 && { h: x.night ? [0.78, 0.2] : [0.2, 0.78] }, seasons: x.seasons } } }]))
+};
+var yieldOf = (n) => GROWN[n.big]?.n ?? NODES[n.type].n;
+var needOf = (n) => {
+  const need = NODES[n.type].need ?? 0;
+  return GROWN[n.big]?.more ? Math.min(95, need + GROWN[n.big].more) : need;
 };
 var RICH_NODES = [
   { swap: [["tree", "greatoak", 0.16]], herb: "goldenroot" },
@@ -12123,8 +12280,8 @@ var FEATS = [
   a("hexed", "secret", "On All Fours", "\u041D\u0430 \u0447\u0435\u0442\u0438\u0440\u0438 \u043A\u0440\u0430\u043A\u0430", "Live through all three animal curses.", "\u041F\u0440\u0435\u0436\u0438\u0432\u0435\u0439 \u0438 \u0442\u0440\u0438\u0442\u0435 \u0436\u0438\u0432\u043E\u0442\u0438\u043D\u0441\u043A\u0438 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0438\u044F.", "paw-print", 25, { ev: "hexed", kinds: 1, n: 3, secret: 1, coin: 15 * G.silver, hint: ["Witches, cultists and forest spirits do not like being looked at.", "\u0412\u0435\u0449\u0438\u0446\u0438\u0442\u0435, \u0441\u0435\u043A\u0442\u0430\u043D\u0442\u0438\u0442\u0435 \u0438 \u0433\u043E\u0440\u0441\u043A\u0438\u0442\u0435 \u0434\u0443\u0445\u043E\u0432\u0435 \u043D\u0435 \u043E\u0431\u0438\u0447\u0430\u0442 \u0434\u0430 \u0433\u0438 \u0433\u043B\u0435\u0434\u0430\u0442."] }),
   a("moonride", "secret", "Moonlit Ride", "\u0415\u0437\u0434\u0430 \u043F\u043E \u043B\u0443\u043D\u0430", "Ride 3 kilometres at night.", "\u0418\u0437\u044F\u0437\u0434\u0438 3 \u043A\u0438\u043B\u043E\u043C\u0435\u0442\u0440\u0430 \u043D\u043E\u0449\u0435\u043C.", "moon", 10, { ev: "moonride", n: 3e3, secret: 1, coin: 5 * G.silver, hint: ["The road is different when nobody sees it.", "\u041F\u044A\u0442\u044F\u0442 \u0435 \u0434\u0440\u0443\u0433, \u043A\u043E\u0433\u0430\u0442\u043E \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u0433\u043E \u0433\u043B\u0435\u0434\u0430."] })
 ];
-var featOf = (id) => FEATS.find((f) => f.id === id);
-var featAt = (c2, f) => Math.min(f.n, f.get ? f.get(c2) : Array.isArray(c2.ach?.[f.id]) ? c2.ach[f.id].length : c2.ach?.[f.id] ?? 0);
+var featOf = (id) => FEATS.find((f2) => f2.id === id);
+var featAt = (c2, f2) => Math.min(f2.n, f2.get ? f2.get(c2) : Array.isArray(c2.ach?.[f2.id]) ? c2.ach[f2.id].length : c2.ach?.[f2.id] ?? 0);
 
 // src/data/paths.js
 var MUSHROOMS = Object.keys(HERBS).filter((id) => HERBS[id].type === "mushroom");
@@ -13247,7 +13404,7 @@ var SEASON_LIFE = {
   winter: { herbs: 0.4, yield: { stone: 0.3, copper: 0.35, iron: 0.35 }, camps: { wolf: 1, icewolf: 1, boar: -1, bear: -1 }, cold: 1, say: ["Ore splits easily, herbs are rare, bears sleep. Keep a flame with you at night.", "\u0420\u0443\u0434\u0430\u0442\u0430 \u0441\u0435 \u0446\u0435\u043F\u0438 \u043B\u0435\u0441\u043D\u043E, \u0431\u0438\u043B\u043A\u0438\u0442\u0435 \u0441\u0430 \u0440\u0435\u0434\u043A\u0438, \u043C\u0435\u0447\u043A\u0438\u0442\u0435 \u0441\u043F\u044F\u0442. \u041D\u043E\u0449\u0435\u043C \u043D\u043E\u0441\u0438 \u043E\u0433\u044A\u043D."] }
 };
 var COLD = { id: "cold", name: ["Freezing", "\u0418\u0437\u043C\u0440\u044A\u0437\u0432\u0430\u043D\u0435"], icon: "snowing", s: { speed: -0.12, noRegen: 1 } };
-var NIGHT = { types: [["wraith", "karak"], ["karak", "wraith", "werewolf"], ["wraith", "werewolf"]], every: 15, near: [26, 42], most: 3, first: 1, easy: 5, light: { torch: 12, lantern: 7, piece: 9 }, slow: { speed: -0.4, haste: -0.3 }, moonflower: 0.12 };
+var NIGHT2 = { types: [["wraith", "karak"], ["karak", "wraith", "werewolf"], ["wraith", "werewolf"]], every: 15, near: [26, 42], most: 3, first: 1, easy: 5, light: { torch: 12, lantern: 7, piece: 9 }, slow: { speed: -0.4, haste: -0.3 }, moonflower: 0.12 };
 var AIR = { max: 30, back: 8, deep: 4.5, press: 2, hurt: 0.08, pearl: 60 };
 var SUNK = { n: 6, depth: -5.2, apart: 80, open: 9, again: 900, name: ["Sunken Chest", "\u041F\u043E\u0442\u044A\u043D\u0430\u043B \u0441\u0430\u043D\u0434\u044A\u043A"] };
 var SIZE2 = { small: { dodge: 0.2, dealt: -0.3 }, big: { hp: 0.4, dealt: 0.25, speed: -0.2 } };
@@ -13323,8 +13480,8 @@ function furnish(q) {
   q.stations = Object.entries(plan.stations).map(([type, i]) => ({ type, ...spot6(i) }));
   q.start = at5(D.a, R2.zf - 1);
   q.people.forEach((p2, i) => {
-    const o = put(...plan.people[i]), f = at5(D.a * 0.6, R2.zf * 0.5);
-    Object.assign(p2, { x: o.x, z: o.z, face: [f.x, f.z] });
+    const o = put(...plan.people[i]), f2 = at5(D.a * 0.6, R2.zf * 0.5);
+    Object.assign(p2, { x: o.x, z: o.z, face: [f2.x, f2.z] });
   });
 }
 var local = (v, x, z) => {
@@ -13332,7 +13489,7 @@ var local = (v, x, z) => {
   return [dx * c2 - dz * s4, dx * s4 + dz * c2];
 };
 var inside = (R2, a2, b, m3 = 0) => R2.r ? Math.hypot(a2, b) < R2.r + m3 : Math.abs(a2) < R2.w + m3 && b > R2.zb - m3 && b < R2.zf + m3;
-var within = (v, a2, b, m3 = 0) => inside(v.room, a2, b, m3) || Math.abs(a2 - v.door.a) < v.door.w / 2 + m3 && b >= v.room.zf - 0.3 && b < v.door.f;
+var within2 = (v, a2, b, m3 = 0) => inside(v.room, a2, b, m3) || Math.abs(a2 - v.door.a) < v.door.w / 2 + m3 && b >= v.room.zf - 0.3 && b < v.door.f;
 function walls(v, out2, y, r) {
   const D = v.door, R2 = v.room;
   if (y < D.y - 0.9) return false;
@@ -13406,12 +13563,12 @@ var FEET = [
 var GATE = { x: TREE2.x, z: TREE2.z, yaw: Math.PI / 7, w: 3.6, h: 8.6 };
 var LEGS = [...STRANDS, ...FEET, ...[-1, 1].map((k) => ({ x: TREE2.x + Math.sin(GATE.yaw) * GATE.w * k, z: TREE2.z - Math.cos(GATE.yaw) * GATE.w * k, r: 0.7, h: 6 }))];
 var STUMP = { x: -1020, z: -160, r: 1.9 };
-var WOOD = [...LEGS, ...ROOTS.flatMap((f) => Array.from({ length: 17 }, (_, i) => f(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
+var WOOD = [...LEGS, ...ROOTS.flatMap((f2) => Array.from({ length: 17 }, (_, i) => f2(i / 16)).filter((o) => o.h - o.r < 1.9 && o.h + o.r > 0.7).map((o) => ({ ...o, r: o.r * 0.85 })))];
 var limbs;
-function nearRoots(x, z, f) {
+function nearRoots(x, z, f2) {
   if (Math.abs(x - TREE2.x) > 68 || Math.abs(z - TREE2.z) > 68) return;
-  limbs ??= ROOTS.map((f2) => Array.from({ length: 41 }, (_, i) => {
-    const o = f2(i / 40);
+  limbs ??= ROOTS.map((f3) => Array.from({ length: 41 }, (_, i) => {
+    const o = f3(i / 40);
     return { ...o, y: terrainY(o.x, o.z) + o.h };
   }));
   for (const l of limbs) {
@@ -13426,7 +13583,7 @@ function nearRoots(x, z, f) {
     }
     if (q === null) continue;
     const a2 = l[q], b = l[q + 1], m3 = (n) => a2[n] + (b[n] - a2[n]) * k;
-    f(best, m3("y"), m3("r"), x - m3("x"), z - m3("z"));
+    f2(best, m3("y"), m3("r"), x - m3("x"), z - m3("z"));
   }
 }
 var RIM = 0.97;
@@ -13524,9 +13681,9 @@ function rawHeight(x, z) {
   const r = Math.sqrt(x * x + z * z), home = r < 446 ? homeHeight(x, z) : -9, k = r > 386 ? smooth(388, 428, r) : 0;
   if (r <= 386) return home;
   let h2 = wildHeight(x, z);
-  for (const f of FLAT) if (Math.abs(x - f.x) < f.r + f.soft && Math.abs(z - f.z) < f.r + f.soft) {
-    const d = Math.hypot(x - f.x, z - f.z);
-    if (d < f.r + f.soft) h2 = f.y + (h2 - f.y) * smooth(f.r, f.r + f.soft, d);
+  for (const f2 of FLAT) if (Math.abs(x - f2.x) < f2.r + f2.soft && Math.abs(z - f2.z) < f2.r + f2.soft) {
+    const d = Math.hypot(x - f2.x, z - f2.z);
+    if (d < f2.r + f2.soft) h2 = f2.y + (h2 - f2.y) * smooth(f2.r, f2.r + f2.soft, d);
   }
   if (x < 730 && x > 390 && z > 80 && z < 240) for (let i = 1; i < FJORD.length; i++) {
     const a2 = FJORD[i - 1], b = FJORD[i], u = Math.min(1, Math.max(0, ((x - a2[0]) * (b[0] - a2[0]) + (z - a2[1]) * (b[1] - a2[1])) / ((b[0] - a2[0]) ** 2 + (b[1] - a2[1]) ** 2))), d = Math.hypot(x - a2[0] - (b[0] - a2[0]) * u, z - a2[1] - (b[1] - a2[1]) * u), r2 = a2[2] + (b[2] - a2[2]) * u;
@@ -13626,16 +13783,16 @@ for (const q of HOMES) {
   q.house = t.houses[OPEN[q.town][+q.id.startsWith("hearth")]];
   const d = doorOf(q.house);
   Object.assign(q, { x: d.x, z: d.z, yaw: q.house.rot, out: { x: d.x + Math.sin(q.house.rot) * 1.1, z: d.z + Math.cos(q.house.rot) * 1.1 } });
-  const v = q.house, D = DOORS[v.model], k = v.s * (D[3] ?? 1), s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), f = D[2] * v.s + 0.04 * k;
-  q.door = v.door = { x: v.x + D[0] * v.s * c2 + f * s4, z: v.z - D[0] * v.s * s4 + f * c2, y: terrainY(v.x, v.z) + D[1] * v.s + 0.05 * k, w: 1.1 * k, h: 1.88 * k, a: D[0] * v.s, f, up: D[1] * v.s + 0.05 * k };
+  const v = q.house, D = DOORS[v.model], k = v.s * (D[3] ?? 1), s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), f2 = D[2] * v.s + 0.04 * k;
+  q.door = v.door = { x: v.x + D[0] * v.s * c2 + f2 * s4, z: v.z - D[0] * v.s * s4 + f2 * c2, y: terrainY(v.x, v.z) + D[1] * v.s + 0.05 * k, w: 1.1 * k, h: 1.88 * k, a: D[0] * v.s, f: f2, up: D[1] * v.s + 0.05 * k };
   furnish(q);
-  [v.door.lip, v.door.foot] = PORCH[v.model]?.map((n) => n * v.s) ?? [f + 0.35, f + 0.35 + v.door.up * 1.3];
+  [v.door.lip, v.door.foot] = PORCH[v.model]?.map((n) => n * v.s) ?? [f2 + 0.35, f2 + 0.35 + v.door.up * 1.3];
 }
-var homeAt = (x, z) => HOMES.find(({ house: v }) => Math.abs(v.x - x) < 12 && Math.abs(v.z - z) < 12 && within(v, ...local(v, x, z))) ?? null;
+var homeAt = (x, z) => HOMES.find(({ house: v }) => Math.abs(v.x - x) < 12 && Math.abs(v.z - z) < 12 && within2(v, ...local(v, x, z))) ?? null;
 var porch = (x, z) => {
   for (const { house: v } of HOMES) if (Math.abs(v.x - x) < 14 && Math.abs(v.z - z) < 14) {
     const D = v.door, s4 = Math.sin(v.rot), c2 = Math.cos(v.rot), dx = x - v.x, dz = z - v.z, b = dx * s4 + dz * c2, a2 = dx * c2 - dz * s4;
-    if (within(v, a2, b, 0.3)) return D.y;
+    if (within2(v, a2, b, 0.3)) return D.y;
     if (Math.abs(a2 - D.a) < D.w / 2 + 0.1 && b > D.f - 0.8 && b < D.foot) return D.y - D.up * Math.max(0, (b - D.lip) / (D.foot - D.lip));
   }
   return -Infinity;
@@ -13745,9 +13902,9 @@ var CAMPS = [];
       }
       if (k) CAMPS.push({ type: q.mobs[last2 ? q.mobs.length - 1 : k % q.mobs.length], x: o.x, z: o.z, n: last2 ? 3 : 2, r: w * 0.4, elite: last2 ? 1 : 0 });
     } else if (q.foes) {
-      const f = q.foes[k - 1];
-      if (typeof f === "string") CAMPS.push({ type: f, x: o.x, z: o.z, n: 1, r: 0, elite: 0, rest: DEEP_REST[1] });
-      else f?.forEach((type, i) => CAMPS.push({ type, x: o.x + (i ? 1 : -1) * w * 0.45, z: o.z, n: 1, r: 2.5, elite: 2, rest: DEEP_REST[0] }));
+      const f2 = q.foes[k - 1];
+      if (typeof f2 === "string") CAMPS.push({ type: f2, x: o.x, z: o.z, n: 1, r: 0, elite: 0, rest: DEEP_REST[1] });
+      else f2?.forEach((type, i) => CAMPS.push({ type, x: o.x + (i ? 1 : -1) * w * 0.45, z: o.z, n: 1, r: 2.5, elite: 2, rest: DEEP_REST[0] }));
     } else if (k) CAMPS.push({ type: last2 ? q.boss : q.mobs[k % 2], x: o.x, z: o.z, n: last2 ? 1 : 3, r: last2 ? 0 : Math.min(w, d) * 0.5, elite: !last2 && (k === 2 || k === 4) ? 1 : 0, rest: DEEP_REST[last2 ? 1 : 0] });
   }
   const own = rng(7331);
@@ -13876,6 +14033,50 @@ var CAMPS = [];
     n.r = NODES[n.type].r * n.s * n.w;
   }
 }
+{
+  const own = rng(6607), old2 = NODE_LIST.filter((n) => n.x < INSIDE_X), at5 = ZONES.map(() => []), put = (type, x, z, y) => NODE_LIST.push({ i: NODE_LIST.length, type, x, z, y, s: 1.35 + own() * 0.4, rot: own() * 6.28, r: 0, gone: false });
+  for (const n of old2) at5[biome(n.x, n.z)].push(n);
+  const near4 = /* @__PURE__ */ new Map(), key = (x, z) => Math.floor(x / 4) * 4096 + Math.floor(z / 4), mark = (n) => {
+    const k = key(n.x, n.z);
+    near4.has(k) ? near4.get(k).push(n) : near4.set(k, [n]);
+  };
+  old2.forEach(mark);
+  const free2 = (x, z) => {
+    for (const dx of [-4, 0, 4]) for (const dz of [-4, 0, 4]) if (near4.get(key(x + dx, z + dz))?.some((n) => Math.hypot(n.x - x, n.z - z) < n.r + 1)) return false;
+    return true;
+  };
+  const bad = (x, z) => Math.hypot(x, z) < SAFE + 6 || townAt(x, z, 4) || castleAt(x, z) || roadDist(x, z, 9) < 4 || INSIDE.some((q) => Math.hypot(q.x - x, q.z - z) < 9) || BOSSES.some((b) => Math.hypot(b.x - x, b.z - z) < 13) || Math.hypot(x - TREE2.x, z - TREE2.z) < 52;
+  const grow2 = (type, zone, many, where) => {
+    for (let t = 0, n = 0; t < 4e3 && n < many; t++) {
+      const o = at5[zone][own() * at5[zone].length | 0], a2 = own() * 6.28, d = o.r + 1.2 + own() * (where ? 60 : 6), x = o.x + Math.cos(a2) * d, z = o.z + Math.sin(a2) * d, y = terrainY(x, z);
+      if (biome(x, z) !== zone || (where === "water" ? y > -0.6 || y < -1.7 : y < 0.9) || where === "high" && y < 26 || bad(x, z) || !free2(x, z)) continue;
+      put(type, x, z, where === "water" ? 0.06 : y);
+      mark(NODE_LIST.at(-1));
+      n++;
+    }
+  };
+  ZONES.forEach((Z, i) => {
+    for (const [k, h2] of Object.entries(HERBS)) if (h2.zones.includes(Z.herbs)) grow2(k, i, h2.w < 1 ? +(i % 3 === 1) : Math.round(Math.max(WILD2.from, Math.min(WILD2.to, h2.w * WILD2.of))));
+    for (const [k, f2] of Object.entries(FORAGE)) if (f2.zones?.includes(i)) grow2(k, i, f2.many ?? WILD2.many, f2.at);
+  });
+  for (let t = 0, n = 0; t < 6e4 && n < FORAGE.coralroot.many; t++) {
+    const x = X0 + own() * (X1 - X0), z = Z0 + own() * (Z1 - Z0), y = terrainY(x, z);
+    if (y > -6 || y < -13 || roadDist(x, z, 9) < 6 || ![[20, 0], [-20, 0], [0, 20], [0, -20], [40, 0], [-40, 0], [0, 40], [0, -40]].some(([a2, b]) => terrainY(x + a2, z + b) > -1)) continue;
+    put("coralroot", x, z, y);
+    n++;
+  }
+  for (const n of NODE_LIST) if (NODES[n.type].as === "berry") {
+    const h2 = Math.abs(Math.sin(n.i * 57.31 + 1.9) * 15731.7) % 1;
+    n.big = h2 < GROWN[0].share || HERBS[n.type]?.w < 1 ? 0 : h2 < GROWN[0].share + GROWN[1].share ? 1 : 2;
+    n.s *= GROWN[n.big].s;
+  }
+}
+var WHEN2 = NODE_LIST.map((n) => NODES[n.type].when);
+var Gone = class extends Set {
+  has(i) {
+    return super.has(i) || WHEN2[i] !== void 0 && !awake(WHEN2[i], this.now);
+  }
+};
 var Grid = class {
   constructor() {
     this.m = /* @__PURE__ */ new Map();
@@ -13944,7 +14145,7 @@ var MapState = class {
     this.pieces = new Grid();
     this.byId = /* @__PURE__ */ new Map();
     this.rocks = [];
-    this.gone = new Set(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 52 || castleAt(n.x, n.z)).map((n) => n.i));
+    this.gone = new Gone(NODE_LIST.filter((n) => Math.hypot(n.x - TREE2.x, n.z - TREE2.z) < 52 || castleAt(n.x, n.z)).map((n) => n.i));
     this.sea = 0;
     for (const n of NODE_LIST) this.nodes.add(n);
   }
@@ -14116,7 +14317,7 @@ var MapState = class {
       const top2 = terrainY(v.x, v.z) + v.h;
       if (!ball(v.x, v.z, v.r, top2)) continue;
       if (v.room) {
-        const A2 = local(v, a2.x, a2.z), B2 = local(v, b.x, b.z), i = within(v, ...A2), j = within(v, ...B2), t2 = (v.door.f - A2[1]) / (B2[1] - A2[1]);
+        const A2 = local(v, a2.x, a2.z), B2 = local(v, b.x, b.z), i = within2(v, ...A2), j = within2(v, ...B2), t2 = (v.door.f - A2[1]) / (B2[1] - A2[1]);
         if (i && j || i !== j && t2 >= 0 && t2 <= 1 && Math.abs(A2[0] + (B2[0] - A2[0]) * t2 - v.door.a) < v.door.w / 2) continue;
       }
       if (!v.w) return false;
@@ -14268,8 +14469,8 @@ var SIGN_RANGE = 80;
 // src/sim/favor.js
 var PEOPLE2 = new Map([...SHOPS, ...NPCS].map((o) => [o.id, o]));
 var hearts = (c2, id) => {
-  const f = c2.favor && has(c2.favor, id) ? c2.favor[id] : null;
-  return f ? HEARTS.filter((n) => f.p >= n).length : 0;
+  const f2 = c2.favor && has(c2.favor, id) ? c2.favor[id] : null;
+  return f2 ? HEARTS.filter((n) => f2.p >= n).length : 0;
 };
 var cut = (c2, id, price2) => Math.max(1, Math.ceil(price2 * (1 - CUT * hearts(c2, id)) - 1e-9));
 var giftable = (mat2) => has(PRICE, mat2) && !mat2.startsWith("scroll_");
@@ -14279,16 +14480,16 @@ var likes = (id, mat2) => {
 };
 var today = (t) => Math.floor(t / DAY_LEN);
 var giftsLeft = (c2, id, t) => {
-  const f = c2.favor?.[id];
-  return GIFT.day - (f?.d === today(t) ? f.n : 0);
+  const f2 = c2.favor?.[id];
+  return GIFT.day - (f2?.d === today(t) ? f2.n : 0);
 };
 var rec2 = (c2, id) => c2.favor[id] ??= { p: 0, d: -1, n: 0, got: 0, know: {} };
 function raise(sim2, p2, id, n) {
-  const { c: c2 } = p2, was = hearts(c2, id), f = rec2(c2, id);
-  f.p = Math.min(HEARTS.at(-1), f.p + n);
+  const { c: c2 } = p2, was = hearts(c2, id), f2 = rec2(c2, id);
+  f2.p = Math.min(HEARTS.at(-1), f2.p + n);
   const now = hearts(c2, id);
-  for (const [at5, times] of Object.entries(THANKS)) if (now >= at5 && f.got < at5) {
-    f.got = +at5;
+  for (const [at5, times] of Object.entries(THANKS)) if (now >= at5 && f2.got < at5) {
+    f2.got = +at5;
     sim2.give(p2, Object.fromEntries(Object.entries(tasteOf(id).back).map(([k, v]) => [k, v * times])));
     const [en, bg] = PEOPLE2.get(id).name;
     sim2.note(p2, [`${en} gave you something in return`, `${bg} \u0442\u0438 \u0441\u0435 \u043E\u0442\u0431\u043B\u0430\u0433\u043E\u0434\u0430\u0440\u0438`], 0);
@@ -14314,17 +14515,17 @@ var favor = {
       if (dist(p2, who2) > who2.range + 1) return sim2.note(p2, ["Come closer", "\u041F\u0440\u0438\u0431\u043B\u0438\u0436\u0438 \u0441\u0435"]);
       const k = likes(id, mat2), say2 = (k2, more) => p2.send({ t: "gift", id, k: k2, say: SAYS[k2][Math.floor(sim2.rnd() * SAYS[k2].length)], ...more });
       if (k !== "no" && giftsLeft(c2, id, sim2.t) < 1) return say2("full");
-      const f = rec2(c2, id);
-      f.know[mat2] = k;
+      const f2 = rec2(c2, id);
+      f2.know[mat2] = k;
       if (k === "no") {
         say2(k);
         return sim2.me(p2);
       }
-      if (f.d !== today(sim2.t)) {
-        f.d = today(sim2.t);
-        f.n = 0;
+      if (f2.d !== today(sim2.t)) {
+        f2.d = today(sim2.t);
+        f2.n = 0;
       }
-      f.n++;
+      f2.n++;
       c2.inv[mat2]--;
       say2(k, { hearts: raise(sim2, p2, id, GIFT[k]) });
       sim2.emit("used", p2, "gift", mat2, 1);
@@ -14510,7 +14711,7 @@ var curses = {
 
 // src/sim/share.js
 var SHARED = "*";
-var RANK = { need: 2, greed: 1, pass: 0 };
+var RANK2 = { need: 2, greed: 1, pass: 0 };
 var online = (sim2, e) => [...sim2.players.values()].filter((p2) => e.who.includes(p2.c.name));
 var tellAll = (sim2, e, m3) => {
   for (const p2 of online(sim2, e)) p2.send(m3);
@@ -14542,7 +14743,7 @@ function split(sim2, p2, e) {
   return near4.map((q) => [q, part2 + (q === p2 ? e.coin - part2 * near4.length : 0)]).filter((x) => x[1]);
 }
 function finish(sim2, e) {
-  const list3 = Object.entries(e.roll.picks).map(([name, [k, n]]) => ({ name, k, n })).sort((a2, b) => RANK[b.k] - RANK[a2.k] || b.n - a2.n), win = list3[0] && list3[0].k !== "pass" ? list3[0].name : null;
+  const list3 = Object.entries(e.roll.picks).map(([name, [k, n]]) => ({ name, k, n })).sort((a2, b) => RANK2[b.k] - RANK2[a2.k] || b.n - a2.n), win = list3[0] && list3[0].k !== "pass" ? list3[0].name : null;
   e.roll = null;
   tellAll(sim2, e, { t: "rolled", id: e.id, item: e.item, win, list: list3 });
   if (!win) return tellAll(sim2, e, { t: "drop", list: [seen2(e)] });
@@ -14570,7 +14771,7 @@ var shared = {
   on: {
     roll(sim2, p2, { id, k }) {
       const e = ground(sim2, SHARED).find((e2) => e2.id === id), name = p2.c.name;
-      if (!e?.roll || !has(RANK, k) || !e.who.includes(name) || Object.hasOwn(e.roll.picks, name) || k === "need" && !needs(p2, e.item)) return;
+      if (!e?.roll || !has(RANK2, k) || !e.who.includes(name) || Object.hasOwn(e.roll.picks, name) || k === "need" && !needs(p2, e.item)) return;
       let n = k === "pass" ? 0 : sim2.ri(1, 100);
       while (n && Object.values(e.roll.picks).some((x) => x[0] === k && x[1] === n)) n = n % 100 + 1;
       e.roll.picks[name] = [k, n];
@@ -14894,7 +15095,7 @@ function chestLoot(sim2, p2, kind3, lvl) {
     mats[m3] = (mats[m3] ?? 0) + 1;
   }
   if (rnd() < t.recipe) {
-    const fresh4 = RECIPES.filter((r) => r.rare && !r.rift && !p2.c.recipes?.includes(r.id) && !p2.c.inv[SCROLL(r.id)]);
+    const fresh4 = RECIPES.filter((r) => r.rank === 1 && !p2.c.recipes?.includes(r.id) && !p2.c.inv[SCROLL(r.id)]);
     if (fresh4.length) mats[SCROLL(pick(rnd, fresh4).id)] = 1;
   }
   spill(sim2, p2, kind3, lvl, p2.x, p2.z, mats);
@@ -15017,6 +15218,7 @@ var items = {
     drop(sim2, p2, m3) {
       const c2 = p2.c, mat2 = typeof m3.mat === "string" && has2(c2.inv, m3.mat) ? m3.mat : null;
       if (p2.dead || (mat2 ? !Number.isInteger(m3.n) || m3.n < 1 || m3.n > c2.inv[mat2] : !index(c2, m3.i) || !c2.bag[m3.i])) return;
+      if (!mat2 && c2.bag[m3.i].bound) return sim2.note(p2, BOUND);
       if (!mat2 && c2.bag[m3.i].fav) return sim2.note(p2, FAV);
       if ((sim2.loot?.get(OPEN2) ?? []).filter((e) => e.by === c2.name).length >= LOOT_MAX) return sim2.note(p2, ["Too many things lie on the ground already", "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0449\u0430 \u043D\u0430 \u0437\u0435\u043C\u044F\u0442\u0430"]);
       if (mat2) {
@@ -15352,7 +15554,7 @@ function talents(p2) {
 }
 var WHOLE = ["burn", "poison", "bleed", "curse", "regen"];
 var SHIELD = ["ward", "regen"];
-var each = (o, f) => o && Object.fromEntries(Object.entries(o).map(([k, [d, v, ch]]) => [k, [...f(k, d, v), ch]]));
+var each = (o, f2) => o && Object.fromEntries(Object.entries(o).map(([k, [d, v, ch]]) => [k, [...f2(k, d, v), ch]]));
 var listed = (want, is2) => want === void 0 || want === 1 || [].concat(want).includes(is2);
 var fits = (a2, m3) => listed(m3.id, a2.id) && listed(m3.school, a2.school) && listed(m3.kind, a2.kind) && (!m3.weapon || a2.weapon && listed(m3.weapon, a2.weapon)) && (!m3.has || a2.fx?.[m3.has] || m3.has === "poison" && a2.self?.coat) && (!m3.casts || a2.cast) && (!m3.spends || a2.spend) && (!m3.totem || a2.area?.totem);
 function tuned(p2, id) {
@@ -15709,28 +15911,28 @@ function special(sim2, p2, m3) {
     lay(sim2, m3, foe, s4, pw);
     if (s4.area) {
       sim2.near(foe, { t: "fx", k: "aoe", a: m3.id, school: s4.school, x: foe.x, z: foe.z, r: s4.area }, 60);
-      for (const f of foes(sim2, foe, s4.area)) if (f !== foe && f.state === "chase") lay(sim2, m3, f, s4, pw);
+      for (const f2 of foes(sim2, foe, s4.area)) if (f2 !== foe && f2.state === "chase") lay(sim2, m3, f2, s4, pw);
     }
     if (s4.feed) for (const u of [p2, ...soulsOf(sim2, p2)]) heal(sim2, p2, u, s4.feed, 1);
   } else if (s4.kind === "slam") {
-    const near4 = foes(sim2, m3, s4.range).filter((f) => f.state === "chase");
+    const near4 = foes(sim2, m3, s4.range).filter((f2) => f2.state === "chase");
     if (!near4.length) return ["No enemies near it", "\u041D\u044F\u043C\u0430 \u0432\u0440\u0430\u0433\u043E\u0432\u0435 \u0434\u043E \u043D\u0435\u0433\u043E"];
     sim2.near(m3, { t: "fx", k: "aoe", a: m3.id, ab: "ground_slam", school: "phys", x: m3.x, z: m3.z, r: s4.range }, 60);
-    for (const f of near4) {
-      lay(sim2, m3, f, s4, pw);
-      addThreat(sim2, f, m3, Math.max(0, ...f.threat.values()) + RULES.taunt);
+    for (const f2 of near4) {
+      lay(sim2, m3, f2, s4, pw);
+      addThreat(sim2, f2, m3, Math.max(0, ...f2.threat.values()) + RULES.taunt);
     }
   } else {
     sim2.near(m3, { t: "fx", k: s4.kind === "mend" ? "heal" : "buff", a: m3.id, b: m3.id, ab: "bear_roar", school: s4.kind === "mend" ? "nature" : "phys" }, 60);
     if (s4.kind === "mend") for (const u of [p2, ...soulsOf(sim2, p2)]) heal(sim2, p2, u, s4.heal * (G2.power ?? 1), 1);
     else {
       for (const [u, taken2] of [[m3, s4.taken], ...s4.ward ? [[p2, s4.ward]] : []]) affect(sim2, m3, u, "shield", [s4.dur * (G2.power ?? 1), { taken: taken2 }], { id: "soul_roar", name: s4.name, icon: s4.icon });
-      for (const f of foes(sim2, m3, s4.range)) if (f.state === "chase") addThreat(sim2, f, m3, Math.max(0, ...f.threat.values()) + RULES.taunt);
+      for (const f2 of foes(sim2, m3, s4.range)) if (f2.state === "chase") addThreat(sim2, f2, m3, Math.max(0, ...f2.threat.values()) + RULES.taunt);
     }
   }
   if (G2.splash) {
     sim2.near(m3, { t: "fx", k: "aoe", a: m3.id, ab: "soul_rupture", school: "shadow", x: (foe || m3).x, z: (foe || m3).z, r: 5 }, 60);
-    for (const f of foes(sim2, foe || m3, 5)) if (f !== foe && f.state === "chase") hurt(sim2, m3, f, full2 * (s4.mult ?? 1) * G2.splash, { school: s4.school ?? "phys" });
+    for (const f2 of foes(sim2, foe || m3, 5)) if (f2 !== foe && f2.state === "chase") hurt(sim2, m3, f2, full2 * (s4.mult ?? 1) * G2.splash, { school: s4.school ?? "phys" });
   }
   m3.cd = sim2.t + s4.cd * (G2.cool ?? 1);
 }
@@ -16497,7 +16699,10 @@ var craft = {
       }
       for (const [k, n2] of Object.entries(r.cost)) c2.inv[k] -= n2;
       if (made2.next) delete mine2.next;
-      if (r.make) for (const it of made2) it.worth = worth(r.cost);
+      if (r.make) for (const it of made2) {
+        it.worth = worth(r.cost);
+        if (r.bound) it.bound = 1;
+      }
       made2.forEach((it, k) => {
         c2.bag[free2[k]] = it;
       });
@@ -16887,6 +17092,49 @@ var duel = {
   }
 };
 
+// src/sim/masterwork.js
+var tableOf = (m3) => m3.m?.legend ? !m3.echo && "legend" : m3.rare !== void 0 ? "rare" : m3.m?.boss ? m3.room && "boss" : (m3.elite || m3.m?.elite) && "elite";
+var scrollsFor = (c2, m3, rank) => RECIPES.filter((r) => r.rank === rank && knows(c2, r.prof) && (m3.m?.legend || r.lvl * RECIPE_LVL <= m3.lvl) && !c2.recipes?.includes(r.id) && !c2.inv[SCROLL(r.id)]);
+var masterwork = {
+  name: "masterwork",
+  killed(sim2, m3, players) {
+    if (tableOf(m3) === "legend") for (const p2 of players) dropLoot(sim2, p2, m3.x, m3.z, { mats: { legendember: 1 } });
+    const table = RECIPE_DROP[tableOf(m3)];
+    if (!table) return;
+    for (const p2 of players) if (p2.c.lvl - m3.lvl <= RECIPE_GAP) {
+      for (const rank in table) if (sim2.rnd() < table[rank]) {
+        const l = scrollsFor(p2.c, m3, +rank);
+        if (l.length) dropLoot(sim2, p2, m3.x, m3.z, { mats: { [SCROLL(l[Math.floor(sim2.rnd() * l.length)].id)]: 1 } });
+      }
+    }
+  },
+  stats(sim2, p2, d) {
+    for (const it of Object.values(p2.c.eq ?? {})) if (MASTERWORKS[it?.b]) d[it.b] = 1;
+  },
+  /** Седмото око: къде са редките врагове в земята на героя. */
+  tick(sim2) {
+    if (sim2.t < (sim2.eyeT ?? 0)) return;
+    sim2.eyeT = sim2.t + 2;
+    let all3;
+    for (const p2 of sim2.players.values()) {
+      if (!p2.d?.mw_eye && !p2.eyes) continue;
+      all3 ??= [...sim2.mobs.values()].filter((m3) => m3.rare !== void 0 && !m3.dead);
+      const zone = p2.x < INSIDE_X ? biome(p2.x, p2.z) : -1, list3 = p2.d.mw_eye ? all3.filter((m3) => biome(m3.x, m3.z) === zone).map((m3) => ({ i: m3.rare, x: Math.round(m3.x), z: Math.round(m3.z) })) : [], key = JSON.stringify(list3);
+      if (key !== (p2.eyes ?? "[]")) p2.send({ t: "eye", list: list3 });
+      p2.eyes = p2.d.mw_eye ? key : void 0;
+    }
+  }
+};
+function heart(sim2, p2) {
+  const H2 = MASTERWORKS.mw_heart;
+  if (!p2.d.mw_heart || p2.hp <= 0 || p2.hp >= p2.d.maxHp * H2.low || sim2.now() < (p2.c.heartAt ?? 0)) return;
+  p2.c.heartAt = sim2.now() + H2.cd * 1e3;
+  const n = Math.round(p2.d.maxHp * H2.v);
+  p2.hp += n;
+  sim2.near(p2, { t: "num", id: p2.id, n, k: "heal" }, 50);
+  p2.send({ t: "gain", text: H2.name });
+}
+
 // src/sim/combat.js
 var clamp2 = (v, a2, b) => Math.min(b, Math.max(a2, v));
 var scale = (s4, r) => Object.fromEntries(Object.entries(s4).map(([k, v]) => [k, v * r]));
@@ -17056,12 +17304,23 @@ function lands(sim2, from, to, o) {
     sim2.near(to, { t: "miss", id: to.id, by: from.owner ?? from.id, k: "dodge" }, 50);
     return 0;
   }
+  if (to.gate?.n > 0 && to.d.mw_gate && to.gate.until > sim2.t && !o.zone) {
+    to.gate.n--;
+    sim2.near(to, { t: "miss", id: to.id, by: from.owner ?? from.id, k: "block" }, 50);
+    return 0;
+  }
   const k = avoid(sim2, from, to, o), B2 = RULES.block;
   if (!k) return 1;
   sim2.near(to, { t: "miss", id: to.id, by: from.owner ?? from.id, k }, 50);
   if (to.c && k !== "miss" && k !== "resist") {
     to.react = sim2.t;
     proc(sim2, to, k, from);
+  }
+  if (k === "block" && to.d?.mw_gate && sim2.t >= (to.gateT ?? 0)) {
+    const G2 = MASTERWORKS.mw_gate;
+    to.gateT = sim2.t + G2.cd;
+    to.gate = { n: G2.n, until: sim2.t + G2.dur };
+    to.send({ t: "gain", text: G2.name });
   }
   if (k !== "block") {
     if (to.m && !to.owner) addThreat(sim2, to, from, 1);
@@ -17094,6 +17353,7 @@ function hurt(sim2, from, to, n, o = {}) {
   const now = sim2.t, { school = "phys", dot } = o, me = from?.d, foe = to.m && !to.owner;
   let x = n;
   if (from && !dot) {
+    for (const u of [from, to]) if (u.d?.mw_name && now - u.combat >= RULES.fight) u.unwritten = 1;
     from.combat = to.combat = now;
     if (me) reveal(sim2, from);
     const g2 = to.c && !o.plain && find2(to, "guard");
@@ -17154,6 +17414,7 @@ function hurt(sim2, from, to, n, o = {}) {
   }
   const dmg = Math.max(1, Math.round(pvp ? Math.min(x, to.d.maxHp * DUEL.cap) : x));
   to.hp = to.defy ? Math.max(1, to.hp - dmg) : to.hp - dmg;
+  if (to.d?.mw_heart && !pvp) heart(sim2, to);
   sim2.near(to, { t: "num", id: to.id, n: dmg, k: to.c ? "hurt" : crit ? "crit" : "hit", by: from?.owner ?? from?.id }, 50);
   if (to.c && !dot) {
     to.res = Math.min(to.d.maxRes, to.res + CLASSES[to.c.cls].onHurt * (1 + to.d.resRegen));
@@ -17295,14 +17556,15 @@ var target = (sim2, p2) => {
   const m3 = unit(sim2, p2.target);
   return m3 && !m3.dead && (m3.c || m3.owner ? rival(sim2, p2, m3) : true) ? m3 : null;
 };
-var price = (p2, a2) => p2.free ? 0 : Math.round(a2.cost * (p2.d.surge ? 0.5 : 1) * (1 - (p2.buffs.get("swap")?.save ?? 0)));
+var unwritten = (sim2, p2, a2) => !!p2.d.mw_name && wants(a2) && (!!p2.unwritten || sim2.t - p2.combat >= RULES.fight);
+var price = (sim2, p2, a2) => p2.free || unwritten(sim2, p2, a2) ? 0 : Math.round(a2.cost * (p2.d.surge ? 0.5 : 1) * (1 - (p2.buffs.get("swap")?.save ?? 0)));
 var runeOf = (p2, k) => talents(p2).reduce((a2, { t, r }) => a2 + (t.rune?.[k] ?? 0) * r, 0);
 function poor(sim2, p2, a2) {
   if (a2.souls && p2.c.essence < a2.souls && !p2.free) {
     sim2.note(p2, [`Needs ${a2.souls} Soul Essence`, `\u0422\u0440\u044F\u0431\u0432\u0430 ${a2.souls} \u0415\u0441\u0435\u043D\u0446\u0438\u044F`]);
     return true;
   }
-  if (p2.res >= price(p2, a2)) return false;
+  if (p2.res >= price(sim2, p2, a2)) return false;
   const [en, bg] = CLASSES[p2.c.cls].res;
   sim2.note(p2, [`Not enough ${en.toLowerCase()}`, `\u041D\u044F\u043C\u0430 \u0434\u043E\u0441\u0442\u0430\u0442\u044A\u0447\u043D\u043E: ${bg.toLowerCase()}`]);
   return true;
@@ -17336,9 +17598,9 @@ function use(sim2, p2, id, at5) {
     if (!sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
   }
   if (a2.kind === "heal" && !a2.own) {
-    const f = unit(sim2, p2.target);
-    if (f && !rival(sim2, p2, f) && meddles(sim2, p2, f)) return sim2.note(p2, ["They are in a duel: no one may help", "\u0412 \u0434\u0443\u0435\u043B \u0435: \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u043E\u043C\u0430\u0433\u0430"]);
-    if (f && f !== p2 && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range && !sim2.map.sees(p2, f)) return sim2.note(p2, HIDDEN);
+    const f2 = unit(sim2, p2.target);
+    if (f2 && !rival(sim2, p2, f2) && meddles(sim2, p2, f2)) return sim2.note(p2, ["They are in a duel: no one may help", "\u0412 \u0434\u0443\u0435\u043B \u0435: \u043D\u0438\u043A\u043E\u0439 \u043D\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u043F\u043E\u043C\u0430\u0433\u0430"]);
+    if (f2 && f2 !== p2 && !f2.dead && (f2.c || f2.owner) && !rival(sim2, p2, f2) && dist(f2, p2) < a2.range && !sim2.map.sees(p2, f2)) return sim2.note(p2, HIDDEN);
   }
   const no = NO[a2.kind]?.(sim2, p2, foe, a2);
   if (no) return sim2.note(p2, no);
@@ -17408,14 +17670,14 @@ function spring(sim2, p2, q, at5 = q) {
 function fuse(sim2, p2, m3, school, now, wide = 0) {
   const S2 = SUBCLASSES[p2.c.sub]?.fuse;
   if (!S2 || !ELEMENTS.includes(school)) return;
-  const old2 = p2.buffs.get("rune")?.school, f = old2 !== school && m3 && !m3.dead && (now || !(p2.fuseT > sim2.t)) && FUSIONS[[old2, school].sort((x, y) => ELEMENTS.indexOf(x) - ELEMENTS.indexOf(y)).join("_")];
+  const old2 = p2.buffs.get("rune")?.school, f2 = old2 !== school && m3 && !m3.dead && (now || !(p2.fuseT > sim2.t)) && FUSIONS[[old2, school].sort((x, y) => ELEMENTS.indexOf(x) - ELEMENTS.indexOf(y)).join("_")];
   sim2.buff(p2, { id: "rune", eff: "aim", school, name: [`Last rune: ${SCHOOLS[school][0].toLowerCase()}`, `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0430 \u0440\u0443\u043D\u0430: ${SCHOOLS[school][1].toLowerCase()}`], icon: "rune-stone", until: sim2.t + FUSED.last, bad: false, s: {} });
   if (old2 && old2 !== school) {
     const deal = runeOf(p2, "deal"), save2 = runeOf(p2, "save"), b = { eff: "aim", icon: "rune-stone", until: sim2.t + FUSED.swap, bad: false, s: {} };
     if (deal) sim2.buff(p2, { ...b, id: "inks", name: ["Two Inks", "\u0414\u0432\u0435 \u043C\u0430\u0441\u0442\u0438\u043B\u0430"], icon: "rune-sword", s: { dealt: deal } });
     if (save2) sim2.buff(p2, { ...b, id: "swap", name: ["Split Mind: cheaper spell", "\u0414\u0432\u0435 \u043C\u0438\u0441\u043B\u0438: \u043F\u043E-\u0435\u0432\u0442\u0438\u043D\u0430 \u043C\u0430\u0433\u0438\u044F"], icon: "triple-yin", save: save2 });
   }
-  if (!f) return;
+  if (!f2) return;
   const hail = runeOf(p2, "hail"), left2 = (p2.cds.hailfall ?? 0) - sim2.t;
   if (hail && left2 > 0 && sim2.areas.some((q) => q.by === p2.id && q.a.id === "hailfall")) {
     const cd = Math.max(0, left2 - hail);
@@ -17424,9 +17686,9 @@ function fuse(sim2, p2, m3, school, now, wide = 0) {
   }
   const r = FUSED.r + wide;
   p2.fuseT = sim2.t + S2;
-  p2.send({ t: "gain", text: f.name });
-  sim2.near(m3, { t: "fx", k: "pulse", ab: "merge_runes", school: f.school, x: m3.x, z: m3.z, r });
-  for (const u of foes(sim2, m3, r, p2)) if (hurt(sim2, p2, u, power2(p2) * FUSED.mult, { school: f.school, plain: 1 })) for (const k in f.fx) affect(sim2, p2, u, k, f.fx[k], { id: "fuse", name: f.name, icon: "rune-stone", school: f.school }, power2(p2));
+  p2.send({ t: "gain", text: f2.name });
+  sim2.near(m3, { t: "fx", k: "pulse", ab: "merge_runes", school: f2.school, x: m3.x, z: m3.z, r });
+  for (const u of foes(sim2, m3, r, p2)) if (hurt(sim2, p2, u, power2(p2) * FUSED.mult, { school: f2.school, plain: 1 })) for (const k in f2.fx) affect(sim2, p2, u, k, f2.fx[k], { id: "fuse", name: f2.name, icon: "rune-stone", school: f2.school }, power2(p2));
 }
 function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
   if (a2.opposite) a2 = { ...a2, school: OPPOSITE[p2.buffs.get("rune")?.school] ?? "fire" };
@@ -17438,7 +17700,11 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
   if (want && !sim2.map.sees(p2, foe)) return sim2.note(p2, HIDDEN);
   if (!again2) {
     if (poor(sim2, p2, a2)) return;
-    p2.res = Math.min(p2.d.maxRes, p2.res - price(p2, a2) + (a2.gain ?? 0));
+    p2.res = Math.min(p2.d.maxRes, p2.res - price(sim2, p2, a2) + (a2.gain ?? 0));
+    if (a2.cost && unwritten(sim2, p2, a2)) {
+      p2.unwritten = 0;
+      p2.combat = now;
+    }
     if (a2.cost && p2.buffs.has("swap")) sim2.unbuff(p2, "swap");
     if (a2.opposite && a2.hits) sim2.unbuff(p2, "sixth");
     if (a2.souls && !p2.free) {
@@ -17609,7 +17875,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
       }
     },
     heal() {
-      const f = unit(sim2, p2.target), all3 = [!a2.own && f && !f.dead && (f.c || f.owner) && !rival(sim2, p2, f) && dist(f, p2) < a2.range ? f : p2];
+      const f2 = unit(sim2, p2.target), all3 = [!a2.own && f2 && !f2.dead && (f2.c || f2.owner) && !rival(sim2, p2, f2) && dist(f2, p2) < a2.range ? f2 : p2];
       let k = a2.heal;
       say2("heal", { b: all3[0].id });
       if (a2.clean) cleanse(sim2, all3[0], a2.clean);
@@ -17727,7 +17993,7 @@ function fire(sim2, p2, { id, a: a2, at: at5, foe: want, again: again2 }) {
       if (body) body.risen = 1;
       say2("heal", { b: m3.id });
       if (s4.guard) {
-        for (const f of foes2(sim2, p2, s4.guard)) if (f.threat?.has(p2.id)) addThreat(sim2, f, m3, f.threat.get(p2.id) + RULES.taunt);
+        for (const f2 of foes2(sim2, p2, s4.guard)) if (f2.threat?.has(p2.id)) addThreat(sim2, f2, m3, f2.threat.get(p2.id) + RULES.taunt);
       }
     },
     fusion() {
@@ -17880,10 +18146,10 @@ function tickAreas(sim2) {
       }));
       continue;
     }
-    let good2 = true;
+    let good3 = true;
     if (o.seed) {
       const age = sim2.t - q.at;
-      good2 = age >= q.seed[0] && age < q.seed[1];
+      good3 = age >= q.seed[0] && age < q.seed[1];
       if (age < q.seed[1]) list3 = [];
     }
     if (o.one && list3.length) {
@@ -17896,7 +18162,7 @@ function tickAreas(sim2) {
       if (o.mult && !hurt(sim2, p2, m3, q.pw * o.mult, { school: a2.school, heavy: a2.heavy })) continue;
       for (const k in o.fx) affect(sim2, p2, m3, k, o.fx[k], a2, q.pw);
     }
-    if (!good2 || !(o.heal || o.ally)) continue;
+    if (!good3 || !(o.heal || o.ally)) continue;
     const up = o.totem ? p2.d.lift : 1, ally = up > 1 ? Object.fromEntries(Object.entries(o.ally ?? {}).map(([k, [d, v]]) => [k, [d, v && typeof v === "object" ? scale(v, up) : v]])) : o.ally;
     for (const u of friends(sim2, q, o.r)) {
       if (o.heal) heal(sim2, p2, u, o.heal * might(p2, u, a2), 1);
@@ -18258,9 +18524,10 @@ var house = {
 };
 
 // src/sim/basics.js
+var skyNow = (t, season2, ev) => ({ h: hourOf(t), season: season2, storm: ev?.kind === "storm" });
 var fed = (sim2, p2) => {
-  const f = p2.c.food;
-  if (f?.until > sim2.t) sim2.buff(p2, { id: "food", name: ["Well Fed", "\u0421\u0438\u0442"], icon: "meal", until: f.until, bad: false, s: { hp: f.hp } });
+  const f2 = p2.c.food;
+  if (f2?.until > sim2.t) sim2.buff(p2, { id: "food", name: ["Well Fed", "\u0421\u0438\u0442"], icon: "meal", until: f2.until, bad: false, s: { hp: f2.hp } });
 };
 function station(sim2, p2, type) {
   let ok = type === "fire" && TOWNS.some((t) => dist(p2, t) < 5);
@@ -18295,6 +18562,7 @@ var basics = {
   join: fed,
   respawn: fed,
   tick(sim2) {
+    sim2.map.gone.now = skyNow(sim2.t, sim2.season ?? seasonAt(sim2.t), sim2.ev);
     for (const p2 of sim2.players.values()) scorch(sim2, p2);
     for (let i = sim2.regrow.length; i--; ) if (sim2.regrow[i].at < sim2.t) {
       const [{ i: n }] = sim2.regrow.splice(i, 1);
@@ -18315,17 +18583,18 @@ var basics = {
         return sim2.note(p2, miss);
       }
       const prof2 = GATHER[def.item]?.prof, skill = prof2 && knows(p2.c, prof2) ? profOf(p2.c, prof2).l : 0;
-      if (skill < (def.need ?? 0)) {
+      const need = needOf(n);
+      if (skill < need) {
         p2.gatherT = sim2.t + 2;
         const [en, bg] = PROFESSIONS[prof2].name;
-        return sim2.note(p2, [`Requires ${en} ${def.need}`, `\u0418\u0441\u043A\u0430 ${bg} ${def.need}`]);
+        return sim2.note(p2, [`Requires ${en} ${need}`, `\u0418\u0441\u043A\u0430 ${bg} ${need}`]);
       }
       p2.gatherT = sim2.t + 0.8 / Math.max(0.2, 1 + p2.d.gather + (prof2 && stage(p2.c, prof2) ? GAIN.fast : 0));
       sim2.near(p2, { t: "chop", a: p2.id, i, reap: workOf(n.type) === "berry" && !needTool(p2.c, "herb") ? 1 : void 0 }, 50);
       const own = p2.c.prof?.[prof2], whole = own?.next === "vein", h2 = whole ? def.hits : (sim2.hits.get(i) ?? 0) + 1;
       if (whole) delete own.next;
       let got = 0;
-      for (let k = whole ? def.hits - (sim2.hits.get(i) ?? 0) : 1; k-- > 0; ) got += sim2.ri(...def.n);
+      for (let k = whole ? def.hits - (sim2.hits.get(i) ?? 0) : 1; k-- > 0; ) got += sim2.ri(...yieldOf(n));
       sim2.give(p2, { [def.item]: got }, 1);
       sim2.xp(p2, def.xp ?? (def.item === "silver" ? 16 : def.item === "iron" || def.item === "coal" ? 9 : def.item === "copper" ? 6 : 2));
       sim2.emit("used", p2, "gather", def.item, got);
@@ -18349,16 +18618,16 @@ var basics = {
     },
     eat(sim2, p2, { id }) {
       if (!has(FOODS, id) || !(p2.c.inv[id] > 0)) return;
-      const f = FOODS[id];
+      const f2 = FOODS[id];
       if (midFight(sim2, p2, id)) return;
       if (p2.eatT > sim2.t) return sim2.note(p2, ["Still chewing", "\u041E\u0449\u0435 \u0434\u044A\u0432\u0447\u0435\u0448"]);
       p2.eatT = sim2.t + EAT_WAIT;
       p2.send({ t: "cd", id: "eat", cd: EAT_WAIT });
       sim2.near(p2, { t: "work", a: p2.id, k: "eat" }, 50);
       p2.c.inv[id]--;
-      if (f.hp && !(p2.c.food?.until > sim2.t && p2.c.food.hp > f.hp)) p2.c.food = { hp: f.hp, until: sim2.t + f.dur };
+      if (f2.hp && !(p2.c.food?.until > sim2.t && p2.c.food.hp > f2.hp)) p2.c.food = { hp: f2.hp, until: sim2.t + f2.dur };
       fed(sim2, p2);
-      const n = Math.round(sim2.stats(p2).maxHp * f.heal * (id === "healpot" ? specOf(p2.c, "alchemy").heal ?? 1 : 1));
+      const n = Math.round(sim2.stats(p2).maxHp * f2.heal * (id === "healpot" ? specOf(p2.c, "alchemy").heal ?? 1 : 1));
       p2.hp = Math.min(p2.d.maxHp, p2.hp + n);
       p2.send({ t: "num", id: p2.id, n, k: "heal" });
       sim2.emit("used", p2, "eat", id, 1);
@@ -18401,7 +18670,7 @@ var basics = {
 };
 
 // src/sim/paths.js
-var WHEN2 = {
+var WHEN3 = {
   // кога се брои; с какво обяснява, ако не е така
   night: [(sim2) => isNight(sim2.t), ["only at night", "\u0441\u0430\u043C\u043E \u043D\u043E\u0449\u0435\u043C"]],
   shield: [(sim2, p2) => BASES[p2.c.eq.off?.b]?.kind === "shield", ["carry a shield", "\u043D\u043E\u0441\u0438 \u0449\u0438\u0442"]],
@@ -18413,7 +18682,7 @@ var WHEN2 = {
   react: [(sim2, p2) => sim2.t - p2.react < RULES.react, ["right after you dodge, parry or block", "\u0432\u0435\u0434\u043D\u0430\u0433\u0430 \u0441\u043B\u0435\u0434 \u0434\u043E\u0434\u0436, \u043F\u0430\u0440\u0440\u0438 \u0438\u043B\u0438 \u0431\u043B\u043E\u043A"]],
   whole: [(sim2, p2, v) => p2.hp >= p2.d.maxHp * v, ["you lost too much health", "\u0436\u0438\u0432\u043E\u0442\u044A\u0442 \u0442\u0438 \u043F\u0430\u0434\u043D\u0430 \u0442\u0432\u044A\u0440\u0434\u0435 \u043C\u043D\u043E\u0433\u043E"]]
 };
-var missing = (sim2, p2, q) => Object.keys(q.when ?? {}).find((k) => !WHEN2[k][0](sim2, p2, q.when[k]));
+var missing = (sim2, p2, q) => Object.keys(q.when ?? {}).find((k) => !WHEN3[k][0](sim2, p2, q.when[k]));
 function pathDone(sim2, p2, q) {
   const { path: path3 } = p2.c;
   path3.i++;
@@ -18436,7 +18705,7 @@ var paths = {
     const q = pathOf(p2.c);
     if (!q || !p2.c.path.on || q.ev !== ev || !q.id.includes(id) || p2.c.path.n >= q.n) return;
     const no = missing(sim2, p2, q);
-    if (no) return sim2.note(p2, [`Does not count: ${WHEN2[no][1][0]}`, `\u041D\u0435 \u0441\u0435 \u0431\u0440\u043E\u0438: ${WHEN2[no][1][1]}`]);
+    if (no) return sim2.note(p2, [`Does not count: ${WHEN3[no][1][0]}`, `\u041D\u0435 \u0441\u0435 \u0431\u0440\u043E\u0438: ${WHEN3[no][1][1]}`]);
     if (ev === "talk") return pathDone(sim2, p2, q);
     if (p2.c.path.n + n >= q.n) full(p2, q);
     else {
@@ -18670,7 +18939,7 @@ function finish4(sim2, d) {
 function read(c2, m3) {
   if (!Array.isArray(m3.items) || m3.items.length > TRADE_SLOTS || new Set(m3.items).size !== m3.items.length) return null;
   const items2 = m3.items.map((u) => c2.bag.find((x) => x && x.u === u)), mats = Object.entries(m3.mats ?? {});
-  if (items2.includes(void 0) || items2.some((x) => x.fav) || mats.length > TRADE_SLOTS || !mats.every(([k, n]) => has(c2.inv, k) && Number.isInteger(n) && n > 0 && n <= c2.inv[k])) return null;
+  if (items2.includes(void 0) || items2.some((x) => x.fav || x.bound) || mats.length > TRADE_SLOTS || !mats.every(([k, n]) => has(c2.inv, k) && Number.isInteger(n) && n > 0 && n <= c2.inv[k])) return null;
   if (!Number.isInteger(m3.coin) || m3.coin < 0 || m3.coin > c2.coin) return null;
   return { items: items2, mats: Object.fromEntries(mats), coin: m3.coin };
 }
@@ -18732,15 +19001,15 @@ var trade = {
 
 // src/sim/feats.js
 function check(sim2, p2) {
-  const { c: c2 } = p2, list3 = FEATS.filter((f) => !c2.feats.includes(f.id) && featAt(c2, f) >= f.n);
+  const { c: c2 } = p2, list3 = FEATS.filter((f2) => !c2.feats.includes(f2.id) && featAt(c2, f2) >= f2.n);
   if (!list3.length) return;
-  for (const f of list3) {
-    c2.feats.push(f.id);
-    delete c2.ach[f.id];
-    c2.coin += f.coin ?? 0;
+  for (const f2 of list3) {
+    c2.feats.push(f2.id);
+    delete c2.ach[f2.id];
+    c2.coin += f2.coin ?? 0;
   }
-  if (c2.purse !== void 0) c2.purse += list3.reduce((s4, f) => s4 + (f.coin ?? 0), 0);
-  p2.send({ t: "feat", list: list3.map((f) => f.id) });
+  if (c2.purse !== void 0) c2.purse += list3.reduce((s4, f2) => s4 + (f2.coin ?? 0), 0);
+  p2.send({ t: "feat", list: list3.map((f2) => f2.id) });
   sim2.me(p2);
 }
 var feats = {
@@ -18756,12 +19025,12 @@ var feats = {
   used(sim2, p2, ev, id, n) {
     const { c: c2 } = p2;
     if (!c2.feats) return;
-    for (const f of FEATS) {
-      if (f.ev !== ev || c2.feats.includes(f.id) || f.of && !f.of.includes(id)) continue;
-      if (f.kinds) {
-        const l = c2.ach[f.id] ??= [];
+    for (const f2 of FEATS) {
+      if (f2.ev !== ev || c2.feats.includes(f2.id) || f2.of && !f2.of.includes(id)) continue;
+      if (f2.kinds) {
+        const l = c2.ach[f2.id] ??= [];
         if (!l.includes(id)) l.push(id);
-      } else c2.ach[f.id] = (c2.ach[f.id] ?? 0) + (f.each ? 1 : n);
+      } else c2.ach[f2.id] = (c2.ach[f2.id] ?? 0) + (f2.each ? 1 : n);
     }
   },
   killed(sim2, m3, players) {
@@ -18896,9 +19165,9 @@ var places = {
       }
     }
     for (const p2 of sim2.players.values()) if (!indoors(p2.x, p2.z)) {
-      const f = light(p2.c.fog, p2.x, p2.z);
-      if (f !== p2.c.fog) {
-        p2.c.fog = f;
+      const f2 = light(p2.c.fog, p2.x, p2.z);
+      if (f2 !== p2.c.fog) {
+        p2.c.fog = f2;
         sim2.me(p2);
       }
     }
@@ -19030,7 +19299,7 @@ var gadgets = {
 };
 
 // src/sim/research.js
-var hiddenOf = (id) => RECIPES.filter((r) => r.rare && !r.rift && !r.learn && r.prof === id);
+var hiddenOf = (id) => RECIPES.filter((r) => r.rank === 1 && r.prof === id);
 function studyWhy(p2, id) {
   const c2 = p2.c, n = stage(c2, id), S2 = STUDY[n], s4 = c2.prof?.[id];
   if (!S2 || c2.study) return S2 ? ["You are already studying something", "\u0412\u0435\u0447\u0435 \u043F\u0440\u043E\u0443\u0447\u0432\u0430\u0448 \u043D\u0435\u0449\u043E"] : ["You have mastered this profession", "\u041E\u0432\u043B\u0430\u0434\u044F\u043B \u0441\u0438 \u0442\u0430\u0437\u0438 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u044F \u0434\u043E\u043A\u0440\u0430\u0439"];
@@ -19041,12 +19310,12 @@ function studyWhy(p2, id) {
 }
 var day = (sim2) => Math.floor(sim2.now() / 864e5);
 function find3(sim2, p2, id) {
-  const f = p2.c.finds?.day === day(sim2) ? p2.c.finds : p2.c.finds = { day: day(sim2), n: 0 };
-  if (f.n >= FIND_CAP) return;
-  f.n++;
+  const f2 = p2.c.finds?.day === day(sim2) ? p2.c.finds : p2.c.finds = { day: day(sim2), n: 0 };
+  if (f2.n >= FIND_CAP) return;
+  f2.n++;
   sim2.give(p2, { [id]: 1 }, 1);
 }
-var fresh2 = (c2) => RECIPES.filter((r) => r.rare && !r.rift && !r.learn && !c2.recipes?.includes(r.id) && !c2.inv[SCROLL(r.id)]);
+var fresh2 = (c2) => RECIPES.filter((r) => r.rank === 1 && !c2.recipes?.includes(r.id) && !c2.inv[SCROLL(r.id)]);
 var scroll = (sim2, c2) => {
   const l = fresh2(c2);
   return l.length ? SCROLL(l[Math.floor(sim2.rnd() * l.length)].id) : null;
@@ -19057,6 +19326,9 @@ var research = {
   join(sim2, p2) {
     const s4 = p2.c.study;
     if (s4 && !(has(PROFESSIONS, s4.id) && Number.isFinite(s4.at) && p2.c.prof?.[s4.id])) p2.c.study = null;
+    if (p2.c.learned) {
+      p2.c.learned = Array.isArray(p2.c.learned) ? p2.c.learned.filter((o) => has(PROFESSIONS, o?.id) && STUDY[o.r - 1]).slice(-5) : [];
+    }
   },
   on: {
     study(sim2, p2, { id }) {
@@ -19069,6 +19341,12 @@ var research = {
       sim2.near(p2, { t: "work", a: p2.id, k: "cartography" }, 50);
       sim2.note(p2, ["Your study has begun. It goes on even while you are away.", "\u041F\u0440\u043E\u0443\u0447\u0432\u0430\u043D\u0435\u0442\u043E \u0437\u0430\u043F\u043E\u0447\u043D\u0430. \u0412\u044A\u0440\u0432\u0438 \u0438 \u0434\u043E\u043A\u0430\u0442\u043E \u0442\u0435 \u043D\u044F\u043C\u0430."], 0);
       sim2.me(p2);
+    },
+    studied(sim2, p2) {
+      if (p2.c.learned?.length) {
+        p2.c.learned.shift();
+        sim2.me(p2);
+      }
     },
     knack(sim2, p2, { id }) {
       if (!main(p2, id) || stage(p2.c, id) < 4) return;
@@ -19130,16 +19408,12 @@ var research = {
     }
     if (id === "berry" && needTool(c2, "herb")) return;
     const h2 = hourOf(sim2.t), k = stage(c2, prof2) > 2 ? 1.5 : 1;
-    for (const f of FINDS) if ((f.storm ? sim2.ev?.kind === "storm" : f.prof === prof2 && findNow(f, h2)) && sim2.rnd() < f.chance * k) find3(sim2, p2, f.mat);
+    for (const f2 of FINDS) if ((f2.storm ? sim2.ev?.kind === "storm" : f2.prof === prof2 && findNow(f2, h2)) && sim2.rnd() < f2.chance * k) find3(sim2, p2, f2.mat);
   },
-  /** Господарите на дънджъните пазят страниците, а понякога и рецепта. */
+  /** Господарите на дънджъните пазят страниците; рецептите им са в masterwork.js. */
   killed(sim2, mob, players) {
     if (!mob.m?.boss || !mob.room) return;
-    for (const p2 of players) {
-      const mats = { oldpage: 1 }, s4 = sim2.rnd() < 0.25 && scroll(sim2, p2.c);
-      if (s4) mats[s4] = 1;
-      dropLoot(sim2, p2, mob.x, mob.z, { mats });
-    }
+    for (const p2 of players) dropLoot(sim2, p2, mob.x, mob.z, { mats: { oldpage: 1 } });
   },
   tick(sim2) {
     if (sim2.t < (sim2.studyT ?? 0)) return;
@@ -19152,6 +19426,7 @@ var research = {
       if (!q) continue;
       q.r = Math.min(STUDY.length, (q.r ?? 0) + 1);
       q.n = 0;
+      (p2.c.learned ??= []).push({ id: s4.id, r: q.r });
       sim2.emit("used", p2, "study", s4.id, 1);
       sim2.note(p2, [`${PROFESSIONS[s4.id].name[0]}: step ${q.r} of 5 is studied`, `${PROFESSIONS[s4.id].name[1]}: \u043F\u0440\u043E\u0443\u0447\u0435\u043D\u0430 \u0435 \u0441\u0442\u0435\u043F\u0435\u043D ${q.r} \u043E\u0442 5`], 0);
       sim2.me(p2);
@@ -19369,10 +19644,10 @@ var find4 = (sim2, name) => [...sim2.players.values()].find((q) => q.c.name.toLo
 var placeOf = (p2) => (townAt(p2.x, p2.z) ?? indoors(p2.x, p2.z) ?? ZONES[biome(p2.x, p2.z)]).name;
 function show5(sim2, p2) {
   const on = new Map([...sim2.players.values()].map((q) => [q.c.name, q]));
-  const who2 = (p2.c.friends ?? []).map((f) => {
-    const q = on.get(f.name);
-    if (q) f.lvl = q.c.lvl;
-    return { ...f, id: q?.id ?? null, ...q && { place: placeOf(q), party: q.party ? q.party === p2.party ? 1 : 2 : 0 } };
+  const who2 = (p2.c.friends ?? []).map((f2) => {
+    const q = on.get(f2.name);
+    if (q) f2.lvl = q.c.lvl;
+    return { ...f2, id: q?.id ?? null, ...q && { place: placeOf(q), party: q.party ? q.party === p2.party ? 1 : 2 : 0 } };
   });
   const s4 = JSON.stringify(who2);
   if (p2.friendsSent === s4) return;
@@ -19384,7 +19659,7 @@ var friendList = {
   on: {
     friend(sim2, p2, { name, off }) {
       if (typeof name !== "string" || !(name = name.trim())) return;
-      const l = p2.c.friends ??= [], i = l.findIndex((f) => f.name.toLowerCase() === name.toLowerCase());
+      const l = p2.c.friends ??= [], i = l.findIndex((f2) => f2.name.toLowerCase() === name.toLowerCase());
       if (off) {
         if (i >= 0) l.splice(i, 1);
         return show5(sim2, p2);
@@ -19720,7 +19995,7 @@ function roam(sim2, dt) {
 }
 var dark = (sim2) => sim2.ev?.kind === "solar" || isNight(sim2.t);
 var lit = (sim2, o) => {
-  const L = NIGHT.light;
+  const L = NIGHT2.light;
   let on = false;
   for (const p2 of sim2.players.values()) {
     const l = p2.dead || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 ? 0 : lightOf(p2.c);
@@ -19738,17 +20013,17 @@ function night(sim2) {
       puff(sim2, m3);
       continue;
     }
-    if (lit(sim2, m3)) sim2.buff(m3, { id: "light", eff: "slow", name: ["Blinded by light", "\u0417\u0430\u0441\u043B\u0435\u043F\u0435\u043D \u043E\u0442 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430"], icon: "torch", until: sim2.t + 1.6, bad: true, s: NIGHT.slow });
+    if (lit(sim2, m3)) sim2.buff(m3, { id: "light", eff: "slow", name: ["Blinded by light", "\u0417\u0430\u0441\u043B\u0435\u043F\u0435\u043D \u043E\u0442 \u0441\u0432\u0435\u0442\u043B\u0438\u043D\u0430"], icon: "torch", until: sim2.t + 1.6, bad: true, s: NIGHT2.slow });
   }
   if (!on) return;
   for (const p2 of people(sim2)) {
     if (!out(p2) || p2.y < sim2.map.level(p2.x, p2.z) - 0.8 || sim2.t < (p2.nightT ?? 0)) continue;
-    p2.nightT = sim2.t + NIGHT.every * (moon ? 0.5 : 1) * (0.6 + sim2.rnd() * 0.8);
-    const most = p2.c.lvl < NIGHT.easy ? NIGHT.first : NIGHT.most + (moon ? 2 : 0);
+    p2.nightT = sim2.t + NIGHT2.every * (moon ? 0.5 : 1) * (0.6 + sim2.rnd() * 0.8);
+    const most = p2.c.lvl < NIGHT2.easy ? NIGHT2.first : NIGHT2.most + (moon ? 2 : 0);
     if (mine2.filter((m4) => sim2.mobs.has(m4.id) && dist(m4, p2) < 70).length >= most) continue;
-    const s4 = spotNear(sim2, p2, ...NIGHT.near);
+    const s4 = spotNear(sim2, p2, ...NIGHT2.near);
     if (!s4) continue;
-    const list3 = NIGHT.types[biome(s4.x, s4.z)] ?? NIGHT.types[1], lead = moon && p2.led !== sim2.ev.id && p2.c.lvl >= NIGHT.easy;
+    const list3 = NIGHT2.types[biome(s4.x, s4.z)] ?? NIGHT2.types[1], lead = moon && p2.led !== sim2.ev.id && p2.c.lvl >= NIGHT2.easy;
     if (lead) p2.led = sim2.ev.id;
     const m3 = sim2.spawn(moon ? "werewolf" : sun ? "wraith" : list3[Math.floor(sim2.rnd() * list3.length)], s4.x, s4.z, lead, void 0, Math.min(lvlAt(sim2, s4), p2.c.lvl + 4));
     m3.temp = m3.night = 1;
@@ -19852,7 +20127,7 @@ var events = {
   used(sim2, p2, k, id) {
     const Y = SEASON_LIFE[seasonOf2(sim2)].yield;
     if (k === "gather" && sim2.rnd() < (Y[id] ?? 0)) sim2.give(p2, { [id]: 1 });
-    if (k === "gather" && isNight(sim2.t) && sim2.rnd() < NIGHT.moonflower) sim2.give(p2, { moonflower: 1 }, 1);
+    if (k === "gather" && isNight(sim2.t) && sim2.rnd() < NIGHT2.moonflower) sim2.give(p2, { moonflower: 1 }, 1);
     if (k === "eat" && id === "breathpot") sim2.buff(p2, { id: "breath", name: ["Deep Breath", "\u0414\u044A\u043B\u044A\u0433 \u0434\u044A\u0445"], icon: "breathpot", until: sim2.t + 300, bad: false, s: { breath: 60 } });
     if (k === "mad") {
       omen(sim2, "mad", both2((i) => `${p2.c.name}${[" has gone mad", " \u043F\u043E\u043B\u0443\u0434\u044F"][i]}`), ["Soon they can strike anyone. They are marked on the map", "\u0421\u043A\u043E\u0440\u043E \u0449\u0435 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0443\u0434\u0440\u044F \u0432\u0441\u0435\u043A\u0438\u0433\u043E. \u041E\u0442\u0431\u0435\u043B\u044F\u0437\u0430\u043D \u0435 \u043D\u0430 \u043A\u0430\u0440\u0442\u0430\u0442\u0430"]);
@@ -20534,6 +20809,7 @@ var market = {
       } else {
         const i = c2.bag.findIndex((x) => x && x.u === m3.u);
         if (i < 0) return;
+        if (c2.bag[i].bound) return sim2.note(p2, BOUND);
         if (c2.bag[i].fav) return sim2.note(p2, FAV);
         l.item = c2.bag[i];
         c2.bag[i] = null;
@@ -20595,10 +20871,10 @@ var today2 = (sim2) => {
   const now = sim2.now();
   return Math.floor((now - new Date(now).getTimezoneOffset() * 6e4) / 864e5);
 };
-var WILD2 = [...new Map(CAMPS.filter((c2) => c2.x < INSIDE_X && !MOBS[c2.type].boss).map((c2) => [c2.type + biome(c2.x, c2.z), { id: c2.type, zone: biome(c2.x, c2.z) }])).values()];
+var WILD3 = [...new Map(CAMPS.filter((c2) => c2.x < INSIDE_X && !MOBS[c2.type].boss).map((c2) => [c2.type + biome(c2.x, c2.z), { id: c2.type, zone: biome(c2.x, c2.z) }])).values()];
 var HOME2 = 3;
 function hunts(c2) {
-  const fit = WILD2.filter((w) => MOBS[w.id].lvl[0] <= c2.lvl + 1 && MOBS[w.id].lvl[1] >= c2.lvl - 3), known = fit.filter((w) => w.zone < HOME2 || c2.seen?.includes(ZONES[w.zone].id));
+  const fit = WILD3.filter((w) => MOBS[w.id].lvl[0] <= c2.lvl + 1 && MOBS[w.id].lvl[1] >= c2.lvl - 3), known = fit.filter((w) => w.zone < HOME2 || c2.seen?.includes(ZONES[w.zone].id));
   return known.length ? known : fit;
 }
 function newOrders(c2, rnd) {
@@ -20628,7 +20904,7 @@ function rareStock(c2, shop2) {
   for (let i = 0; i < RARE_OFFERS; i++) {
     const got = d.got.includes(`${shop2}:${i}`);
     if (goods2.length) {
-      const [mat2, n] = rnd() < RARE_SCROLL ? [SCROLL(pick3(rnd, RECIPES.filter((r) => r.rare)).id), 1] : goods2.splice(Math.floor(rnd() * goods2.length), 1)[0];
+      const [mat2, n] = rnd() < RARE_SCROLL ? [SCROLL(pick3(rnd, RECIPES.filter((r) => r.rank === 1 || r.rift)).id), 1] : goods2.splice(Math.floor(rnd() * goods2.length), 1)[0];
       out2.push({ mat: mat2, n, got, price: cut(c2, shop2, priceOf(mat2) * n * RARE_MAT_PRICE) });
     } else if (gear2.length) {
       const b = gear2.splice(Math.floor(rnd() * gear2.length), 1)[0], item = makeItem({ rnd, nextId: 0 }, b, Math.min(MAX_ILVL, d.lvl), rarity(rnd, RARE_Q), c2.cls);
@@ -20761,7 +21037,7 @@ var SPOT_AT = Object.fromEntries(Object.entries(SPOTS).map(([id, s4]) => [id, sp
 var slot = (i) => Number.isInteger(i) && i >= 0 && i < 4;
 var people2 = (sim2) => [...sim2.players.values()];
 var pick4 = (sim2, list3) => list3[Math.floor(sim2.rnd() * list3.length)];
-var within2 = (sim2, [a2, b]) => a2 + sim2.rnd() * (b - a2);
+var within3 = (sim2, [a2, b]) => a2 + sim2.rnd() * (b - a2);
 var campLvl = (c2) => (MOBS[c2.type].lvl[0] + MOBS[c2.type].lvl[1]) / 2;
 var outer = CAMPS.filter((c2) => !indoors(c2.x, c2.z));
 var nearCamp = (o) => outer.reduce((a2, b) => dist(b, o) < dist(a2, o) ? b : a2);
@@ -20807,7 +21083,7 @@ function dropHoard(sim2) {
   const h2 = sim2.hoard;
   if (!h2) return;
   sim2.hoard = null;
-  sim2.hoardAt = sim2.t + within2(sim2, HOARD.gap);
+  sim2.hoardAt = sim2.t + within3(sim2, HOARD.gap);
   for (const id of h2.mobs) {
     const m3 = sim2.mobs.get(id);
     if (m3 && !m3.dead) sim2.mobs.delete(id);
@@ -20989,7 +21265,7 @@ function closePortal(sim2) {
   if (!sim2.portal) return;
   sim2.portal = null;
   sim2.map.rocks = [];
-  sim2.portalAt = sim2.t + within2(sim2, PORTAL.gap);
+  sim2.portalAt = sim2.t + within3(sim2, PORTAL.gap);
 }
 function tickPortal(sim2) {
   let o = sim2.portal;
@@ -21390,10 +21666,10 @@ var fishing = {
     if (p2.fish) return;
     const o = p2.y > -0.8 && !p2.cast && spot5(p2);
     if (!o) return sim2.note(p2, ["Stand on the shore", "\u0417\u0430\u0441\u0442\u0430\u043D\u0438 \u043D\u0430 \u0431\u0440\u0435\u0433\u0430"]);
-    const [min, max] = FISHING.wait, luck = profOf(p2.c, "fishing").l / PROF_MAX, s4 = placeOf2(p2), good2 = s4 && profOf(p2.c, "fishing").l >= s4.lvl;
-    if (s4 && !good2) sim2.note(p2, [`The special fish here needs Fishing ${s4.lvl}`, `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0430\u0442\u0430 \u0440\u0438\u0431\u0430 \u0442\u0443\u043A \u0438\u0441\u043A\u0430 \u0420\u0438\u0431\u043E\u043B\u043E\u0432 ${s4.lvl}`]);
+    const [min, max] = FISHING.wait, luck = profOf(p2.c, "fishing").l / PROF_MAX, s4 = placeOf2(p2), good3 = s4 && profOf(p2.c, "fishing").l >= s4.lvl;
+    if (s4 && !good3) sim2.note(p2, [`The special fish here needs Fishing ${s4.lvl}`, `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u043D\u0430\u0442\u0430 \u0440\u0438\u0431\u0430 \u0442\u0443\u043A \u0438\u0441\u043A\u0430 \u0420\u0438\u0431\u043E\u043B\u043E\u0432 ${s4.lvl}`]);
     p2.auto = false;
-    p2.fish = { x: p2.x, z: p2.z, bite: sim2.t + (min + sim2.rnd() * (max - min)) * (1 - FISH_LUCK.wait * luck) * (stage(p2.c, "fishing") ? 1 - GAIN.fast : 1), late: FISHING.window + FISH_LUCK.window * luck, on: 0, at: good2 ? s4 : null };
+    p2.fish = { x: p2.x, z: p2.z, bite: sim2.t + (min + sim2.rnd() * (max - min)) * (1 - FISH_LUCK.wait * luck) * (stage(p2.c, "fishing") ? 1 - GAIN.fast : 1), late: FISHING.window + FISH_LUCK.window * luck, on: 0, at: good3 ? s4 : null };
     sim2.near(p2, { t: "work", a: p2.id, k: "fish", x: o.x, z: o.z }, 60);
     say(sim2, p2, { k: "cast", x: o.x, z: o.z });
   },
@@ -21402,13 +21678,13 @@ var fishing = {
   },
   tick(sim2) {
     for (const p2 of sim2.players.values()) {
-      const f = p2.fish;
-      if (!f) continue;
-      if (p2.dead || p2.cast || p2.mount || Math.hypot(p2.x - f.x, p2.z - f.z) > 1) end3(sim2, p2);
-      else if (!f.on && sim2.t >= f.bite) {
-        f.on = 1;
+      const f2 = p2.fish;
+      if (!f2) continue;
+      if (p2.dead || p2.cast || p2.mount || Math.hypot(p2.x - f2.x, p2.z - f2.z) > 1) end3(sim2, p2);
+      else if (!f2.on && sim2.t >= f2.bite) {
+        f2.on = 1;
         say(sim2, p2, { k: "bite" });
-      } else if (f.on && sim2.t > f.bite + f.late) end3(sim2, p2, ["Too slow. The fish got away.", "\u0417\u0430\u043A\u044A\u0441\u043D\u044F. \u0420\u0438\u0431\u0430\u0442\u0430 \u0438\u0437\u0431\u044F\u0433\u0430."]);
+      } else if (f2.on && sim2.t > f2.bite + f2.late) end3(sim2, p2, ["Too slow. The fish got away.", "\u0417\u0430\u043A\u044A\u0441\u043D\u044F. \u0420\u0438\u0431\u0430\u0442\u0430 \u0438\u0437\u0431\u044F\u0433\u0430."]);
     }
   },
   on: {
@@ -21443,6 +21719,10 @@ var roll2 = {
       p2.restT = sim2.t + R.rest;
       p2.rollT = sim2.t + R.cd;
       p2.safeT = sim2.t + R.safe;
+      if (p2.d.mw_hide) {
+        const H2 = MASTERWORKS.mw_hide;
+        sim2.buff(p2, { id: "mw_hide", name: H2.name, icon: "boot-stomp", until: sim2.t + H2.dur, bad: false, s: { speed: H2.v } });
+      }
       const from = { x: p2.x, z: p2.z };
       let { x, z } = p2;
       for (let s4 = 0; s4 < R.len; s4 += 0.3) [x, z] = sim2.map.collide(x + Math.sin(yaw) * 0.3, z + Math.cos(yaw) * 0.3, p2.y, 0.4);
@@ -21683,7 +21963,7 @@ var shownIn = (c2, list3) => {
   const all3 = [...c2.bag, ...Object.values(c2.eq), ...c2.bags ?? []], out2 = list3.map((x) => typeof x === "string" ? Object.hasOwn(c2.inv, x) && c2.inv[x] > 0 ? { mat: x } : null : structuredClone(all3.find((i) => i && i.u === x) ?? null));
   return out2.includes(null) ? null : out2;
 };
-var PARTS2 = [admin, hero, souls, combat, ai, basics, house, items, craft, research, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
+var PARTS2 = [admin, hero, souls, combat, ai, basics, house, items, craft, research, masterwork, fishing, quests, paths, trade, party, friendList, shared, duel, inspect, places, events, chests, mounts, legends, skyroot, rares, favor, curses, gadgets, enchant, inns, secrets, bank, market, daily, gestures, roll2, caravan, feats];
 var ON2 = /* @__PURE__ */ Object.create(null);
 var ADMIN = /* @__PURE__ */ Object.create(null);
 for (const part2 of PARTS2) {
@@ -22221,7 +22501,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "04fc7b60f7") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "0f53b5579b") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
@@ -22285,9 +22565,9 @@ async function invite() {
   if (win && !fs.existsSync(local2)) {
     console.log("\u041F\u044A\u0440\u0432\u043E \u043F\u0443\u0441\u043A\u0430\u043D\u0435: \u0438\u0437\u0442\u0435\u0433\u043B\u044F\u043C cloudflared \u043E\u0442 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430\u0442\u0430 \u043D\u0430 Cloudflare \u0432 GitHub, \u043E\u043A\u043E\u043B\u043E 55 MB...");
     tell5({ t: "load" });
-    const f2 = await fetch("https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe");
-    if (!f2.ok) throw Error(`HTTP ${f2.status}`);
-    fs.writeFileSync(local2 + ".tmp", Buffer.from(await f2.arrayBuffer()));
+    const f3 = await fetch("https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe");
+    if (!f3.ok) throw Error(`HTTP ${f3.status}`);
+    fs.writeFileSync(local2 + ".tmp", Buffer.from(await f3.arrayBuffer()));
     fs.renameSync(local2 + ".tmp", local2);
   }
   console.log("\u041F\u0440\u0430\u0432\u044F \u043B\u0438\u043D\u043A \u0437\u0430 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\u0442\u0435...");
@@ -22315,8 +22595,8 @@ async function invite() {
     } catch {
     }
   }
-  const f = fs.openSync(log, "w"), t = spawn2(fs.existsSync(local2) ? local2 : "cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`], { stdio: ["ignore", "ignore", f], windowsHide: true, detached: !!KEY });
-  fs.closeSync(f);
+  const f2 = fs.openSync(log, "w"), t = spawn2(fs.existsSync(local2) ? local2 : "cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`], { stdio: ["ignore", "ignore", f2], windowsHide: true, detached: !!KEY });
+  fs.closeSync(f2);
   t.on("error", (e) => {
     console.error("cloudflared \u043D\u0435 \u0442\u0440\u044A\u0433\u043D\u0430:", e.message);
     tell5({ t: "nolink" });
