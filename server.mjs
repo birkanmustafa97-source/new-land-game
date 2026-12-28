@@ -13852,7 +13852,12 @@ var BOSSES = [...BOSS_AT.map(([type, r, a2]) => {
 for (const q of INSIDE) {
   q.out = { x: q.x + Math.sin(q.yaw) * 4, z: q.z + Math.cos(q.yaw) * 4 };
   q.mound = { x: q.x - Math.sin(q.yaw) * 3.4, z: q.z - Math.cos(q.yaw) * 3.4, r: 3.8 };
-  if (q.kind === "dungeon") q.back = { x: q.x - Math.sin(q.yaw) * 5.4, z: q.z - Math.cos(q.yaw) * 5.4, r: 4.6 };
+  if (q.kind === "dungeon") {
+    const s4 = Math.sin(q.yaw), c2 = Math.cos(q.yaw);
+    q.behind = { x: q.x - s4 * 4.6, z: q.z - c2 * 4.6 };
+    q.posts = [-2.7, -1.35, 0, 1.35, 2.7].map((a2) => ({ x: q.x + a2 * c2 - s4 * 0.5, z: q.z - a2 * s4 - c2 * 0.5, r: 0.95 }));
+    delete q.mound;
+  }
 }
 var NODE_LIST = [];
 var CAMPS = [];
@@ -14348,7 +14353,7 @@ var MapState = class {
       }
       if (t0 < t1 && ay + (by2 - ay) * (t0 + t1) / 2 < top2) return false;
     }
-    for (const { mound, back } of INSIDE) for (const m3 of [mound, back]) if (m3 && ball(m3.x, m3.z, m3.r, terrainY(m3.x, m3.z) + m3.r)) return false;
+    for (const { mound: m3 } of INSIDE) if (m3 && ball(m3.x, m3.z, m3.r, terrainY(m3.x, m3.z) + m3.r)) return false;
     if (ball(TREE2.x, TREE2.z, 66, 999)) {
       for (const o of WOOD) if (ball(o.x, o.z, o.r, o.h ? terrainY(o.x, o.z) + o.h + o.r : 999)) return false;
     }
@@ -14428,10 +14433,7 @@ var MapState = class {
     circle2(STUMP.x, STUMP.z, STUMP.r);
     for (const a2 of ALTARS) circle2(a2.x, a2.z, 0.9);
     for (const o of WORKS) circle2(o.x, o.z, 0.8);
-    for (const q2 of INSIDE) {
-      circle2(q2.mound.x, q2.mound.z, q2.mound.r);
-      if (q2.back) circle2(q2.back.x, q2.back.z, q2.back.r);
-    }
+    for (const q2 of INSIDE) if (Math.abs(q2.x - x) < 9 && Math.abs(q2.z - z) < 9) for (const o of q2.posts ?? [q2.mound]) circle2(o.x, o.z, o.r);
     for (const o of this.rocks) circle2(o.x, o.z, o.r);
     this.pieces.near(x, z, 3.5, (p2) => {
       const D = PIECES[p2.type];
@@ -19221,7 +19223,7 @@ var places = {
   on: {
     enter(sim2, p2, { id }) {
       const q = id === "vale" ? VALE : INSIDE.find((q2) => q2.id === id);
-      if (!q || p2.held || dist(p2, q.out) >= DOOR) return;
+      if (!q || p2.held || dist(p2, q.out) >= DOOR && !(q.behind && dist(p2, q.behind) < DOOR)) return;
       enter(sim2, p2, q);
     },
     leave(sim2, p2) {
@@ -22541,7 +22543,7 @@ wss.on("connection", (ws, req) => {
       const host = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(ip) && !req.headers["cf-connecting-ip"];
       p2 = sim.join(char, send, key === admin2 || host);
       online2.set(key, p2);
-      if (m3.build !== "a5f0d3eb13") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
+      if (m3.build !== "1aca90f7d8") sim.say(p2, ["Your game and this server are different versions. If something looks wrong, both of you need the same one.", "\u0418\u0433\u0440\u0430\u0442\u0430 \u0442\u0438 \u0438 \u0442\u043E\u0437\u0438 \u0441\u044A\u0440\u0432\u044A\u0440 \u0441\u0430 \u0440\u0430\u0437\u043B\u0438\u0447\u043D\u0438 \u0432\u0435\u0440\u0441\u0438\u0438. \u0410\u043A\u043E \u043D\u0435\u0449\u043E \u043D\u0435 \u0435 \u043D\u0430\u0440\u0435\u0434, \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430 \u0441\u0442\u0435 \u0441 \u0435\u0434\u043D\u0430 \u0438 \u0441\u044A\u0449\u0430."]);
       p2.quit = () => {
         if (online2.get(key) !== p2) return;
         online2.delete(key);
